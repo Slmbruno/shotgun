@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useQueryClient } from "@tanstack/react-query"
 import {
   ArrowDown,
   CircleArrowUp,
@@ -70,8 +71,8 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const [isValidating, setIsValidating] = useState(false)
   const [isWithdrawing, setIsWithdrawing] = useState(false)
 
-  const [fromWallet, setFromWallet] = useState<string>(wallet.address)
-  const [toWallet, setToWallet] = useState<string>("")
+  const [toWallet, setToWallet] = useState("")
+  const [fromWallet, setFromWallet] = useState(wallet.address)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -88,7 +89,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
-
+  const queryClient = useQueryClient()
   const { totalSolAmount, solValue } = useWalletBalances(fromWallet)
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
@@ -111,11 +112,27 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
 
     setIsWithdrawing(true)
 
-    waitingToast()
-
     const amount = form.getValues("amount")
     const receiverAddress = form.getValues("to_address")
 
+    const refetchBalances = async () => {
+      for (let i = 0; i < 10; i++) {
+        await queryClient
+          .invalidateQueries({
+            queryKey: ["wallet-token-balances"],
+            exact: false,
+          })
+          .then(() => {
+            console.log(`[REFETCHING] wallet-token-balances (${i + 1}/10)`)
+          })
+
+        if (i < 9) {
+          await new Promise((resolve) => setTimeout(resolve, 2000))
+        }
+      }
+    }
+
+    // TODO: promise toaster
     try {
       solNativeTransferMutation.mutate(
         {
@@ -126,10 +143,12 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
         {
           onSuccess: (data) => {
             successToast(data, receiverAddress, Number(amount))
+            void refetchBalances()
             setIsWithdrawing(false)
             setIsOpen(false)
           },
-          onError: () => {
+          onError: (error) => {
+            console.log(error)
             toast.error("Transaction failed")
           },
           onSettled: () => {
@@ -145,8 +164,11 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
     }
   }
 
-  const isValidAmount =
-    Number(form.getValues("amount")) > 0 && Number(form.getValues("amount")) <= totalSolAmount
+  const isValidAmount = useMemo(
+    () =>
+      Number(form.getValues("amount")) > 0 && Number(form.getValues("amount")) <= totalSolAmount,
+    [form, totalSolAmount]
+  )
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -346,7 +368,6 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
               Back
             </Button>
           )}
-
           <Button
             className="w-full gap-2"
             disabled={
@@ -366,33 +387,10 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   )
 }
 
-function waitingToast() {
-  return toast.custom((t) => (
-    <div className="realtive bg-background text-foreground w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
-      <div className="flex justify-between">
-        <p className="text-base font-semibold">Waiting for transaction to complete</p>
-
-        <Button
-          variant="ghost"
-          className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"
-          onClick={() => toast.dismiss(t)}
-          aria-label="Close banner"
-        >
-          <XIcon
-            size={16}
-            className="opacity-60 transition-opacity group-hover:opacity-100"
-            aria-hidden="true"
-          />
-        </Button>
-      </div>
-    </div>
-  ))
-}
-
 function successToast(
   data: {
     transaction_hash: string
-    blockchain_res: BlockchainRes
+    blockchain_res: BlockchainRes | null
   },
   senderAddress: string,
   amount: number
@@ -401,9 +399,7 @@ function successToast(
     <div className="realtive bg-background text-foreground w-full space-y-2 rounded-md border px-4 py-3 shadow-lg sm:w-[var(--width)]">
       <div className="flex justify-between">
         <div className="space-y-2">
-          <p className="text-base font-semibold">
-            Transaction {data.blockchain_res.result.value[0].confirmationStatus}
-          </p>
+          <p className="text-base font-semibold">Transaction Successful</p>
           <p className="text-muted-foreground">
             Successfully sent {amount} SOL to {formatAddress(senderAddress)}
           </p>
@@ -427,7 +423,7 @@ function successToast(
           target="_blank"
           rel="noreferrer noopener"
           href={`https://solscan.io/tx/${data.transaction_hash}`}
-          className="text-muted-foreground underline"
+          className="text-muted-foreground underline!"
         >
           View Transaction
         </a>

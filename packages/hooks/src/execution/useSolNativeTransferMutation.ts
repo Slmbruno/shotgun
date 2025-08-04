@@ -6,11 +6,16 @@ import { useAccountStore } from "@shotgun/zustand"
 
 const SOL_FEE = 0.000005 // 5000 lamports
 
+type Res = {
+  transaction_hash: string
+  blockchain_res: BlockchainRes | null
+}
+
 const useSolNativeTransferMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
   return useMutation<
-    { transaction_hash: string; blockchain_res: BlockchainRes },
+    Res,
     ApiError,
     { to_address: string; sol_amount_in: string; wallet_address: string }
   >({
@@ -39,7 +44,7 @@ const useSolNativeTransferMutation = (baseUrl: string) => {
         }),
       })
 
-      return handleApiResponse(res)
+      return handleApiResponse<Res>(res)
     },
   })
 }
