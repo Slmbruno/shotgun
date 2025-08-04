@@ -246,7 +246,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           <Badges data={data} className="flex 2xl:hidden" pageKey={pageKey} />
         </div>
       </TooltipTrigger>
-      <TooltipContent side="top" sideOffset={-36} className="relative">
+      <TooltipContent side="top" className="relative">
         <div
           className="absolute inset-0 rounded-md opacity-40"
           style={{
