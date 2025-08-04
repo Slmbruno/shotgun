@@ -117,7 +117,7 @@ const Swap = () => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const swapPreset = useSettingsStore((s) => s.swap)
 
-  const debouncedInAmount = useDebounce(inAmount, 500)
+  const [debouncedInAmount] = useDebounce(inAmount, 500)
   const { formatCurrency } = useCurrencyFormatter()
 
   const swapMutation = useSwapMutation()

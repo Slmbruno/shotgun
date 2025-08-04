@@ -51,7 +51,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
   })
 
   const isDesktop = useIsDesktop()
-  const debouncedInput = useDebounce(inputValue, 500)
+  const [debouncedInput] = useDebounce(inputValue, 500)
 
   const favorites = useSettingsStore((s) => s.favorites.oi)
   const { toggleOIFavorite } = useSettingsStore((s) => s.actions)

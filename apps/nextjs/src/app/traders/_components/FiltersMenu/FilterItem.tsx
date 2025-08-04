@@ -28,7 +28,7 @@ const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilte
 
   const [inputValue, setInputValue] = useState(String(filter.value))
 
-  const debouncedInputValue = useDebounce(inputValue, 500)
+  const [debouncedInputValue] = useDebounce(inputValue, 500)
 
   const disabled =
     protocols.includes(PerpsProtocolKeys.HYPERLIQUID) &&

@@ -44,7 +44,7 @@ const SearchBar = () => {
 
   const id = useId()
   const isDesktop = useIsDesktop()
-  const debouncedInput = useDebounce(query, 500)
+  const [debouncedInput] = useDebounce(query, 500)
 
   const filteredHistory = useMemo(
     () => history.filter((entry) => filterItem(entry, query)),

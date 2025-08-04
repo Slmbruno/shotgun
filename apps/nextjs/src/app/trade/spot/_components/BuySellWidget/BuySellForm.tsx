@@ -69,19 +69,20 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const [outAmount, setOutAmount] = useState<string>("0")
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
   const [tradeType, setTradeType] = useState<"buy" | "sell">(initialTradeType)
-  const [isValidSwap, setIsValidSwap] = useState<string | null>("Enter an amount")
+  const [isInputValid, setIsInputValid] = useState<string | null>("Enter an amount")
+  const [isSimulationValid, setIsSimulationValid] = useState<string | null>("Enter an amount")
+
+  const [debouncedInAmount, isDebouncing] = useDebounce(amount, 500)
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
-
-  const debouncedInAmount = useDebounce(amount, 500)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
-  const validArgs = useRef<SwapArgs[] | null>(null)
-  const invalidWallets = useRef<{ address: string; error: string }[]>([])
-
   const presets = useSettingsStore((s) => s.trading.presets)
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
+
+  const validArgs = useRef<SwapArgs[] | null>(null)
+  const invalidWallets = useRef<{ address: string; error: string }[]>([])
 
   const currentPreset = useMemo(
     () => presets[activePreset][tradeType],
@@ -152,12 +153,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   useEffect(() => {
     function validateSwap() {
       if (!tokenInfo) {
-        setIsValidSwap("Token not found")
+        setIsInputValid("Token not found")
         return null
       }
 
       if (!Number(amount)) {
-        setIsValidSwap("Enter an amount")
+        setIsInputValid("Enter an amount")
         setOutAmount("0")
         return null
       }
@@ -166,16 +167,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         toast.info(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
-      // const solPrice = watchlist?.[WSOL_ADDRESS]?.price
-      // if (solPrice ) {
-      //   const inTokenPrice = tradeType === "buy" ? solPrice : token.pool.price
-      //   const outTokenPrice = tradeType === "buy" ? token.pool.price : solPrice
-
-      //   const inAmountUSD = Number(amount) * inTokenPrice
-      //   const calculatedOutAmount = inAmountUSD / outTokenPrice
-
-      //   setOutAmount(calculatedOutAmount)
-      // }
 
       invalidWallets.current = []
 
@@ -221,7 +212,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
       const tokenSymbol = buy ? "SOL" : tokenInfo.metadata.symbol
 
-      setIsValidSwap(
+      setIsInputValid(
         noBalances
           ? `No ${tokenSymbol} Balance`
           : insufficientBalance
@@ -272,7 +263,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   }, [amount, tokenInfo, tradeType, currentPreset, activeWallets, walletBalances])
 
   useEffect(() => {
-    if (!tokenInfo || !primaryWallet) return
+    if (!tokenInfo || !primaryWallet || isInputValid !== "" || isDebouncing) return
 
     if (!debouncedInAmount) {
       setOutAmount("0")
@@ -320,12 +311,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP" ||
             res.error_type === "LowSolAmountForSwapException"
           ) {
-            setIsValidSwap("Low SOL amount for swap")
+            setIsSimulationValid("Low SOL amount for Swap")
             clearInterval(interval)
             return
           }
           clearInterval(interval)
-          setIsValidSwap(res.error)
+          setIsSimulationValid(res.error)
           return
         }
 
@@ -334,12 +325,10 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
         setOutAmount(newAmount.toString())
 
-        if (isValidSwap === "Route not available") {
-          setIsValidSwap("")
-        }
+        setIsSimulationValid("")
       } catch (error) {
         console.log("Error:", error)
-        setIsValidSwap("Route not available")
+        setIsSimulationValid("SimulationError")
       }
     }
 
@@ -359,7 +348,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     tradeType,
     currentPreset,
     simulateSwapMutation,
-    isValidSwap,
+    isInputValid,
+    isDebouncing,
   ])
 
   useEffect(() => {
@@ -419,6 +409,22 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       console.log("Error: batch swap", error)
     }
   }
+
+  const buttonMessage = useMemo(() => {
+    if (isInputValid !== "") {
+      return isInputValid
+    }
+
+    if (isSimulationValid !== "") {
+      return isSimulationValid
+    }
+
+    if (tradeType === "sell") {
+      return "Sell " + tokenInfo?.metadata.symbol
+    }
+
+    return "Buy " + tokenInfo?.metadata.symbol
+  }, [isInputValid, isSimulationValid, tradeType, tokenInfo])
 
   return (
     <>
@@ -581,12 +587,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             className={cn("w-full text-black transition-colors")}
             variant={tradeType === "sell" ? "destructive" : "default"}
             onClick={onSwap}
-            disabled={!!isValidSwap || isMigrating}
+            disabled={!!isInputValid || !!isSimulationValid || isMigrating}
           >
-            {isValidSwap ||
-              (tradeType === "sell"
-                ? "Sell " + tokenInfo?.metadata.symbol
-                : "Buy " + tokenInfo?.metadata.symbol)}
+            {buttonMessage}
           </Button>
         </div>
       </div>

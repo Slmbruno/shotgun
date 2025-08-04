@@ -37,7 +37,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
     sortBy: "market_cap",
   })
 
-  const debouncedSearchTerm = useDebounce(searchTerm, 500)
+  const [debouncedSearchTerm] = useDebounce(searchTerm, 500)
 
   const { data: spotSearchData, isLoading: isSpotSearchLoading } = useSpotSearchQuery(
     solanaApiBaseUrl,

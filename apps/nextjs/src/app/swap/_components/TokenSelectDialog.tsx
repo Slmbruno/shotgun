@@ -56,7 +56,7 @@ const TokenSelectDialog = ({
   const id = useId()
 
   const isDesktop = useIsDesktop()
-  const debouncedInput = useDebounce(search, 500)
+  const [debouncedInput] = useDebounce(search, 500)
 
   const { data: searchResults } = useSearchQuery(apiBaseUrl, {
     query: debouncedInput,

@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from "react"
 
-function useDebounce<T>(value: T, delay: number): T {
+function useDebounce<T>(value: T, delay: number): [T, boolean] {
   const [debouncedValue, setDebouncedValue] = useState(value)
+  const [isDebouncing, setIsDebouncing] = useState(false)
 
   useEffect(() => {
+    setIsDebouncing(true)
+
     const handler = setTimeout(() => {
       setDebouncedValue(value)
+      setIsDebouncing(false)
     }, delay)
 
     return () => {
@@ -15,7 +19,7 @@ function useDebounce<T>(value: T, delay: number): T {
     }
   }, [value, delay])
 
-  return debouncedValue
+  return [debouncedValue, isDebouncing]
 }
 
 export default useDebounce
