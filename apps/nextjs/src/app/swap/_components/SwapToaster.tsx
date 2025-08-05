@@ -25,15 +25,22 @@ type TxToasterFailedData = {
 
 export type TxToasterData = TxToasterSuccessData | TxToasterFailedData | null
 
-export function txToaster(res: Promise<TxToasterData>, toastId?: string) {
+export function txToaster(
+  res: Promise<TxToasterData>,
+  toastId: string,
+  index: number,
+  total: number
+) {
   return toast.promise(res, {
     id: toastId,
     loading: (
       <div className="flex h-20 w-full flex-col justify-between">
-        <p className="text-base font-semibold">Awaiting Confirmation</p>
+        <p className="text-base font-semibold">
+          Transaction Submitted ({index + 1} of {total})
+        </p>
         <div className="flex items-center gap-2">
           <Loader size={16} />
-          <p className="text-muted-foreground">Processing Transactions</p>
+          <p className="text-muted-foreground">Processing Transaction</p>
         </div>
       </div>
     ),
@@ -46,7 +53,9 @@ export function txToaster(res: Promise<TxToasterData>, toastId?: string) {
         <div className="flex h-20 w-full flex-col justify-between">
           <div className="flex justify-between">
             <div className="space-y-2">
-              <p className="text-base font-semibold">Transaction Successfull</p>
+              <p className="text-base font-semibold">
+                Transaction Successful ({index + 1} of {total})
+              </p>
             </div>
             <Button
               variant="ghost"
@@ -64,13 +73,11 @@ export function txToaster(res: Promise<TxToasterData>, toastId?: string) {
 
           {data.type === "buy" ? (
             <p>
-              Successfully bought {data.outAmount} {data.outTokenSymbol} for {data.inAmount}{" "}
-              {data.inTokenSymbol}
+              Bought {data.outAmount} {data.outTokenSymbol} for {data.inAmount} {data.inTokenSymbol}
             </p>
           ) : (
             <p>
-              Successfully sold {data.inAmount} {data.inTokenSymbol} for {data.outAmount}{" "}
-              {data.outTokenSymbol}
+              Sold {data.inAmount} {data.inTokenSymbol} for {data.outAmount} {data.outTokenSymbol}
             </p>
           )}
           <div className="flex items-center gap-2">

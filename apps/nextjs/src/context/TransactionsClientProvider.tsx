@@ -136,7 +136,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
 
       queryClient.setQueryData(["txToaster", tx.hash], txPromise)
 
-      txToaster(txPromise, tx.hash)
+      txToaster(txPromise, tx.hash, txs.indexOf(tx), txs.length)
     })
   }, [queryClient, txs])
 

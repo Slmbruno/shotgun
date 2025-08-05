@@ -53,7 +53,7 @@ const FundingRateTable = () => {
   const insets = useSafeAreaInsets()
   const { width } = useWindowDimensions()
 
-  const debouncedInput = useDebounce(inputValue, 500)
+  const [debouncedInput] = useDebounce(inputValue, 500)
 
   const favorites = useSettingsStore((s) => s.favorites.fr)
   const { toggleFRFavorite } = useSettingsStore((s) => s.actions)
