@@ -13,7 +13,7 @@ import Button from "./ui/Button"
 import { DialogTrigger } from "./ui/Dialog"
 
 const Header = ({ referralCode }: { referralCode?: string }) => {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, logout } = useAuth()
 
   return (
     <header className="flex w-full items-center justify-between gap-[24px]">
@@ -44,7 +44,13 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
         </Button>
 
         {isAuthenticated ? (
-          <WaitlistButton header={true} />
+          <>
+            <Button variant="outline" className="w-fit" onClick={logout}>
+              LOG OUT
+            </Button>
+
+            <WaitlistButton header={true} />
+          </>
         ) : (
           <>
             <AuthDialog referralCode={referralCode}>

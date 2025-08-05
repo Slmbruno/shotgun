@@ -23,9 +23,11 @@ export default function PopupCallback() {
     webAuth.authorize({
       scope: "openid profile email",
       connection,
+      prompt: "login",
       state: JSON.stringify({
         origin: window.location.origin + "/auth",
         referral_code: referralCode,
+        params: { prompt: "login" },
       }),
     })
   }, [webAuth, params])
