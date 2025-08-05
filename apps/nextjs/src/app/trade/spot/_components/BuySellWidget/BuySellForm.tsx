@@ -661,7 +661,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           )}
           <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
-              <p className="text-muted-foreground text-xs">Amount per wallet</p>
+              <p className="text-muted-foreground text-xs">
+                {tradeType === "buy" ? "Amount per wallet" : "Total Amount"}
+              </p>
               {tradeType === "sell" && (
                 <div className="flex items-center gap-1">
                   <Wallet className="stroke-muted-foreground size-3" />
@@ -696,12 +698,16 @@ const BuySellForm = ({ initialTradeType }: Props) => {
               <p>{inSymbol}</p>
             </div>
 
-            <div className="flex items-center justify-between opacity-50">
-              <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
+            <div className="flex h-4 items-center justify-between opacity-50">
+              {tradeType === "buy" && (
+                <>
+                  <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
 
-              <p className="text-muted-foreground text-xs">
-                ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
-              </p>
+                  <p className="text-muted-foreground text-xs">
+                    ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
