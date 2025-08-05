@@ -82,14 +82,12 @@ const AccountMenu = () => {
               </Link>
             </DropdownMenuItem>
 
-            <FeatureEnabled featureFlag="DEV_ENV">
-              <DropdownMenuItem asChild>
-                <Link href="/rewards">
-                  <span>Rewards</span>
-                  <Gift size={16} className="stroke-muted-foreground" />
-                </Link>
-              </DropdownMenuItem>
-            </FeatureEnabled>
+            <DropdownMenuItem asChild>
+              <Link href="/rewards">
+                <span>Rewards</span>
+                <Gift size={16} className="stroke-muted-foreground" />
+              </Link>
+            </DropdownMenuItem>
           </DropdownMenuGroup>
 
           <DropdownMenuSeparator />
