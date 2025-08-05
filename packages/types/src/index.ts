@@ -303,3 +303,48 @@ export interface TraderInsights {
   avg_stats: AvgTraderStats[]
   activity_feed: ActivityFeed[]
 }
+
+export enum MissionCategory {
+  TRADING = "trading",
+  COMMUNITY = "community",
+  GETTING_STARTED = "getting_started",
+}
+
+export const categoryColors: Record<MissionCategory, string> = {
+  [MissionCategory.TRADING]: "#E27C4D",
+  [MissionCategory.COMMUNITY]: "#F5D773",
+  [MissionCategory.GETTING_STARTED]: "#52C4FF",
+}
+
+export const categoryDisplayNames: Record<MissionCategory, string> = {
+  [MissionCategory.TRADING]: "Trading Category",
+  [MissionCategory.COMMUNITY]: "Community Category",
+  [MissionCategory.GETTING_STARTED]: "Getting Started",
+}
+
+export const missionTypeEmojis: Record<string, string> = {
+  ClaimMission: "🎁",
+  VolumeMission: "💰",
+  InviteMission: "🧑‍🤝‍🧑",
+  AlphaUserMission: "🦉",
+  FirstTradeMission: "🚀",
+  TotalTradesMission: "📈",
+  SetStopLossMission: "🛑",
+  ImportWalletMission: "💼",
+  ReferredUsersMission: "🧑‍🤝‍🧑",
+  CreateProfileMission: "📝",
+  SetFavoriteTradersMission: "⭐",
+  TelegramInteractionMission: "💬",
+}
+
+export type Mission = {
+  id: string
+  type: string
+  title: string
+  description: string
+  goal: number
+  completed: boolean
+  progress: number
+  completed_at: string | null
+  category: MissionCategory
+}
