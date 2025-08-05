@@ -6,22 +6,29 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { SpotTradingTradeWithMaxValue } from "."
 import useSpotTradingStore from "../../useSpotTradingStore"
 
-const SpotTraderCell = ({ data }: { data: SpotTradingTradeWithMaxValue | TopTrader }) => {
+const SpotTraderCell = ({
+  data,
+  className,
+}: {
+  data: SpotTradingTradeWithMaxValue | TopTrader
+  className?: string
+}) => {
   const devAdddress = useSpotTradingStore((s) => s.tokenInfo?.metadata.dev_address)
 
   const address = "wallet" in data ? data.wallet : data.address
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className={cn("flex items-center gap-1.5")}>
       {"tag" in data && data.tag ? (
         <>
           <Droplets className="size-3 stroke-blue-400" />
-          <p className="text-muted-foreground">{data.tag}</p>
+          <p className={cn("text-muted-foreground", className)}>{data.tag}</p>
         </>
       ) : (
         <>
@@ -32,7 +39,7 @@ const SpotTraderCell = ({ data }: { data: SpotTradingTradeWithMaxValue | TopTrad
             type={TraderType.SPOT}
             protocol={SpotProtocolKeys.SOLANA}
           />
-          <p>{formatAddress(address, 3)}</p>
+          <p className={cn("text-muted-foreground", className)}>{formatAddress(address, 3)}</p>
         </>
       )}
 

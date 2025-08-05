@@ -103,10 +103,9 @@ export const columns = [
       </div>
     ),
   }),
-
   columnHelper.display({
     header: "Trader",
-    cell: ({ row }) => <SpotTraderCell data={row.original} />,
+    cell: ({ row }) => <SpotTraderCell data={row.original} className="group-hover:underline" />,
   }),
   columnHelper.display({
     id: "Actions",

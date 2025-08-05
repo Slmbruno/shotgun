@@ -119,6 +119,7 @@ const AllTradesTable = () => {
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
+                className="group"
                 onClick={(e) => handleClick(e, row.original.wallet)}
                 onMouseUp={(e) => onMouseUp(e, row.original.wallet)}
               >

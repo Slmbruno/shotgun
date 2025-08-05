@@ -38,6 +38,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const [txs, setTxs] = useState<TxInfo[]>([])
 
   const queryClient = useQueryClient()
+
   useEffect(() => {
     if (txs.length === 0) return
 
@@ -135,12 +136,12 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
 
       queryClient.setQueryData(["txToaster", tx.hash], txPromise)
 
-      txToaster(txPromise)
+      txToaster(txPromise, tx.hash)
     })
   }, [queryClient, txs])
 
   const sendTx = (txInfo: TxInfo) => {
-    setTxs([...txs, txInfo])
+    setTxs((prevTxs) => [...prevTxs, txInfo])
   }
 
   return <TxClientContext.Provider value={{ sendTx }}>{children}</TxClientContext.Provider>

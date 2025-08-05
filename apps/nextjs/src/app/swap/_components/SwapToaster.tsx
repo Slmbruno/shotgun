@@ -25,8 +25,9 @@ type TxToasterFailedData = {
 
 export type TxToasterData = TxToasterSuccessData | TxToasterFailedData | null
 
-export function txToaster(res: Promise<TxToasterData>) {
+export function txToaster(res: Promise<TxToasterData>, toastId?: string) {
   return toast.promise(res, {
+    id: toastId,
     loading: (
       <div className="flex h-20 w-full flex-col justify-between">
         <p className="text-base font-semibold">Awaiting Confirmation</p>

@@ -29,7 +29,7 @@ import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
 
-export const MIN_SOL_BUY_AMOUNT = 100000 / 10 ** 9
+export const MIN_SOL_BUY_AMOUNT = 100000 / 10e9
 
 const filterTabs = ["Market", "Limit", "Adv."] as const
 type FilterTab = (typeof filterTabs)[number]
@@ -65,14 +65,16 @@ type Props = {
 }
 
 const BuySellForm = ({ initialTradeType }: Props) => {
-  const [amount, setAmount] = useState<string>("")
+  const [buyAmount, setBuyAmount] = useState<string>("")
+  const [sellAmount, setSellAmount] = useState<string>("")
+  const [sellPercentage, setSellPercentage] = useState<string>("")
   const [outAmount, setOutAmount] = useState<string>("0")
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
   const [tradeType, setTradeType] = useState<"buy" | "sell">(initialTradeType)
   const [isInputValid, setIsInputValid] = useState<string | null>("Enter an amount")
   const [isSimulationValid, setIsSimulationValid] = useState<string | null>("Enter an amount")
 
-  const [debouncedInAmount, isDebouncing] = useDebounce(amount, 500)
+  const [debouncedBuyAmount, isDebouncing] = useDebounce(buyAmount, 500)
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -124,7 +126,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
     if (!solPrice) return { inAmountUSD: 0, outSymbol: "SOL" }
 
-    const inputAmount = Number(amount) || 0
+    const inputAmount = Number(buyAmount) || 0
     const tokenPrice = tokenInfo?.pool.price ?? 0
 
     return {
@@ -132,9 +134,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       outSymbol: tradeType === "buy" ? tokenInfo?.metadata.symbol : "SOL",
       inSymbol: tradeType === "buy" ? "SOL" : tokenInfo?.metadata.symbol,
     }
-  }, [tradeType, amount, tokenInfo, watchlist])
+  }, [tradeType, buyAmount, tokenInfo, watchlist])
 
-  const inTokenBalance = useMemo(() => {
+  const aggregatedInTokenBalance = useMemo(() => {
     if (!tokenInfo) return 0
 
     let value = 0
@@ -144,33 +146,212 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       .forEach(([_, entry]) => {
         const walletBalance = Number(entry[tokenInfo.metadata.address]?.balance ?? 0)
 
-        value = Math.max(value, walletBalance)
+        value += walletBalance
       })
 
-    return value
-  }, [walletBalances, tokenInfo, activeWallets])
+    return value.toFixed(tokenInfo.metadata.decimals ?? 0)
+  }, [tokenInfo, walletBalances, activeWallets])
 
   useEffect(() => {
-    function validateSwap() {
+    const validateSellAmount = () => {
+      if (tradeType === "buy") return
+
       if (!tokenInfo) {
         setIsInputValid("Token not found")
         return null
       }
 
-      if (!Number(amount)) {
+      if (!Number(sellAmount)) {
         setIsInputValid("Enter an amount")
         setOutAmount("0")
         return null
       }
 
-      if (Number(amount) < MIN_SOL_BUY_AMOUNT) {
+      invalidWallets.current = []
+
+      let noBalances = true
+
+      const invalid: { address: string; error: string }[] = []
+      const valid: { wallet: string; amount: number }[] = []
+
+      if (sellPercentage) {
+        for (const wallet of activeWallets) {
+          const walletBalance = walletBalances?.[wallet]
+
+          if (!walletBalance) throw new Error("wallet not found")
+
+          const inTokenBalance = walletBalance[tokenInfo.metadata.address]
+
+          if (!inTokenBalance || !Number(inTokenBalance.balance)) {
+            invalid.push({ address: wallet, error: `No ${tokenInfo.metadata.symbol} in wallet` })
+
+            continue
+          }
+
+          noBalances = false
+
+          valid.push({ wallet, amount: Number(inTokenBalance.balance) })
+        }
+
+        const tokenSymbol = tokenInfo.metadata.symbol
+
+        setIsInputValid(noBalances ? `No ${tokenSymbol} Balance` : "")
+
+        if (valid.length <= 0) {
+          validArgs.current = null
+          invalidWallets.current = []
+          return null
+        }
+
+        const tokenDecimals = tokenInfo.metadata.decimals ?? 0
+
+        if (!tokenDecimals) {
+          toast.error("No token decimals found for this token")
+          return
+        }
+
+        // TODO : improve this
+        const validatedArgs = valid.map(({ wallet, amount }) => {
+          const percentageAmount = (Number(sellPercentage) / 100) * amount
+
+          return {
+            amountWithDecimals: BigInt(Math.floor(percentageAmount * 10 ** tokenDecimals)),
+            from_token: tokenInfo.metadata.address,
+            to_token: WSOL_ADDRESS,
+            preset: currentPreset,
+            wallet_address: wallet,
+            useWSol: null,
+          }
+        })
+
+        console.log("validatedArgs", validatedArgs)
+        invalidWallets.current = invalid
+        validArgs.current = validatedArgs
+      } else {
+        for (const wallet of activeWallets) {
+          const walletBalance = walletBalances?.[wallet]
+
+          if (!walletBalance) throw new Error("wallet not found")
+
+          const inTokenBalance = walletBalance[tokenInfo.metadata.address]
+
+          if (!inTokenBalance || !Number(inTokenBalance.balance)) {
+            invalid.push({
+              address: wallet,
+              error: `No ${tokenInfo.metadata.symbol} in wallet`,
+            })
+            continue
+          }
+
+          noBalances = false
+
+          valid.push({ wallet, amount: Number(inTokenBalance.balance) })
+        }
+
+        const tokenSymbol = tokenInfo.metadata.symbol
+
+        setIsInputValid(noBalances ? `No ${tokenSymbol} Balance` : "")
+
+        if (valid.length <= 0) {
+          validArgs.current = null
+          invalidWallets.current = []
+          return null
+        }
+
+        const tokenDecimals = tokenInfo.metadata.decimals ?? 0
+
+        if (!tokenDecimals) {
+          toast.error("No token decimals found for this token")
+          return
+        }
+
+        let validWalletsSellAmountMap: { wallet: string; amount: number; sellAmount: number }[] = []
+
+        // Recursive function to split sell amount between wallets
+        const splitSellAmount = (
+          wallets: { wallet: string; amount: number }[],
+          remainingAmount: number
+        ): { wallet: string; amount: number; sellAmount: number }[] => {
+          console.log("wallets", wallets)
+          console.log("remainingAmount", remainingAmount)
+          if (wallets.length === 0 || remainingAmount <= 0) {
+            return []
+          }
+
+          // Try to split equally among all wallets
+          const equalSplit = remainingAmount / wallets.length
+          const allWalletsHaveEnoughBalance = wallets.every(({ amount }) => amount >= equalSplit)
+
+          if (allWalletsHaveEnoughBalance) {
+            return wallets.map(({ wallet, amount }) => ({ wallet, amount, sellAmount: equalSplit }))
+          }
+
+          // Find wallet with lowest balance
+          const lowestBalanceWallet = wallets.reduce((min, { amount }) =>
+            amount < min.amount ? { wallet: min.wallet, amount } : min
+          )
+
+          const cappedResult = [{ ...lowestBalanceWallet, sellAmount: lowestBalanceWallet.amount }]
+
+          // Recursively split the remaining amount
+          const remainingResults = splitSellAmount(
+            wallets.filter((w) => w.wallet !== lowestBalanceWallet.wallet),
+            remainingAmount - lowestBalanceWallet.amount
+          )
+
+          return [...cappedResult, ...remainingResults]
+        }
+
+        validWalletsSellAmountMap = splitSellAmount(valid, Number(sellAmount))
+
+        console.log("validWalletsSellAmountMap", validWalletsSellAmountMap)
+        const validatedArgs = validWalletsSellAmountMap.map(({ wallet, sellAmount }) => ({
+          amountWithDecimals: BigInt(Math.floor(sellAmount * 10 ** tokenDecimals)),
+          from_token: tokenInfo.metadata.address,
+          to_token: WSOL_ADDRESS,
+          preset: currentPreset,
+          wallet_address: wallet,
+          useWSol: null,
+        }))
+
+        invalidWallets.current = invalid
+        validArgs.current = validatedArgs
+      }
+    }
+
+    validateSellAmount()
+  }, [
+    activeWallets,
+    currentPreset,
+    sellAmount,
+    sellPercentage,
+    tokenInfo,
+    tradeType,
+    walletBalances,
+  ])
+
+  useEffect(() => {
+    const validateBuyAmount = () => {
+      if (tradeType === "sell") return
+
+      if (!tokenInfo) {
+        setIsInputValid("Token not found")
+        return null
+      }
+
+      if (!Number(buyAmount)) {
+        setIsInputValid("Enter an amount")
+        setOutAmount("0")
+        return null
+      }
+
+      if (Number(buyAmount) < MIN_SOL_BUY_AMOUNT) {
         toast.info(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
 
       invalidWallets.current = []
 
-      const buy = tradeType === "buy"
       let noBalances = true
       let insufficientBalance = true
 
@@ -187,19 +368,19 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           throw new Error("wallet not found")
         }
 
-        const inTokenBalance = walletBalance[buy ? SOL_ADDRESS : tokenInfo.metadata.address]
+        const inTokenBalance = walletBalance[SOL_ADDRESS]
 
         if (!inTokenBalance || !Number(inTokenBalance.balance)) {
           invalid.push({
             address: wallet,
-            error: `No ${buy ? "SOL" : tokenInfo.metadata.symbol} in wallet`,
+            error: `No SOL in wallet`,
           })
           continue
         }
 
         noBalances = false
 
-        if (Number(inTokenBalance.balance) < Number(amount)) {
+        if (Number(inTokenBalance.balance) < Number(buyAmount)) {
           console.log("insufficient balance", wallet)
           invalid.push({ address: wallet, error: "Insufficient Balance" })
           continue
@@ -210,14 +391,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         valid.push(wallet)
       }
 
-      const tokenSymbol = buy ? "SOL" : tokenInfo.metadata.symbol
-
       setIsInputValid(
-        noBalances
-          ? `No ${tokenSymbol} Balance`
-          : insufficientBalance
-            ? `Insufficient ${tokenSymbol} Balance`
-            : ""
+        noBalances ? `No SOL Balance` : insufficientBalance ? `Insufficient SOL Balance` : ""
       )
 
       if (valid.length <= 0) {
@@ -226,31 +401,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         return null
       }
 
-      let args = {
-        amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** 9)),
+      const validatedArgs = valid.map((wallet) => ({
+        amountWithDecimals: BigInt(Math.floor(Number(buyAmount) * 10 ** 9)),
         from_token: WSOL_ADDRESS,
         to_token: tokenInfo.metadata.address,
         preset: currentPreset,
-      }
-
-      if (!buy) {
-        if (!tokenInfo.metadata.decimals) {
-          toast.error("No token decimals found for this token")
-          return
-        }
-
-        args = {
-          amountWithDecimals: BigInt(
-            Math.floor(Number(amount) * 10 ** tokenInfo.metadata.decimals)
-          ),
-          from_token: tokenInfo.metadata.address,
-          to_token: WSOL_ADDRESS,
-          preset: currentPreset,
-        }
-      }
-
-      const validatedArgs = valid.map((wallet) => ({
-        ...args,
         wallet_address: wallet,
         useWSol: null,
       }))
@@ -259,19 +414,19 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       validArgs.current = validatedArgs
     }
 
-    validateSwap()
-  }, [amount, tokenInfo, tradeType, currentPreset, activeWallets, walletBalances])
+    validateBuyAmount()
+  }, [activeWallets, buyAmount, currentPreset, tokenInfo, tradeType, walletBalances])
 
   useEffect(() => {
     if (!tokenInfo || !primaryWallet || isInputValid !== "" || isDebouncing) return
 
-    if (!debouncedInAmount) {
+    if (!debouncedBuyAmount) {
       setOutAmount("0")
       return
     }
 
     const runSimulation = async () => {
-      if (!debouncedInAmount) return
+      if (!debouncedBuyAmount) return
 
       const buy = tradeType === "buy"
 
@@ -280,7 +435,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         return
       }
 
-      if (Number(debouncedInAmount) === 0) {
+      if (Number(debouncedBuyAmount) === 0) {
         setOutAmount("0")
         return
       }
@@ -289,13 +444,13 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         ? {
             from_token: WSOL_ADDRESS,
             to_token: tokenInfo.metadata.address,
-            amountWithDecimals: BigInt(Math.floor(Number(debouncedInAmount) * 10 ** 9)),
+            amountWithDecimals: BigInt(Math.floor(Number(debouncedBuyAmount) * 10 ** 9)),
           }
         : {
             from_token: tokenInfo.metadata.address,
             to_token: WSOL_ADDRESS,
             amountWithDecimals: BigInt(
-              Math.floor(Number(debouncedInAmount) * 10 ** tokenInfo.metadata.decimals)
+              Math.floor(Number(debouncedBuyAmount) * 10 ** tokenInfo.metadata.decimals)
             ),
           }
 
@@ -335,14 +490,14 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     void runSimulation()
 
     const interval = setInterval(() => {
-      if (debouncedInAmount) {
+      if (debouncedBuyAmount) {
         void runSimulation()
       }
     }, 5000)
 
     return () => clearInterval(interval)
   }, [
-    debouncedInAmount,
+    debouncedBuyAmount,
     primaryWallet,
     tokenInfo,
     tradeType,
@@ -351,6 +506,17 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     isInputValid,
     isDebouncing,
   ])
+
+  useEffect(() => {
+    if (tradeType === "sell" && sellPercentage) {
+      setSellAmount(
+        parseInputValue(
+          ((Number(sellPercentage) / 100) * Number(aggregatedInTokenBalance)).toString(),
+          tokenInfo?.metadata.decimals ?? 0
+        )
+      )
+    }
+  }, [sellPercentage, aggregatedInTokenBalance, tradeType, tokenInfo?.metadata.decimals])
 
   useEffect(() => {
     console.log("[RUN SIMULATION] : outAmount")
@@ -368,7 +534,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     const { valid, invalid } = validateWallets({
       swapArgs: validArgs.current,
       walletBalances: walletBalances ?? {},
-      amount,
+      amount: buy ? buyAmount : sellAmount,
       inDecimals: buy ? 9 : tokenDecimals,
       outDecimals: buy ? tokenDecimals : 9,
       currentPreset,
@@ -388,43 +554,47 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     try {
       const res = await batchSwapMutation.mutateAsync(valid)
 
-      res
-        .filter((entry) => entry.hash !== null)
-        .forEach(({ hash, wallet_address }) => {
-          sendTx({
-            type: tradeType,
-            hash: hash ?? "",
-            wallet_address,
-            inToken: {
-              decimals: buy ? 9 : (tokenDecimals ?? 0),
-              symbol: buy ? "SOL" : (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address),
-            },
-            outToken: {
-              decimals: buy ? (tokenDecimals ?? 0) : 9,
-              symbol: buy ? (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address) : "SOL",
-            },
-          })
+      for (const entry of res) {
+        if (entry.hash === null) continue
+
+        sendTx({
+          type: tradeType,
+          hash: entry.hash,
+          wallet_address: entry.wallet_address,
+          inToken: {
+            decimals: buy ? 9 : (tokenDecimals ?? 0),
+            symbol: buy ? "SOL" : (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address),
+          },
+          outToken: {
+            decimals: buy ? (tokenDecimals ?? 0) : 9,
+            symbol: buy ? (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address) : "SOL",
+          },
         })
+      }
     } catch (error) {
       console.log("Error: batch swap", error)
     }
   }
 
-  const buttonMessage = useMemo(() => {
-    if (isInputValid !== "") {
-      return isInputValid
+  const submitButton = useMemo(() => {
+    if (isMigrating) {
+      return { label: "Migrating", disabled: true }
     }
 
-    if (isSimulationValid !== "") {
-      return isSimulationValid
+    if (isInputValid !== "") {
+      return { label: isInputValid, disabled: true }
     }
 
     if (tradeType === "sell") {
-      return "Sell " + tokenInfo?.metadata.symbol
+      return { label: "Sell " + tokenInfo?.metadata.symbol, disabled: false }
     }
 
-    return "Buy " + tokenInfo?.metadata.symbol
-  }, [isInputValid, isSimulationValid, tradeType, tokenInfo])
+    if (isSimulationValid !== "") {
+      return { label: isSimulationValid, disabled: true }
+    }
+
+    return { label: "Buy " + tokenInfo?.metadata.symbol, disabled: false }
+  }, [isMigrating, isInputValid, isSimulationValid, tradeType, tokenInfo?.metadata.symbol])
 
   return (
     <>
@@ -491,12 +661,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           )}
           <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
-              <p className="text-muted-foreground text-xs">Amount</p>
+              <p className="text-muted-foreground text-xs">Amount per wallet</p>
               {tradeType === "sell" && (
                 <div className="flex items-center gap-1">
                   <Wallet className="stroke-muted-foreground size-3" />
                   <p className="text-muted-foreground text-xs">
-                    {inTokenBalance} {tokenInfo?.metadata.symbol}
+                    {aggregatedInTokenBalance} {tokenInfo?.metadata.symbol}
                   </p>
                 </div>
               )}
@@ -507,16 +677,17 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                 type="text"
                 inputMode="numeric"
                 pattern="[0-9]*[.,]?[0-9]*"
-                value={amount}
+                value={tradeType === "buy" ? buyAmount : sellAmount}
                 disabled={!tokenInfo}
                 placeholder="0.00"
                 onChange={(e) => {
-                  setAmount(
-                    parseInputValue(
-                      e.target.value,
-                      tradeType === "buy" ? 9 : (tokenInfo?.metadata.decimals ?? 0)
+                  if (tradeType === "buy") {
+                    setBuyAmount(parseInputValue(e.target.value, 9))
+                  } else {
+                    setSellAmount(
+                      parseInputValue(e.target.value, tokenInfo?.metadata.decimals ?? 0)
                     )
-                  )
+                  }
                 }}
                 className="w-full border-none hover:bg-transparent!"
                 inputClassname="text-2xl text-foreground font-medium px-0"
@@ -551,7 +722,10 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                   <Button
                     key={amountValue}
                     variant="outline"
-                    onClick={() => setAmount(amountValue)}
+                    onClick={() => setBuyAmount(amountValue)}
+                    className={cn({
+                      "border-primary bg-primary/10": buyAmount === amountValue,
+                    })}
                   >
                     <Image
                       src="/Solana.svg"
@@ -568,14 +742,19 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                     key={percentageValue}
                     onClick={() => {
                       const calculatedAmount =
-                        (Number(percentageValue) / 100) * Number(inTokenBalance)
-                      setAmount(
+                        (Number(percentageValue) / 100) * Number(aggregatedInTokenBalance)
+
+                      setSellPercentage(percentageValue)
+                      setSellAmount(
                         isNaN(calculatedAmount)
                           ? "0"
                           : calculatedAmount.toFixed(tokenInfo?.metadata.decimals ?? 0)
                       )
                     }}
                     variant="outline"
+                    className={cn({
+                      "border-primary bg-primary/10": sellPercentage === percentageValue,
+                    })}
                   >
                     {percentageValue}%
                   </Button>
@@ -587,9 +766,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             className={cn("w-full text-black transition-colors")}
             variant={tradeType === "sell" ? "destructive" : "default"}
             onClick={onSwap}
-            disabled={!!isInputValid || !!isSimulationValid || isMigrating}
+            disabled={submitButton.disabled}
           >
-            {buttonMessage}
+            {submitButton.label}
           </Button>
         </div>
       </div>
