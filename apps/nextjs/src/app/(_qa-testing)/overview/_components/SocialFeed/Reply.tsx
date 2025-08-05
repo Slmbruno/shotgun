@@ -22,7 +22,7 @@ const Reply = ({ reply }: Props) => {
 
   const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
-  const formatDate = useDateFormatter()
+  const { formatDate } = useDateFormatter()
 
   return (
     <div key={reply.id}>

@@ -13,7 +13,7 @@ interface DateCellProps {
 const DateCell = ({ timestamp, tableId }: DateCellProps) => {
   const { actions } = useTablesStore()
 
-  const formatDate = useDateFormatter()
+  const { formatDate } = useDateFormatter()
 
   return (
     <Tooltip>

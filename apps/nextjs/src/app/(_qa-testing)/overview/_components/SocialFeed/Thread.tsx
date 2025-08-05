@@ -22,7 +22,7 @@ type Props = {
 const Thread = ({ comment }: Props) => {
   const [showThread, setShowThread] = useState(false)
 
-  const formatDate = useDateFormatter()
+  const { formatDate } = useDateFormatter()
 
   return (
     <TableRow onClick={() => setShowThread(true)}>

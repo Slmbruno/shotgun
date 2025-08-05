@@ -12,7 +12,7 @@ type Props = {
 const TimeCell = ({ timestamp }: Props) => {
   const isDesktop = useIsDesktop()
 
-  const formatDate = useDateFormatter()
+  const { formatDate } = useDateFormatter()
   const formatTime = useTimeFormatter()
 
   if (isDesktop)

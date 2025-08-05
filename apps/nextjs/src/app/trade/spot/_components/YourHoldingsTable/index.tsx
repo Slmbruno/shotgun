@@ -28,7 +28,11 @@ import { SOL_ADDRESS } from "~/constants/solana"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
-const getClassName = (id: string) => cn("min-w-36 flex-1", { "": id === "Asset" })
+const getClassName = (id: string) =>
+  cn("min-w-46", id !== "Actions" && id !== "TXs" ? "flex-1" : "flex-[0.5]", {
+    "justify-end": id === "Actions",
+    "shrink-0": id === "Asset",
+  })
 
 export type PortfolioHoldings =
   | PortfolioTokenConverted

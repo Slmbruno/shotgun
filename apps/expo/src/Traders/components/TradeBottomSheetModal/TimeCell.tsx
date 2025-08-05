@@ -14,7 +14,7 @@ type Props = {
 }
 
 const TimeCell = ({ action }: Props) => {
-  const formatDate = useDateFormatter()
+  const { formatDate } = useDateFormatter()
   const formatTime = useTimeFormatter()
 
   const handlePress = () => {

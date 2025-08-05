@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
+import { useDateFormatter } from "@shotgun/hooks"
+import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
+
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatValueWithPrecision } from "@shotgun/utils/format"
 
@@ -14,6 +17,7 @@ import type {
   Mark,
   ResolutionString,
   Timezone,
+  TimezoneId,
 } from "../../../../../public/static/charting_library/charting_library"
 import type { Candle, Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
@@ -121,6 +125,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   //   const [selectedCurrency, setSelectedCurrency] = useState<"USD" | "SOL">("USD")
 
   const { theme } = useTheme()
+  const { timeZone, setTimeZone } = useDateFormatter()
 
   const lastCandles = useRef(new Map<string, Bar>())
   const processedEventsRef = useRef<Set<string>>(new Set())
@@ -445,7 +450,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     console.log("GENERATING CHART")
     const initialOptions: ChartingLibraryWidgetOptions = {
       symbol: tokenInfo.metadata.symbol ?? "",
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone as Timezone,
+      timezone: localStorage.getItem(TIMEZONE_STORAGE_KEY) as Timezone,
       datafeed,
       interval: (localStorage.getItem("spot-tradingview-chart-resolution") ||
         "1") as ResolutionString,
@@ -515,6 +520,18 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
       tvWidgetRef.current
         ?.activeChart()
+        .getTimezoneApi()
+        .onTimezoneChanged()
+        .subscribe(
+          null,
+          (timezone) => {
+            setTimeZone(timezone)
+          },
+          false
+        )
+
+      tvWidgetRef.current
+        ?.activeChart()
         .getPanes()[0]
         ?.getMainSourcePriceScale()
         ?.setAutoScale(true)
@@ -573,7 +590,16 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         // tvWidgetRef.current = null
       }
     }
-  }, [datafeed, isMarketCap, theme, tokenInfo.metadata.symbol])
+  }, [datafeed, isMarketCap, setTimeZone, theme, tokenInfo.metadata.symbol])
+
+  useEffect(() => {
+    if (!isChartReady || !tvWidgetRef.current) return
+
+    tvWidgetRef.current
+      .activeChart()
+      .getTimezoneApi()
+      .setTimezone(timeZone as TimezoneId)
+  }, [timeZone, isChartReady])
 
   useEffect(() => {
     if (!isChartReady || !tvWidgetRef.current) return

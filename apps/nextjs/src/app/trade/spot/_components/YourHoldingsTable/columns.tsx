@@ -158,6 +158,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "TXs",
+    id: "TXs",
     cell: ({ row }) => {
       if ("buy_transactions" in row.original && "sell_transactions" in row.original) {
         return (

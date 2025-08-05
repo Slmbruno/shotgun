@@ -39,7 +39,7 @@ const ThreadDialog = ({ comment, isOpen, setIsOpen }: Props) => {
 
   const activeWallet = useAccountStore((s) => s.activeWallets[0])
 
-  const formatDate = useDateFormatter()
+  const { formatDate } = useDateFormatter()
 
   const { register, handleSubmit, reset } = useForm<Form>({
     resolver: zodResolver(FormSchema),
