@@ -72,7 +72,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Price",
-    cell: ({ row }) => <Cell value={row.original.price_usd} colorCoded={false} precision={4} />,
+    cell: ({ row }) => <Cell value={row.original.price_usd} colorCoded={false} precision={3} />,
   }),
 
   columnHelper.display({

@@ -35,15 +35,6 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    header: "PnL",
-    cell: ({ row }) => (
-      <div className="flex flex-col">
-        <Cell value={row.original.pnl} precision={2} />
-        <Cell value={row.original.roi} precision={2} percentage />
-      </div>
-    ),
-  }),
-  columnHelper.display({
     header: "Bought",
     cell: ({ row }) => (
       <div>
@@ -74,6 +65,15 @@ export const columns = [
         <span className="text-positive-foreground">{row.original.buys}</span>/
         <span className="text-destructive-foreground">{row.original.sells}</span>
       </p>
+    ),
+  }),
+  columnHelper.display({
+    header: "PnL",
+    cell: ({ row }) => (
+      <div className="flex flex-col">
+        <Cell value={row.original.pnl} precision={2} />
+        <Cell value={row.original.roi} precision={2} percentage />
+      </div>
     ),
   }),
   columnHelper.display({

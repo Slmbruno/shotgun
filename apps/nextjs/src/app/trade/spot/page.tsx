@@ -250,7 +250,7 @@ function SpotTradingPageInner() {
                     <p className="font-medium">
                       {formatCurrency(realTimeTokenInfo?.pool.price, {
                         abbreviate: true,
-                        precision: 2,
+                        precision: 3,
                       })}
                     </p>
                   </div>

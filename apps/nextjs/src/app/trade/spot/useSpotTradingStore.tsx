@@ -15,6 +15,7 @@ import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
+import { createNewTrader, updateHolderWithTransaction } from "./utils"
 import { Event, SpotWatchlist } from "./WebsocketClient"
 
 export type DevInfo = {
@@ -343,34 +344,68 @@ const useSpotTradingStore = create<SpotTradingState>()(
           set((state) => {
             state.transactions = [transaction, ...state.transactions].slice(0, 50)
           })
-          const topHolders = get().topHolders
+          const topHolders = get().topHolders || []
 
-          if (topHolders) {
-            const topHolder = topHolders.find((holder) => holder.address === transaction.wallet)
+          const existingTopHolder = topHolders.find(
+            (holder) => holder.address === transaction.wallet
+          )
 
-            if (topHolder) {
-              const updatedTopHolder = updateHolderWithTransaction(topHolder, transaction)
+          if (existingTopHolder) {
+            const updatedTopHolder = updateHolderWithTransaction(existingTopHolder, transaction)
 
+            if (updatedTopHolder.remaining === 0) {
               set((state) => {
-                state.topHolders = topHolders.map((holder) =>
-                  holder.address === transaction.wallet ? updatedTopHolder : holder
+                state.topHolders = topHolders.filter(
+                  (holder) => holder.address !== transaction.wallet
                 )
+              })
+              return
+            }
+
+            set((state) => {
+              state.topHolders = topHolders.map((holder) =>
+                holder.address === transaction.wallet ? updatedTopHolder : holder
+              )
+            })
+
+            return
+          }
+
+          if (topHolders.length < 50) {
+            const newTopHolder = createNewTrader(transaction, get().realTimeTokenInfo, true)
+
+            if (newTopHolder) {
+              set((state) => {
+                state.topHolders = [...(state.topHolders ?? []), newTopHolder]
               })
             }
           }
 
-          const topTraders = get().topTraders
+          if (!get().topTraders) throw new Error("topTraders is null")
 
-          if (topTraders) {
-            const topTrader = topTraders.find((trader) => trader.address === transaction.wallet)
+          const topTraders = get().topTraders || []
 
-            if (topTrader) {
-              const updatedTopTrader = updateHolderWithTransaction(topTrader, transaction)
+          const existingTopTrader = topTraders.find(
+            (trader) => trader.address === transaction.wallet
+          )
 
+          if (existingTopTrader) {
+            const updatedTopTrader = updateHolderWithTransaction(existingTopTrader, transaction)
+
+            set((state) => {
+              state.topTraders = topTraders.map((trader) =>
+                trader.address === transaction.wallet ? updatedTopTrader : trader
+              )
+            })
+            return
+          }
+
+          if (topTraders.length < 50) {
+            const newTopTrader = createNewTrader(transaction, get().tokenInfo, false)
+
+            if (newTopTrader) {
               set((state) => {
-                state.topTraders = topTraders.map((trader) =>
-                  trader.address === transaction.wallet ? updatedTopTrader : trader
-                )
+                state.topTraders = [...(state.topTraders ?? []), newTopTrader]
               })
             }
           }
@@ -406,45 +441,5 @@ const useSpotTradingStore = create<SpotTradingState>()(
     }
   )
 )
-
-function updateHolderWithTransaction<T extends TopTrader>(
-  holder: T,
-  transaction: SpotTransaction
-): T {
-  const newRemaining = holder.remaining + transaction.amount
-  const newRemainingPercent = (newRemaining / (holder.supply ?? 0)) * 100
-
-  if (transaction.kind === "buy") {
-    const newPnl = holder.pnl + transaction.volume_usd
-    const newRoi = (newPnl / holder.bought_usd) * 100
-
-    return {
-      ...holder,
-      bought: holder.bought + transaction.amount,
-      bought_usd: holder.bought_usd + transaction.volume_usd,
-      txns: holder.txns + 1,
-      buys: holder.buys + 1,
-      pnl: newPnl,
-      roi: newRoi,
-      remaining: newRemaining,
-      remaining_percent: newRemainingPercent,
-    }
-  }
-
-  const newPnl = holder.pnl - transaction.volume_usd
-  const newRoi = (newPnl / holder.bought_usd) * 100
-
-  return {
-    ...holder,
-    sold: holder.sold + transaction.amount,
-    sold_usd: holder.sold_usd + transaction.volume_usd,
-    txns: holder.txns + 1,
-    sells: holder.sells + 1,
-    pnl: newPnl,
-    roi: newRoi,
-    remaining: newRemaining,
-    remaining_percent: newRemainingPercent,
-  }
-}
 
 export default useSpotTradingStore

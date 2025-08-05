@@ -47,7 +47,7 @@ const TopTradersTable = ({ tokenData }: Props) => {
     return mappedData.sort((a, b) => {
       if (a.tag && !b.tag) return -1
       if (!a.tag && b.tag) return 1
-      return b.remaining - a.remaining
+      return b.pnl - a.pnl
     })
   }, [isLoading, tableData, tokenData])
 
