@@ -50,7 +50,6 @@ const useGetMultipleTokensMetadata = (baseUrl: string, addresses: string[]) => {
       staleTime: Infinity,
       gcTime: Infinity,
       refetchOnMount: false,
-      refetchOnWindowFocus: false,
     })),
     combine: (results) => ({
       isLoading: results.some((query) => query.isLoading),

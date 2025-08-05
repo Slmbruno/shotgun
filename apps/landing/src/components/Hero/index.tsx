@@ -74,7 +74,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
   const { isAuthenticated } = useAuth()
 
   return (
-    <section className="relative flex h-svh w-svw flex-col bg-[url(/Hero/LP_Mobile.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 lg:bg-[url(/Hero/LP_Main.jpg)] lg:p-12">
+    <section className="relative flex h-dvh w-full flex-col bg-[url(/Hero/LP_Mobile.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 lg:bg-[url(/Hero/LP_Main.jpg)] lg:p-12">
       <Header referralCode={referralCode} />
 
       <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
