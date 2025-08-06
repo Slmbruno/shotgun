@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { toast } from "sonner"
+import React, { useCallback, useMemo, useRef, useState } from "react"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
@@ -20,7 +19,7 @@ import {
 import { Label } from "~/components/ui/Label"
 
 import { cn } from "@shotgun/utils"
-import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
+import { useSettingsStore } from "@shotgun/zustand"
 
 import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
@@ -44,7 +43,6 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
   const [percentage, setPercentage] = useState("0")
 
   const presets = useSettingsStore((s) => s.trading.presets)
-  const activeWallets = useAccountStore((s) => s.activeWallets)
   const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
   const currentPreset = useSettingsStore((s) => s.trading.presets[selectedPreset].sell)
   const validArgs = useRef<SwapArgs[] | null>(null)
@@ -59,88 +57,32 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
     () => Number(walletBalances?.[walletAddress]?.[token.address]?.balance ?? 0),
     [walletBalances, walletAddress, token.address]
   )
-  useEffect(() => {
-    if (token.address === "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump") {
-      console.log("tokenBalance", tokenBalance)
-      console.log("amount", amount)
-      console.log("percentage", percentage)
-      console.log("")
-      console.log("")
-      console.log("")
-      console.log("")
-    }
-  }, [tokenBalance, amount, percentage, token.address])
 
   const validateSwap = useCallback(() => {
-    if (Number(amount) < 0.00001) {
-      toast.info("Minimum buy amount is 0.00001 SOL")
-      return null
-    }
+    let error = ""
 
-    let noBalances = true
-    let insufficientBalance = true
+    const solBalance = walletBalances?.[walletAddress]?.[SOL_ADDRESS]?.balance
 
-    const valid: string[] = []
-    const invalid: { address: string; error: string }[] = []
+    if (!solBalance || !Number(solBalance)) error = `No SOL in wallet`
 
-    for (const wallet of activeWallets) {
-      const walletBalance = walletBalances?.[wallet]
-
-      console.log("wallet", wallet)
-      console.log("walletBalance", walletBalance)
-      console.log("walletBalances", walletBalances)
-
-      if (!walletBalance) {
-        throw new Error("wallet not found")
-      }
-
-      const inToken = walletBalance[SOL_ADDRESS]
-
-      if (!inToken || !Number(inToken.balance)) {
-        invalid.push({ address: wallet, error: `No SOL in wallet` })
-        continue
-      }
-
-      noBalances = false
-
-      if (Number(inToken.balance) < Number(amount)) {
-        invalid.push({ address: wallet, error: "Insufficient Balance" })
-        continue
-      }
-
-      insufficientBalance = false
-
-      valid.push(wallet)
-    }
-
-    if (noBalances) {
-      toast.info(`No SOL Balance in the selected wallets`)
-    } else if (insufficientBalance) {
-      toast.info(`Insufficient SOL Balance in the selected wallets`)
-    }
-
-    if (valid.length <= 0) {
+    if (error !== "") {
       validArgs.current = null
-      invalidWallets.current = []
+      invalidWallets.current = [{ address: walletAddress, error }]
       return null
     }
 
-    const args = {
+    const validatedArgs = {
       amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** (token.decimals ?? 0))),
       from_token: token.address,
       to_token: WSOL_ADDRESS,
       preset: presets[activePreset].sell,
+      wallet_address: walletAddress,
+      useWSol: null,
     }
 
-    const validatedArgs = valid.map((wallet) => ({
-      ...args,
-      wallet_address: wallet,
-      useWSol: null,
-    }))
-
-    invalidWallets.current = invalid
-    validArgs.current = validatedArgs
-  }, [token, presets, activePreset, activeWallets, walletBalances, amount])
+    validArgs.current = [validatedArgs]
+    return validatedArgs
+  }, [walletBalances, walletAddress, amount, token.decimals, token.address, presets, activePreset])
 
   const onSubmit = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation()
@@ -148,6 +90,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
 
     validateSwap()
     console.log("validArgs", validArgs.current)
+    console.log("invalidWallets", invalidWallets.current)
     if (!validArgs.current) return
 
     const { valid, invalid } = validateWallets({
@@ -156,8 +99,8 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
       amount,
       inDecimals: token.decimals ?? 0,
       outDecimals: 9,
-      currentPreset: presets[activePreset].sell,
       isBuy: false,
+      currentPreset: presets[activePreset].sell,
     })
 
     const allInvalidWallets = [...invalidWallets.current, ...invalid]

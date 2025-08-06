@@ -192,10 +192,12 @@ export function txFailedToaster(hash?: string, message?: string) {
         </Button>
       </div>
 
-      <p>{message}</p>
-
       <div className="flex items-center gap-2">
         <XCircle className="stroke-destructive shrink-0" size={16} aria-hidden="true" />
+        <p>{message}</p>
+      </div>
+
+      <div className="flex items-center gap-2">
         {hash && (
           <a
             target="_blank"

@@ -127,7 +127,17 @@ export async function executeSwap(
         jsonObjects.forEach((jsonStr) => {
           console.log("jsonStr", jsonStr)
           try {
-            const data = JSON.parse(jsonStr) as { message: string } | { tx_hash: string }
+            const data = JSON.parse(jsonStr) as
+              | { message: string }
+              | { tx_hash: string }
+              | { error: string }
+              | { error_type: string }
+
+            if ("error" in data) {
+              txFailedToaster(txHash!, data.error)
+              txHash = null
+              return
+            }
 
             if ("tx_hash" in data) {
               txHash = data.tx_hash
@@ -147,7 +157,6 @@ export async function executeSwap(
               return
             }
           } catch (parseError) {
-            alert(`Failed to parse JSON object: ${jsonStr} `)
             console.log("Failed to parse JSON object:", jsonStr, parseError)
           }
         })
