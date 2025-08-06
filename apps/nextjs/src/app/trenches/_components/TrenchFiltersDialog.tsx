@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
-import { RefreshCcw, Settings2 } from "lucide-react"
+import { Filter, RefreshCcw } from "lucide-react"
 
 import MainTab from "~/components/MainTab"
 import { Button, Checkbox, Input, Separator } from "~/components/ui"
@@ -172,6 +172,7 @@ const countChangedFilters = (filters: TrenchFilters, type: FilterType): number =
 
   return count
 }
+
 const TrenchFiltersDialog = ({ trenchType }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [filtersType, setFiltersType] = useState<FilterType>(FilterType.AUDIT)
@@ -248,8 +249,9 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <Settings2 className="size-4" />
+        <Button variant="outline" size="icon" className="relative">
+          <div className="bg-primary absolute top-1.5 right-1.5 flex size-2 items-center justify-center rounded-full text-xs text-white" />
+          <Filter className="size-4" />
         </Button>
       </DialogTrigger>
 
