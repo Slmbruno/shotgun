@@ -1,6 +1,50 @@
 import { SpotTransaction } from "@shotgun/types/spot"
 import { TokenInfo, TopTrader } from "@shotgun/types/trending"
 
+export type SHOTGUN_RESOLUTIONS =
+  | "1s"
+  | "5s"
+  | "15s"
+  | "1m"
+  | "3m"
+  | "5m"
+  | "15m"
+  | "30m"
+  | "1h"
+  | "2h"
+  | "4h"
+  | "6h"
+  | "8h"
+  | "12h"
+  | "1d"
+  | "3d"
+  | "1w"
+  | "1mn"
+
+export const INTERVAL_SEC_TO_STRING: Record<number, SHOTGUN_RESOLUTIONS> = {
+  1: "1s",
+  5: "5s",
+  15: "15s",
+  60: "1m",
+  180: "3m",
+  300: "5m",
+  900: "15m",
+  1800: "30m",
+  3600: "1h",
+  7200: "2h",
+  14400: "4h",
+  28800: "8h",
+  43200: "12h",
+  86400: "1d",
+  259200: "3d",
+  604800: "1w",
+  2592000: "1mn",
+}
+
+export const INTERVAL_STRING_TO_SEC: Record<SHOTGUN_RESOLUTIONS, number> = Object.fromEntries(
+  Object.entries(INTERVAL_SEC_TO_STRING).map(([sec, str]) => [str, Number(sec)])
+) as Record<SHOTGUN_RESOLUTIONS, number>
+
 export function createNewTrader(
   transaction: SpotTransaction,
   realTimeTokenInfo: TokenInfo | null,

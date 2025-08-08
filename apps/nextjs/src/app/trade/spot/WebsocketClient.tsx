@@ -10,12 +10,19 @@ import React, {
 import { useQueryClient } from "@tanstack/react-query"
 import * as Ably from "ably"
 import { useAbly } from "ably/react"
+import { Bar } from "public/static/charting_library/charting_library"
 
 import { useFavoriteAssets } from "./hooks"
 
 import { SpotTransaction } from "@shotgun/types/spot"
-import { Pool, TokenMetadata } from "@shotgun/types/trending"
+import { Pool, PoolPrice, TokenMetadata } from "@shotgun/types/trending"
 
+import { Candle, CandleBuilder } from "~/app/trade/spot/CandleBuilder"
+import {
+  INTERVAL_SEC_TO_STRING,
+  INTERVAL_STRING_TO_SEC,
+  SHOTGUN_RESOLUTIONS,
+} from "~/app/trade/spot/utils"
 import { WSOL_ADDRESS } from "~/constants/solana"
 import useSpotTradingStore from "./useSpotTradingStore"
 
@@ -36,16 +43,6 @@ type PriceUpdate = {
   price_change_24h: number
 }
 
-export type Candle = {
-  close: number
-  end: number
-  high: number
-  low: number
-  open: number
-  start: number
-  volume: number
-}
-
 export type Event = {
   kind: "DEV_BOUGHT" | "DEV_SOLD" | "MIGRATED"
   price: number | null
@@ -55,8 +52,8 @@ export type Event = {
 
 type TokenRoom = `token:${string}`
 type PriceRoom = `price:${string}`
-type CandleRoom = `candles:${string}:${string}` // candles:tokenAddress:interval
-type Room = TokenRoom | PriceRoom | CandleRoom
+type PoolRoom = `pool:${string}`
+type Room = TokenRoom | PriceRoom | PoolRoom
 
 type DataRecord =
   | (Pool & { type: "pool" })
@@ -64,6 +61,13 @@ type DataRecord =
   | { holders: number; type: "holders" }
   | (TokenMetadata & { type: "metadata" })
   | (SpotTransaction & { type: "transaction" })
+
+type PoolItem =
+  | { type: "pool"; pool: Pool }
+  | { type: "event"; event: Event }
+  | { type: "event"; event: Event }
+  | { type: "tx"; tx: SpotTransaction }
+  | { type: "price"; price: PoolPrice }
 
 type DataMessage = {
   room: TokenRoom
@@ -77,10 +81,10 @@ type PriceMessage = {
   data: PriceUpdate | null
 }
 
-type CandleMessage = {
-  room: CandleRoom
+type PoolMessage = {
+  room: PoolRoom
   type: "data"
-  data: Candle | Event | null
+  data: PoolItem[] | null
 }
 
 type EventMessage = {
@@ -89,60 +93,101 @@ type EventMessage = {
   data: Event | null
 }
 
-type WebSocketMessage = DataMessage | PriceMessage | CandleMessage | EventMessage
+type WebSocketMessage = DataMessage | PriceMessage | PoolMessage | EventMessage
 
 function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
   return data.room.startsWith("price:")
 }
 
-function isCandleMessage(data: WebSocketMessage): data is CandleMessage {
-  return data.room.startsWith("candles:")
+function isPoolMessage(data: WebSocketMessage): data is PoolMessage {
+  return data.room.startsWith("pool:")
 }
-
 function isDataMessage(data: WebSocketMessage): data is DataMessage {
-  return !data.room.startsWith("price:") && !data.room.startsWith("candles:")
+  return !data.room.startsWith("price:") && !data.room.startsWith("pool:")
 }
 
 export interface SpotSubscription {
   unsubscribe: () => void
 }
 
-/**
- * TODO: See if there is a better way to handle candle subscriptions
- * Subscription client based on hyperliquid's pattern to keep consistency on candle subscriptions
- */
 class SpotSubscriptionClient {
-  private sendMessage: ((message: { type: string; room: string }) => void) | null = null
-  private subscriptions = new Map<CandleRoom, (data: Candle | Event) => void>()
+  private subscriptions = new Map<string, (data: Candle) => void>()
 
+  private sendMessage: ((message: { type: string; room: string }) => void) | null = null
+  private setupCandleBuilder: ((intervalSec: number, lastCandle: Bar | undefined) => void) | null =
+    null
   setWebSocketSender(sender: (message: { type: string; room: string }) => void) {
     this.sendMessage = sender
   }
+  setSetupCandleBuilder(fn: (intervalSec: number, lastCandle: Bar | undefined) => void) {
+    this.setupCandleBuilder = fn
+  }
 
-  handleMessage(message: WebSocketMessage) {
-    if (isCandleMessage(message) && message.data) {
-      const callback = this.subscriptions.get(message.room)
-      callback?.(message.data)
+  private getCandleRoomKey(tokenAddress: string, intervalString: string): string {
+    return `${tokenAddress}:${intervalString}`
+  }
+
+  private getCandleParams(
+    tokenAddress: string,
+    intervalString: string
+  ): { intervalSec: number; poolRoom: PoolRoom } {
+    return {
+      intervalSec: INTERVAL_STRING_TO_SEC[intervalString as SHOTGUN_RESOLUTIONS],
+      poolRoom: `pool:${tokenAddress}`,
     }
   }
 
-  candle(room: CandleRoom, callback: (data: Candle | Event) => void): SpotSubscription {
-    this.subscriptions.set(room, callback)
-
-    if (this.sendMessage) {
-      this.sendMessage({ type: "join", room })
+  private adjustLastCandle(lastCandle: Bar | undefined, mCapMultiplier: number) {
+    if (mCapMultiplier > 0 && lastCandle) {
+      lastCandle.open /= mCapMultiplier
+      lastCandle.high /= mCapMultiplier
+      lastCandle.low /= mCapMultiplier
+      lastCandle.close /= mCapMultiplier
     }
+  }
+
+  private subscribePoolRoom(poolRoom: PoolRoom) {
+    if (this.sendMessage) {
+      this.sendMessage({ type: "join", room: poolRoom })
+    }
+  }
+
+  private unsubscribePoolRoom(poolRoom: PoolRoom) {
+    if (this.sendMessage) {
+      this.sendMessage({ type: "leave", room: poolRoom })
+    }
+  }
+
+  candle(
+    tokenAddress: string,
+    intervalString: string,
+    lastCandle: Bar | undefined,
+    mCapMultiplier: number,
+    callback: (data: Candle) => void
+  ): SpotSubscription {
+    const roomKey = this.getCandleRoomKey(tokenAddress, intervalString)
+    const { intervalSec, poolRoom } = this.getCandleParams(tokenAddress, intervalString)
+
+    this.adjustLastCandle(lastCandle, mCapMultiplier)
+
+    if (this.setupCandleBuilder) {
+      this.setupCandleBuilder(intervalSec, lastCandle)
+    }
+    this.subscriptions.set(roomKey, callback)
+
+    this.subscribePoolRoom(poolRoom)
 
     return {
       unsubscribe: () => {
-        this.subscriptions.delete(room)
-
-        // TODO: check if this is needed
-        if (this.sendMessage) {
-          this.sendMessage({ type: "leave", room })
-        }
+        this.subscriptions.delete(roomKey)
+        this.unsubscribePoolRoom(poolRoom)
       },
     }
+  }
+  handleCandleUpdate(tokenAddress: string, intervalString: string, candle: Candle) {
+    const roomKey = this.getCandleRoomKey(tokenAddress, intervalString)
+    const callback = this.subscriptions.get(roomKey)
+    if (callback) callback(candle)
   }
 }
 
@@ -155,6 +200,7 @@ const WebSocketClientContext = createContext<{
   resume: () => void
   subscribe: (room: Room) => void
   unsubscribe: (room: Room) => void
+  setupCandleBuilder: (intervalSec: number, lastCandle: Bar | undefined) => void
 } | null>(null)
 
 // TODO: merge with trenches websocket client
@@ -163,6 +209,9 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const [isLoading, setIsLoading] = useState(true)
 
   const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
+
+  const candleBuilderRef = useRef<CandleBuilder | null>(null)
+  const candleIntervalSecRef = useRef<number | null>(null)
 
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
 
@@ -186,6 +235,20 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     isPausedRef.current = isPaused
   }, [isPaused])
 
+  const setupCandleBuilder = useCallback((intervalSec: number, lastCandle: Bar | undefined) => {
+    const builder = new CandleBuilder(intervalSec)
+    candleBuilderRef.current = builder
+    candleIntervalSecRef.current = intervalSec
+
+    if (lastCandle) {
+      builder.setCandle(lastCandle)
+    }
+  }, [])
+
+  useEffect(() => {
+    subscriptionClient.setSetupCandleBuilder(setupCandleBuilder)
+  }, [setupCandleBuilder])
+
   const handlePause = useCallback(() => {
     setIsPaused(true)
   }, [])
@@ -207,24 +270,9 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       if (!message.data) return
 
       const tokenAddress = message.room.split(":")[1]
+      if (!tokenAddress) return
 
-      if (isCandleMessage(message)) {
-        subscriptionClient.handleMessage(message)
-
-        const payload = message.data
-
-        if ("kind" in payload) {
-          console.log("ADD MARK", payload)
-          actions.addMarks([
-            {
-              kind: payload.kind,
-              price: payload.price,
-              time: Number(payload.time.toFixed(0)),
-              volume: payload.volume,
-            },
-          ])
-        }
-      } else if (isPriceMessage(message)) {
+      if (isPriceMessage(message)) {
         const payload = message.data
 
         const asset = favoriteAssets.find((e) => e.address === tokenAddress)
@@ -268,18 +316,6 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                   actions.updateHolders(tokenAddress, { holders: data.holders })
                 }
                 break
-              case "transaction": {
-                if (isPausedRef.current) {
-                  setTempTransactions((old) => [data, ...old])
-                  return
-                }
-
-                actions.addTransaction(data)
-
-                break
-              }
-
-              default:
             }
 
             break
@@ -287,6 +323,50 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           default:
             console.error("Unknown message type:", type)
             break
+        }
+      } else if (isPoolMessage(message)) {
+        const { data } = message
+        const builder = candleBuilderRef.current
+        const intervalSec = candleIntervalSecRef.current
+        if (!builder || !intervalSec || !Array.isArray(data) || data.length === 0) return
+
+        let updated = false
+        const pausedTxs: SpotTransaction[] = []
+        for (const item of data) {
+          switch (item.type) {
+            case "event": {
+              actions.addMarks([item.event])
+              break
+            }
+            case "price": {
+              const price = item.price
+              updated = builder.updatePrice(price.time, Number(price.price)) || updated
+              break
+            }
+            case "tx": {
+              const tx = item.tx
+              updated = builder.updateVolume(tx.time, tx.volume_usd) || updated
+              if (isPausedRef.current) {
+                pausedTxs.push(tx)
+                break
+              }
+              actions.addTransaction(tx)
+              break
+            }
+          }
+        }
+
+        if (pausedTxs.length > 0) {
+          setTempTransactions((old) => [...pausedTxs, ...old])
+        }
+
+        if (updated) {
+          const intervalString = INTERVAL_SEC_TO_STRING[intervalSec]
+          if (!intervalString) return
+          const latestCandle = builder.getCurrentCandle()
+          if (latestCandle) {
+            subscriptionClient.handleCandleUpdate(tokenAddress, intervalString, latestCandle)
+          }
         }
       }
     },
@@ -315,11 +395,11 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
               type: "data",
               data: ablyMessage.data as PriceUpdate,
             }
-          } else if (room.startsWith("candles:")) {
+          } else if (room.startsWith("pool:")) {
             wsMessage = {
-              room: room as CandleRoom,
+              room: room as PoolRoom,
               type: "data",
-              data: ablyMessage.data as Candle | Event,
+              data: ablyMessage.data as PoolItem[],
             }
           } else {
             wsMessage = {
@@ -441,8 +521,9 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       unsubscribe,
       pause: handlePause,
       resume: handleResume,
+      setupCandleBuilder,
     }),
-    [isLoading, isPaused, subscribe, handlePause, handleResume, unsubscribe]
+    [isLoading, isPaused, subscribe, handlePause, handleResume, unsubscribe, setupCandleBuilder]
   )
 
   return (

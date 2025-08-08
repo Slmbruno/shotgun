@@ -85,6 +85,11 @@ export type Pool = {
   global_fees: number
 }
 
+export type PoolPrice = {
+  price: string
+  time: number
+}
+
 type Risk = {
   rugged: boolean
   risks: {

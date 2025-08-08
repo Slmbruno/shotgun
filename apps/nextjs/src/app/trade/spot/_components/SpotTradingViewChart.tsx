@@ -19,8 +19,10 @@ import type {
   Timezone,
   TimezoneId,
 } from "../../../../../public/static/charting_library/charting_library"
-import type { Candle, Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
+import type { Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
+import { Candle } from "~/app/trade/spot/CandleBuilder"
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
+import { SHOTGUN_RESOLUTIONS } from "~/app/trade/spot/utils"
 import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
 import { solanaApiBaseUrl } from "~/constants"
 
@@ -54,26 +56,6 @@ const fetchChartData = async (params: {
     noData: data.candles.length === 0 /*  || data.candles.length < Number(params.count_back) */,
   }
 }
-
-type SHOTGUN_RESOLUTIONS =
-  | "1s"
-  | "5s"
-  | "15s"
-  | "1m"
-  | "3m"
-  | "5m"
-  | "15m"
-  | "30m"
-  | "1h"
-  | "2h"
-  | "4h"
-  | "6h"
-  | "8h"
-  | "12h"
-  | "1d"
-  | "3d"
-  | "1w"
-  | "1mn"
 
 const RESOLUTIONS_MAP = {
   "1S": "1s",
@@ -262,12 +244,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             ]
           }
 
-          if (bars.length > 0) {
-            const lastCandle = bars[bars.length - 1]!
-            const key = `${tokenInfo.metadata.address}:${interval}`
-            lastCandles.current.set(key, lastCandle)
-          }
-
           // if (firstDataRequest && bars.length === 0) {
           //   return { bars: [], noData: true }
 
@@ -303,6 +279,12 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
               bar.high *= supply
               bar.low *= supply
             }
+          }
+
+          if (bars.length > 0) {
+            const lastCandle = bars[bars.length - 1]!
+            const key = `${tokenInfo.metadata.address}:${interval}`
+            lastCandles.current.set(key, lastCandle)
           }
 
           // Update latest bar info if it's the first request
@@ -377,6 +359,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       },
       subscribeBars: (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
         const mCapMultiplier = isMarketCap ? tokenInfo.pool.supply : 1
+        const tradingViewKey = `${tokenInfo.metadata.address}:${RESOLUTIONS_MAP[resolution]}`
 
         const sendAndStoreCandle = (candle: Bar, key: string) => {
           onRealtimeCallback(candle)
@@ -394,8 +377,15 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           return true
         }
 
+        const intervalString = RESOLUTIONS_MAP[resolution]
+        if (!intervalString) {
+          return
+        }
         const subscription = subscriptionClient.candle(
-          `candles:${tokenInfo.metadata.address}:${RESOLUTIONS_MAP[resolution]}`,
+          tokenInfo.metadata.address,
+          intervalString,
+          lastCandles.current.get(tradingViewKey),
+          mCapMultiplier,
           (data) => {
             if ("start" in data) {
               const newCandle = {
@@ -406,8 +396,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                 close: data.close * mCapMultiplier,
                 volume: data.volume,
               }
-              const key = `${tokenInfo.metadata.address}:${RESOLUTIONS_MAP[resolution]}`
-              const lastCandle = lastCandles.current.get(key)
+
+              const lastCandle = lastCandles.current.get(tradingViewKey)
 
               // in case we are updating an older candle, avoids error time violation from lib
               if (lastCandle && newCandle.time < lastCandle.time) return
@@ -419,10 +409,10 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   high: Math.max(lastCandle!.high, newCandle.open),
                   low: Math.min(lastCandle!.low, newCandle.open),
                 }
-                sendAndStoreCandle(correctedLastCandle, key)
+                sendAndStoreCandle(correctedLastCandle, tradingViewKey)
               }
 
-              sendAndStoreCandle(newCandle, key)
+              sendAndStoreCandle(newCandle, tradingViewKey)
             }
           }
         )
