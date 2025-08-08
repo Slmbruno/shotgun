@@ -6,6 +6,7 @@ import { toast } from "sonner"
 
 import { useClaimableQuery, useClaimRewardsMutation } from "@shotgun/hooks"
 
+import { txSubmittedToaster } from "~/app/swap/_components/SwapToaster"
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
 import { Card, CardContent } from "~/components/Card"
 import { Button } from "~/components/ui"
@@ -38,14 +39,13 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
     }
     setClaimLoading(true)
     try {
-      await claimMutation.mutateAsync({
+      const res = await claimMutation.mutateAsync({
         baseUrl: apiBaseUrl,
         type,
         wallet_address: selectedWallet,
       })
+      txSubmittedToaster(res.tx_hash)
       toast.success(`Claim initiated for wallet: ${selectedWallet}`)
-    } catch {
-      toast.error("Failed to claim rewards")
     } finally {
       setClaimLoading(false)
     }

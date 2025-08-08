@@ -9,6 +9,7 @@ import {
   useTransactionVolumeQuery,
 } from "@shotgun/hooks"
 
+import ClaimRewardsCard from "~/app/affiliates/_components/ClaimRewardsCard"
 import { GraphCard, MissionsAccordion } from "~/app/rewards/_components"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
@@ -93,7 +94,7 @@ const RewardsPage = () => {
       <AuthProtectionOverlay>
         <h1 className="text-foreground mb-8 text-2xl font-medium">Rewards</h1>
 
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-3 gap-5">
           <Card>
             <CardContent className="flex h-full flex-col justify-between">
               <div className="flex items-center justify-between">
@@ -171,6 +172,8 @@ const RewardsPage = () => {
               </p>
             </CardContent>
           </Card>
+
+          <ClaimRewardsCard type="cashback" />
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-5">

@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { ClaimableType } from "@shotgun/types/affiliates"
-import handleApiResponse from "@shotgun/utils/api"
+import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { queryKeys } from "./affiliates/queryKeys"
+import { queryKeys as affiliateQueryKeys } from "./affiliates/queryKeys"
+import { queryKeys as cashbackQueryKeys } from "./queryKeys"
 
 export type ClaimRewardsMutationArgs = {
   type: ClaimableType
@@ -24,7 +25,7 @@ const useClaimRewardsMutation = () => {
   const authToken = useAccountStore((s) => s.authToken)
   const queryClient = useQueryClient()
 
-  return useMutation<ClaimRewardsResponse, Error, ClaimRewardsMutationArgs>({
+  return useMutation<ClaimRewardsResponse, ApiError, ClaimRewardsMutationArgs>({
     mutationFn: async ({ baseUrl, type, wallet_address }) => {
       const url = new URL(`${baseUrl}/users/me/claim/`)
       url.searchParams.set("type", type)
@@ -42,7 +43,10 @@ const useClaimRewardsMutation = () => {
       return handleApiResponse(res)
     },
     async onSuccess(_data, variables) {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.getClaimable(variables.type) })
+      await queryClient.invalidateQueries({
+        queryKey: affiliateQueryKeys.getClaimable(variables.type),
+      })
+      await queryClient.invalidateQueries({ queryKey: cashbackQueryKeys.cashbackBreakdown })
     },
   })
 }
