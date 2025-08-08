@@ -24,9 +24,10 @@ import { executionApiBaseUrl } from "~/constants"
 
 type Props = {
   wallet: Wallet
+  disabled?: boolean
 }
 
-const DeleteWalletDialog = ({ wallet }: Props) => {
+const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const deleteWalletMutation = useDeleteWalletMutation(executionApiBaseUrl)
 
@@ -42,7 +43,7 @@ const DeleteWalletDialog = ({ wallet }: Props) => {
       <Tooltip>
         <TooltipTrigger asChild>
           <DialogTrigger
-            disabled={spotWallets?.length === 1}
+            disabled={disabled || spotWallets?.length === 1}
             className={cn(buttonVariants({ variant: "ghost", size: "icon", className: "group" }))}
           >
             <Trash size={16} className="stroke-muted-foreground group-hover:stroke-destructive" />

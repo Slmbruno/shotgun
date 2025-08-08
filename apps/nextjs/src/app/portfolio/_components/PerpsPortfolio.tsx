@@ -237,8 +237,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
       return acc + Number(entry.position.unrealizedPnl)
     }, 0) ?? 0
 
-  const accountValue =
-    Number(webData2?.clearinghouseState.marginSummary.accountValue ?? 0) + allUnrealizedPnl
+  const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + allUnrealizedPnl
 
   return (
     <div className="flex h-full flex-col justify-between">

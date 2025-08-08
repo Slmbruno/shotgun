@@ -30,12 +30,12 @@ const BalanceCell = ({ wallet }: Props) => {
         <div className="flex items-center gap-1.5">
           <Image src="/USD.png" alt="solana" width={12} height={12} className="mx-0.5" />
           <p className="text-base font-medium">
-            {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue ?? 0)}
+            {formatAmount(webData2?.clearinghouseState.withdrawable ?? 0)}
           </p>
         </div>
 
         <p className="text-muted-foreground text-xs">
-          {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue ?? 0)}
+          {formatAmount(webData2?.clearinghouseState.withdrawable ?? 0)}
         </p>
       </div>
     )

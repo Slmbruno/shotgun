@@ -2,6 +2,7 @@ import { useState } from "react"
 import { AlertTriangle, Download, Eye, EyeOff, Key } from "lucide-react"
 
 import { useExportPrivateKeyQuery } from "@shotgun/hooks/execution"
+import { useHyperliquidPrivateKey } from "~/app/trade/perps/_hooks"
 
 import { Button } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -20,6 +21,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 
 import { executionApiBaseUrl } from "~/constants"
 
@@ -33,8 +35,14 @@ const DEFAULT_PK = "******************************************************"
 const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
   const [showPrivateKey, setShowPrivateKey] = useState(false)
 
+  const isHyperliquid = wallet.chain === ChainKeys.HYPERLIQUID
+
   const { data } = useExportPrivateKeyQuery(executionApiBaseUrl, wallet.address, {
-    enabled: showPrivateKey && wallet.address !== "",
+    enabled: showPrivateKey && wallet.address !== "" && !isHyperliquid,
+  })
+
+  const { data: hyperliquidData } = useHyperliquidPrivateKey({
+    enabled: showPrivateKey && isHyperliquid,
   })
 
   return (
@@ -88,8 +96,14 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
               </Button>
             </div>
             <div className="flex justify-between gap-2 truncate rounded-md border p-2">
-              <p className="truncate">{showPrivateKey ? (data?.key ?? DEFAULT_PK) : DEFAULT_PK}</p>
-              <CopyButton text={data?.key ?? ""} />
+              <p className="truncate">
+                {showPrivateKey
+                  ? isHyperliquid
+                    ? (hyperliquidData ?? DEFAULT_PK)
+                    : (data?.key ?? DEFAULT_PK)
+                  : DEFAULT_PK}
+              </p>
+              <CopyButton text={isHyperliquid ? (hyperliquidData ?? "") : (data?.key ?? "")} />
             </div>
           </div>
 

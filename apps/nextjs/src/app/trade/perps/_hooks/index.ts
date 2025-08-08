@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import * as hl from "@nktkas/hyperliquid"
-import { skipToken, useQuery } from "@tanstack/react-query"
+import { skipToken, useQuery, UseQueryOptions } from "@tanstack/react-query"
 import useLocalStorageState from "use-local-storage-state"
 import { privateKeyToAccount } from "viem/accounts"
 
@@ -13,51 +13,36 @@ import { decodeData } from "~/lib/decoder"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import { httpTransport } from "../utils"
 
-// eslint-disable-next-line no-restricted-properties
-const TEST_WALLET_PRIVATE_KEY = process.env.NEXT_PUBLIC_HYPERLIQUID_PK as `0x${string}`
-
 const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
 
-export const useHyperliquidPrivateKey = () => {
+export const useHyperliquidPrivateKey = (
+  queryOptions?: Partial<UseQueryOptions<`0x${string}`, unknown, `0x${string}`>>
+) => {
   const userAccountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const { perpsWallet } = useWalletDataClient()
 
-  const [forceTestWallet] = useLocalStorageState("force-test-wallet", {
-    defaultValue: false,
-  })
-
   return useQuery({
-    queryKey: ["decoded", { id: perpsWallet?.address, isTest: forceTestWallet }],
-    queryFn: forceTestWallet
-      ? () => TEST_WALLET_PRIVATE_KEY
-      : userAccountQuery.data
-        ? async () => {
-            const res = await decodeData(userAccountQuery.data.session_id)
+    queryKey: ["decoded", { id: perpsWallet?.address }],
+    queryFn: userAccountQuery.data
+      ? async () => {
+          const res = await decodeData(userAccountQuery.data.session_id)
 
-            if (!res) {
-              throw new Error("Failed to decode data")
-            }
-
-            // would be better to do runtime validation with something like zod but we can just assume the hex string is valid for now
-            return res as `0x${string}`
+          if (!res) {
+            throw new Error("Failed to decode data")
           }
-        : skipToken,
+
+          // would be better to do runtime validation with something like zod but we can just assume the hex string is valid for now
+          return res as `0x${string}`
+        }
+      : skipToken,
     staleTime: Infinity,
+    ...queryOptions,
   })
 }
 
 export const useHyperliquidAddressWithFallback = () => {
-  const [forceTestWallet] = useLocalStorageState("force-test-wallet", {
-    defaultValue: false,
-  })
-
   const { perpsWallet } = useWalletDataClient()
-
-  if (forceTestWallet) {
-    const wallet = privateKeyToAccount(TEST_WALLET_PRIVATE_KEY)
-    return wallet.address
-  }
 
   return (perpsWallet?.address ?? OX_ADDRESS) as `0x${string}`
 }

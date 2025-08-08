@@ -17,6 +17,7 @@ import {
 } from "~/app/trade/perps/_hooks"
 
 import AssetDialogPopover from "../_components/AssetDialogPopover"
+import DepositUSDCDialog from "./_components/deposit-dialog"
 import LeverageDialog from "./_components/leverage-dialog"
 import AccountTable from "~/app/trade/perps/_components/account-table"
 import { Card } from "~/components/Card"
@@ -231,6 +232,96 @@ const ActionsContainer = ({
     return computedLiquidationPrice > 0 ? computedLiquidationPrice : null
   }, [amount, availableToTrade, derivedPrice, intent, leverage]) // You might need more dependencies like 'walletBalance', 'mmr'
 
+  const placeOrder = () => {
+    // TODO: move this to use mutation
+    if (!exchangeClientQuery.data) {
+      return
+    }
+
+    // Not sure if validating this makes sense because the validation logic on the api side is not as trivial
+    // and sometimes conditions might mismatch
+    if (Number(amount) < 10) {
+      toast.error("Order must have minimum value of $10")
+      return
+    }
+
+    const size =
+      orderDisplayAsset === "base"
+        ? Number(amount)
+        : // if size is usd we need to convert it to base
+          Number(amount) / Number(derivedPrice)
+
+    const isLong = intent === "long"
+    const formattedSize = formatHyperliquidSize(size, szDecimals)
+
+    const spread = filterTab === "Limit" ? 0 : 0.1
+
+    const orderResponse = exchangeClientQuery.data.order({
+      grouping: "na",
+      orders: [
+        {
+          a: assetId,
+          b: isLong,
+          p: isLong
+            ? formatHyperliquidPrice(Number(derivedPrice) * (1 + spread), szDecimals)
+            : formatHyperliquidPrice(Number(derivedPrice) * (1 - spread), szDecimals),
+          r: reduceOnly,
+          s: formattedSize,
+          t: {
+            limit: {
+              tif: filterTab === "Market" ? "FrontendMarket" : "Gtc",
+            },
+          } as const,
+        },
+        tpSlEnabled && tpPrice
+          ? {
+              a: assetId,
+              // take profit and stop loss are the opposite of initial position
+              b: !isLong,
+              p: isLong
+                ? formatHyperliquidPrice(Number(tpPrice) * 0.9, szDecimals)
+                : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
+              r: true,
+              s: formattedSize,
+              t: {
+                trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice },
+              } as const,
+            }
+          : null,
+        tpSlEnabled && slPrice
+          ? {
+              a: assetId,
+              b: !isLong,
+              p: isLong
+                ? formatHyperliquidPrice(Number(slPrice) * 0.9, szDecimals)
+                : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
+              r: true,
+              s: formattedSize,
+              t: {
+                trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice },
+              } as const,
+            }
+          : null,
+      ].filter((entry) => entry !== null),
+    })
+
+    toast.promise(orderResponse, {
+      loading: "Placing order...",
+      success: "Order placed",
+      error: (e) => {
+        if (e instanceof Error) {
+          if (e.message.includes("Order must have minimum value of $10")) {
+            return "Order must have minimum value of $10"
+          } else {
+            return e.message
+          }
+        } else {
+          return "There was an error placing the order"
+        }
+      },
+    })
+  }
+
   return (
     <div>
       <div className="flex justify-center gap-1 px-2 py-3">
@@ -269,7 +360,7 @@ const ActionsContainer = ({
               className="flex-1"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              placeholder="Price (USD)"
+              placeholder="LimitPrice (USD)"
             />
             <Button
               variant="outline"
@@ -459,106 +550,24 @@ const ActionsContainer = ({
           )}
         </div>
       </div>
+
       <div className="mt-6 flex flex-col gap-3 px-4 py-3">
-        <Button
-          className="w-full"
-          variant={intent === "long" ? "default" : "destructive"}
-          disabled={!isFormValid || notEnoughMargin}
-          onClick={() => {
-            // TODO: move this to use mutation
-            if (!exchangeClientQuery.data) {
-              return
-            }
-
-            // Not sure if validating this makes sense because the validation logic on the api side is not as trivial
-            // and sometimes conditions might mismatch
-            if (Number(amount) < 10) {
-              toast.error("Order must have minimum value of $10")
-              return
-            }
-
-            const size =
-              orderDisplayAsset === "base"
-                ? Number(amount)
-                : // if size is usd we need to convert it to base
-                  Number(amount) / Number(derivedPrice)
-
-            const isLong = intent === "long"
-            const formattedSize = formatHyperliquidSize(size, szDecimals)
-
-            const spread = filterTab === "Limit" ? 0 : 0.1
-
-            const orderResponse = exchangeClientQuery.data.order({
-              grouping: "na",
-              orders: [
-                {
-                  a: assetId,
-                  b: isLong,
-                  p: isLong
-                    ? formatHyperliquidPrice(Number(derivedPrice) * (1 + spread), szDecimals)
-                    : formatHyperliquidPrice(Number(derivedPrice) * (1 - spread), szDecimals),
-                  r: reduceOnly,
-                  s: formattedSize,
-                  t: {
-                    limit: {
-                      tif: filterTab === "Market" ? "FrontendMarket" : "Gtc",
-                    },
-                  } as const,
-                },
-                tpSlEnabled && tpPrice
-                  ? {
-                      a: assetId,
-                      // take profit and stop loss are the opposite of initial position
-                      b: !isLong,
-                      p: isLong
-                        ? formatHyperliquidPrice(Number(tpPrice) * 0.9, szDecimals)
-                        : formatHyperliquidPrice(Number(tpPrice) * 1.1, szDecimals),
-                      r: true,
-                      s: formattedSize,
-                      t: {
-                        trigger: { isMarket: true, tpsl: "tp", triggerPx: tpPrice },
-                      } as const,
-                    }
-                  : null,
-                tpSlEnabled && slPrice
-                  ? {
-                      a: assetId,
-                      b: !isLong,
-                      p: isLong
-                        ? formatHyperliquidPrice(Number(slPrice) * 0.9, szDecimals)
-                        : formatHyperliquidPrice(Number(slPrice) * 1.1, szDecimals),
-                      r: true,
-                      s: formattedSize,
-                      t: {
-                        trigger: { isMarket: true, tpsl: "sl", triggerPx: slPrice },
-                      } as const,
-                    }
-                  : null,
-              ].filter((entry) => entry !== null),
-            })
-
-            toast.promise(orderResponse, {
-              loading: "Placing order...",
-              success: "Order placed",
-              error: (e) => {
-                if (e instanceof Error) {
-                  if (e.message.includes("Order must have minimum value of $10")) {
-                    return "Order must have minimum value of $10"
-                  } else {
-                    return e.message
-                  }
-                } else {
-                  return "There was an error placing the order"
-                }
-              },
-            })
-          }}
-        >
-          {notEnoughMargin
-            ? "Not Enough Margin"
-            : `${intent === "long" ? "Long" : "Short"} ${assetName} ${leverage}x`}
-        </Button>
+        {Number(webData2?.clearinghouseState.withdrawable) === 0 ? (
+          <DepositUSDCDialog />
+        ) : (
+          <Button
+            className="w-full"
+            variant={intent === "long" ? "default" : "destructive"}
+            disabled={!isFormValid || notEnoughMargin}
+            onClick={() => placeOrder()}
+          >
+            {notEnoughMargin
+              ? "Not Enough Margin"
+              : `${intent === "long" ? "Long" : "Short"} ${assetName} ${leverage}x`}
+          </Button>
+        )}
       </div>
+
       <div className="flex flex-col gap-2 border-b p-3">
         <div className="flex justify-between">
           <p className="text-muted-foreground">Est. Liquidation Price</p>
@@ -1055,7 +1064,6 @@ export default function TradeClient() {
                 </AssetDialogPopover>
                 <div className="flex items-center gap-4">
                   <div>
-                    <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
                     <Tooltip>
                       <TooltipTrigger>
                         <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
@@ -1066,9 +1074,9 @@ export default function TradeClient() {
                         Latest price of futures contract
                       </TooltipContent>
                     </Tooltip>
+                    <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
                   </div>
                   <div>
-                    <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
                     <Tooltip>
                       <TooltipTrigger>
                         <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
@@ -1079,13 +1087,13 @@ export default function TradeClient() {
                         Real-time price from external price feed
                       </TooltipContent>
                     </Tooltip>
+                    <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
                   </div>
                   <div>
-                    <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
                     <div className="text-muted-foreground text-xs">24h Volume</div>
+                    <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
                   </div>
                   <div>
-                    <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
                     <Tooltip>
                       <TooltipTrigger>
                         <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
@@ -1096,16 +1104,9 @@ export default function TradeClient() {
                         The total outstanding position of all users on this contract
                       </TooltipContent>
                     </Tooltip>
+                    <div className="font-mono">{formatCurrency(derivedAsset.openInterest)}</div>
                   </div>
                   <div>
-                    <div
-                      className={cn("text-foreground font-mono", {
-                        "text-destructive": Number(derivedAsset.funding) < 0,
-                        "text-primary": Number(derivedAsset.funding) > 0,
-                      })}
-                    >
-                      {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
-                    </div>
                     <Tooltip>
                       <TooltipTrigger>
                         <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
@@ -1116,6 +1117,14 @@ export default function TradeClient() {
                         The hourly rate at which longs pay shorts (if negative, shorts pay longs)
                       </TooltipContent>
                     </Tooltip>
+                    <div
+                      className={cn("text-foreground font-mono", {
+                        "text-destructive": Number(derivedAsset.funding) < 0,
+                        "text-primary": Number(derivedAsset.funding) > 0,
+                      })}
+                    >
+                      {(Number(derivedAsset.funding) * 100).toPrecision(3)}%
+                    </div>
                   </div>
                 </div>
               </Card>

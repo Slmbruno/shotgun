@@ -48,7 +48,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
         <div className="flex items-center gap-1">
           <Image src="/USD.png" alt="USD" width={12} height={12} className="rounded-full border" />
           <p className="text-muted-foreground text-xs">
-            {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue, {
+            {formatAmount(webData2?.clearinghouseState.withdrawable, {
               precision: 2,
             })}{" "}
             USDC

@@ -4,7 +4,6 @@ import { useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronDown, Wallet } from "lucide-react"
-import useLocalStorageState from "use-local-storage-state"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
@@ -13,12 +12,9 @@ import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { env } from "~/env"
 import PerpsWalletDropdownRow from "./PerpsWalletDropdownRow"
 import SpotWalletDropdownRow from "./SpotWalletDropdownRow"
 import { buttonVariants } from "./ui/Button"
-import Checkbox from "./ui/Checkbox"
-import { Label } from "./ui/Label"
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/Popover"
 import Separator from "./ui/Separator"
 
@@ -29,10 +25,6 @@ type Props = {
 }
 
 const WalletsDropdown = ({ trading, size = "md" }: Props) => {
-  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
-    defaultValue: false,
-  })
-
   const profile = useAccountStore((s) => s.profile)
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -112,7 +104,7 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
                 className="rounded-full border"
               />
               <p className="text-xs font-medium">
-                {formatAmount(webData2?.clearinghouseState.marginSummary.accountValue, {
+                {formatAmount(webData2?.clearinghouseState.withdrawable, {
                   precision: 2,
                 })}
               </p>
@@ -152,19 +144,6 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
         <Separator />
 
         {perpsWallet && <PerpsWalletDropdownRow wallet={perpsWallet} />}
-
-        {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
-          <div className="mx-auto flex items-center gap-2 pb-2">
-            <Label htmlFor="force-test" className="text-sm">
-              Test wallet
-            </Label>{" "}
-            <Checkbox
-              id="force-test"
-              checked={forceTestWallet}
-              onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
-            />
-          </div>
-        )}
       </PopoverContent>
     </Popover>
   )

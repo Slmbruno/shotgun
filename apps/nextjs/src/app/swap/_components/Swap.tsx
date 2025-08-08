@@ -79,7 +79,7 @@ const useSwapMutation = () => {
   })
 }
 
-const useSolanaPrice = () => {
+export const useSolPrice = () => {
   return useQuery({
     queryKey: ["solana-price"],
     queryFn: async () => {
@@ -90,6 +90,7 @@ const useSolanaPrice = () => {
     },
   })
 }
+
 const Swap = () => {
   const [args, setArgs] = useState<SwapArgs | null>(null)
   const [tab, setTab] = useState<"auto" | "manual">("auto")
@@ -125,7 +126,7 @@ const Swap = () => {
 
   const { walletBalances } = useWalletDataClient()
 
-  const { data: solanaPrice } = useSolanaPrice()
+  const { data: solPrice } = useSolPrice()
 
   // Update SOL price of initial outToken
   useEffect(() => {
@@ -133,11 +134,11 @@ const Swap = () => {
       prev.denom === "SOL"
         ? {
             ...prev,
-            price: solanaPrice?.price ?? 0,
+            price: solPrice?.price ?? 0,
           }
         : prev
     )
-  }, [solanaPrice])
+  }, [solPrice])
 
   const { buyTokens, sellTokens, isBuyTokensLoading, isSellTokensLoading } =
     useBuySellTokens(swapWallet)

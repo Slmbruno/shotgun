@@ -3,13 +3,11 @@
 import React, { useCallback, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
-import useLocalStorageState from "use-local-storage-state"
 
 import { useColumnVisibility } from "~/hooks"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
-import { Checkbox, Input, Skeleton } from "~/components/ui"
-import { Label } from "~/components/ui/Label"
+import { Input, Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -23,17 +21,14 @@ import {
 } from "~/components/ui/Table"
 
 import { Wallet } from "@shotgun/types/account"
+import { ChainKeys } from "@shotgun/types/chains"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 import { columns } from "./columns"
 
 const WalletsTable = () => {
-  const [forceTestWallet, setForceTestWallet] = useLocalStorageState("force-test-wallet", {
-    defaultValue: false,
-  })
   const [search, setSearch] = useState("")
 
   const isDesktop = useIsDesktop()
@@ -57,14 +52,21 @@ const WalletsTable = () => {
     if (isLoadingWallets) {
       return Array(10).fill({}) as Wallet[]
     }
-
-    return (
+    const filteredWallets =
       wallets?.filter(
         (wallet) =>
           wallet.address.toLowerCase().includes(search.toLowerCase()) ||
           wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
       ) ?? []
-    )
+
+    const sortedWallets = filteredWallets.sort((a, b) => {
+      if (a.chain === ChainKeys.HYPERLIQUID) return 1
+      if (b.chain === ChainKeys.HYPERLIQUID) return -1
+
+      return 0
+    })
+
+    return sortedWallets
   }, [isLoadingWallets, wallets, search])
 
   const columnsData = useMemo(
@@ -96,19 +98,6 @@ const WalletsTable = () => {
             placeholder="Search by Address or Wallet Name"
             className="border-none"
           />
-
-          {(env.NODE_ENV === "development" || env.NEXT_PUBLIC_DEV_ENV === "true") && (
-            <div className="flex items-center gap-2 pr-2">
-              <Label htmlFor="force-test" className="text-sm">
-                Test wallet
-              </Label>{" "}
-              <Checkbox
-                id="force-test"
-                checked={forceTestWallet}
-                onCheckedChange={(v) => setForceTestWallet(Boolean(v))}
-              />
-            </div>
-          )}
         </div>
 
         <table>
@@ -135,8 +124,8 @@ const WalletsTable = () => {
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className={cn({
-                    "from-primary/[0.02] to-primary/10 cursor-auto! bg-gradient-to-r":
+                  className={cn("cursor-auto!", {
+                    "from-primary/[0.02] to-primary/10 bg-gradient-to-r":
                       primaryWallet === row.original.address,
                   })}
                 >

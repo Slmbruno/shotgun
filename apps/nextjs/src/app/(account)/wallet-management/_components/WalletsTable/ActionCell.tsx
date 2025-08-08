@@ -3,6 +3,8 @@ import { Star } from "lucide-react"
 
 import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 import WithdrawDialog from "~/app/(account)/wallet-management/_components/WithdrawDialog"
+import DepositUSDCDialog from "~/app/trade/perps/_components/deposit-dialog"
+import WithdrawUSDCDialog from "~/app/trade/perps/_components/withdraw-dialog"
 import { buttonVariants } from "~/components/ui/Button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -21,22 +23,24 @@ type Props = {
 const ActionCell = ({ wallet }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { setPrimaryWallet } = useAccountStore((s) => s.actions)
-  const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
-  if (isHyperliquidWallet) {
-    return null
-  }
+  const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   return (
     <div className="flex flex-[0.5] items-center justify-end gap-2">
-      <DepositDialog title="Deposit" address={wallet.address} secondary />
+      {isHyperliquidWallet ? (
+        <DepositUSDCDialog manage />
+      ) : (
+        <DepositDialog title="Deposit" address={wallet.address} secondary />
+      )}
 
-      <WithdrawDialog wallet={wallet} icon />
+      {isHyperliquidWallet ? <WithdrawUSDCDialog /> : <WithdrawDialog wallet={wallet} icon />}
 
       <ExportPrivateKeyDialog wallet={wallet} icon />
 
       <Tooltip>
         <TooltipTrigger
+          disabled={isHyperliquidWallet}
           className={buttonVariants({ variant: "ghost", size: "icon" })}
           onClick={(e) => {
             if (primaryWallet === wallet.address) return
@@ -59,7 +63,7 @@ const ActionCell = ({ wallet }: Props) => {
         </TooltipContent>
       </Tooltip>
 
-      <DeleteWalletDialog wallet={wallet} />
+      <DeleteWalletDialog wallet={wallet} disabled={isHyperliquidWallet} />
     </div>
   )
 }
