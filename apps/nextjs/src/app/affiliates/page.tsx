@@ -35,6 +35,7 @@ import { formatSolAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
+import { env } from "~/env"
 
 const tabs = ["Global Leaderboard", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
@@ -61,7 +62,7 @@ const ReferralsPage = () => {
   const volumeTimeseriesQuery = useAffiliateVolumeTimeseriesQuery(apiBaseUrl, { tier })
   const feesTimeseriesQuery = useAffiliateFeesTimeseriesQuery(apiBaseUrl, { tier })
 
-  const referralLink = `${window.location.host}/@${affiliateQuery.data?.affiliate_code ?? ""}`
+  const referralLink = `${env.NEXT_PUBLIC_LANDING_URL}/@${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
     <div className="max-w-container mx-auto flex w-full flex-col lg:py-10">
