@@ -76,35 +76,35 @@ const PerpsCard = ({ data }: Props) => {
           />
         </div>
 
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           Traded {getTimeDifference(data.last_closed_trade ?? 0)} ago
         </p>
       </div>
 
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">Avg Vol</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">Avg Vol</p>
           <div className="flex gap-1">{formatAmount(data.avg_volume, { abbreviate: true })}</div>
         </div>
 
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">Win Rate</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">Win Rate</p>
 
           <div className="flex items-center gap-1">
             <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
-            <p className="text-muted-foreground text-xs">{data.wins + "/" + data.losses}</p>
+            <p className="text-foreground-tertiary text-xs">{data.wins + "/" + data.losses}</p>
           </div>
         </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">PnL</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">PnL</p>
           <Cell value={data.pnl} />
         </div>
 
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">ROI</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">ROI</p>
           <Cell value={data.roi} percentage decimals={0} />
         </div>
       </div>

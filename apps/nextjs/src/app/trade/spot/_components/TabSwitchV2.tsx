@@ -36,7 +36,7 @@ const TabSwitchV2 = <T extends string>({
   return (
     <div
       className={cn(
-        "border-input relative flex gap-1 border text-center",
+        "relative flex gap-1 border text-center",
         {
           "h-7 rounded-md": size === "sm",
           "h-9 rounded-md p-[3px]": size === "md",
@@ -55,7 +55,7 @@ const TabSwitchV2 = <T extends string>({
           }}
           className={cn(
             "relative grid w-full place-content-center whitespace-nowrap transition",
-            activeTab === tab.value ? "text-black" : "text-muted-foreground hover:bg-accent",
+            activeTab === tab.value ? "text-black" : "text-foreground-tertiary hover:bg-accent",
             {
               "rounded-md px-1": size === "sm",
               "rounded-lg px-3 py-1": size === "md",
@@ -85,7 +85,7 @@ const TabSwitchV2 = <T extends string>({
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
               className={cn("bg-foreground/10 absolute inset-0 z-0 rounded-sm transition-colors", {
-                "bg-primary": activeTab === "buy",
+                "bg-positive": activeTab === "buy",
                 "bg-destructive": activeTab === "sell",
               })}
             />

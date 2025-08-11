@@ -34,7 +34,7 @@ const TokenSocials = ({ data }: Props) => {
           rel="noopener,noreferer"
           href={`https://pump.fun/coin/${data.address}`}
         >
-          <Pill className="fill-muted-foreground size-3" />
+          <Pill className="fill-foreground-tertiary size-3" />
         </a>
       )}
 
@@ -46,11 +46,11 @@ const TokenSocials = ({ data }: Props) => {
           href={data.twitter}
         >
           {data.twitter.includes("/communities/") ? (
-            <Users className="stroke-muted-foreground hover:stroke-foreground size-3" />
+            <Users className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
           ) : data.twitter.includes("/status/") ? (
-            <Feather className="stroke-muted-foreground hover:stroke-foreground size-3" />
+            <Feather className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
           ) : (
-            <XIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+            <XIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
           )}
         </a>
       )}
@@ -63,17 +63,17 @@ const TokenSocials = ({ data }: Props) => {
           href={data.website}
         >
           {data.website.includes("pinterest.com") ? (
-            <PinterestIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+            <PinterestIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
           ) : data.website.includes("facebook.com") ? (
-            <FacebookIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+            <FacebookIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
           ) : data.website.includes("instagram.com") ? (
-            <InstagramIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+            <InstagramIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
           ) : data.website.includes("tiktok.com") ? (
-            <TiktokIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+            <TiktokIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
           ) : data.website.includes("youtube.com") ? (
-            <YoutubeIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+            <YoutubeIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
           ) : (
-            <Globe className="stroke-muted-foreground hover:stroke-foreground size-3" />
+            <Globe className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
           )}
         </a>
       )}
@@ -85,7 +85,7 @@ const TokenSocials = ({ data }: Props) => {
           rel="noopener,noreferer"
           href={data.telegram}
         >
-          <TelegramIcon className="fill-muted-foreground hover:fill-foreground size-3" />
+          <TelegramIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
         </a>
       )}
 
@@ -95,7 +95,7 @@ const TokenSocials = ({ data }: Props) => {
         rel="noopener,noreferer"
         // href={`https://x.com/search?q=(${row.original.metadata.symbol} OR ${row.original.address})&src=typed_query&f=live`}
         href={`https://x.com/search?q=${data.symbol}&src=typed_query&f=live`}
-        className="text-muted-foreground! flex items-center text-xs"
+        className="text-foreground-tertiary! flex items-center text-xs"
       >
         <Search className="size-3" /> TT
       </a>
@@ -104,7 +104,7 @@ const TokenSocials = ({ data }: Props) => {
         onClick={(e) => e.stopPropagation()}
         target="_blank"
         rel="noopener,noreferer"
-        className="text-muted-foreground! flex items-center text-xs"
+        className="text-foreground-tertiary! flex items-center text-xs"
         href={`https://x.com/search?q=${data.address}&src=typed_query&f=live`}
       >
         <Search className="size-3" /> CA

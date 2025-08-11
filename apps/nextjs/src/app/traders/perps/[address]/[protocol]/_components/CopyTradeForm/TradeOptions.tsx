@@ -105,13 +105,13 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
             />
           </div>
 
-          <div className="text-muted-foreground hidden justify-between">
+          <div className="text-foreground-tertiary hidden justify-between">
             <p>Bal: {totalSolAmount} SOL</p>
             <p>={formatCurrency(totalSolValue)}</p>
           </div>
 
           <div className="flex justify-between">
-            <p className="text-muted-foreground">Slippage</p>
+            <p className="text-foreground-tertiary">Slippage</p>
 
             <div className="flex gap-2">
               <FormField
@@ -136,7 +136,7 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
           </div>
 
           <div className="flex justify-between">
-            <p className="text-muted-foreground">Priority Fee (SOL)</p>
+            <p className="text-foreground-tertiary">Priority Fee (SOL)</p>
 
             <div className="flex gap-2">
               <FormField
@@ -161,7 +161,7 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
           </div>
 
           <div className="flex items-center justify-between">
-            <p className="text-muted-foreground">MEV Protection</p>
+            <p className="text-foreground-tertiary">MEV Protection</p>
             <FormField
               control={form.control}
               name={`${type}MevProtection`}

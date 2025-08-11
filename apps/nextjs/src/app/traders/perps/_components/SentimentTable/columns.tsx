@@ -41,7 +41,7 @@ export const columns = [
             abbreviate: true,
           })}
         </p>
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           {row.original.long_total_count + row.original.short_total_count} Traders
         </p>
       </div>

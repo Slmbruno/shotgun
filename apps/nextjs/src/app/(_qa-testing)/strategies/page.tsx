@@ -33,7 +33,7 @@ const StrategyCard = ({ vault }: Props) => {
           <p className="text-base">{vault.name}</p>
           <div className="flex items-center gap-1">
             <Users size={12} className="stroke-[#5A5C65]" />
-            <p className="text-muted-foreground">{vault.copiers} Copiers</p>
+            <p className="text-foreground-tertiary">{vault.copiers} Copiers</p>
           </div>
         </div>
       </div>
@@ -57,15 +57,15 @@ const StrategyCard = ({ vault }: Props) => {
 
       <div className="flex w-full gap-2">
         <div className="flex-1">
-          <p className="text-muted-foreground text-xs">TVL</p>
+          <p className="text-foreground-tertiary text-xs">TVL</p>
           <p className="font-bold">{formatCurrency(vault.tvl, { abbreviate: true })}</p>
         </div>
         <div className="flex-1">
-          <p className="text-muted-foreground text-xs">WIN RATE</p>
+          <p className="text-foreground-tertiary text-xs">WIN RATE</p>
           <p className="font-bold">{formatPercentage(vault.win_rate)}</p>
         </div>
         <div className="flex-1">
-          <p className="text-muted-foreground text-xs">RUNTIME</p>
+          <p className="text-foreground-tertiary text-xs">RUNTIME</p>
           <p className="font-bold">{vault.runtime}d</p>
         </div>
       </div>

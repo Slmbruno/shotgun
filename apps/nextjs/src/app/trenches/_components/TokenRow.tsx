@@ -170,7 +170,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
   const Stats = () => (
     <div className="flex flex-col items-end gap-1 text-xs">
       <div className="flex flex-col items-end gap-1 2xl:flex-row 2xl:items-center 2xl:gap-3">
-        <p className="text-muted-foreground 2xl:order-2">
+        <p className="text-foreground-tertiary 2xl:order-2">
           MC
           <span
             className={cn("font-semibold", {
@@ -184,13 +184,13 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
             {formatCurrency(data.market_cap, { abbreviate: true })}
           </span>
         </p>
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           V<span className="text-foreground font-semibold"> {volumeFormatted}</span>
         </p>
       </div>
 
       <div className="flex flex-col items-end gap-1 2xl:flex-row 2xl:items-center 2xl:gap-3">
-        <div className="text-muted-foreground flex items-center gap-1">
+        <div className="text-foreground-tertiary flex items-center gap-1">
           F
           <Image alt="" width={12} height={12} src="/Solana.svg" />
           <span className="text-foreground">
@@ -199,7 +199,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           </span>
         </div>
 
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           TXNs
           <span className="text-foreground"> {formatAmount(data.txns, { decimals: 0 })}</span>
         </p>

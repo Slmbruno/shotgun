@@ -19,7 +19,7 @@ const FavoritesCard = () => {
     <Card title="My Favorites Lists" className="flex min-h-0 flex-1 flex-col">
       <CardHeader className="py-2!">
         <CardTitle>
-          <Star className="stroke-muted-foreground size-4" />
+          <Star className="stroke-foreground-tertiary size-4" />
           My Favorites Lists
           <AddListDialog type={traderType}>
             <DialogTrigger

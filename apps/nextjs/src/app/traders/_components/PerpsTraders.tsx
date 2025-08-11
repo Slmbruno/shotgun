@@ -54,7 +54,7 @@ const PerpsTraders = () => {
           {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
-                  <Filter className="stroke-muted-foreground size-4" />
+                  <Filter className="stroke-foreground-tertiary size-4" />
                   Filters
                 </CardTitle>
               </CardHeader> */}
@@ -71,7 +71,7 @@ const PerpsTraders = () => {
           <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
             <CardHeader>
               <CardTitle>
-                <Sparkles className="stroke-muted-foreground size-4" />
+                <Sparkles className="stroke-foreground-tertiary size-4" />
                 Trader Insights
                 <Tooltip>
                   <TooltipTrigger>

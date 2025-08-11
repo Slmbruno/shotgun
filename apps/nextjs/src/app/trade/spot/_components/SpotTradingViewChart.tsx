@@ -461,7 +461,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       // loading_screen: {
       //   backgroundColor: themeBgSecondary,
       // },
-      // save_load_adapter: new TradingViewSaveLoadAdapter(), // ex.f
       custom_css_url: "/tradingview.css",
       debug: false,
       //   header_widget_buttons_mode: "adaptive",
@@ -470,7 +469,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       overrides: {
         // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
         "paneProperties.background":
-          theme === "system" ? "#1E1D1D" : theme === "dark" ? "#1E1D1D" : "#fff",
+          theme === "system" ? "#0E0F11" : theme === "dark" ? "#0E0F11" : "#fff",
         "paneProperties.backgroundType": "solid",
         "mainSeriesProperties.candleStyle.drawBorder": false,
       },

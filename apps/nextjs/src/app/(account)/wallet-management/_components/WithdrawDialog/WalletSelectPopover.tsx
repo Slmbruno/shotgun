@@ -43,7 +43,7 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
                   <p className="font-medium">
                     {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
                   </p>
-                  <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
+                  <p className="text-foreground-tertiary">{formatAddress(wallet.address)}</p>
                 </div>
               </div>
 

@@ -28,7 +28,7 @@ const SpotTraderCell = ({
       {"tag" in data && data.tag ? (
         <>
           <Droplets className="size-3 stroke-blue-400" />
-          <p className={cn("text-muted-foreground", className)}>{data.tag}</p>
+          <p className={cn("text-foreground-tertiary", className)}>{data.tag}</p>
         </>
       ) : (
         <>
@@ -39,7 +39,7 @@ const SpotTraderCell = ({
             type={TraderType.SPOT}
             protocol={SpotProtocolKeys.SOLANA}
           />
-          <p className={cn("text-muted-foreground", className)}>{formatAddress(address, 3)}</p>
+          <p className={cn("text-foreground-tertiary", className)}>{formatAddress(address, 3)}</p>
         </>
       )}
 

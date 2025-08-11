@@ -40,7 +40,7 @@ export function txToaster(
         </p>
         <div className="flex items-center gap-2">
           <Loader size={16} />
-          <p className="text-muted-foreground">Processing Transaction</p>
+          <p className="text-foreground-tertiary">Processing Transaction</p>
         </div>
       </div>
     ),
@@ -86,7 +86,7 @@ export function txToaster(
               target="_blank"
               rel="noreferrer noopener"
               href={`https://solscan.io/tx/${data.hash}`}
-              className="text-muted-foreground! hover:text-foreground! underline!"
+              className="text-foreground-tertiary! hover:text-foreground! underline!"
             >
               View Transaction
             </a>
@@ -124,7 +124,7 @@ export function txToaster(
               target="_blank"
               rel="noreferrer noopener"
               href={`https://solscan.io/tx/${data.hash}`}
-              className="text-muted-foreground! hover:text-foreground! underline!"
+              className="text-foreground-tertiary! hover:text-foreground! underline!"
             >
               View Transaction
             </a>
@@ -162,7 +162,7 @@ export function txSubmittedToaster(hash: string) {
           target="_blank"
           rel="noreferrer noopener"
           href={`https://solscan.io/tx/${hash}`}
-          className="text-muted-foreground! hover:text-foreground! underline!"
+          className="text-foreground-tertiary! hover:text-foreground! underline!"
         >
           View Transaction
         </a>
@@ -203,7 +203,7 @@ export function txFailedToaster(hash?: string, message?: string) {
             target="_blank"
             rel="noreferrer noopener"
             href={`https://solscan.io/tx/${hash}`}
-            className="text-muted-foreground! hover:text-foreground! underline!"
+            className="text-foreground-tertiary! hover:text-foreground! underline!"
           >
             View Transaction
           </a>
@@ -245,7 +245,7 @@ export function txSendFailedToaster(invalidWallets: { address: string; error: st
             <div className="flex items-center gap-2">
               <Wallet size={12} className="shrink-0" />
               <p className="shrink-0">{formatAddress(wallet.address)}</p>
-              <p className="text-muted-foreground">{wallet.error}</p>
+              <p className="text-foreground-tertiary">{wallet.error}</p>
             </div>
           </div>
         ))}

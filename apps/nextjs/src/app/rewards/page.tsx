@@ -98,7 +98,7 @@ const RewardsPage = () => {
           <Card>
             <CardContent className="flex h-full flex-col justify-between">
               <div className="flex items-center justify-between">
-                <p className="text-muted-foreground">Cashback Tier</p>
+                <p className="text-foreground-tertiary">Cashback Tier</p>
                 <div className="flex items-center gap-3">
                   {/* <Badge className="h-8" variant="outline">{cashbackQuery.data?.progression.current_tier}</Badge> */}
                   <Tooltip>
@@ -143,7 +143,7 @@ const RewardsPage = () => {
                   />
                 </div>
 
-                <div className="text-muted-foreground flex items-center justify-between">
+                <div className="text-foreground-tertiary flex items-center justify-between">
                   <div className="flex items-center gap-1">
                     <div className="bg-primary size-3 rounded-full" />
                     <p className="text-foreground">
@@ -163,11 +163,11 @@ const RewardsPage = () => {
 
           <Card>
             <CardContent>
-              <p className="text-muted-foreground mb-2 font-medium">SOL Earned</p>
+              <p className="text-foreground-tertiary mb-2 font-medium">SOL Earned</p>
               <p className="text-foreground text-xl font-medium">
                 {cashbackQuery.isLoading ? "—" : `${formatSolAmount(unclaimedSol)} SOL`}
               </p>
-              <p className="text-muted-foreground text-xs opacity-60">
+              <p className="text-foreground-tertiary text-xs opacity-60">
                 {cashbackQuery.isLoading ? "—" : `${formatSolAmount(claimedSol)} SOL Claimed`}
               </p>
             </CardContent>
@@ -194,7 +194,7 @@ const RewardsPage = () => {
         <div className="mt-6 flex w-full items-center justify-between">
           <div className="flex max-w-4xl flex-grow flex-col">
             <p className="text-foreground mb-2 text-xl font-semibold">Airdrop Quests</p>
-            <p className="text-muted-foreground text-base">
+            <p className="text-foreground-tertiary text-base">
               You will receive 10% of referred users' taker fees, less any fee discount they
               receive. Referral rewards apply for a user's first $1B in volume and referral
               discounts apply for a user's first $25M in volume.

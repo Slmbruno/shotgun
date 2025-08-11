@@ -60,7 +60,7 @@ const DeleteListDialog = ({ type, list, index }: Props) => {
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-4">
-            <Trash className="stroke-muted-foreground size-4" />
+            <Trash className="stroke-foreground-tertiary size-4" />
             Delete List
           </DialogTitle>
         </DialogHeader>

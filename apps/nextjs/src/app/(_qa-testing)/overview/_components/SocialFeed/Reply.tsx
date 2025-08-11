@@ -34,7 +34,7 @@ const Reply = ({ reply }: Props) => {
 
         <div>
           <p>{formatAddress(reply.wallet_address)}</p>
-          <p className="text-muted-foreground">{formatDate(Number(reply.timestamp))}</p>
+          <p className="text-foreground-tertiary">{formatDate(Number(reply.timestamp))}</p>
         </div>
       </div>
 

@@ -60,7 +60,7 @@ const MarketCloseDialog = ({
 
           <div className="mb-5 flex flex-col gap-y-2">
             <div className="flex justify-between">
-              <div className="text-muted-foreground">Size</div>
+              <div className="text-foreground-tertiary">Size</div>
               <div
                 className={cn({
                   "text-destructive": Number(position.szi) > 0,
@@ -71,7 +71,7 @@ const MarketCloseDialog = ({
               </div>
             </div>
             <div className="flex justify-between">
-              <div className="text-muted-foreground">Market Price</div>
+              <div className="text-foreground-tertiary">Market Price</div>
               <div>{formatCurrency(midPrice)}</div>
             </div>
           </div>
@@ -101,7 +101,7 @@ const MarketCloseDialog = ({
               <div className="absolute inset-0 -z-10 mt-4">
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-0 text-xs transition-all",
+                    "text-foreground-tertiary absolute left-0 text-xs transition-all",
                     Number(amount) > 0 && "text-foreground"
                   )}
                 >
@@ -109,7 +109,7 @@ const MarketCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                    "text-foreground-tertiary absolute left-[25%] -translate-x-[25%] text-xs transition-all",
                     Number(amount) >= 0.25 * maxSize && "text-foreground"
                   )}
                 >
@@ -117,7 +117,7 @@ const MarketCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                    "text-foreground-tertiary absolute left-[50%] -translate-x-[50%] text-xs transition-all",
                     Number(amount) >= 0.5 * maxSize && "text-foreground"
                   )}
                 >
@@ -125,7 +125,7 @@ const MarketCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                    "text-foreground-tertiary absolute left-[75%] -translate-x-[75%] text-xs transition-all",
                     Number(amount) >= 0.75 * maxSize && "text-foreground"
                   )}
                 >
@@ -133,7 +133,7 @@ const MarketCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute right-0 text-xs transition-all",
+                    "text-foreground-tertiary absolute right-0 text-xs transition-all",
                     Number(amount) === Number(maxSize.toFixed(maxSizeInputDecimals)) &&
                       "text-foreground"
                   )}

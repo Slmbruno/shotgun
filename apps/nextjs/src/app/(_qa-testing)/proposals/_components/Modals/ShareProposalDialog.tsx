@@ -27,7 +27,7 @@ const ShareProposalDialog = ({ id, open, onClose }: Props) => {
           <DialogTitle>Share Your Proposal</DialogTitle>
         </DialogHeader>
 
-        <p className="text-muted-foreground py-4 text-center">
+        <p className="text-foreground-tertiary py-4 text-center">
           Get more votes by sharing this request with your friends. The more votes you get, the
           higher the chance of getting noticed by the team!
         </p>

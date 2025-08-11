@@ -82,20 +82,20 @@ const SpotCard = ({ data }: Props) => {
           />
         </div>
 
-        <p className="text-muted-foreground">Traded {getTimeDifference(data.last_trade)} ago</p>
+        <p className="text-foreground-tertiary">Traded {getTimeDifference(data.last_trade)} ago</p>
       </div>
 
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">Avg Order</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">Avg Order</p>
           <p>{formatAmount(data.avg_buy_amount, { abbreviate: true })}</p>
         </div>
 
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">Win Rate</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">Win Rate</p>
           <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
           <p>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-foreground-tertiary text-xs">
               {data.number_buys + "/" + data.number_sells}
             </span>
           </p>
@@ -104,12 +104,12 @@ const SpotCard = ({ data }: Props) => {
 
       <div className="flex flex-1 flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">PnL</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">PnL</p>
           <Cell value={data.pnl} />
         </div>
 
         <div className="flex items-center gap-2">
-          <p className="text-muted-foreground text-xs whitespace-nowrap">ROI</p>
+          <p className="text-foreground-tertiary text-xs whitespace-nowrap">ROI</p>
           <Cell value={data.roi} percentage decimals={0} />
         </div>
       </div>

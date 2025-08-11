@@ -31,7 +31,7 @@ export const columns = [
         <div>
           <p className="text-base font-medium">{row.original.token?.symbol}</p>
 
-          <div className="text-muted-foreground flex items-center gap-1 text-xs">
+          <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
             <p>{formatAddress(row.original.token_address, 3)}</p>
             <CopyButton size={12} text={row.original.token_address} />
           </div>
@@ -98,7 +98,7 @@ export const columns = [
           decimals={2}
           className="text-base"
         />
-        <p className="text-muted-foreground text-xs opacity-60">
+        <p className="text-foreground-tertiary text-xs opacity-60">
           {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
           {row.original.token?.symbol}
         </p>
@@ -124,7 +124,7 @@ export const columns = [
             <Cell
               colorCoded={false}
               value={calculatedPrice}
-              className="text-muted-foreground"
+              className="text-foreground-tertiary"
               precision={4}
               decimals={2}
             />
@@ -149,7 +149,7 @@ export const columns = [
               value={price}
               precision={4}
               decimals={2}
-              className="text-muted-foreground"
+              className="text-foreground-tertiary"
             />
           </div>
         )
@@ -163,7 +163,7 @@ export const columns = [
     cell: ({ row }) => {
       if ("buy_transactions" in row.original && "sell_transactions" in row.original) {
         return (
-          <div className="text-muted-foreground">
+          <div className="text-foreground-tertiary">
             <span className="text-positive">
               {formatAmount(row.original.buy_transactions, { decimals: 0 })}
             </span>

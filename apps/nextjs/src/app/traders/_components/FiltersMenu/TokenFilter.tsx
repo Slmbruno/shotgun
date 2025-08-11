@@ -24,7 +24,7 @@ const TokenFilter = ({ token }: Props) => {
           <p>{token.denom}</p>
         </div>
 
-        <ChevronUp className="stroke-muted-foreground hover:stroke-white" />
+        <ChevronUp className="stroke-foreground-tertiary hover:stroke-white" />
       </button>
 
       {expanded && (

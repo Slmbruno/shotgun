@@ -37,14 +37,14 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
             {statusLabel[status]}
           </p>
           <h2 className="mb-2 text-lg font-medium">{title}</h2>
-          <p className="text-muted-foreground mb-1 text-xs font-medium sm:text-sm">
+          <p className="text-foreground-tertiary mb-1 text-xs font-medium sm:text-sm">
             {categoryLabelMap[category]}
           </p>
         </div>
 
         <div>
-          <div className="text-muted-foreground flex items-center gap-8">
-            <button className="hover:text-muted-foreground">
+          <div className="text-foreground-tertiary flex items-center gap-8">
+            <button className="hover:text-foreground-tertiary">
               <Share2
                 onClick={(e) => {
                   e.stopPropagation()
@@ -59,7 +59,7 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
       <div className="bg-border-secondary h-px" />
 
       <p
-        className={`text-muted-foreground text-sm break-words whitespace-pre-wrap ${
+        className={`text-foreground-tertiary text-sm break-words whitespace-pre-wrap ${
           detailed ? "" : "line-clamp-3"
         }`}
       >
@@ -68,10 +68,10 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
 
       {address && (
         <div className="flex items-center justify-end gap-2">
-          <p className="text-muted-foreground text-xs">Reported address:</p>
+          <p className="text-foreground-tertiary text-xs">Reported address:</p>
 
           <div className="-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1">
-            <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
+            <p className="text-foreground-tertiary text-xs">{formatAddress(address)}</p>
             <CopyButton size={14} text={address} />
           </div>
         </div>
@@ -80,17 +80,17 @@ const Thread = ({ data, detailed, onThreadClick }: Props) => {
       <div className="bg-border-background -mb-2 h-px" />
 
       <footer className="flex flex-wrap items-start justify-between gap-4">
-        <p className="text-muted-foreground text-xs">Posted {getTimeDifference(Number(date))}</p>
+        <p className="text-foreground-tertiary text-xs">Posted {getTimeDifference(Number(date))}</p>
 
         {detailed && (
           <div className="flex items-center gap-2">
-            <p className="text-muted-foreground text-xs">Proposed by:</p>
+            <p className="text-foreground-tertiary text-xs">Proposed by:</p>
 
             <div
               className="-secondary bg-background-surface1 hover:bg-border flex cursor-pointer items-center justify-between gap-1 rounded-md border px-2 py-1"
               onClick={() => copyClipboard(creator)}
             >
-              <p className="text-muted-foreground text-xs">{formatAddress(creator)}</p>
+              <p className="text-foreground-tertiary text-xs">{formatAddress(creator)}</p>
               <CopyButton size={14} text={creator} />
             </div>
           </div>

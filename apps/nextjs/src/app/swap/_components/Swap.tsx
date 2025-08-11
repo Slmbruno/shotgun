@@ -352,7 +352,7 @@ const Swap = () => {
             <div className="flex items-center gap-2">
               {tab === "manual" && (
                 <Button variant="ghost" size="icon" onClick={() => setShowSettings(!showSettings)}>
-                  <Settings className="stroke-muted-foreground size-4" />
+                  <Settings className="stroke-foreground-tertiary size-4" />
                 </Button>
               )}
 
@@ -365,7 +365,7 @@ const Swap = () => {
                 <RefreshCcw
                   className={cn(
                     "size-4",
-                    isSimulating ? "stroke-primary animate-spin" : "stroke-muted-foreground"
+                    isSimulating ? "stroke-primary animate-spin" : "stroke-foreground-tertiary"
                   )}
                 />
               </Button>
@@ -411,7 +411,7 @@ const Swap = () => {
                     setInAmount(parsedInAmount)
                   }}
                 />
-                <p className="text-muted-foreground mt-2 text-end text-xs">
+                <p className="text-foreground-tertiary mt-2 text-end text-xs">
                   {formatCurrency(inAmount ? Number(inAmount) * (inToken.price ?? 0) : 0)}
                 </p>
               </div>
@@ -449,12 +449,12 @@ const Swap = () => {
                     inputClassname="text-3xl px-0 text-right"
                   />
                   <div className="flex items-center justify-end gap-2">
-                    <p className="text-muted-foreground mt-2 text-end text-xs">
+                    <p className="text-foreground-tertiary mt-2 text-end text-xs">
                       {formatCurrency(outAmount * (outToken.price ?? 0))}
                     </p>
 
                     {simulatedDiscrepancy < 0 && (
-                      <p className="text-muted-foreground/50 mt-2 text-end text-xs">
+                      <p className="text-foreground-tertiary/50 mt-2 text-end text-xs">
                         ({formatPercentage(simulatedDiscrepancy, { precision: 2 })})
                       </p>
                     )}
@@ -483,7 +483,7 @@ const Swap = () => {
           {!!inAmount && !!outAmount && (
             <div className="flex justify-between">
               <div className="flex items-center gap-1 px-2">
-                <p className="text-muted-foreground">Rate</p>
+                <p className="text-foreground-tertiary">Rate</p>
                 <p>
                   1 {isRateInverted ? outToken.denom : inToken.denom} ≈{" "}
                   {formatAmount(displayRate, { precision: 12 })}{" "}
@@ -494,12 +494,12 @@ const Swap = () => {
                   size="icon"
                   onClick={() => setIsRateInverted(!isRateInverted)}
                 >
-                  <ArrowRightLeft className="stroke-muted-foreground size-4" />
+                  <ArrowRightLeft className="stroke-foreground-tertiary size-4" />
                 </Button>
               </div>
 
               <div className="flex items-center justify-between gap-2 px-2">
-                <p className="text-muted-foreground">Max slippage</p>
+                <p className="text-foreground-tertiary">Max slippage</p>
                 <p>{swapPreset.slippage}%</p>
               </div>
             </div>
@@ -553,8 +553,8 @@ function SwapWrapper({
         {activeWallets.length > 0 && (
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1">
-              <Wallet className="stroke-muted-foreground size-3" />
-              <p className="text-muted-foreground">
+              <Wallet className="stroke-foreground-tertiary size-3" />
+              <p className="text-foreground-tertiary">
                 {amount} {denom}
               </p>
             </div>

@@ -128,7 +128,7 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Calendar size={16} className="stroke-muted-foreground" />
+                <Calendar size={16} className="stroke-foreground-tertiary" />
               </Button>
             </DialogTrigger>
 

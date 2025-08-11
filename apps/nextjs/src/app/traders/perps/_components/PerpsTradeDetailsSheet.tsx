@@ -59,7 +59,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
               <EntryCell trade={trade} />
 
               <div className="flex gap-1">
-                <p className="text-muted-foreground">
+                <p className="text-foreground-tertiary">
                   Price 24h: {formatCurrency(trade.index_token.price)}
                 </p>
 
@@ -100,7 +100,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             <div className="custom-scrollbar flex flex-col gap-3 overflow-auto px-4 py-5">
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Leverage</p>
+                  <p className="text-foreground-tertiary">Leverage</p>
                   {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
                     <p>Cross</p>
                   ) : (
@@ -109,7 +109,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 </Wrapper>
 
                 <Wrapper>
-                  <p className="text-muted-foreground">Liquidation Price</p>
+                  <p className="text-foreground-tertiary">Liquidation Price</p>
                   <div className="flex items-center gap-2">
                     {trade.status === TradeStatus.LIQUIDATED ? (
                       <Badge size="sm" variant="destructive">
@@ -130,24 +130,24 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Total Size</p>
+                  <p className="text-foreground-tertiary">Total Size</p>
                   <p>{formatCurrency(trade.size, { precision: 4 })}</p>
                 </Wrapper>
 
                 <Wrapper>
-                  <p className="text-muted-foreground">Collateral</p>
+                  <p className="text-foreground-tertiary">Collateral</p>
                   <p>{formatCurrency(trade.collateral, { precision: 4 })}</p>
                 </Wrapper>
               </div>
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Entry Price</p>
+                  <p className="text-foreground-tertiary">Entry Price</p>
                   <p>{formatCurrency(trade.entry_price, { precision: 4 })}</p>
                 </Wrapper>
 
                 <Wrapper>
-                  <p className="text-muted-foreground">Average Price</p>
+                  <p className="text-foreground-tertiary">Average Price</p>
                   <p>{formatCurrency(trade.average_price, { precision: 4 })}</p>
                 </Wrapper>
               </div>
@@ -156,13 +156,13 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Fees</p>
+                  <p className="text-foreground-tertiary">Fees</p>
                   <p>{formatCurrency(trade.fee, { precision: 4 })}</p>
                 </Wrapper>
 
                 {!!trade.funding && (
                   <Wrapper>
-                    <p className="text-muted-foreground">Funding</p>
+                    <p className="text-foreground-tertiary">Funding</p>
                     <p>{formatCurrency(trade.funding, { precision: 4 })}</p>
                   </Wrapper>
                 )}
@@ -171,14 +171,14 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Duration</p>
+                  <p className="text-foreground-tertiary">Duration</p>
                   <p>
                     {getTimeDifference(trade.open_block_time ?? 0, trade.close_block_time ?? 0)}
                   </p>
                 </Wrapper>
 
                 <Wrapper>
-                  <p className="text-muted-foreground">Trader</p>
+                  <p className="text-foreground-tertiary">Trader</p>
 
                   <a
                     href={`${PERPS_PROTOCOLS[trade.protocol].explorer}/address/${trade.wallet_address}`}
@@ -192,7 +192,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                       className="size-4 rounded-full"
                     />
                     <p className="underline">{formatAddress(trade.wallet_address)}</p>
-                    <ArrowUpRight className="text-muted-foreground size-3" />
+                    <ArrowUpRight className="text-foreground-tertiary size-3" />
                   </a>
                 </Wrapper>
               </div>

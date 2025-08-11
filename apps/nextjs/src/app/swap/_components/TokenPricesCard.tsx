@@ -62,7 +62,7 @@ const TokenPricesCard = ({
             ({formatPercentage(inTokenChange)})
           </p>
         ) : (
-          <p className="text-muted-foreground">-- / --</p>
+          <p className="text-foreground-tertiary">-- / --</p>
         )}
       </div>
 
@@ -75,7 +75,7 @@ const TokenPricesCard = ({
             ({formatPercentage(outTokenChange)})
           </p>
         ) : (
-          <p className="text-muted-foreground">-- / --</p>
+          <p className="text-foreground-tertiary">-- / --</p>
         )}
       </div>
     </div>

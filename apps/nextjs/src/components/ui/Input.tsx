@@ -56,20 +56,20 @@ const Input = React.forwardRef<HTMLInputElement, Props>((props, ref) => {
 
   return (
     <Wrapper className={cn(className)} error={error} size={inputSize} disabled={disabled}>
-      {prefix && <span className="text-muted-foreground ml-3 shrink-0">{prefix}</span>}
+      {prefix && <span className="text-foreground-tertiary ml-3 shrink-0">{prefix}</span>}
 
       <input
         ref={ref}
         disabled={disabled}
         className={cn(
-          "text-muted-foreground placeholder:text-muted-foreground/50 focus:text-foreground block size-full truncate bg-transparent px-3 py-1 outline-hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+          "text-foreground-tertiary placeholder:text-foreground-tertiary/50 focus:text-foreground block size-full truncate bg-transparent px-3 py-1 outline-hidden [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
           inputClassname
         )}
         placeholder={placeholder}
         {...otherProps}
       />
 
-      {suffix && <span className="text-muted-foreground mr-3 shrink-0">{suffix}</span>}
+      {suffix && <span className="text-foreground-tertiary mr-3 shrink-0">{suffix}</span>}
     </Wrapper>
   )
 })

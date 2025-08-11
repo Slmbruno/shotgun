@@ -126,7 +126,7 @@ const PerpTraderStats = () => {
   //TODO
   const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-      <p className="text-muted-foreground text-xs whitespace-nowrap">{title}</p>
+      <p className="text-foreground-tertiary text-xs whitespace-nowrap">{title}</p>
       <p className="font-semibold">
         {tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}
       </p>
@@ -223,7 +223,7 @@ const PerpTraderStats = () => {
               <div className="font-semibold">
                 {formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}
               </div>
-              <p className="text-muted-foreground text-xs">Avg. Vol</p>
+              <p className="text-foreground-tertiary text-xs">Avg. Vol</p>
             </div>
 
             <div className="flex-1">
@@ -233,12 +233,12 @@ const PerpTraderStats = () => {
                 ) : (
                   <p>
                     {tierStatsQuery.data?.trade_count ?? (
-                      <span className="text-muted-foreground">--/--</span>
+                      <span className="text-foreground-tertiary">--/--</span>
                     )}
                   </p>
                 )}
               </div>
-              <p className="text-muted-foreground text-xs">Trades</p>
+              <p className="text-foreground-tertiary text-xs">Trades</p>
             </div>
 
             <div className="flex-1">
@@ -256,7 +256,7 @@ const PerpTraderStats = () => {
                   }
                 />
               )}
-              <p className="text-muted-foreground text-xs">Win Rate</p>
+              <p className="text-foreground-tertiary text-xs">Win Rate</p>
             </div>
           </div>
 

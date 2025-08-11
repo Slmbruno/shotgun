@@ -19,7 +19,7 @@ const LogoutDialog = () => {
     <DialogContent>
       <DialogHeader>
         <DialogTitle>
-          <LogOut className="stroke-muted-foreground size-4" />
+          <LogOut className="stroke-foreground-tertiary size-4" />
           Logout
         </DialogTitle>
       </DialogHeader>

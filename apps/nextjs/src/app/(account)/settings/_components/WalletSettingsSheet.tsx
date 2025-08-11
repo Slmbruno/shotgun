@@ -45,7 +45,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
               /> */}
 
               <div className="flex items-center gap-2">
-                <p className="text-muted-foreground">{formatAddress(wallet.address)}</p>
+                <p className="text-foreground-tertiary">{formatAddress(wallet.address)}</p>
                 <CopyButton text={wallet.address} size={12} />
               </div>
             </div>
@@ -61,7 +61,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
           <section className="flex flex-col">
             <div className="mb-7">
               <h2 className="text-xl font-semibold">Wallet Details</h2>
-              <p className="text-muted-foreground">
+              <p className="text-foreground-tertiary">
                 Update your password to keep your account secure.
               </p>
             </div>
@@ -83,7 +83,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
                   <div className="flex items-center justify-between">
                     <div className="space-y-2">
                       <p className="font-semibold whitespace-nowrap">Authentication Method</p>
-                      <p className="text-muted-foreground">Biometric</p>
+                      <p className="text-foreground-tertiary">Biometric</p>
                     </div>
                     <Input value={1} suffix="SOL" className="w-28" />
                   </div>

@@ -69,7 +69,7 @@ export const columns = [
   columnHelper.display({
     header: "Created",
     cell: ({ row }) => (
-      <p className="text-muted-foreground">
+      <p className="text-foreground-tertiary">
         {getTimeDifference(row.original.metadata.created_time)}
       </p>
     ),
@@ -82,7 +82,7 @@ export const columns = [
           <Image className="size-3 rounded-full" alt="" src={"/SOL.jpg"} />
           <Cell value={row.original.pool.liquidity} colorCoded={false} className="font-medium" />
         </div>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-foreground-tertiary text-xs">
           {formatAmount(row.original.pool.liquidity / row.original.pool.price, {
             abbreviate: true,
           })}
@@ -103,7 +103,7 @@ export const columns = [
     cell: ({ row }) => (
       <div>
         <p>{formatAmount(row.original.pool.txns, { abbreviate: true, precision: 1 })}</p>
-        <p className="text-muted-foreground text-xs">
+        <p className="text-foreground-tertiary text-xs">
           <span className="text-positive-foreground">
             {formatAmount(row.original.pool.buys, { abbreviate: true, precision: 1 })}
           </span>
@@ -157,7 +157,7 @@ export const columns = [
             )}
           >
             <User2 className="size-3" />
-            <p className="text-muted-foreground">
+            <p className="text-foreground-tertiary">
               {formatPercentage(row.original.holders.top_10_percent)}
             </p>
           </Badge>
@@ -171,7 +171,7 @@ export const columns = [
             )}
           >
             <Flame className="size-3" />
-            <p className="text-muted-foreground">{formatPercentage(row.original.pool.burnt)}</p>
+            <p className="text-foreground-tertiary">{formatPercentage(row.original.pool.burnt)}</p>
           </Badge>
         </div>
       </div>

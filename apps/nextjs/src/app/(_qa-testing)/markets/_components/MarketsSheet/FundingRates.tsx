@@ -92,7 +92,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
     <>
       <div className="flex flex-col gap-3 px-4 py-3">
         <div className="flex items-center justify-between">
-          <p className="text-muted-foreground">Current Funding Rates:</p>
+          <p className="text-foreground-tertiary">Current Funding Rates:</p>
         </div>
 
         <Carousel
@@ -113,7 +113,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                               src={entry.token.image ?? ""}
                               className="-secondary size-4 shrink-0 rounded-full border"
                             />
-                            <p className="text-muted-foreground">{entry.token.denom}</p>
+                            <p className="text-foreground-tertiary">{entry.token.denom}</p>
                           </>
                         ) : (
                           <>
@@ -122,7 +122,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
                               src={PERPS_PROTOCOLS[entry.protocol].image}
                               className="-secondary size-4 shrink-0 rounded-full border"
                             />
-                            <p className="text-muted-foreground">
+                            <p className="text-foreground-tertiary">
                               {PERPS_PROTOCOLS[entry.protocol].name}
                             </p>
                           </>
@@ -173,7 +173,7 @@ const FundingRates = ({ protocols, tokens, aggregateBy }: Props) => {
 
       <div className="flex h-full flex-col gap-4 p-4">
         <div className="flex items-center justify-between">
-          <p className="text-muted-foreground">Funding Rates History (USD):</p>
+          <p className="text-foreground-tertiary">Funding Rates History (USD):</p>
 
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as Tier)}>
             <SelectTrigger size={isDesktop ? "default" : "sm"} className="lg:w-[120px]">

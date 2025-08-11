@@ -614,7 +614,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       <div className="">
         <div className="relative px-3 pt-2">
           {isMigrating && tokenInfo && (
-            <div className="bg-background/10 absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-md backdrop-blur-sm">
+            <div className="bg-background/20 absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-md backdrop-blur-sm">
               <div className="flex min-h-0 flex-1 flex-col items-center gap-2">
                 <div className="flex items-center gap-2">
                   <div className="relative">
@@ -652,22 +652,22 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                     className="absolute-center size-4 shrink-0 rounded-full border-2"
                   />
                 </div>
-                <p className="text-muted-foreground text-center text-balance">
+                <p className="text-foreground-tertiary text-center text-balance">
                   This pair is currently migrating. This may take up to 30 minutes. In the meantime,
                   you can still place limit orders, and buy or sell on migration!
                 </p>
               </div>
             </div>
           )}
-          <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+          <div className="bg-border/50 flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
-              <p className="text-muted-foreground text-xs">
+              <p className="text-foreground-secondary text-xs">
                 {tradeType === "buy" ? "Amount per wallet" : "Total Amount"}
               </p>
               {tradeType === "sell" && (
                 <div className="flex items-center gap-1">
-                  <Wallet className="stroke-muted-foreground size-3" />
-                  <p className="text-muted-foreground text-xs">
+                  <Wallet className="stroke-foreground-tertiary size-3" />
+                  <p className="text-foreground-tertiary text-xs">
                     {aggregatedInTokenBalance} {tokenInfo?.metadata.symbol}
                   </p>
                 </div>
@@ -698,12 +698,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
               <p>{inSymbol}</p>
             </div>
 
-            <div className="flex h-4 items-center justify-between opacity-50">
+            <div className="text-foreground-tertiary flex h-4 items-center justify-between text-xs">
               {tradeType === "buy" && (
                 <>
-                  <p className="text-muted-foreground text-xs">{formatCurrency(inAmountUSD)}</p>
-
-                  <p className="text-muted-foreground text-xs">
+                  <p>{formatCurrency(inAmountUSD)}</p>
+                  <p>
                     ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
                   </p>
                 </>
@@ -711,10 +710,21 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             </div>
           </div>
 
-          <p className="text-muted-foreground mt-2 text-xs">
+          <p className="text-foreground-tertiary mt-2 text-xs">
             1 {tokenInfo?.metadata.symbol} ≈{" "}
-            {formatCurrency(tokenInfo?.pool.price ?? 0, { precision: 2 })} (
-            <Cell value={tokenStats?.price_change["24h"]} percentage />)
+            {formatCurrency(tokenInfo?.pool.price ?? 0, { precision: 2 })}{" "}
+            <span
+              className={cn({
+                "text-positive":
+                  tokenStats?.price_change["24h"] && tokenStats.price_change["24h"] > 0,
+                "text-destructive":
+                  tokenStats?.price_change["24h"] && tokenStats.price_change["24h"] < 0,
+                "text-foreground-tertiary":
+                  !tokenStats?.price_change["24h"] || tokenStats.price_change["24h"] === 0,
+              })}
+            >
+              (<Cell value={tokenStats?.price_change["24h"]} percentage />)
+            </span>
           </p>
 
           <div
@@ -770,7 +780,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         <div className="px-3">
           <Button
             className={cn("w-full text-black transition-colors")}
-            variant={tradeType === "sell" ? "destructive" : "default"}
+            variant={tradeType === "sell" ? "destructive" : "positive"}
             onClick={onSwap}
             disabled={submitButton.disabled}
           >

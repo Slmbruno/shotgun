@@ -124,7 +124,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
 
       <div className="flex items-center justify-between border-y py-1 pr-1 pl-3">
         <div className="flex items-center gap-1.5">
-          <Star size={16} className="stroke-muted-foreground" />
+          <Star size={16} className="stroke-foreground-tertiary" />
           <p className="text-xs font-medium">My Favorites Lists</p>
         </div>
 
@@ -168,7 +168,7 @@ function ListItem({
     <div className="flex items-center justify-between rounded-sm px-3 py-2">
       <div className="space-y-1 text-left text-xs">
         <p>{list.name}</p>
-        <p className="text-muted-foreground">{list.favorites.length} Traders</p>
+        <p className="text-foreground-tertiary">{list.favorites.length} Traders</p>
       </div>
 
       <Checkbox checked={isChecked} onCheckedChange={() => onChange(list._id)} />

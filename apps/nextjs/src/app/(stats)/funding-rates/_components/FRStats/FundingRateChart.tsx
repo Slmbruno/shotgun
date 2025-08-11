@@ -106,7 +106,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
 
         return `  <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
                       <img src="${protocolInfo.image}" style="width:12px; height:12px; border-radius: 9999px; vertical-align: middle;" alt="${this.name}"/>
-                      <p style="margin: 0px; color: var(--muted-foreground);">${protocolInfo.name}</p>
+                      <p style="margin: 0px; color: var(--foreground-tertiary);">${protocolInfo.name}</p>
                     </div>`
       },
     },
@@ -143,7 +143,7 @@ const FundingRateChart = ({ token, protocols }: Props) => {
       formatter: function (this: Highcharts.TooltipFormatterContextObject) {
         if (!this.points) return ""
 
-        let s = ` <p style="color: var(--muted-foreground); margin-bottom: 4px;">
+        let s = ` <p style="color: var(--foreground-tertiary); margin-bottom: 4px;">
                     ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                   </p>`
 

@@ -51,7 +51,7 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
         <Tooltip>
           <TooltipTrigger asChild>
             <DialogTrigger className={buttonVariants({ variant: "ghost", size: "icon" })}>
-              <Key size={16} className="stroke-muted-foreground" />
+              <Key size={16} className="stroke-foreground-tertiary" />
             </DialogTrigger>
           </TooltipTrigger>
 
@@ -72,7 +72,7 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
 
         <DialogBody className="gap-3">
           <div className="space-y-2">
-            <p className="text-muted-foreground text-base">Wallet Address</p>
+            <p className="text-foreground-tertiary text-base">Wallet Address</p>
             <div className="flex justify-between rounded-md border p-2">
               {wallet.address} <CopyButton text={wallet.address} />
             </div>
@@ -80,7 +80,7 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
 
           <div>
             <div className="flex items-center justify-between">
-              <p className="text-muted-foreground text-base">Private Key</p>
+              <p className="text-foreground-tertiary text-base">Private Key</p>
               <Button variant="ghost" size="sm" onClick={() => setShowPrivateKey(!showPrivateKey)}>
                 {showPrivateKey ? (
                   <>

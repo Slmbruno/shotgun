@@ -22,7 +22,7 @@ const OICell = ({ data, protocol }: Props) => {
   if (!openInterest)
     return (
       <div className={cn("flex size-full items-center justify-end px-3 py-2")}>
-        <p className="text-muted-foreground">--/--</p>
+        <p className="text-foreground-tertiary">--/--</p>
       </div>
     )
 
@@ -42,7 +42,7 @@ const OICell = ({ data, protocol }: Props) => {
       <p>{formatCurrency(value, { abbreviate: true })}</p>
       <p
         className={cn("text-xs font-semibold", {
-          "text-muted-foreground": !change_24h,
+          "text-foreground-tertiary": !change_24h,
           "text-positive-foreground": change_24h > 0,
           "text-destructive-foreground": change_24h < 0,
           "[text-shadow:0px_0px_6px_#EC727E80]": change_24h < -30,

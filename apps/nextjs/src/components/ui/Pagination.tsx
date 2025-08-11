@@ -51,7 +51,7 @@ const PaginationPrevious = ({
   <PaginationLink
     aria-label="Go to previous page"
     size="default"
-    className={cn("text-muted-foreground gap-1 pl-2.5", className)}
+    className={cn("text-foreground-tertiary gap-1 pl-2.5", className)}
     {...props}
   >
     <ChevronLeft className="size-4" />
@@ -76,7 +76,7 @@ PaginationNext.displayName = "PaginationNext"
 const PaginationEllipsis = ({ className, ...props }: React.ComponentProps<"span">) => (
   <span
     aria-hidden
-    className={cn("text-muted-foreground flex h-9 w-9 items-center justify-center", className)}
+    className={cn("text-foreground-tertiary flex h-9 w-9 items-center justify-center", className)}
     {...props}
   >
     <MoreHorizontal className="size-4" />

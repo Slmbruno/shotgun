@@ -20,6 +20,8 @@ export const useTablesStore = create<TablesStoreState>((set, get) => ({
     "spot-history-table": true,
     "trader-activity-table": true,
     "trade-actions-table": true,
+    "all-trades-table-amount": true,
+    "all-trades-table-price": true,
     "trades-panel-price": true,
     "trades-panel-amount": true,
   },

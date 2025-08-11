@@ -24,7 +24,7 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
       <div className="flex items-center gap-1 truncate">
         <p className="truncate text-base">
           {data.symbol ?? formatAddress(data.token_address)}{" "}
-          <span className="text-muted-foreground truncate">{data.name}</span>
+          <span className="text-foreground-tertiary truncate">{data.name}</span>
         </p>
         <CopyButton text={data.token_address} size={12} />
       </div>
@@ -52,7 +52,7 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
 
         <div className="flex items-center gap-1.5 text-[11px] font-medium">
           <p className="flex items-center gap-1">
-            <User2 className="stroke-muted-foreground size-3" />
+            <User2 className="stroke-foreground-tertiary size-3" />
             <span> {formatAmount(data.holders, { decimals: 0 })}</span>
           </p>
 

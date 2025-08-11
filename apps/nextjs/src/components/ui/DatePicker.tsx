@@ -20,7 +20,7 @@ const DatePicker = () => {
           variant={"outline"}
           className={cn(
             "w-[200px] justify-start text-left font-normal",
-            !date && "text-muted-foreground"
+            !date && "text-foreground-tertiary"
           )}
         >
           <CalendarIcon className="mr-2 size-4" />

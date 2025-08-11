@@ -16,9 +16,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           toast:
             "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-primary group-[.toaster]:shadow-lg fill-destructive-focus",
-          description: "group-[.toast]:text-muted-foreground",
+          description: "group-[.toast]:text-foreground-tertiary",
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
+          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-foreground-tertiary",
         },
       }}
       {...props}

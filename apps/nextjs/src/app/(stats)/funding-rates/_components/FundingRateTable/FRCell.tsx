@@ -16,7 +16,7 @@ const FRCell = ({ data, protocol }: Props) => {
   if (!percentage && percentage !== 0)
     return (
       <div className={cn("size-full px-3 py-2 text-end")}>
-        <p className="text-muted-foreground">--/--</p>
+        <p className="text-foreground-tertiary">--/--</p>
       </div>
     )
 
@@ -33,7 +33,7 @@ const FRCell = ({ data, protocol }: Props) => {
     >
       <p
         className={cn({
-          "text-muted-foreground": !percentage,
+          "text-foreground-tertiary": !percentage,
 
           "text-positive-foreground": Number(percentage) < 0,
           "text-destructive-foreground": Number(percentage) > 0,

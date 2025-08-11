@@ -59,13 +59,13 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                     <div className="flex flex-col truncate">
                       <p className="truncate">{formatAddress(address)}</p>
                       <div className="flex items-center gap-1">
-                        <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
+                        <p className="text-foreground-tertiary text-xs">{formatAddress(address)}</p>
                         <CopyButton text={address} size={12} />
                       </div>
                     </div>
                   </div>
 
-                  <ArrowBigLeftDash size={16} className="stroke-muted-foreground" />
+                  <ArrowBigLeftDash size={16} className="stroke-foreground-tertiary" />
 
                   <div className="">
                     <div className="flex items-center gap-1">
@@ -73,7 +73,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                       <p className="truncate">{formatAddress(address)}</p>
                     </div>
 
-                    <p className="text-muted-foreground">Wallet CopyTrading</p>
+                    <p className="text-foreground-tertiary">Wallet CopyTrading</p>
                   </div>
                 </div>
 
@@ -94,22 +94,22 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
 
               <div className="mt-8 grid grid-cols-4 gap-2 rounded-xl">
                 <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                  <p className="text-muted-foreground">Realized Profit</p>
+                  <p className="text-foreground-tertiary">Realized Profit</p>
                   <Cell value={5239} />
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                  <p className="text-muted-foreground">Unrealized Profit</p>
+                  <p className="text-foreground-tertiary">Unrealized Profit</p>
                   <Cell value={5239} />
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                  <p className="text-muted-foreground">Transactions</p>
-                  <p className="text-muted-foreground">
+                  <p className="text-foreground-tertiary">Transactions</p>
+                  <p className="text-foreground-tertiary">
                     <span className="text-green-300">10</span> /{" "}
                     <span className="text-red-300">20</span>
                   </p>
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-5 text-center">
-                  <p className="text-muted-foreground">Age</p>
+                  <p className="text-foreground-tertiary">Age</p>
                   <p>1h</p>
                 </div>
               </div>
@@ -145,7 +145,7 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                   </div>
                 </div>
 
-                <ArrowBigLeftDash size={16} className="stroke-muted-foreground" />
+                <ArrowBigLeftDash size={16} className="stroke-foreground-tertiary" />
 
                 <div className="">
                   <div className="flex items-center gap-1">
@@ -153,28 +153,28 @@ const CopierSheet = ({ isOpen, onClose, address, type, defaultTab = "activity" }
                     <p className="truncate">{formatAddress(address)}</p>
                   </div>
 
-                  <p className="text-muted-foreground">Wallet CopyTrading</p>
+                  <p className="text-foreground-tertiary">Wallet CopyTrading</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-4 gap-2 rounded-xl">
                 <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
-                  <p className="text-muted-foreground">Rea. Profit</p>
+                  <p className="text-foreground-tertiary">Rea. Profit</p>
                   <Cell value={5239} />
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
-                  <p className="text-muted-foreground">Unr. Profit</p>
+                  <p className="text-foreground-tertiary">Unr. Profit</p>
                   <Cell value={5239} />
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
-                  <p className="text-muted-foreground">Txs</p>
-                  <p className="text-muted-foreground">
+                  <p className="text-foreground-tertiary">Txs</p>
+                  <p className="text-foreground-tertiary">
                     <span className="text-positive">10</span> /{" "}
                     <span className="text-destructive">20</span>
                   </p>
                 </div>
                 <div className="flex-1 rounded-md bg-white/[0.02] p-3 text-center">
-                  <p className="text-muted-foreground">Age</p>
+                  <p className="text-foreground-tertiary">Age</p>
                   <p>1h</p>
                 </div>
               </div>

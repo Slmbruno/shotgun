@@ -39,7 +39,7 @@ const ExchangesDialog = ({ setProtocols }: Props) => {
       <DialogContent width="md">
         <DialogHeader>
           <DialogTitle>
-            <Globe className="stroke-muted-foreground size-4" />
+            <Globe className="stroke-foreground-tertiary size-4" />
             Select Exchange
             <Badge>{activeItems.length}</Badge>
           </DialogTitle>

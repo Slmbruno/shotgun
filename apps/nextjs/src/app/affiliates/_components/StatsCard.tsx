@@ -13,7 +13,7 @@ type Props = {
 const StatsCard = ({ title, value, isLoading, format }: Props) => (
   <Card>
     <CardContent>
-      <p className="text-muted-foreground text-xs lg:text-base">{title}</p>
+      <p className="text-foreground-tertiary text-xs lg:text-base">{title}</p>
 
       {isLoading ? (
         <Skeleton className="flex h-8 w-20" />

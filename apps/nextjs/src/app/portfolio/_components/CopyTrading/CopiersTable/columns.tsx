@@ -24,7 +24,7 @@ export const columns = [
         <div>
           <p>{formatAddress(row.original.address)}</p>
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground">{formatAddress(row.original.address)}</p>
+            <p className="text-foreground-tertiary">{formatAddress(row.original.address)}</p>
             <CopyButton text={row.original.address} size={12} />
           </div>
         </div>

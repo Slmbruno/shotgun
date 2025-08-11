@@ -9,7 +9,7 @@ import { Check, ChevronDown, ChevronUp } from "lucide-react"
 import { cn } from "@shotgun/utils"
 
 const selectVariants = cva(
-  "ring-offset-background placeholder:text-muted-foreground hover:bg-accent text-foreground bg-background/[0.01] flex items-center justify-between gap-1 rounded-lg border p-2 whitespace-nowrap focus:ring-0 focus:ring-transparent focus:ring-offset-0 focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180",
+  "ring-offset-background placeholder:text-foreground-tertiary hover:bg-accent text-foreground bg-background/[0.01] flex items-center justify-between gap-1 rounded-lg border p-2 whitespace-nowrap focus:ring-0 focus:ring-transparent focus:ring-offset-0 focus:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 [&[data-state=open]>svg]:rotate-180",
   {
     variants: {
       size: {
@@ -40,7 +40,7 @@ const SelectTrigger = React.forwardRef<
     {children}
     {arrow && (
       <SelectPrimitive.Icon asChild>
-        <ChevronDown className="stroke-muted-foreground size-4 shrink-0 transition-transform duration-200" />
+        <ChevronDown className="stroke-foreground-tertiary size-4 shrink-0 transition-transform duration-200" />
       </SelectPrimitive.Icon>
     )}
   </SelectPrimitive.Trigger>

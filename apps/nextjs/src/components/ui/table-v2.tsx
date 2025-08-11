@@ -102,7 +102,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         colSpan={header.colSpan}
         className={cn(
           "truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
-          isBeingSorted ? "text-foreground" : "text-muted-foreground",
+          isBeingSorted ? "text-foreground" : "text-foreground-tertiary",
           className
         )}
         {...props}
@@ -143,8 +143,8 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                     disabled={!header.column.getCanSort()}
                     onClick={onSortClick}
                   >
-                    <TableChevronIcon className="fill-muted-foreground shrink-0" />
-                    <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />
+                    <TableChevronIcon className="fill-foreground-tertiary shrink-0" />
+                    <TableChevronIcon className="fill-foreground-tertiary shrink-0 rotate-180" />
                   </button>
                 )}
               </>
@@ -224,7 +224,7 @@ const TableFooter = React.forwardRef<
         {...props}
       >
         {showTotal && (
-          <p className="text-muted-foreground">
+          <p className="text-foreground-tertiary">
             {formatAmount(total, { decimals: 0 })} {label}
           </p>
         )}
@@ -401,7 +401,11 @@ const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
   React.HTMLAttributes<HTMLTableCaptionElement>
 >(({ className, ...props }, ref) => (
-  <caption ref={ref} className={cn("text-muted-foreground mt-4 text-sm", className)} {...props} />
+  <caption
+    ref={ref}
+    className={cn("text-foreground-tertiary mt-4 text-sm", className)}
+    {...props}
+  />
 ))
 TableCaption.displayName = "TableCaption"
 
@@ -410,7 +414,7 @@ const TableFallback = React.forwardRef<
   React.HTMLAttributes<HTMLTableRowElement> & { colSpan: number; text?: string }
 >(({ colSpan, className, text, ...props }, ref) => (
   <tr ref={ref} className={cn("h-full place-content-center", className)} {...props}>
-    <td colSpan={colSpan} className="text-muted-foreground py-10 text-center text-base">
+    <td colSpan={colSpan} className="text-foreground-tertiary py-10 text-center text-base">
       {text ?? "No results found."}
     </td>
   </tr>

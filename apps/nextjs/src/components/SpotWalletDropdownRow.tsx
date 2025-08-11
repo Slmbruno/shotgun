@@ -44,12 +44,12 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
               {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
             </p>
             {primaryWallet === wallet.address && (
-              <Star size={12} className="stroke-muted-foreground fill-muted-foreground" />
+              <Star size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
             )}
           </div>
 
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground text-xs">{formatAddress(wallet.address)}</p>
+            <p className="text-foreground-tertiary text-xs">{formatAddress(wallet.address)}</p>
             <CopyButton text={wallet.address} size={12} />
           </div>
         </div>
@@ -57,7 +57,7 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
 
       <div className="flex items-center gap-1">
         <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
-        <p className="text-muted-foreground text-xs">
+        <p className="text-foreground-tertiary text-xs">
           {formatAmount(totalSolAmount, { precision: 2 })} SOL
         </p>
       </div>

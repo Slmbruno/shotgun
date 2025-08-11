@@ -58,7 +58,7 @@ export function TraderRow({ data, showHistory = false, onClose, setHistory }: Pr
 
         <div>
           <p>{formatAddress(data.wallet)}</p>
-          <p className="text-muted-foreground">{formatAddress(data.wallet)}</p>
+          <p className="text-foreground-tertiary">{formatAddress(data.wallet)}</p>
         </div>
 
         <Badge

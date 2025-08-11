@@ -79,11 +79,11 @@ const TradersComparison = ({ data, header = true }: Props) => {
         <div className="flex size-full items-center text-right font-medium">
           {isLong && (
             <span className="pl-4">
-              <Crown size={12} className="stroke-muted-foreground fill-foreground/10 shrink-0" />
+              <Crown size={12} className="stroke-foreground-tertiary fill-foreground/10 shrink-0" />
             </span>
           )}
 
-          <p className={cn("w-full px-2", isLong ? "text-foreground" : "text-muted-foreground")}>
+          <p className={cn("w-full px-2", isLong ? "text-foreground" : "text-foreground-tertiary")}>
             {percentage
               ? formatPercentage(long)
               : currency
@@ -93,12 +93,14 @@ const TradersComparison = ({ data, header = true }: Props) => {
           </p>
         </div>
 
-        <p className="text-muted-foreground my-auto grid w-[125px] shrink-0 place-content-center py-2.5 capitalize">
+        <p className="text-foreground-tertiary my-auto grid w-[125px] shrink-0 place-content-center py-2.5 capitalize">
           {title ?? comparisonLabelMap[name]}
         </p>
 
         <div className="flex size-full items-center font-medium">
-          <p className={cn("w-full px-2", !isLong ? "text-foreground" : "text-muted-foreground")}>
+          <p
+            className={cn("w-full px-2", !isLong ? "text-foreground" : "text-foreground-tertiary")}
+          >
             {percentage
               ? formatPercentage(short)
               : currency
@@ -109,7 +111,7 @@ const TradersComparison = ({ data, header = true }: Props) => {
 
           {!isLong && (
             <span className="pr-4">
-              <Crown size={12} className="stroke-muted-foreground fill-foreground/10 shrink-0" />
+              <Crown size={12} className="stroke-foreground-tertiary fill-foreground/10 shrink-0" />
             </span>
           )}
         </div>

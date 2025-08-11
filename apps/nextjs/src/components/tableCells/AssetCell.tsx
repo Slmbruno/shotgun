@@ -38,7 +38,7 @@ const AssetCell = ({ trade }: Props) => {
               >
                 <ArrowUpRight
                   size={16}
-                  className="stroke-muted-foreground hover:stroke-foreground"
+                  className="stroke-foreground-tertiary hover:stroke-foreground"
                 />
               </Link>
             </TooltipTrigger>
@@ -47,7 +47,7 @@ const AssetCell = ({ trade }: Props) => {
         </div>
 
         {trade.protocol !== PerpsProtocolKeys.HYPERLIQUID && (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-foreground-tertiary text-xs">
             {formatAmount(trade.leverage, { precision: 3 })}x
           </p>
         )}

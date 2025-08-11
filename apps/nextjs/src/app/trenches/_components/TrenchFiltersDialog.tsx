@@ -62,7 +62,7 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
 
   return (
     <div className={className}>
-      <p className="text-muted-foreground text-xs">{label}</p>
+      <p className="text-foreground-tertiary text-xs">{label}</p>
       <div className="mt-1 flex gap-2">
         <Input
           inputSize="large"
@@ -274,7 +274,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                 label: (
                   <div className="text-xs">
                     Latest
-                    <span className="text-muted-foreground">
+                    <span className="text-foreground-tertiary">
                       {totalChangedFilters[CurveStatus.LATEST] > 0 && (
                         <span className="text-primary">
                           {" "}
@@ -290,9 +290,9 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                 label: (
                   <div className="text-xs">
                     Graduating
-                    <span className="text-muted-foreground">
+                    <span className="text-foreground-tertiary">
                       {totalChangedFilters[CurveStatus.GRADUATING] > 0 && (
-                        <span className="text-muted-foreground">
+                        <span className="text-foreground-tertiary">
                           {" "}
                           ({totalChangedFilters[CurveStatus.GRADUATING]})
                         </span>
@@ -307,7 +307,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                   <div className="text-xs">
                     Graduated
                     {totalChangedFilters[CurveStatus.GRADUATED] > 0 && (
-                      <span className="text-muted-foreground">
+                      <span className="text-foreground-tertiary">
                         {" "}
                         ({totalChangedFilters[CurveStatus.GRADUATED]})
                       </span>
@@ -322,7 +322,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           <Button
             variant="ghost"
             size="sm"
-            className="text-muted-foreground hover:text-foreground! gap-2!"
+            className="text-foreground-tertiary hover:text-foreground! gap-2!"
             onClick={() => setCurrentSelectedFilter(TRENCHES_FILTERS_DEFAULT)}
           >
             <RefreshCcw size={12} />
@@ -368,7 +368,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
         <div className="flex flex-col gap-4 p-4">
           <div className="flex gap-4">
             <div>
-              <p className="text-muted-foreground mb-1 text-xs">Include Keyword</p>
+              <p className="text-foreground-tertiary mb-1 text-xs">Include Keyword</p>
               <Input
                 inputSize="large"
                 placeholder="Keyword 1,Keyword 2,..."
@@ -383,7 +383,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
             </div>
 
             <div>
-              <p className="text-muted-foreground mb-1 text-xs">Exclude Keyword</p>
+              <p className="text-foreground-tertiary mb-1 text-xs">Exclude Keyword</p>
               <Input
                 inputSize="large"
                 placeholder="Keyword 1,Keyword 2,..."

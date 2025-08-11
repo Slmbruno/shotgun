@@ -33,7 +33,7 @@ const LoginDialog = () => {
 
         <DialogHeader className="border-none!">
           <DialogTitle className="justify-center text-2xl font-medium">Sign In</DialogTitle>
-          <DialogDescription className="text-muted-foreground text-center">
+          <DialogDescription className="text-foreground-tertiary text-center">
             *Sign in to access the most exciting web3 trading terminal.
           </DialogDescription>
         </DialogHeader>
@@ -52,7 +52,7 @@ const LoginDialog = () => {
           </Button>
         </DialogBody>
 
-        <div className="text-muted-foreground mb-5 text-center opacity-60">
+        <div className="text-foreground-tertiary mb-5 text-center opacity-60">
           By creating an account, you agree to Shotgun.fun's{" "}
           <a className="underline" target="_blank" rel="noopener noreferrer" href="/privacy-policy">
             Privacy Policy

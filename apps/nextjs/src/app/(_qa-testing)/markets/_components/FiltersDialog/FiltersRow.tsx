@@ -61,7 +61,7 @@ const FilterRow = <T extends PerpsProtocolKeys | string>({ items, selectedState 
             inputSize="small"
             placeholder="Search for an exchange"
             value={inputValue}
-            prefix={<Search className="stroke-muted-foreground size-4" />}
+            prefix={<Search className="stroke-foreground-tertiary size-4" />}
             onChange={(e) => setInputValue(e.target.value)}
           />
         </div>

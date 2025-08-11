@@ -65,7 +65,7 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
   return (
     <Card className="col-span-1 overflow-visible!">
       <CardContent className="flex h-full flex-col justify-between">
-        <p className="text-muted-foreground">Rewards</p>
+        <p className="text-foreground-tertiary">Rewards</p>
         <div className="flex flex-col gap-7">
           <div className="text-destructive flex items-center gap-2 text-5xl font-semibold">
             {claimableQuery.isLoading ? "..." : formatSolAmount(lamportsToSol(claimableLamports))}

@@ -162,7 +162,7 @@ const OIChart = ({ protocols, token }: Props) => {
           let cummulativeValue = 0
 
           const header = `
-                <p style="color: var(--muted-foreground); margin-bottom: 4px;">
+                <p style="color: var(--foreground-tertiary); margin-bottom: 4px;">
                   ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                 </p>`
 

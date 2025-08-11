@@ -201,11 +201,11 @@ const TPSLDialogContent = ({
       <DialogBody>
         <div className="flex flex-col gap-y-2">
           <div className="flex justify-between">
-            <div className="text-muted-foreground">Coin</div>
+            <div className="text-foreground-tertiary">Coin</div>
             <div>{position.coin}</div>
           </div>
           <div className="flex justify-between">
-            <div className="text-muted-foreground">Position</div>
+            <div className="text-foreground-tertiary">Position</div>
             <div
               className={cn({
                 "text-destructive": Number(position.szi) < 0,
@@ -216,16 +216,16 @@ const TPSLDialogContent = ({
             </div>
           </div>
           <div className="flex justify-between">
-            <div className="text-muted-foreground">Entry Price</div>
+            <div className="text-foreground-tertiary">Entry Price</div>
             <div>{position.entryPx}</div>
           </div>
           <div className="flex justify-between">
-            <div className="text-muted-foreground">Mark Price</div>
+            <div className="text-foreground-tertiary">Mark Price</div>
             <div>{markPrice}</div>
           </div>
           {takeProfit ? (
             <div className="flex justify-between">
-              <div className="text-muted-foreground">Take Profit</div>
+              <div className="text-foreground-tertiary">Take Profit</div>
               <div>
                 {takeProfit.triggerCondition}{" "}
                 <Button
@@ -255,7 +255,7 @@ const TPSLDialogContent = ({
             <div>
               <div className="flex items-center gap-2">
                 <div>
-                  <Label className="text-muted-foreground mb-2 inline-block" htmlFor="tpPrice">
+                  <Label className="text-foreground-tertiary mb-2 inline-block" htmlFor="tpPrice">
                     TP Price{" "}
                   </Label>
                   <Input
@@ -273,7 +273,10 @@ const TPSLDialogContent = ({
                   />
                 </div>
                 <div>
-                  <Label className="text-muted-foreground mb-2 inline-block" htmlFor="tpPercentage">
+                  <Label
+                    className="text-foreground-tertiary mb-2 inline-block"
+                    htmlFor="tpPercentage"
+                  >
                     Gain
                   </Label>
                   <Input
@@ -292,7 +295,7 @@ const TPSLDialogContent = ({
                 </div>
               </div>
               {expectedProfit > 0 && (
-                <p className="text-muted-foreground mt-1 text-right text-xs">
+                <p className="text-foreground-tertiary mt-1 text-right text-xs">
                   Expected profit: {formatCurrency(expectedProfit)}
                 </p>
               )}
@@ -300,7 +303,7 @@ const TPSLDialogContent = ({
           )}
           {stopLoss ? (
             <div className="flex justify-between">
-              <div className="text-muted-foreground">Stop Loss</div>
+              <div className="text-foreground-tertiary">Stop Loss</div>
               <div>
                 {stopLoss.triggerCondition}{" "}
                 <Button
@@ -330,7 +333,7 @@ const TPSLDialogContent = ({
             <div>
               <div className="flex items-center gap-2">
                 <div>
-                  <Label className="text-muted-foreground mb-2 inline-block" htmlFor="slPrice">
+                  <Label className="text-foreground-tertiary mb-2 inline-block" htmlFor="slPrice">
                     SL Price
                   </Label>
                   <Input
@@ -348,7 +351,10 @@ const TPSLDialogContent = ({
                   />
                 </div>
                 <div>
-                  <Label className="text-muted-foreground mb-2 inline-block" htmlFor="slPercentage">
+                  <Label
+                    className="text-foreground-tertiary mb-2 inline-block"
+                    htmlFor="slPercentage"
+                  >
                     SL %
                   </Label>
                   <Input
@@ -367,7 +373,7 @@ const TPSLDialogContent = ({
                 </div>
               </div>
               {expectedLoss > 0 && (
-                <p className="text-muted-foreground mt-1 text-right text-xs">
+                <p className="text-foreground-tertiary mt-1 text-right text-xs">
                   Expected loss: {formatCurrency(expectedLoss)}
                 </p>
               )}

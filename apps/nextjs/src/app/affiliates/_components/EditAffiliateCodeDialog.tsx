@@ -79,7 +79,7 @@ const EditAffiliateCodeDialog = () => {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="icon">
-          <Edit2 className="stroke-muted-foreground size-4" />
+          <Edit2 className="stroke-foreground-tertiary size-4" />
         </Button>
       </DialogTrigger>
 
@@ -96,7 +96,7 @@ const EditAffiliateCodeDialog = () => {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-muted-foreground">Affiliate Code</FormLabel>
+                    <FormLabel className="text-foreground-tertiary">Affiliate Code</FormLabel>
                     <FormControl>
                       <Input {...field} placeholder="Enter your custom code" />
                     </FormControl>

@@ -95,7 +95,7 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
                           "capitalize",
                           index === 0
                             ? "text-xl font-semibold"
-                            : "text-muted-foreground font-medium"
+                            : "text-foreground-tertiary font-medium"
                         )}
                       >
                         {asset.token_denom}
@@ -107,7 +107,7 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
                         "",
                         index === 0
                           ? "text-base font-semibold"
-                          : "text-muted-foreground text-xs font-medium"
+                          : "text-foreground-tertiary text-xs font-medium"
                       )}
                     >
                       {asset.trade_count} Trades
@@ -118,7 +118,7 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
                     <div
                       className={cn(
                         "h-full rounded-l-full",
-                        index === 0 ? "bg-primary" : "bg-muted-foreground"
+                        index === 0 ? "bg-primary" : "bg-foreground-tertiary"
                       )}
                       style={{ width: `${widthPercentage > 0 ? widthPercentage : 0}%` }}
                     />

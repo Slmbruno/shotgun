@@ -51,7 +51,10 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
       )}
 
       <button onClick={() => setIsEditing(true)} disabled={disabled}>
-        <Pen size={12} className="stroke-muted-foreground hover:stroke-white disabled:opacity-50" />
+        <Pen
+          size={12}
+          className="stroke-foreground-tertiary hover:stroke-white disabled:opacity-50"
+        />
       </button>
     </div>
   )

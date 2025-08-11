@@ -114,7 +114,7 @@ const ImportWalletDialog = () => {
 
         <DialogBody className="space-y-4">
           <div className="flex flex-col gap-1">
-            <Label className="text-muted-foreground">Wallet Name</Label>
+            <Label className="text-foreground-tertiary">Wallet Name</Label>
             <Input
               placeholder={`Wallet ${(spotWallets?.length ?? 0) + 2}`}
               value={walletName}
@@ -123,7 +123,7 @@ const ImportWalletDialog = () => {
           </div>
 
           <div className="flex flex-col gap-1">
-            <Label className="text-muted-foreground">Private Key</Label>
+            <Label className="text-foreground-tertiary">Private Key</Label>
 
             <Input
               type={showPrivateKey ? "text" : "password"}

@@ -80,7 +80,7 @@ export default function PositionsTable({
                   {row.original.position.coin}
                 </div>
               )}
-              <div className="text-muted-foreground medium text-xs">
+              <div className="text-foreground-tertiary medium text-xs">
                 {row.original.position.leverage.value}x
               </div>
             </div>

@@ -58,7 +58,7 @@ const CustomDay = ({ date, value, isTopPnl }: CustomDayProps) => {
     >
       <span
         className={cn("text-xs opacity-30", {
-          "text-muted-foreground": value === 0,
+          "text-foreground-tertiary": value === 0,
           "text-destructive/80": value && value < 0,
           "text-positive/80": value && value > 0,
           "text-foreground font-bold": isToday(date),
@@ -73,7 +73,7 @@ const CustomDay = ({ date, value, isTopPnl }: CustomDayProps) => {
           className={cn(
             "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] font-mono text-sm font-medium",
             {
-              "text-muted-foreground": value === 0,
+              "text-foreground-tertiary": value === 0,
               "text-destructive/80": value < 0,
               "text-destructive/90": value < -250,
               "text-destructive": value < -1_500,
@@ -127,7 +127,7 @@ export const CustomCalendar = ({
         mode="single"
         onMonthChange={(date) => setSelectedMonth(date)}
         classNames={{
-          head_cell: "w-[88px] p-0 text-muted-foreground px-6 py-3",
+          head_cell: "w-[88px] p-0 text-foreground-tertiary px-6 py-3",
           head_row: "flex gap-1 border-b w-full",
           table: "w-auto border-separate border-spacing-2",
           day: "p-0",
@@ -159,7 +159,7 @@ export const CustomCalendar = ({
       />
 
       <div className="mt-auto flex items-center justify-between px-4 py-3">
-        <p className="text-muted-foreground rounded-md border px-2 py-1 text-sm">
+        <p className="text-foreground-tertiary rounded-md border px-2 py-1 text-sm">
           Best Positive Streak in {format(selectedMonth, "MMMM yyyy")}:{" "}
           <span className="text-foreground">
             {monthStreak.get(selectedMonth.getMonth())?.maxStreak} days
@@ -286,7 +286,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
       )}
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <div className="text-muted-foreground text-xs">Volume</div>
+          <div className="text-foreground-tertiary text-xs">Volume</div>
           <div className="font-mono text-sm font-semibold">
             {formatCurrency(relevantDataSet?.vlm)}
           </div>
@@ -294,7 +294,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
         <div>
           <Tooltip>
             <TooltipTrigger>
-              <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+              <div className="text-foreground-tertiary text-xs underline decoration-dashed underline-offset-4">
                 Account Equity
               </div>
             </TooltipTrigger>
@@ -305,7 +305,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
           <div className="font-mono text-sm font-semibold">{formatCurrency(accountValue)}</div>
         </div>
         <div>
-          <div className="text-muted-foreground text-xs">Trades</div>
+          <div className="text-foreground-tertiary text-xs">Trades</div>
           <div className="font-mono text-sm font-semibold">{userFills?.fills.length}</div>
         </div>
       </div>
@@ -452,7 +452,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
         <h2 className="text-sm font-medium">PNL Chart</h2>
         <Dialog>
           <DialogTrigger asChild>
-            <button className="text-muted-foreground hover:text-foreground cursor-pointer">
+            <button className="text-foreground-tertiary hover:text-foreground cursor-pointer">
               <CalendarIcon className="size-4" />
             </button>
           </DialogTrigger>
@@ -489,7 +489,7 @@ const Content = () => {
               key={tier}
               className={cn(
                 "font-mono text-sm uppercase",
-                selectedChartTier !== tier && "text-muted-foreground cursor-pointer"
+                selectedChartTier !== tier && "text-foreground-tertiary cursor-pointer"
               )}
               onClick={() => setSelectedChartTier(tier)}
             >

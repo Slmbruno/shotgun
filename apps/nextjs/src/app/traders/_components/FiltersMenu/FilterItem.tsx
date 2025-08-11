@@ -63,7 +63,7 @@ const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilte
           className="p-2 hover:bg-inherit!"
           onCheckedChange={() => setFilter(filter.filter, "isActive", !filter.isActive)}
         />
-        <p className={cn("text-muted-foreground")}>
+        <p className={cn("text-foreground-tertiary")}>
           {traderType === "Spot"
             ? spotFilterMap[filter.filter as SpotFilterKey]
             : statsKeysLabelMap[filter.filter as PerpsFilterKey]}

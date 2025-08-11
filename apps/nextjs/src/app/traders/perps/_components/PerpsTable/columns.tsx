@@ -19,18 +19,22 @@ export const columns = [
   columnHelper.accessor("avg_volume", {
     header: statsKeysLabelMap.avg_volume,
     cell: ({ row }) => (
-      <Cell colorCoded={false} value={row.original.avg_volume} className="text-muted-foreground" />
+      <Cell
+        colorCoded={false}
+        value={row.original.avg_volume}
+        className="text-foreground-tertiary"
+      />
     ),
   }),
   columnHelper.accessor("trade_count", {
     header: statsKeysLabelMap.trade_count,
-    cell: ({ row }) => <p className="text-muted-foreground">{row.original.trade_count}</p>,
+    cell: ({ row }) => <p className="text-foreground-tertiary">{row.original.trade_count}</p>,
   }),
   columnHelper.accessor("last_closed_trade", {
     id: "Last Trade",
     header: "Last Trade",
     cell: ({ row }) => (
-      <p className="text-muted-foreground">
+      <p className="text-foreground-tertiary">
         {row.original.last_closed_trade
           ? getTimeDifference(row.original.last_closed_trade) + " ago"
           : "--/--"}
@@ -57,7 +61,7 @@ export const columns = [
               value={isLong ? longPercentage : shortPercentage}
               colorCoded={false}
               decimals={0}
-              className="text-muted-foreground"
+              className="text-foreground-tertiary"
             />
           </div>
 

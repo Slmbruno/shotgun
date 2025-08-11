@@ -16,11 +16,13 @@ const PriceCell = ({ market_cap, value, tableId }: Props) => {
   const isToggled = tableFormats[tableId] ?? true
 
   if (isToggled) {
-    return <Cell value={value} colorCoded={false} precision={3} className="text-muted-foreground" />
+    return (
+      <Cell value={value} colorCoded={false} precision={3} className="text-foreground-tertiary" />
+    )
   }
 
   return (
-    <Cell value={market_cap} colorCoded={false} decimals={2} className="text-muted-foreground" />
+    <Cell value={market_cap} colorCoded={false} decimals={2} className="text-foreground-tertiary" />
   )
 }
 

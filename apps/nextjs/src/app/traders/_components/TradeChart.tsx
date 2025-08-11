@@ -213,7 +213,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
         ? "text-positive-foreground"
         : pnlColorVal < 0
           ? "text-destructive-foreground"
-          : "text-muted-foreground"
+          : "text-foreground-tertiary"
     )
   }
 
@@ -330,7 +330,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
             label: {
               text: "0",
               align: "right",
-              style: { color: "var(--muted-foreground)" },
+              style: { color: "var(--foreground-tertiary)" },
             },
           },
           {
@@ -341,7 +341,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
             label: {
               text: formatCurrency(maxValue),
               align: "left",
-              style: { color: "var(--muted-foreground)" },
+              style: { color: "var(--foreground-tertiary)" },
             },
           },
           {
@@ -352,7 +352,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
             label: {
               text: formatCurrency(minValue),
               align: "left",
-              style: { color: "var(--muted-foreground)" },
+              style: { color: "var(--foreground-tertiary)" },
             },
           },
         ],
@@ -379,7 +379,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
     <div className="relative flex h-60 shrink-0 flex-col p-4 lg:h-80">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-muted-foreground mb-1">
+          <p className="text-foreground-tertiary mb-1">
             Trade {trade.status === TradeStatus.OPEN ? "Unrealised PnL" : "PnL"}
           </p>
 

@@ -48,14 +48,14 @@ function NavigationMenuItem({
   return (
     <NavigationMenuPrimitive.Item
       data-slot="navigation-menu-item"
-      className={cn("text-muted-foreground hover:text-foreground relative", className)}
+      className={cn("text-foreground-tertiary hover:text-foreground relative", className)}
       {...props}
     />
   )
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group bg-background hover:bg-accent text-muted-foreground hover:text-accent-foreground focus:text-foreground! data-[state=open]:hover:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:focus:text-foreground data-[state=open]:bg-accent/50 focus-visible:ring-ring/50 inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50"
+  "group bg-background hover:bg-accent text-foreground-tertiary hover:text-accent-foreground focus:text-foreground! data-[state=open]:hover:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:focus:text-foreground data-[state=open]:bg-accent/50 focus-visible:ring-ring/50 inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50"
 )
 
 function NavigationMenuTrigger({
@@ -121,7 +121,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "data-[active=true]:focus:text-foreground text-muted-foreground! data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-foreground! hover:[&_svg:not([class*='text-'])]:stroke-primary focus:text-foreground focus-visible:ring-ring/50 [&_svg:not([class*='text-'])]:text-muted-foreground flex justify-between gap-2 rounded-lg p-2 text-sm transition-all outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4",
+        "data-[active=true]:focus:text-foreground text-foreground-tertiary! data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-foreground! hover:[&_svg:not([class*='text-'])]:stroke-primary focus:text-foreground focus-visible:ring-ring/50 [&_svg:not([class*='text-'])]:text-foreground-tertiary flex justify-between gap-2 rounded-lg p-2 text-sm transition-all outline-none focus-visible:ring-[3px] focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

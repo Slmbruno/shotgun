@@ -57,7 +57,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
           <div className="mb-3 flex items-center justify-between font-medium whitespace-nowrap">
             <div className="flex items-center gap-2">
               <p className="text-base font-medium">Portfolio</p>
-              <div className="text-muted-foreground flex items-center gap-1 text-xs opacity-60">
+              <div className="text-foreground-tertiary flex items-center gap-1 text-xs opacity-60">
                 <p>by Pulsar Finance</p>
                 <ArrowUpRight className="size-3" />
               </div>

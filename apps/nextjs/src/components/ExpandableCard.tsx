@@ -40,7 +40,7 @@ function ExpandableCard({ className = "", tab, title, children, Icon }: Props) {
         className="flex cursor-pointer items-center justify-between bg-linear-to-r from-white/[0.04] to-white/10 px-4 py-2 hover:bg-white/5"
       >
         <div className="flex items-center gap-2">
-          {Icon && <Icon className="stroke-muted-foreground size-4" />}
+          {Icon && <Icon className="stroke-foreground-tertiary size-4" />}
 
           {title}
 

@@ -86,7 +86,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FilterIcon className="stroke-muted-foreground size-4" />
+            <FilterIcon className="stroke-foreground-tertiary size-4" />
             Filters
           </div>
           <Button
@@ -112,7 +112,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 
         <div className="custom-scrollbar h-full overflow-auto">
           <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
-            <p className="text-muted-foreground flex-1">
+            <p className="text-foreground-tertiary flex-1">
               {isSpot ? "Top Traders Only" : "Open Orders"}
             </p>
 
@@ -140,7 +140,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           </div>
 
           <div className="flex w-full items-center gap-4 px-4 py-2">
-            <p className="text-muted-foreground flex-1">Data Since</p>
+            <p className="text-foreground-tertiary flex-1">Data Since</p>
 
             <div className="flex-1">
               <Select
@@ -167,7 +167,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 
           {!isSpot && (
             <div className="flex w-full items-center gap-4 px-4 py-2">
-              <p className="text-muted-foreground flex-1">Protocols</p>
+              <p className="text-foreground-tertiary flex-1">Protocols</p>
 
               <div className="flex-1">
                 <ProtocolsPopover />

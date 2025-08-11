@@ -99,7 +99,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
         onClick={isSortable ? onSortClick : undefined}
         className={cn(
           "group flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
-          isBeingSorted ? "text-foreground font-semibold" : "text-muted-foreground",
+          isBeingSorted ? "text-foreground font-semibold" : "text-foreground-tertiary",
           isSortable ? "hover:text-foreground cursor-pointer" : "cursor-default",
           className
         )}
@@ -136,8 +136,8 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                 onClick={onSortClick}
                 className={cn("invisible shrink-0 space-y-0.5 group-hover:visible")}
               >
-                <TableChevronIcon className="fill-muted-foreground shrink-0" />
-                <TableChevronIcon className="fill-muted-foreground shrink-0 rotate-180" />
+                <TableChevronIcon className="fill-foreground-tertiary shrink-0" />
+                <TableChevronIcon className="fill-foreground-tertiary shrink-0 rotate-180" />
               </button>
             ) : null}
           </>
@@ -215,7 +215,7 @@ const TableFooter = React.forwardRef<
         {...props}
       >
         {showTotal && (
-          <p className="text-muted-foreground">
+          <p className="text-foreground-tertiary">
             {formatAmount(total, { decimals: 0 })} {label}
           </p>
         )}
@@ -397,7 +397,11 @@ const TableCaption = React.forwardRef<
   HTMLTableCaptionElement,
   React.HTMLAttributes<HTMLTableCaptionElement>
 >(({ className, ...props }, ref) => (
-  <caption ref={ref} className={cn("text-muted-foreground mt-4 text-sm", className)} {...props} />
+  <caption
+    ref={ref}
+    className={cn("text-foreground-tertiary mt-4 text-sm", className)}
+    {...props}
+  />
 ))
 TableCaption.displayName = "TableCaption"
 
@@ -412,7 +416,7 @@ const TableFallback = React.forwardRef<
   <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
     <td
       colSpan={colSpan}
-      className="text-muted-foreground flex flex-col items-center gap-5 text-base"
+      className="text-foreground-tertiary flex flex-col items-center gap-5 text-base"
     >
       {text ?? "No results found."}
       {node}

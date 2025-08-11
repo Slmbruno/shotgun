@@ -40,13 +40,13 @@ const AccountMenu = () => {
         <DropdownMenuContent className="w-56" align="end">
           <div className="space-y-1 px-2.5 py-2 text-sm">
             <p>{profile.email}</p>
-            <p className="text-muted-foreground">{profile.email}</p>
+            <p className="text-foreground-tertiary">{profile.email}</p>
           </div>
 
           <DropdownMenuItem asChild>
             <Link href="/settings">
               <span>Account Settings</span>
-              <Settings size={16} className="stroke-muted-foreground" />
+              <Settings size={16} className="stroke-foreground-tertiary" />
             </Link>
           </DropdownMenuItem>
 
@@ -56,14 +56,14 @@ const AccountMenu = () => {
             <DropdownMenuItem asChild>
               <Link href="/traders/favorites">
                 <span>Favorites</span>
-                <Star size={16} className="stroke-muted-foreground" />
+                <Star size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
               <Link href="/wallet-management">
                 <span>Manage Wallets</span>
-                <WalletCards size={16} className="stroke-muted-foreground" />
+                <WalletCards size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
 
@@ -78,14 +78,14 @@ const AccountMenu = () => {
             <DropdownMenuItem asChild>
               <Link href="/affiliates">
                 <span>Referrals</span>
-                <Megaphone size={16} className="stroke-muted-foreground" />
+                <Megaphone size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
               <Link href="/rewards">
                 <span>Rewards</span>
-                <Gift size={16} className="stroke-muted-foreground" />
+                <Gift size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -95,7 +95,7 @@ const AccountMenu = () => {
           <DialogTrigger asChild>
             <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
               <span>Log out</span>
-              <LogOut size={16} className="stroke-muted-foreground" />
+              <LogOut size={16} className="stroke-foreground-tertiary" />
             </DropdownMenuItem>
           </DialogTrigger>
         </DropdownMenuContent>

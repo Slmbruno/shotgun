@@ -48,7 +48,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
         <div className="space-y-1 truncate">
           <div className="flex items-center gap-2 text-base whitespace-nowrap">
             <p>{tokenData.metadata.symbol}</p>
-            <p className="text-muted-foreground truncate">{tokenData.metadata.name}</p>
+            <p className="text-foreground-tertiary truncate">{tokenData.metadata.name}</p>
             <CopyButton text={tokenData.metadata.address} />
           </div>
 
@@ -62,7 +62,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
         <Tooltip>
           <TooltipTrigger>
             <div className="flex w-full items-center gap-1 p-4">
-              <p className="text-muted-foreground text-xs">
+              <p className="text-foreground-tertiary text-xs">
                 <User2 className="size-3" />
               </p>
               <span className="font-semibold">
@@ -73,14 +73,14 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
           <TooltipContent>Holders</TooltipContent>
         </Tooltip>
         <div className="flex w-full items-center gap-1 p-4">
-          <p className="text-muted-foreground text-xs">MC</p>
+          <p className="text-foreground-tertiary text-xs">MC</p>
           <span className="font-semibold">
             {formatCurrency(tokenData.pool.market_cap, { abbreviate: true })}
           </span>
         </div>
 
         <div className="flex w-full items-center gap-1 p-4">
-          <p className="text-muted-foreground text-xs">Liq</p>
+          <p className="text-foreground-tertiary text-xs">Liq</p>
           <span className="font-semibold">
             {formatCurrency(tokenData.pool.liquidity, { abbreviate: true })}
           </span>

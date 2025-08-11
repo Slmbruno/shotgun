@@ -375,8 +375,8 @@ const ActionsContainer = ({
 
         <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
           <div className="flex items-center justify-between">
-            <div className="text-muted-foreground text-xs">USDC Amount</div>
-            <div className="text-muted-foreground text-xs">{assetName}</div>
+            <div className="text-foreground-tertiary text-xs">USDC Amount</div>
+            <div className="text-foreground-tertiary text-xs">{assetName}</div>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -390,7 +390,7 @@ const ActionsContainer = ({
             />
 
             <div className="flex items-center justify-end gap-2 overflow-hidden">
-              <div className="text-muted-foreground font-mono text-lg">
+              <div className="text-foreground-tertiary font-mono text-lg">
                 {derivedPrice
                   ? formatHyperliquidSize(Number(amount) / Number(derivedPrice), szDecimals)
                   : 0}
@@ -418,7 +418,7 @@ const ActionsContainer = ({
           <div className="absolute inset-0 -z-10 mt-4">
             <div
               className={cn(
-                "text-muted-foreground absolute left-0 text-xs transition-all",
+                "text-foreground-tertiary absolute left-0 text-xs transition-all",
                 Number(amount) > 0 && "text-foreground"
               )}
             >
@@ -426,7 +426,7 @@ const ActionsContainer = ({
             </div>
             <div
               className={cn(
-                "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                "text-foreground-tertiary absolute left-[25%] -translate-x-[25%] text-xs transition-all",
                 Number(amount) >= 0.25 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
             >
@@ -434,7 +434,7 @@ const ActionsContainer = ({
             </div>
             <div
               className={cn(
-                "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                "text-foreground-tertiary absolute left-[50%] -translate-x-[50%] text-xs transition-all",
                 Number(amount) >= 0.5 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
             >
@@ -442,7 +442,7 @@ const ActionsContainer = ({
             </div>
             <div
               className={cn(
-                "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                "text-foreground-tertiary absolute left-[75%] -translate-x-[75%] text-xs transition-all",
                 Number(amount) >= 0.75 * availableToTradeLeverageAdjusted && "text-foreground"
               )}
             >
@@ -450,7 +450,7 @@ const ActionsContainer = ({
             </div>
             <div
               className={cn(
-                "text-muted-foreground absolute right-0 text-xs transition-all",
+                "text-foreground-tertiary absolute right-0 text-xs transition-all",
                 Number(amount) ===
                   Number(availableToTradeLeverageAdjusted.toFixed(maxSizeInputDecimals)) &&
                   "text-foreground"
@@ -570,33 +570,33 @@ const ActionsContainer = ({
 
       <div className="flex flex-col gap-2 border-b p-3">
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Est. Liquidation Price</p>
+          <p className="text-foreground-tertiary">Est. Liquidation Price</p>
           <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
         </div>
         {/* <div className="flex justify-between">
-          <p className="text-muted-foreground">Order Value</p>
+          <p className="text-foreground-tertiary">Order Value</p>
           <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
         </div>
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Margin Required</p>
+          <p className="text-foreground-tertiary">Margin Required</p>
           <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
         </div>
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Slippage</p>
+          <p className="text-foreground-tertiary">Slippage</p>
           <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
         </div>
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Fees</p>
+          <p className="text-foreground-tertiary">Fees</p>
           <p>{liquidationPrice ? formatCurrency(liquidationPrice) : "N/A"}</p>
         </div> */}
       </div>
       <div className="flex flex-col gap-2 p-3">
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Available to Trade</p>
+          <p className="text-foreground-tertiary">Available to Trade</p>
           <p>{formatCurrency(availableToTrade)}</p>
         </div>
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Current Position</p>
+          <p className="text-foreground-tertiary">Current Position</p>
           <p
             className={cn({
               "text-destructive": Number(currentPosition) < 0,
@@ -607,7 +607,7 @@ const ActionsContainer = ({
           </p>
         </div>
         <div className="flex justify-between">
-          <p className="text-muted-foreground">Perps Account Value</p>
+          <p className="text-foreground-tertiary">Perps Account Value</p>
           <p>{formatCurrency(webData2?.clearinghouseState.marginSummary.accountValue)}</p>
         </div>
       </div>
@@ -843,11 +843,11 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
             </div>
           </div>
           <div className="grid grid-cols-3 gap-2 border-t p-2 text-xs">
-            <div className="text-muted-foreground">Price</div>
-            <div className="text-muted-foreground text-right">
+            <div className="text-foreground-tertiary">Price</div>
+            <div className="text-foreground-tertiary text-right">
               Size ({displayAsset === "base" ? coin : "USD"})
             </div>
-            <div className="text-muted-foreground text-right">
+            <div className="text-foreground-tertiary text-right">
               Total ({displayAsset === "base" ? coin : "USD"})
             </div>
           </div>
@@ -927,11 +927,15 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
           <table className="w-full">
             <thead>
               <tr className="border-b-border border-b">
-                <th className="text-muted-foreground p-2 text-left text-xs font-normal">Price</th>
-                <th className="text-muted-foreground p-2 text-left text-xs font-normal">
+                <th className="text-foreground-tertiary p-2 text-left text-xs font-normal">
+                  Price
+                </th>
+                <th className="text-foreground-tertiary p-2 text-left text-xs font-normal">
                   Size ({coin})
                 </th>
-                <th className="text-muted-foreground p-2 text-right text-xs font-normal">Time</th>
+                <th className="text-foreground-tertiary p-2 text-right text-xs font-normal">
+                  Time
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -1033,7 +1037,7 @@ export default function TradeClient() {
                     onClick={() => setSelectedAsset(asset.name)}
                   >
                     {asset.name}
-                    <div className="text-muted-foreground ml-1 flex gap-2 font-mono font-medium">
+                    <div className="text-foreground-tertiary ml-1 flex gap-2 font-mono font-medium">
                       {formatCurrency(asset.ctx.midPx)}
                       <div
                         className={cn("flex items-center gap-1", {
@@ -1066,7 +1070,7 @@ export default function TradeClient() {
                   <div>
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        <div className="text-foreground-tertiary text-xs underline decoration-dashed underline-offset-4">
                           Mark Price
                         </div>
                       </TooltipTrigger>
@@ -1079,7 +1083,7 @@ export default function TradeClient() {
                   <div>
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        <div className="text-foreground-tertiary text-xs underline decoration-dashed underline-offset-4">
                           Oracle Price
                         </div>
                       </TooltipTrigger>
@@ -1090,13 +1094,13 @@ export default function TradeClient() {
                     <div className="font-mono">{formatCurrency(derivedAsset.oraclePx)}</div>
                   </div>
                   <div>
-                    <div className="text-muted-foreground text-xs">24h Volume</div>
+                    <div className="text-foreground-tertiary text-xs">24h Volume</div>
                     <div className="font-mono">{formatCurrency(derivedAsset.dayNtlVlm)}</div>
                   </div>
                   <div>
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        <div className="text-foreground-tertiary text-xs underline decoration-dashed underline-offset-4">
                           Open Interest
                         </div>
                       </TooltipTrigger>
@@ -1109,7 +1113,7 @@ export default function TradeClient() {
                   <div>
                     <Tooltip>
                       <TooltipTrigger>
-                        <div className="text-muted-foreground text-xs underline decoration-dashed underline-offset-4">
+                        <div className="text-foreground-tertiary text-xs underline decoration-dashed underline-offset-4">
                           Funding Rate
                         </div>
                       </TooltipTrigger>
@@ -1176,7 +1180,7 @@ export default function TradeClient() {
             </div>
             <div className="flex-1">
               <div className="font-mono">{formatCurrency(derivedAsset.markPx)}</div>
-              <div className="text-muted-foreground text-xs">Mark Price</div>
+              <div className="text-foreground-tertiary text-xs">Mark Price</div>
             </div>
           </Card>
           {mobileView === "markets" ? (

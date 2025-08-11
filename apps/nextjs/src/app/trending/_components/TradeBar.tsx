@@ -40,7 +40,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
   return (
     <div className="border-input flex h-9 items-center rounded-md border">
       <div className="flex items-center gap-1 pl-2.5">
-        <Zap size={12} className="stroke-muted-foreground fill-muted-foreground" />
+        <Zap size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
         <Input
           type="text"
           className="h-8 w-12 border-none bg-transparent"
@@ -73,7 +73,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                   "relative grid size-8 place-content-center rounded-sm whitespace-nowrap transition",
                   activePreset === (key as TPresetKey)
                     ? "text-positive-foreground"
-                    : "text-muted-foreground hover:bg-accent"
+                    : "text-foreground-tertiary hover:bg-accent"
                 )}
               >
                 <p className="relative z-10">{key}</p>
@@ -89,7 +89,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
             </TooltipTrigger>
 
             <TooltipContent side="bottom" align="center">
-              <div className="text-muted-foreground flex flex-col gap-1 text-xs">
+              <div className="text-foreground-tertiary flex flex-col gap-1 text-xs">
                 <div className="flex items-center gap-1">
                   <Banana className="size-2.5 opacity-60" />
                   <p>{tabs[key as TPresetKey].buy.slippage}%</p>

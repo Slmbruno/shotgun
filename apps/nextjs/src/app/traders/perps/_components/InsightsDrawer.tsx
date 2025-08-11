@@ -78,7 +78,7 @@ const InsightsDrawer = () => {
 
       <DrawerContent className="h-[75dvh]">
         <DrawerHeader>
-          <Sparkles size={16} className="stroke-muted-foreground" />
+          <Sparkles size={16} className="stroke-foreground-tertiary" />
           <DrawerTitle>Insights</DrawerTitle>
         </DrawerHeader>
 

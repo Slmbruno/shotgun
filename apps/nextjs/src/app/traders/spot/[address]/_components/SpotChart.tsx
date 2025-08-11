@@ -288,7 +288,7 @@ const SpotChart = ({ query }: Props) => {
             label: {
               text: "0",
               align: "right",
-              style: { color: "var(--muted-foreground)" },
+              style: { color: "var(--foreground-tertiary)" },
             },
           },
           {
@@ -299,7 +299,7 @@ const SpotChart = ({ query }: Props) => {
             label: {
               text: formatCurrency(maxValue),
               align: "left",
-              style: { color: "var(--muted-foreground)" },
+              style: { color: "var(--foreground-tertiary)" },
             },
           },
           {
@@ -310,7 +310,7 @@ const SpotChart = ({ query }: Props) => {
             label: {
               text: formatCurrency(minValue),
               align: "left",
-              style: { color: "var(--muted-foreground)" },
+              style: { color: "var(--foreground-tertiary)" },
             },
           },
         ],
@@ -353,7 +353,7 @@ const SpotChart = ({ query }: Props) => {
 
       {!hasEnoughData ? (
         <div className="grid h-full place-content-center">
-          <p className="text-muted-foreground text-center">
+          <p className="text-foreground-tertiary text-center">
             Trade timeseries will be available in {waitTimeInMinutes} minutes
           </p>
         </div>

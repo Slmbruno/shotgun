@@ -40,7 +40,7 @@ const MainTab = <T extends string | null>({
             "relative flex w-full cursor-pointer place-content-center items-center justify-center gap-2 px-3 py-2 whitespace-nowrap",
             activeTab === tab.value
               ? "pointer-events-none"
-              : "text-muted-foreground hover:text-foreground"
+              : "text-foreground-secondary hover:text-foreground"
           )}
         >
           {tab.label}

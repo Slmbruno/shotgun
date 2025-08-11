@@ -38,7 +38,7 @@ export const columns = [
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => (
-      <p className="text-muted-foreground group-hover:text-foreground group-hover:underline">
+      <p className="text-foreground-tertiary group-hover:text-foreground group-hover:underline">
         {formatAddress(row.original.wallet, 1)}
       </p>
     ),

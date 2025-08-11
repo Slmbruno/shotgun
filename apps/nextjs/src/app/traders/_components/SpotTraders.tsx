@@ -49,7 +49,7 @@ const SpotTradersPage = () => {
           {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
-                  <Filter className="stroke-muted-foreground size-3" />
+                  <Filter className="stroke-foreground-tertiary size-3" />
                   Filters
                 </CardTitle>
               </CardHeader> */}
@@ -66,8 +66,8 @@ const SpotTradersPage = () => {
           <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
             <CardHeader>
               <CardTitle>
-                <TrendingUp className="stroke-muted-foreground size-4" />
-                Trending Tokens <span className="text-muted-foreground">24h</span>
+                <TrendingUp className="stroke-foreground-tertiary size-4" />
+                Trending Tokens <span className="text-foreground-tertiary">24h</span>
               </CardTitle>
             </CardHeader>
             <TrendingTokensInsights />

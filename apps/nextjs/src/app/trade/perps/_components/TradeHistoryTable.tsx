@@ -53,7 +53,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | nu
         header: "Date",
         cell: ({ row }) => (
           <div className="flex items-center gap-x-2">
-            <div className="text-muted-foreground text-xs">
+            <div className="text-foreground-tertiary text-xs">
               {formatDistanceToNow(row.original.time)}
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | nu
             <p
               className={cn(
                 Number(row.original.closedPnl) === 0
-                  ? "text-muted-foreground"
+                  ? "text-foreground-tertiary"
                   : Number(row.original.closedPnl) > 0
                     ? "text-positive"
                     : "text-destructive"

@@ -69,7 +69,7 @@ const CopyTradingPortfolio = () => {
                 </>
               ) : (
                 <>
-                  <Pause size={16} className="stroke-muted-foreground" />
+                  <Pause size={16} className="stroke-foreground-tertiary" />
                   Pause All
                 </>
               )}

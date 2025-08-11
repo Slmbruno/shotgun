@@ -47,12 +47,12 @@ const AssetIndicator = ({ label, percentage, color, address, amount }: AssetIndi
           className="h-0.5 w-2 shrink-0 rounded-full"
           style={{ backgroundColor: color ?? "var(--muted)" }}
         />
-        <span className={cn("text-muted-foreground ml-2")}>{label ?? "N / A"}</span>
+        <span className={cn("text-foreground-tertiary ml-2")}>{label ?? "N / A"}</span>
         {address && <CopyButton text={address} size={12} />}
       </div>
 
       <div className="flex items-center gap-2">
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           {formatCurrency(Number(amount), { decimals: 2, abbreviate: true })}
         </p>
         <p className={cn("text-left")}>{percentage ?? "N / A"}</p>
@@ -85,7 +85,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
         return `<div style="display: flex; align-items: center;">
           <div style="width: 8px; height: 8px; border-radius: 2px; background-color: ${color}; margin-right: 8px;"></div>
           <div  style="display: flex; align-items: center; gap: 4px;">
-            <div style="font-weight: 400; color: var(--muted-foreground);">${label}</div>
+            <div style="font-weight: 400; color: var(--foreground-tertiary);">${label}</div>
             <div style="font-weight: 400;">${value}</div>
           </div>
         </div>`
@@ -121,7 +121,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
   return (
     <div className="w-full">
       <div className="flex w-full justify-end">
-        <p className="text-muted-foreground w-1/2 text-center text-xs font-medium">
+        <p className="text-foreground-tertiary w-1/2 text-center text-xs font-medium">
           Token Allocation
         </p>
       </div>

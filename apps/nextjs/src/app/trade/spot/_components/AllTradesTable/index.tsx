@@ -127,7 +127,7 @@ const AllTradesTable = () => {
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      "group relative",
+                      "group relative py-2!",
                       cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1",
                       {
                         "justify-end": cell.column.id === "Trader",

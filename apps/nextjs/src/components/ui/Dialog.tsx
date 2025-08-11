@@ -75,8 +75,8 @@ const DialogContent = React.forwardRef<
         {children}
 
         {closeButton && (
-          <DialogPrimitive.Close className="focus:ring-ring ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-4 right-4 w-fit! rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
-            <X className="stroke-muted-foreground size-4 shrink-0" />
+          <DialogPrimitive.Close className="focus:ring-ring ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-foreground-tertiary absolute top-4 right-4 w-fit! rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
+            <X className="stroke-foreground-tertiary size-4 shrink-0" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
@@ -122,7 +122,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-muted-foreground text-xs", className)}
+    className={cn("text-foreground-tertiary text-xs", className)}
     {...props}
   />
 ))

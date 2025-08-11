@@ -20,7 +20,7 @@ interface StatRowProps {
 const StatRow = ({ label, value, isLoading }: StatRowProps) => {
   return (
     <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-      <p className="text-muted-foreground text-xs">{label}</p>
+      <p className="text-foreground-tertiary text-xs">{label}</p>
 
       {isLoading ? (
         <Skeleton className="flex h-4 w-full" />
@@ -43,7 +43,7 @@ const LeftStatRow = ({ label, value, isLoading }: LeftStatRowProps) => {
     <div>
       {isLoading ? <Skeleton className="flex h-4 w-32" /> : value}
 
-      <p className="text-muted-foreground text-xs">{label}</p>
+      <p className="text-foreground-tertiary text-xs">{label}</p>
     </div>
   )
 }
@@ -124,7 +124,7 @@ const SpotPortfolioStats = ({
                   <p className="pr-2">
                     {Number((summary?.total_losses ?? 0) + (summary?.total_wins ?? 0))}{" "}
                   </p>
-                  <p className="text-xxs text-muted-foreground">
+                  <p className="text-xxs text-foreground-tertiary">
                     <span className="text-positive-foreground">{summary?.total_wins}</span>
                     {" / "}
                     <span className="text-destructive-foreground"> {summary?.total_losses}</span>

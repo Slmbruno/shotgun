@@ -48,7 +48,7 @@ const StatusList = ({ filter, status, title }: Props) => {
           <p className="text-base font-medium">{title}</p>
         </div>
 
-        <p className="text-muted-foreground text-base">
+        <p className="text-foreground-tertiary text-base">
           {filteredData.length || <Skeleton className="w-5" />}
         </p>
       </div>
@@ -79,7 +79,7 @@ const StatusList = ({ filter, status, title }: Props) => {
                 ))}
               </>
             ) : (
-              <p className="text-muted-foreground flex h-full w-full items-center justify-center rounded-2xl p-4 text-center text-base">{`There are no Proposals "${title}"`}</p>
+              <p className="text-foreground-tertiary flex h-full w-full items-center justify-center rounded-2xl p-4 text-center text-base">{`There are no Proposals "${title}"`}</p>
             )}
           </>
         )}

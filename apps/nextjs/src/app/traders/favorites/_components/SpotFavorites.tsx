@@ -84,7 +84,7 @@ const SpotFavorites = () => {
             <Card title="Top Buys (7d)" className="flex min-h-0 flex-1 flex-col">
               <CardHeader>
                 <CardTitle>
-                  <Sparkles className="stroke-muted-foreground size-4" />
+                  <Sparkles className="stroke-foreground-tertiary size-4" />
                   Top Buys (7d)
                 </CardTitle>
               </CardHeader>
@@ -97,7 +97,7 @@ const SpotFavorites = () => {
 
                   <div className="text-end">
                     <p>{formatCurrency(token.buy_avg_amount)}</p>
-                    <p className="text-muted-foreground">251 Traders</p>
+                    <p className="text-foreground-tertiary">251 Traders</p>
                   </div>
                 </div>
               ))}
@@ -114,17 +114,17 @@ const SpotFavorites = () => {
         <Drawer>
           <DrawerTrigger asChild>
             <div className="flex items-center gap-2 p-2 text-sm font-medium">
-              <Star size={16} className="stroke-muted-foreground" />
+              <Star size={16} className="stroke-foreground-tertiary" />
 
               {lists?.[listIdx - 1]?.name ?? "All Favorites"}
 
-              <ChevronDown size={16} className="stroke-muted-foreground" />
+              <ChevronDown size={16} className="stroke-foreground-tertiary" />
             </div>
           </DrawerTrigger>
 
           <DrawerContent className="h-[75dvh]">
             <DrawerHeader>
-              <Star className="stroke-muted-foreground size-4" />
+              <Star className="stroke-foreground-tertiary size-4" />
               <DrawerTitle> My Favorites Lists</DrawerTitle>
 
               <AddListDialog type={TraderType.SPOT}>

@@ -51,7 +51,7 @@ const TraderHeader = ({
         </div>
 
         <div className="flex items-center gap-1">
-          <p className="text-muted-foreground text-xs">{formatAddress(address)}</p>
+          <p className="text-foreground-tertiary text-xs">{formatAddress(address)}</p>
           <CopyButton text={address} size={12} />
         </div>
       </div>

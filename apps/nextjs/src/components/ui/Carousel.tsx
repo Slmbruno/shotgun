@@ -235,7 +235,7 @@ const CarouselDotButtons = () => {
             className={cn(
               "size-2 shrink-0 rounded-full border",
               index === selectedIndex
-                ? "bg-muted-foreground border-muted-foreground"
+                ? "bg-foreground-tertiary border-foreground-tertiary"
                 : "border-input"
             )}
           />

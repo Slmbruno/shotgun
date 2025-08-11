@@ -113,10 +113,12 @@ const SearchBar = () => {
           {isDesktop ? (
             <button className="bg-foreground/[0.04] relative flex h-9 items-center gap-2 rounded-md px-3">
               <Search className="size-4" />
-              <p className="text-muted-foreground mr-16 whitespace-nowrap">Search for an address</p>
+              <p className="text-foreground-tertiary mr-16 whitespace-nowrap">
+                Search for an address
+              </p>
 
-              <div className="text-muted-foreground pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
-                <kbd className="text-muted-foreground/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
+              <div className="text-foreground-tertiary pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+                <kbd className="text-foreground-tertiary/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
                   {isMacOS ? "⌘K" : "Ctrl+K"}
                 </kbd>
               </div>
@@ -140,19 +142,19 @@ const SearchBar = () => {
             <div className="relative">
               <Input
                 id={id}
-                className="peer text-muted-foreground border-none! ps-9 pe-9"
+                className="peer text-foreground-tertiary border-none! ps-9 pe-9"
                 placeholder="Search for token, trader or CA"
-                inputClassname="placeholder:text-muted-foreground"
+                inputClassname="placeholder:text-foreground-tertiary"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
-              <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+              <div className="text-foreground-tertiary/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
                 {isLoading ? <Loader size={16} /> : <Search size={16} aria-hidden="true" />}
               </div>
 
-              <div className="text-muted-foreground absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2 lg:pointer-events-none">
+              <div className="text-foreground-tertiary absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2 lg:pointer-events-none">
                 {isDesktop ? (
-                  <kbd className="text-muted-foreground bg-foreground/[0.04] inline-flex h-5 max-h-full items-center rounded-sm px-2 py-1 font-[inherit] text-[0.625rem] font-medium">
+                  <kbd className="text-foreground-tertiary bg-foreground/[0.04] inline-flex h-5 max-h-full items-center rounded-sm px-2 py-1 font-[inherit] text-[0.625rem] font-medium">
                     Esc
                   </kbd>
                 ) : (
@@ -166,9 +168,11 @@ const SearchBar = () => {
 
           <DialogBody className="gap-2">
             {history.length !== 0 && (
-              <p className="text-muted-foreground">
+              <p className="text-foreground-tertiary">
                 Recently Searched{" "}
-                <span className="text-muted-foreground">(Last {HISTORY_EXPIRATION_DAYS} days)</span>
+                <span className="text-foreground-tertiary">
+                  (Last {HISTORY_EXPIRATION_DAYS} days)
+                </span>
               </p>
             )}
 
@@ -227,7 +231,7 @@ const SearchBar = () => {
 function Fallback({ text }: { text: string }) {
   return (
     <div className="grid size-full place-content-center">
-      <div className="text-muted-foreground/50 flex items-center gap-1">
+      <div className="text-foreground-tertiary/50 flex items-center gap-1">
         <Info size={16} />
         <p>{text}</p>
       </div>

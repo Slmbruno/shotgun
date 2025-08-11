@@ -64,7 +64,7 @@ export const columns = [
     header: "Tx",
     cell: ({ row }) => (
       <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
-        <SolscanIcon className="fill-muted-foreground hover:fill-foreground size-4" />
+        <SolscanIcon className="fill-foreground-tertiary hover:fill-foreground size-4" />
       </a>
     ),
   }),

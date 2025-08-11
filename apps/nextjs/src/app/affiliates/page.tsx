@@ -79,7 +79,7 @@ const ReferralsPage = () => {
                 <p className="text-base font-medium">
                   Share this link with your friends & get paid.
                 </p>
-                <p className="text-muted-foreground">
+                <p className="text-foreground-tertiary">
                   Invite friends, earn 20% of their fees, and 10% from everyone they invite.
                 </p>
               </div>
@@ -108,7 +108,7 @@ const ReferralsPage = () => {
             <CardContent className="grid grid-cols-4 gap-5">
               <Card className="col-span-3">
                 <CardContent>
-                  <p className="text-muted-foreground">Users Registered</p>
+                  <p className="text-foreground-tertiary">Users Registered</p>
                   <p className="text-2xl font-semibold">
                     {affiliateSummaryQuery.data?.users_registered}
                   </p>
@@ -117,7 +117,7 @@ const ReferralsPage = () => {
 
               <Card className="col-span-1">
                 <CardContent>
-                  <p className="text-muted-foreground">Total Trades</p>
+                  <p className="text-foreground-tertiary">Total Trades</p>
                   <p className="text-2xl font-semibold">
                     {affiliateSummaryQuery.data?.total_orders}
                   </p>
@@ -126,7 +126,7 @@ const ReferralsPage = () => {
 
               <Card className="col-span-3">
                 <CardContent>
-                  <p className="text-muted-foreground">Total Volume</p>
+                  <p className="text-foreground-tertiary">Total Volume</p>
                   <p className="text-2xl font-semibold">
                     <span className="flex items-center gap-2">
                       {formatSolAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
@@ -138,7 +138,7 @@ const ReferralsPage = () => {
 
               <Card className="col-span-1">
                 <CardContent>
-                  <p className="text-muted-foreground">Total Fees</p>
+                  <p className="text-foreground-tertiary">Total Fees</p>
                   <p className="text-2xl font-semibold">
                     <span className="flex items-center gap-2">
                       {formatSolAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}

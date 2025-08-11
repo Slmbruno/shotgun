@@ -23,19 +23,19 @@ export const columns = [
       <Cell
         colorCoded={false}
         value={row.original.avg_buy_amount}
-        className="text-muted-foreground"
+        className="text-foreground-tertiary"
       />
     ),
   }),
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p className="text-muted-foreground">{row.original.total_trades}</p>,
+    cell: ({ row }) => <p className="text-foreground-tertiary">{row.original.total_trades}</p>,
   }),
   columnHelper.accessor("last_trade", {
     id: "last_action_timestamp",
     header: "Last Trade",
     cell: ({ row }) => (
-      <p className="text-muted-foreground">
+      <p className="text-foreground-tertiary">
         {row.original.last_trade ? getTimeDifference(row.original.last_trade) + " ago" : "--/--"}
       </p>
     ),

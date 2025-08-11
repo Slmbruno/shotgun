@@ -58,15 +58,15 @@ const TabSwitch = <T extends string>({
           className={cn(
             "relative grid w-full place-content-center whitespace-nowrap transition",
             activeTab === tab.value
-              ? "text-positive-foreground"
-              : "text-muted-foreground hover:bg-accent",
+              ? "text-foreground font-semibold"
+              : "text-foreground-secondary hover:bg-accent",
             {
               "rounded-md px-1": size === "sm",
               "rounded-lg px-3 py-1": size === "md",
               "rounded-lg px-3": size === "lg",
-              "text-positive-foreground":
+              "text-positive":
                 variant && (activeTab === "buy" || activeTab === "long") && activeTab === tab.value,
-              "text-destructive-foreground":
+              "text-destructive":
                 variant &&
                 (activeTab === "sell" || activeTab === "short") &&
                 activeTab === tab.value,
@@ -94,12 +94,15 @@ const TabSwitch = <T extends string>({
             <motion.span
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
-              className={cn("bg-foreground/10 absolute inset-0 z-0 rounded-sm transition-colors", {
-                "bg-primary/20":
-                  variant === "buy-sell" && (activeTab === "buy" || activeTab === "long"),
-                "bg-destructive/20":
-                  variant === "buy-sell" && (activeTab === "sell" || activeTab === "short"),
-              })}
+              className={cn(
+                "bg-border-secondary absolute inset-0 z-0 rounded-sm transition-colors",
+                {
+                  "bg-positive/10":
+                    variant === "buy-sell" && (activeTab === "buy" || activeTab === "long"),
+                  "bg-destructive/10":
+                    variant === "buy-sell" && (activeTab === "sell" || activeTab === "short"),
+                }
+              )}
             />
           )}
         </button>

@@ -23,7 +23,7 @@ export const columns = [
         {row.original.tag ? (
           <>
             <Droplets className="size-3 stroke-blue-400" />
-            <p className="text-muted-foreground">{row.original.tag}</p>
+            <p className="text-foreground-tertiary">{row.original.tag}</p>
           </>
         ) : (
           <>
@@ -39,7 +39,7 @@ export const columns = [
     cell: ({ row }) => (
       <div>
         <Cell value={row.original.bought_usd} colorCoded={false} />
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           {formatAmount(row.original.bought, { abbreviate: true })}{" "}
           {row.original.tokenInfo?.metadata.symbol}
         </p>
@@ -51,7 +51,7 @@ export const columns = [
     cell: ({ row }) => (
       <div>
         <Cell value={row.original.sold_usd} colorCoded={false} />
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           {formatAmount(row.original.sold, { abbreviate: true })}{" "}
           {row.original.tokenInfo?.metadata.symbol}
         </p>
@@ -61,7 +61,7 @@ export const columns = [
   columnHelper.display({
     header: "TXs",
     cell: ({ row }) => (
-      <p className="text-muted-foreground">
+      <p className="text-foreground-tertiary">
         <span className="text-positive-foreground">{row.original.buys}</span>/
         <span className="text-destructive-foreground">{row.original.sells}</span>
       </p>

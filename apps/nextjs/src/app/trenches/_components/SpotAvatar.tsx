@@ -76,7 +76,7 @@ export const SpotAvatar = ({
           style={{ width: size - 2, height: size - 2 }}
           className="absolute-center border-background rounded-full border-2"
         >
-          <p className="absolute-center text-muted-foreground text-4xl capitalize">
+          <p className="absolute-center text-foreground-tertiary text-4xl capitalize">
             {token.slice(0, 1)}
           </p>
         </div>

@@ -22,7 +22,7 @@ export const columns = [
         <div>
           <p>{formatAddress(row.original.wallet_address)}</p>
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground">{formatAddress(row.original.wallet_address)}</p>
+            <p className="text-foreground-tertiary">{formatAddress(row.original.wallet_address)}</p>
             <CopyButton text={row.original.wallet_address} size={12} />
           </div>
         </div>
@@ -89,7 +89,7 @@ export const columns = [
     header: "Time",
     enableSorting: true,
     cell: ({ row }) => (
-      <p className="text-muted-foreground">
+      <p className="text-foreground-tertiary">
         {getTimeDifference(row.original.open_block_time ?? 0)}
       </p>
     ),

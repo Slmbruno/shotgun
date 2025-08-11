@@ -28,7 +28,7 @@ export const columns = [
         <div>
           <p className="text-base font-medium">{row.original.metadata.symbol}</p>
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground text-xs">
+            <p className="text-foreground-tertiary text-xs">
               {formatAddress(row.original.metadata.address, 3)}
             </p>
             <CopyButton text={row.original.metadata.address} size={12} />
@@ -71,7 +71,7 @@ export const columns = [
 
         <div className="bg-foreground/20 h-1 w-full overflow-hidden rounded-full">
           <span
-            className="bg-muted-foreground flex h-full"
+            className="bg-foreground-tertiary flex h-full"
             style={{
               width: `${
                 (row.original.pool.market_cap / row.original.ath.highest_market_cap) * 100

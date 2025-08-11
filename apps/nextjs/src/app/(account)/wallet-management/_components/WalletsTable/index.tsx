@@ -94,7 +94,7 @@ const WalletsTable = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             prefix={<Search size={16} />}
-            inputClassname="placeholder:text-muted-foreground"
+            inputClassname="placeholder:text-foreground-tertiary"
             placeholder="Search by Address or Wallet Name"
             className="border-none"
           />

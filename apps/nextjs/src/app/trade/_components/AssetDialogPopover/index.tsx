@@ -73,7 +73,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
                 activeTab === TraderType.SPOT ? "Temporarily Unavailable" : "Search for Token or CA"
               }
               value={searchTerm}
-              inputClassname="placeholder:text-muted-foreground"
+              inputClassname="placeholder:text-foreground-tertiary"
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>

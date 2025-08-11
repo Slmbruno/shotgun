@@ -35,11 +35,11 @@ const Thread = ({ comment }: Props) => {
           </div>
           <div>
             <p>{formatAddress(comment.wallet_address)}</p>
-            <p className="text-muted-foreground">{formatDate(Number(comment.timestamp))}</p>
+            <p className="text-foreground-tertiary">{formatDate(Number(comment.timestamp))}</p>
           </div>
         </div>
 
-        <p className="text-muted-foreground">{comment.comment}</p>
+        <p className="text-foreground-tertiary">{comment.comment}</p>
 
         <div className="flex justify-between">
           <VoteButtons comment={comment} />

@@ -26,7 +26,7 @@ const SizeCell = ({ row }: Props) => {
   return (
     <div className="flex flex-col gap-1">
       <p className="text-base font-medium">{formatCurrency(sizeValue, { precision: 2 })}</p>
-      <p className="text-muted-foreground text-xs">
+      <p className="text-foreground-tertiary text-xs">
         {formatAmount(sizeAmount, {
           precision: 2,
         })}{" "}

@@ -26,7 +26,7 @@ const BullsVSBearsCard = ({ data }: Props) => {
         <div className="bg-positive h-full rounded-3xl" style={{ width: `${longPercentage}%` }} />
       </div>
 
-      <div className="text-muted-foreground flex w-full items-center justify-between text-xs">
+      <div className="text-foreground-tertiary flex w-full items-center justify-between text-xs">
         <p>{formatAmount(data.long_total_count, { decimals: 0 })} Orders</p>
         <p>{formatAmount(data.short_total_count, { decimals: 0 })} Orders</p>
       </div>

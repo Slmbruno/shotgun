@@ -362,7 +362,7 @@ const WithdrawUSDCDialog = () => {
     <Dialog open={open} onOpenChange={onClose}>
       <DialogTrigger asChild>
         <Button variant="ghost" size="icon">
-          <CircleArrowUp size={16} className="stroke-muted-foreground" />
+          <CircleArrowUp size={16} className="stroke-foreground-tertiary" />
         </Button>
       </DialogTrigger>
 
@@ -372,13 +372,13 @@ const WithdrawUSDCDialog = () => {
         </DialogHeader>
 
         <DialogBody className="flex flex-col gap-2">
-          <p className="text-muted-foreground text-xs">
+          <p className="text-foreground-tertiary text-xs">
             Hyperliquid takes a fixed 1$ fee on withdrawals
           </p>
           <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
-              <div className="text-muted-foreground text-xs">Withdraw</div>
-              <div className="text-muted-foreground flex items-center gap-1 text-xs">
+              <div className="text-foreground-tertiary text-xs">Withdraw</div>
+              <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
                 <Wallet size={12} />
                 <p className="text-foreground">{usdcBalance}</p>
 
@@ -419,18 +419,20 @@ const WithdrawUSDCDialog = () => {
                   className="flex-1 border-none hover:bg-transparent!"
                   inputClassname="text-xl text-foreground font-medium px-0"
                 />
-                <p className="text-muted-foreground text-xs">≈ ${Number(fromAmount).toFixed(2)}</p>
+                <p className="text-foreground-tertiary text-xs">
+                  ≈ ${Number(fromAmount).toFixed(2)}
+                </p>
               </div>
 
               <div className="flex items-center justify-end gap-2 overflow-hidden">
                 <Image src="/usdc-hyperliquid.svg" alt="" width={20} height={20} />{" "}
-                <div className="text-muted-foreground font-mono text-lg">{"USDC"}</div>
+                <div className="text-foreground-tertiary font-mono text-lg">{"USDC"}</div>
               </div>
             </div>
           </div>
 
           <div className="hover:bg-accent mx-auto grid size-10 place-content-center rounded-full">
-            <ArrowDown className="stroke-muted-foreground size-4" />
+            <ArrowDown className="stroke-foreground-tertiary size-4" />
           </div>
 
           <div>
@@ -452,7 +454,7 @@ const WithdrawUSDCDialog = () => {
           </div>
 
           <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
-            <div className="text-muted-foreground text-xs">To</div>
+            <div className="text-foreground-tertiary text-xs">To</div>
 
             <div className="grid grid-cols-2 gap-2">
               <div>
@@ -464,12 +466,12 @@ const WithdrawUSDCDialog = () => {
                   className="flex-1 border-none hover:bg-transparent!"
                   inputClassname="text-xl text-foreground font-medium px-0"
                 />
-                <p className="text-muted-foreground text-xs">≈ ${toAmountUSD}</p>
+                <p className="text-foreground-tertiary text-xs">≈ ${toAmountUSD}</p>
               </div>
 
               <div className="flex items-center justify-end gap-2 overflow-hidden">
                 <Image src="/usdc-solana.svg" alt="" width={20} height={20} />{" "}
-                <div className="text-muted-foreground font-mono text-lg">{"USDC "}</div>
+                <div className="text-foreground-tertiary font-mono text-lg">{"USDC "}</div>
               </div>
             </div>
           </div>

@@ -34,7 +34,7 @@ const StatsGroup = ({ title, query }: Props) => {
                         src={PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].image}
                         className="size-4 rounded-full"
                       />
-                      <p className="text-muted-foreground">
+                      <p className="text-foreground-tertiary">
                         {PERPS_PROTOCOLS[protocol as PerpsProtocolKeys].name}
                       </p>
                     </div>
@@ -43,7 +43,7 @@ const StatsGroup = ({ title, query }: Props) => {
                       className={cn({
                         "text-positive-foreground": value && value > 0,
                         "text-destructive-foreground": value && value < 0,
-                        "text-muted-foreground": value === null,
+                        "text-foreground-tertiary": value === null,
                       })}
                     >
                       {formatPercentage(value, { decimals: 2 })}

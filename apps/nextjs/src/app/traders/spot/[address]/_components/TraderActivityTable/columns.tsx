@@ -33,7 +33,7 @@ export const columns = [
         <div>
           <p>{formatAddress(row.original.wallet_address)}</p>
           <div className="flex items-center gap-1">
-            <p className="text-muted-foreground">{formatAddress(row.original.wallet_address)}</p>
+            <p className="text-foreground-tertiary">{formatAddress(row.original.wallet_address)}</p>
             <CopyButton text={row.original.wallet_address} size={12} />
           </div>
         </div>
@@ -101,7 +101,7 @@ export const columns = [
     header: "Tx",
     cell: ({ row }) => (
       <a href={`https://solscan.io/tx/${row.original.transaction_id}`} target="_blank">
-        <SolscanIcon className="fill-muted-foreground hover:fill-foreground size-4" />
+        <SolscanIcon className="fill-foreground-tertiary hover:fill-foreground size-4" />
       </a>
     ),
   }),

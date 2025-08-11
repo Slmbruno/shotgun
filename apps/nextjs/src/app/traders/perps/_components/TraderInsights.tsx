@@ -110,7 +110,7 @@ const TraderInsights = ({ query }: Props) => {
             />
           </div>
 
-          <div className="text-muted-foreground flex justify-between">
+          <div className="text-foreground-tertiary flex justify-between">
             <div className="flex items-center gap-1">
               {isLoading ? (
                 <Skeleton className="h-4 w-24" />

@@ -41,7 +41,7 @@ const SpotTraderHeader = () => {
         <div className="flex items-center gap-3 truncate">
           <button
             onClick={() => router.back()}
-            className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-3"
+            className="text-foreground-tertiary hover:text-foreground flex cursor-pointer items-center gap-3"
           >
             <ArrowLeft className="size-5" />
           </button>
@@ -67,7 +67,7 @@ const SpotTraderHeader = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <button onClick={() => copyClipboard(window.location.href)}>
-                <Share2 size={16} className="stroke-muted-foreground group-hover:stroke-text" />
+                <Share2 size={16} className="stroke-foreground-tertiary group-hover:stroke-text" />
               </button>
             </TooltipTrigger>
 

@@ -97,7 +97,7 @@ const TimeseriesChart = ({ data }: Props) => {
                   point.series.color
                 };"></span>
 
-                <p style="color: var(--muted-foreground); font-size: 0.875rem;">
+                <p style="color: var(--foreground-tertiary); font-size: 0.875rem;">
                   ${point.series.name}:
                 </p>
               </div>
@@ -111,7 +111,7 @@ const TimeseriesChart = ({ data }: Props) => {
 
         return `
             <div>
-              <p style="color: var(--muted-foreground); margin-bottom: 4px;">
+              <p style="color: var(--foreground-tertiary); margin-bottom: 4px;">
                 ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
               </p>
               

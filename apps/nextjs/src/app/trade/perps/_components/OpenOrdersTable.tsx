@@ -97,7 +97,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
         header: "Date",
         cell: ({ row }) => (
           <div className="flex items-center gap-x-2">
-            <div className="text-muted-foreground text-xs">
+            <div className="text-foreground-tertiary text-xs">
               {formatDistanceToNow(row.original.timestamp)}
             </div>
           </div>

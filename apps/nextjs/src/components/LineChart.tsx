@@ -166,7 +166,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
           pointsContent += `
             <div>
               <div style="display: flex; align-items: center; gap: 4px">
-                <p style="color: var(--muted-foreground); font-size: 0.875rem;">
+                <p style="color: var(--foreground-tertiary); font-size: 0.875rem;">
                   (Not Found)
                 </p>
               </div>
@@ -179,7 +179,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
                   <div style="display: flex; flex-direction: column; justify-items: center; gap: 8px;">
                     ${pointsContent}
                   </div>
-                  <p style="color: var(--muted-foreground); margin-top: 4px;">
+                  <p style="color: var(--foreground-tertiary); margin-top: 4px;">
                     ${Highcharts.dateFormat("%d %b %I:%M %p", Number(this.points[0]?.x))}
                   </p>
                 </div>

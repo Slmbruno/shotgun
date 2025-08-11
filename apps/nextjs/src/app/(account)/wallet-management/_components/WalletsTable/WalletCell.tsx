@@ -50,7 +50,7 @@ const WalletCell = ({ wallet }: Props) => {
             </div>
 
             <div className="flex items-center gap-1">
-              <p className="text-muted-foreground text-xs">{formatAddress(wallet.address)}</p>
+              <p className="text-foreground-tertiary text-xs">{formatAddress(wallet.address)}</p>
               <CopyButton text={wallet.address} size={12} />
             </div>
           </div>

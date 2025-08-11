@@ -86,7 +86,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
           <div className="flex w-full gap-4 p-4">
             <div className="w-full">
-              <p className="text-muted-foreground">Realized PnL</p>
+              <p className="text-foreground-tertiary">Realized PnL</p>
 
               {spotQuery.data && (
                 <div className="flex items-center gap-2 text-base font-bold">
@@ -99,7 +99,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
             </div>
 
             <div className="w-full">
-              <p className="text-muted-foreground">Unrealized PnL</p>
+              <p className="text-foreground-tertiary">Unrealized PnL</p>
 
               {spotQuery.data && (
                 <div className="flex items-center gap-2 text-base font-bold">
@@ -128,7 +128,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
             <div className="custom-scrollbar flex flex-col gap-3 overflow-auto px-4 py-5">
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Bought</p>
+                  <p className="text-foreground-tertiary">Bought</p>
                   <p className="font-medium">
                     {formatCurrency(
                       spotQuery.data ? spotQuery.data.buy_amount * spotQuery.data.avg_buy_price : 0,
@@ -144,7 +144,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                   </p>
                 </Wrapper>
                 <Wrapper>
-                  <p className="text-muted-foreground">Sold</p>
+                  <p className="text-foreground-tertiary">Sold</p>
 
                   {spotQuery.data && (
                     <p className="font-medium">
@@ -164,7 +164,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Avg BUY Price</p>
+                  <p className="text-foreground-tertiary">Avg BUY Price</p>
                   {spotQuery.data && (
                     <p className="font-medium">
                       {formatCurrency(spotQuery.data.avg_buy_price, { precision: 3 })}
@@ -173,7 +173,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                 </Wrapper>
 
                 <Wrapper>
-                  <p className="text-muted-foreground">Avg SELL Price</p>
+                  <p className="text-foreground-tertiary">Avg SELL Price</p>
                   {spotQuery.data && (
                     <p className="font-medium">
                       {formatCurrency(spotQuery.data.avg_sell_price, { precision: 3 })}
@@ -186,7 +186,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">First Entry Price</p>
+                  <p className="text-foreground-tertiary">First Entry Price</p>
                   {spotQuery.data && (
                     <p className="font-medium">
                       {formatCurrency(spotQuery.data.first_entry_price, { precision: 3 })}
@@ -194,14 +194,14 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                   )}
                 </Wrapper>
                 <Wrapper>
-                  <p className="text-muted-foreground">First Entry Size</p>
+                  <p className="text-foreground-tertiary">First Entry Size</p>
 
                   {spotQuery.data && (
                     <p className="font-medium">
                       {formatCurrency(
                         spotQuery.data.first_entry_size * spotQuery.data.first_entry_price
                       )}{" "}
-                      <span className="text-muted-foreground text-xs font-normal">
+                      <span className="text-foreground-tertiary text-xs font-normal">
                         {formatAmount(spotQuery.data.first_entry_size, {
                           abbreviate: true,
                         })}{" "}
@@ -216,19 +216,19 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Holdings</p>
+                  <p className="text-foreground-tertiary">Holdings</p>
                   {spotQuery.data && (
                     <p className="font-medium">{formatCurrency(spotQuery.data.holdings_in_usd)}</p>
                   )}
                 </Wrapper>
 
                 <Wrapper>
-                  <p className="text-muted-foreground">
-                    Txs Ratio <span className="text-muted-foreground">(30d)</span>
+                  <p className="text-foreground-tertiary">
+                    Txs Ratio <span className="text-foreground-tertiary">(30d)</span>
                   </p>
 
                   {spotQuery.data && (
-                    <p className="text-muted-foreground">
+                    <p className="text-foreground-tertiary">
                       <span className="text-positive-foreground">
                         {spotQuery.data.thirty_day_txs.buy}
                       </span>
@@ -245,7 +245,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
               <div className="flex gap-3">
                 <Wrapper>
-                  <p className="text-muted-foreground">Duration</p>
+                  <p className="text-foreground-tertiary">Duration</p>
                   {spotQuery.data && (
                     <p className="font-medium">
                       {getTimeDifference(spotQuery.data.first_action_timestamp)}
@@ -253,14 +253,14 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                   )}
                 </Wrapper>
                 <Wrapper>
-                  <p className="text-muted-foreground">Token</p>
+                  <p className="text-foreground-tertiary">Token</p>
                   <a
                     href={`https://solscan.io/token/${spotQuery.data?.token.token_address}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group text-muted-foreground flex items-center gap-1 lg:gap-2"
+                    className="group text-foreground-tertiary flex items-center gap-1 lg:gap-2"
                   >
-                    <SolscanIcon className="fill-muted-foreground hover:fill-foreground size-4" />
+                    <SolscanIcon className="fill-foreground-tertiary hover:fill-foreground size-4" />
                     <p className="underline">Solscan</p>
                     <ArrowUpRight className="size-3" />
                   </a>

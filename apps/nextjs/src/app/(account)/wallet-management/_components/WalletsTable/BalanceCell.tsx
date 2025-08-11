@@ -34,7 +34,7 @@ const BalanceCell = ({ wallet }: Props) => {
           </p>
         </div>
 
-        <p className="text-muted-foreground text-xs">
+        <p className="text-foreground-tertiary text-xs">
           {formatAmount(webData2?.clearinghouseState.withdrawable ?? 0)}
         </p>
       </div>
@@ -48,7 +48,7 @@ const BalanceCell = ({ wallet }: Props) => {
         <p className="text-base font-medium">{totalSolAmount}</p>
       </div>
 
-      <p className="text-muted-foreground text-xs">{formatCurrency(totalSolValue)}</p>
+      <p className="text-foreground-tertiary text-xs">{formatCurrency(totalSolValue)}</p>
     </div>
   )
 }

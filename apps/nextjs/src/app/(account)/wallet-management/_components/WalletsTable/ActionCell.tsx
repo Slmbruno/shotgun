@@ -54,7 +54,7 @@ const ActionCell = ({ wallet }: Props) => {
             className={cn(
               primaryWallet === wallet.address
                 ? "stroke-primary fill-primary"
-                : "stroke-muted-foreground"
+                : "stroke-foreground-tertiary"
             )}
           />
         </TooltipTrigger>

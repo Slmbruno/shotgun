@@ -39,7 +39,7 @@ const ProtocolsPopover = () => {
             ))}
           </div>
 
-          <ChevronDown className="stroke-muted-foreground mx-1 size-4 transition-transform" />
+          <ChevronDown className="stroke-foreground-tertiary mx-1 size-4 transition-transform" />
         </Button>
       </PopoverTrigger>
 

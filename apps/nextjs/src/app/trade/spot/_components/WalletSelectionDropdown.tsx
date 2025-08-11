@@ -48,12 +48,12 @@ const WalletSelectionDropdown = () => {
         <p className="font-medium">{activeWallets.length}</p>
 
         <div className="hidden items-center lg:flex">
-          <p className="text-muted-foreground mx-2">·</p>
+          <p className="text-foreground-tertiary mx-2">·</p>
           <p className="font-medium">
             {formatAmount(selectedWalletsBalances, { precision: 3 })} SOL
           </p>
         </div>
-        <ChevronDown className="stroke-muted-foreground size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
+        <ChevronDown className="stroke-foreground-tertiary size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
       </PopoverTrigger>
 
       <PopoverContent
@@ -88,13 +88,13 @@ const WalletSelectionDropdown = () => {
                 </div>
 
                 <div className="flex items-center gap-1">
-                  <p className="text-muted-foreground text-xs">{formatAddress(entry.address)}</p>
+                  <p className="text-foreground-tertiary text-xs">{formatAddress(entry.address)}</p>
                   <CopyButton text={entry.address} size={12} />
                 </div>
               </div>
             </div>
 
-            <p className="text-muted-foreground text-xs">
+            <p className="text-foreground-tertiary text-xs">
               {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0, { precision: 3 })} SOL
             </p>
           </div>

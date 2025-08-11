@@ -176,7 +176,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
         <Tooltip>
           <TooltipTrigger asChild>
             <DialogTrigger className={buttonVariants({ variant: "ghost", size: "icon" })}>
-              <CircleArrowUp size={16} className="stroke-muted-foreground" />
+              <CircleArrowUp size={16} className="stroke-foreground-tertiary" />
             </DialogTrigger>
           </TooltipTrigger>
 
@@ -212,15 +212,15 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <p className="text-muted-foreground">Recipient</p>
+                  <p className="text-foreground-tertiary">Recipient</p>
                   <p>{formatAddress(form.getValues("to_address"))}</p>
                 </div>
                 <div className="flex justify-between">
-                  <p className="text-muted-foreground">Network</p>
+                  <p className="text-foreground-tertiary">Network</p>
                   <p>SOLANA</p>
                 </div>
                 <div className="flex justify-between">
-                  <p className="text-muted-foreground">Fee</p>
+                  <p className="text-foreground-tertiary">Fee</p>
                   <p>{SOL_FEE} SOL</p>
                 </div>
               </div>
@@ -241,8 +241,8 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                             {activeWallets.length > 0 && (
                               <div className="flex items-center gap-3">
                                 <div className="flex items-center gap-1">
-                                  <WalletIcon className="stroke-muted-foreground size-3" />
-                                  <p className="text-muted-foreground">{totalSolAmount} SOL</p>
+                                  <WalletIcon className="stroke-foreground-tertiary size-3" />
+                                  <p className="text-foreground-tertiary">{totalSolAmount} SOL</p>
                                 </div>
 
                                 <div className="flex items-center gap-1.5">
@@ -302,7 +302,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                       }
                                     />
                                   </FormControl>
-                                  <p className="text-muted-foreground mt-2 text-end text-xs">
+                                  <p className="text-foreground-tertiary mt-2 text-end text-xs">
                                     {formatCurrency(Number(field.value) * solValue)}
                                   </p>
                                   <FormMessage />
@@ -400,7 +400,7 @@ function successToast(
       <div className="flex justify-between">
         <div className="space-y-2">
           <p className="text-base font-semibold">Transaction Successful</p>
-          <p className="text-muted-foreground">
+          <p className="text-foreground-tertiary">
             Successfully sent {amount} SOL to {formatAddress(senderAddress)}
           </p>
         </div>
@@ -423,7 +423,7 @@ function successToast(
           target="_blank"
           rel="noreferrer noopener"
           href={`https://solscan.io/tx/${data.transaction_hash}`}
-          className="text-muted-foreground underline!"
+          className="text-foreground-tertiary underline!"
         >
           View Transaction
         </a>

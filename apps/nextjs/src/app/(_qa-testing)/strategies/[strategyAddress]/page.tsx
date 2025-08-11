@@ -50,7 +50,7 @@ const StrategyAddressPage = () => {
       <section className="flex gap-4">
         <Wrapper>
           <p className="text-lg font-bold">{formatCurrency(vault.copiers)}</p>
-          <p className="text-muted-foreground">Current Balance</p>
+          <p className="text-foreground-tertiary">Current Balance</p>
         </Wrapper>
 
         <Wrapper>
@@ -74,7 +74,7 @@ const StrategyAddressPage = () => {
               {formatPercentage(vault.roi)}
             </p>
           </div>
-          <p className="text-muted-foreground">Realized PnL</p>
+          <p className="text-foreground-tertiary">Realized PnL</p>
         </Wrapper>
 
         <Wrapper>
@@ -98,20 +98,20 @@ const StrategyAddressPage = () => {
               {formatPercentage(vault.roi)}
             </p>
           </div>
-          <p className="text-muted-foreground">Unrealized PnL</p>
+          <p className="text-foreground-tertiary">Unrealized PnL</p>
         </Wrapper>
 
         <Wrapper>
           <p className="text-lg font-bold">{formatPercentage(vault.win_rate)}</p>
-          <p className="text-muted-foreground">Win Rate</p>
+          <p className="text-foreground-tertiary">Win Rate</p>
         </Wrapper>
         <Wrapper>
           <p className="text-lg font-bold">{formatCurrency(vault.tvl, { abbreviate: true })}</p>
-          <p className="text-muted-foreground">TVL</p>
+          <p className="text-foreground-tertiary">TVL</p>
         </Wrapper>
         <Wrapper>
           <p className="text-lg font-bold">{formatAmount(vault.copiers, { decimals: 0 })}</p>
-          <p className="text-muted-foreground">Copiers</p>
+          <p className="text-foreground-tertiary">Copiers</p>
         </Wrapper>
       </section>
 

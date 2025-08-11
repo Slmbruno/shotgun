@@ -38,15 +38,15 @@ const TrendingTokensInsights = () => {
             <div className="flex flex-col gap-1">
               <p className="font-semibold">{token.metadata.symbol}</p>
               <div className="flex items-center gap-2">
-                <p className="text-muted-foreground">
+                <p className="text-foreground-tertiary">
                   <span className="opacity-60">MC </span>
                   {formatCurrency(token.pool.market_cap, { abbreviate: true, decimals: 1 })}
                 </p>
-                <p className="text-muted-foreground">
+                <p className="text-foreground-tertiary">
                   <span className="opacity-60">V </span>
                   {formatCurrency(token.pool.volume, { abbreviate: true, decimals: 1 })}
                 </p>
-                <p className="text-muted-foreground flex items-center">
+                <p className="text-foreground-tertiary flex items-center">
                   <span className="opacity-60">
                     <User className="size-3" />
                   </span>
@@ -58,7 +58,7 @@ const TrendingTokensInsights = () => {
 
           <div className="flex flex-col gap-1 text-end">
             <p className="">{formatCurrency(token.pool.price, { precision: 2 })}</p>
-            <p className="text-muted-foreground">
+            <p className="text-foreground-tertiary">
               <Cell
                 value={token.stats.price_change["24h"] * 100}
                 percentage

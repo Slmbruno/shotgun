@@ -46,7 +46,7 @@ function MissionCard({ emoji, title, description, percent, color }: MissionCardP
         <span className="text-[60px] leading-none">{emoji}</span>
       </div>
       <div className="mb-1 h-6 text-base font-semibold">{title}</div>
-      <div className="text-muted-foreground mb-2 h-8 overflow-hidden text-center text-xs">
+      <div className="text-foreground-tertiary mb-2 h-8 overflow-hidden text-center text-xs">
         {description}
       </div>
       <div className="mb-2 w-full">
@@ -95,7 +95,7 @@ export function MissionsAccordion({ category, missions }: MissionsAccordionProps
               <span className="font-medium">{categoryDisplayNames[category]}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-muted-foreground text-sm font-medium">
+              <span className="text-foreground-tertiary text-sm font-medium">
                 {completedCount}/{totalCount} Missions Completed
               </span>
             </div>

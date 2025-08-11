@@ -157,7 +157,7 @@ const SubscriptionsPage = () => {
           <Button className="mt-8 w-full">Upgrade</Button>
         </SubscriptionCard>
       </div>
-      <p className="text-muted-foreground mb-8 text-center">
+      <p className="text-foreground-tertiary mb-8 text-center">
         * The service does not support refunds. Please consider carefully before making a purchase
       </p>
     </div>

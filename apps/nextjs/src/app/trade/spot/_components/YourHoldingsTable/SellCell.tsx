@@ -207,7 +207,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
             <div className="absolute inset-0 -z-10 mt-4">
               <div
                 className={cn(
-                  "text-muted-foreground absolute left-0 text-xs transition-all",
+                  "text-foreground-tertiary absolute left-0 text-xs transition-all",
                   Number(amount) > 0 && "text-foreground"
                 )}
               >
@@ -215,7 +215,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
               </div>
               <div
                 className={cn(
-                  "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                  "text-foreground-tertiary absolute left-[25%] -translate-x-[25%] text-xs transition-all",
                   Number(amount) >= 0.25 * tokenBalance && "text-foreground"
                 )}
               >
@@ -223,7 +223,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
               </div>
               <div
                 className={cn(
-                  "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                  "text-foreground-tertiary absolute left-[50%] -translate-x-[50%] text-xs transition-all",
                   Number(amount) >= 0.5 * tokenBalance && "text-foreground"
                 )}
               >
@@ -231,7 +231,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
               </div>
               <div
                 className={cn(
-                  "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                  "text-foreground-tertiary absolute left-[75%] -translate-x-[75%] text-xs transition-all",
                   Number(amount) >= 0.75 * tokenBalance && "text-foreground"
                 )}
               >
@@ -239,7 +239,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
               </div>
               <div
                 className={cn(
-                  "text-muted-foreground absolute right-0 text-xs transition-all",
+                  "text-foreground-tertiary absolute right-0 text-xs transition-all",
                   Number(amount) === Number(tokenBalance.toFixed(token.decimals ?? 0)) &&
                     "text-foreground"
                 )}

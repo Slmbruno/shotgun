@@ -23,11 +23,11 @@ const SentimentCell = ({ data }: Props) => {
     return (
       <div className="flex w-full flex-col gap-2">
         {longPercentage > 50 ? (
-          <p className="text-muted-foreground">
+          <p className="text-foreground-tertiary">
             Long <span className="text-foreground">{formatPercentage(longPercentage)}</span>
           </p>
         ) : (
-          <p className="text-muted-foreground">
+          <p className="text-foreground-tertiary">
             Short <span className="text-foreground">{formatPercentage(100 - longPercentage)}</span>
           </p>
         )}
@@ -53,7 +53,7 @@ const SentimentCell = ({ data }: Props) => {
         />
       </div>
 
-      <p className="text-muted-foreground">{longPercentage > 50 ? "Long" : "Short"}</p>
+      <p className="text-foreground-tertiary">{longPercentage > 50 ? "Long" : "Short"}</p>
     </div>
   )
 }

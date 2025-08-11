@@ -14,7 +14,7 @@ const BuySellWidget = () => {
           role="buy-sell-tab-primary"
           activeTab={tradeType}
           onChange={(value) => setTradeType(value)}
-          className="bg-card border-none"
+          className="font-semibold"
           tabs={[
             { label: "Buy", value: "buy" },
             { label: "Sell", value: "sell" },

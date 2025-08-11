@@ -390,7 +390,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
         </DialogHeader>
 
         <DialogBody className="flex flex-col gap-2">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-foreground-tertiary text-sm">
             Exchange Native Solana for USDC on Hyperliquid. The minimum deposit is{" "}
             <span className="font-bold">{MIN_DEPOSIT}</span> USDC.
           </p>
@@ -406,8 +406,8 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
 
           <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
-              <div className="text-muted-foreground text-xs">Convert</div>
-              <div className="text-muted-foreground flex items-center gap-1 text-xs">
+              <div className="text-foreground-tertiary text-xs">Convert</div>
+              <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
                 <Wallet size={12} />
                 <p className="text-foreground">{solBalance}</p>
                 <div className="flex items-center gap-1.5">
@@ -446,24 +446,24 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
                   className="flex-1 border-none hover:bg-transparent!"
                   inputClassname="text-xl text-foreground font-medium px-0"
                 />
-                <p className="text-muted-foreground text-xs">≈ ${fromUSD}</p>
+                <p className="text-foreground-tertiary text-xs">≈ ${fromUSD}</p>
               </div>
 
               <div className="flex items-center justify-end gap-2 overflow-hidden">
                 <Image src={"/Solana.svg"} alt="" width={20} height={20} />{" "}
-                <div className="text-muted-foreground font-mono text-lg">SOL</div>
+                <div className="text-foreground-tertiary font-mono text-lg">SOL</div>
               </div>
             </div>
           </div>
 
           <div className="mx-auto grid size-10 place-content-center rounded-full">
-            <ArrowDown className="stroke-muted-foreground size-4" />
+            <ArrowDown className="stroke-foreground-tertiary size-4" />
           </div>
 
           <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
-              <div className="text-muted-foreground text-xs">To</div>
-              <div className="text-muted-foreground flex items-center gap-1 text-xs">
+              <div className="text-foreground-tertiary text-xs">To</div>
+              <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
                 <Wallet size={12} />
                 <p className="text-foreground">{usdcBalance}</p>
               </div>
@@ -478,12 +478,12 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
                   className="flex-1 border-none hover:bg-transparent!"
                   inputClassname="text-xl text-foreground font-medium px-0"
                 />
-                <p className="text-muted-foreground text-xs">≈ ${toUSD}</p>
+                <p className="text-foreground-tertiary text-xs">≈ ${toUSD}</p>
               </div>
 
               <div className="flex items-center justify-end gap-2 overflow-hidden">
                 <Image src={"/usdc-hyperliquid.svg"} alt="" width={20} height={20} />{" "}
-                <div className="text-muted-foreground font-mono text-lg">{"USDC"}</div>
+                <div className="text-foreground-tertiary font-mono text-lg">{"USDC"}</div>
               </div>
             </div>
           </div>

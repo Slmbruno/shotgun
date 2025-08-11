@@ -15,7 +15,7 @@ export const defaultChartOptions: Highcharts.Options = {
   subtitle: { text: "" },
   legend: {
     enabled: false,
-    itemStyle: { color: "var(--muted-foreground)" },
+    itemStyle: { color: "var(--foreground-tertiary)" },
     itemHoverStyle: { color: "var(--foreground)" },
   },
   credits: { enabled: false },
@@ -28,17 +28,17 @@ export const defaultChartOptions: Highcharts.Options = {
   },
   xAxis: {
     gridLineColor: "var(--border)",
-    lineColor: "var(--muted-foreground)",
+    lineColor: "var(--foreground-tertiary)",
     labels: {
       y: 16,
       padding: 0,
-      style: { color: "var(--muted-foreground)", whiteSpace: "nowrap" },
+      style: { color: "var(--foreground-tertiary)", whiteSpace: "nowrap" },
     },
   },
   yAxis: {
     title: { text: "" },
     gridLineColor: "var(--border)",
-    labels: { style: { color: "var(--muted-foreground)", whiteSpace: "nowrap" } },
+    labels: { style: { color: "var(--foreground-tertiary)", whiteSpace: "nowrap" } },
   },
   chart: {
     backgroundColor: "transparent",
@@ -50,7 +50,7 @@ export const defaultChartOptions: Highcharts.Options = {
     style: {
       fontWeight: "bold",
       fontSize: "13px",
-      color: "var(--muted-foreground)",
+      color: "var(--foreground-tertiary)",
     },
   },
   tooltip: {
@@ -74,7 +74,7 @@ export const zoomingOptions: Highcharts.ChartZoomingOptions = {
       r: 6,
       fill: "var(--background)",
       stroke: "var(--border)",
-      style: { color: "var(--muted-foreground)" },
+      style: { color: "var(--foreground-tertiary)" },
       states: {
         hover: {
           fill: "var(--background)",

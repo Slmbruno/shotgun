@@ -9,7 +9,7 @@ import { cn } from "@shotgun/utils"
 
 const toggleVariants = cva(
   cn(
-    "ring-offset-background hover:bg-muted hover:text-muted-foreground focus-visible:ring-ring inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
+    "ring-offset-background hover:bg-muted hover:text-foreground-tertiary focus-visible:ring-ring inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
     "data-[state=on]:text-accent-foreground focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
   ),
   {

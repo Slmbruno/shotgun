@@ -101,7 +101,7 @@ const Content = ({
           <div className="absolute inset-0 -z-10 mt-4 flex justify-between px-1">
             {/* TODO: ocd - some ticks might not be perfectly aligned with the slider values */}
             {(LEVERAGE_TICKS_MAP[maxLeverage] ?? [1, maxLeverage]).map((tick) => (
-              <div className="text-muted-foreground text-xs" key={tick}>
+              <div className="text-foreground-tertiary text-xs" key={tick}>
                 {tick}x
               </div>
             ))}
@@ -109,7 +109,7 @@ const Content = ({
         </div>
       )}
 
-      <p className="text-muted-foreground mb-5 text-xs">
+      <p className="text-foreground-tertiary mb-5 text-xs">
         Leverage: <span className="text-foreground font-semibold">{derivedLeverage}x</span>
       </p>
 

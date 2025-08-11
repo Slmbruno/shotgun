@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { Filter } from "lucide-react"
 
-import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -10,6 +9,10 @@ import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { SpotTradingTradeWithMaxValue } from "."
+import AmountCell from "../TradesPanel/AmountCell"
+import AmountHeader from "../TradesPanel/AmountHeader"
+import PriceCell from "../TradesPanel/PriceCell"
+import PriceHeader from "../TradesPanel/PriceHeader"
 import SpotTraderCell from "./SpotTraderCell"
 
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
@@ -63,16 +66,23 @@ export const columns = [
     header: "Type",
     cell: ({ row }) => (
       <Badge
+        className="font-bold"
         variant={row.original.kind === "buy" ? "positive" : "destructive"}
-        className="font-medium"
       >
-        {row.original.kind === "buy" ? "BUY" : "SELL"}
+        {row.original.kind === "buy" ? "Buy" : "Sell"}
       </Badge>
     ),
   }),
   columnHelper.display({
-    header: "Price",
-    cell: ({ row }) => <Cell value={row.original.price_usd} colorCoded={false} precision={3} />,
+    id: "Price",
+    header: () => <PriceHeader tableId="all-trades-table-price" />,
+    cell: ({ row }) => (
+      <PriceCell
+        tableId="all-trades-table-price"
+        market_cap={row.original.market_cap_usd}
+        value={row.original.price_usd}
+      />
+    ),
   }),
 
   columnHelper.display({
@@ -80,7 +90,8 @@ export const columns = [
     cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
   columnHelper.display({
-    header: "Total USD",
+    id: "Total USD",
+    header: () => <AmountHeader tableId="all-trades-table-amount" />,
     cell: ({ row }) => (
       <div className={cn("flex size-full items-center bg-gradient-to-r")}>
         <span
@@ -94,11 +105,11 @@ export const columns = [
               : "from-destructive/[0.01] to-destructive/10"
           )}
         />
-        <Cell
+        <AmountCell
+          tableId="all-trades-table-amount"
+          type={row.original.kind}
+          amount={row.original.volume_sol}
           value={row.original.volume_usd}
-          precision={4}
-          decimals={2}
-          className={cn(row.original.kind === "buy" ? "text-positive" : "text-destructive")}
         />
       </div>
     ),

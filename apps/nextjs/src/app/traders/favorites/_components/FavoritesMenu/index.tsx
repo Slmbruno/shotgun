@@ -121,7 +121,7 @@ function List({ list, index, className, type }: ListProps) {
           text={isUpdating ? (variables[0]?.name ?? "") : list.name}
           onUpdate={(value) => updateListMutation.mutate({ id: list._id, name: value })}
         />
-        <p className="text-muted-foreground">
+        <p className="text-foreground-tertiary">
           {list.favorites.length} Trader{list.favorites.length === 1 ? "" : "s"}
         </p>
       </div>

@@ -101,7 +101,7 @@ const LimitCloseDialog = ({
               <div className="absolute inset-0 -z-10 mt-4">
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-0 text-xs transition-all",
+                    "text-foreground-tertiary absolute left-0 text-xs transition-all",
                     Number(amount) > 0 && "text-foreground"
                   )}
                 >
@@ -109,7 +109,7 @@ const LimitCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-[25%] -translate-x-[25%] text-xs transition-all",
+                    "text-foreground-tertiary absolute left-[25%] -translate-x-[25%] text-xs transition-all",
                     Number(amount) >= 0.25 * maxSize && "text-foreground"
                   )}
                 >
@@ -117,7 +117,7 @@ const LimitCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-[50%] -translate-x-[50%] text-xs transition-all",
+                    "text-foreground-tertiary absolute left-[50%] -translate-x-[50%] text-xs transition-all",
                     Number(amount) >= 0.5 * maxSize && "text-foreground"
                   )}
                 >
@@ -125,7 +125,7 @@ const LimitCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute left-[75%] -translate-x-[75%] text-xs transition-all",
+                    "text-foreground-tertiary absolute left-[75%] -translate-x-[75%] text-xs transition-all",
                     Number(amount) >= 0.75 * maxSize && "text-foreground"
                   )}
                 >
@@ -133,7 +133,7 @@ const LimitCloseDialog = ({
                 </div>
                 <div
                   className={cn(
-                    "text-muted-foreground absolute right-0 text-xs transition-all",
+                    "text-foreground-tertiary absolute right-0 text-xs transition-all",
                     Number(amount) === Number(maxSize.toFixed(maxSizeInputDecimals)) &&
                       "text-foreground"
                   )}

@@ -17,7 +17,7 @@ const RankStats = ({ traderAddress, protocol }: Props) => {
       <CardContent className="size-full">
         <div className="flex flex-col gap-1">
           <h1 className="text-center text-base font-medium">Trader Rank</h1>
-          <p className="text-muted-foreground text-center text-base opacity-60">
+          <p className="text-foreground-tertiary text-center text-base opacity-60">
             Compare trader all time stats{" "}
           </p>
         </div>

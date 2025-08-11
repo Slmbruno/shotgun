@@ -38,7 +38,7 @@ const AccountCell = ({ data, size }: Props) => {
           "opacity-60": seenTraders.data?.wallets.includes(data.wallet_address),
         })}
       >
-        <p className="text-muted-foreground">{formatAddress(data.wallet_address, 3)}</p>
+        <p className="text-foreground-tertiary">{formatAddress(data.wallet_address, 3)}</p>
         {/* <CopyButton text={data.wallet_address} size={12} /> */}
       </div>
 

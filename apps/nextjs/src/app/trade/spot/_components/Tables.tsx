@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
@@ -22,15 +22,24 @@ type TableTab = (typeof tableTabs)[number]
 
 type Props = {
   token?: TokenInfo
+  showTradesPanel: boolean
 }
 
-const Tables = ({ token }: Props) => {
+const Tables = ({ token, showTradesPanel }: Props) => {
   const [hideLowHoldings, setHideLowHoldings] = useState(true)
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
 
   const { holders: holdersData, devInfo } = useSpotTradingStore()
+
+  const filteredTableTabs = useMemo(() => {
+    return showTradesPanel ? tableTabs.filter((tab) => tab !== "All Trades") : tableTabs
+  }, [showTradesPanel])
+
+  useEffect(() => {
+    setActiveTableTab(showTradesPanel ? "Your Holdings" : "All Trades")
+  }, [showTradesPanel])
 
   const renderTable = () => {
     switch (activeTableTab) {
@@ -46,12 +55,14 @@ const Tables = ({ token }: Props) => {
         return <DevTokensTable />
       default:
         return (
-          <div className="text-muted-foreground grid size-full place-content-center">
+          <div className="text-foreground-tertiary grid size-full place-content-center">
             Unavailable
           </div>
         )
     }
   }
+
+  useEffect(() => {}, [showTradesPanel])
 
   return (
     <TableWrapper className="flex h-[700px] flex-col">
@@ -61,7 +72,7 @@ const Tables = ({ token }: Props) => {
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"
           activeTab={activeTableTab}
           onChange={(tab) => setActiveTableTab(tab)}
-          tabs={tableTabs.map((tab) => ({
+          tabs={filteredTableTabs.map((tab) => ({
             value: tab,
             label:
               tab === "All Trades" ? (

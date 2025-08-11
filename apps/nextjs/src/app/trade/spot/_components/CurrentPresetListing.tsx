@@ -15,26 +15,26 @@ type Props = {
 const CurrentPresetListing = ({ currentPreset, className, ...props }: Props) => {
   return (
     <div className={cn("flex items-center gap-2", className)} {...props}>
-      <div className="text-muted-foreground flex items-center gap-1">
-        <Banana className="size-3 opacity-50" />
+      <div className="text-foreground-secondary flex items-center gap-1">
+        <Banana className="text-foreground-tertiary size-3" />
         {formatPercentage(currentPreset.slippage)}
       </div>
       <Separator orientation="vertical" />
-      <div className="text-muted-foreground flex items-center gap-1">
-        <Fuel className="size-3 opacity-50" />
+      <div className="text-foreground-secondary flex items-center gap-1">
+        <Fuel className="text-foreground-tertiary size-3" />
         {formatAmount(currentPreset.prioFee, { precision: 2 })}
       </div>
       <Separator orientation="vertical" />
-      <div className="text-muted-foreground flex items-center gap-1">
-        <HandCoins className="size-3 opacity-50" />
+      <div className="text-foreground-secondary flex items-center gap-1">
+        <HandCoins className="text-foreground-tertiary size-3" />
         {formatAmount(currentPreset.bribe, { precision: 2 })}
       </div>
       <Separator orientation="vertical" />
-      <div className="text-muted-foreground flex items-center gap-1">
+      <div className="text-foreground-secondary flex items-center gap-1">
         {currentPreset.antiMEV ? (
-          <Shield className="size-3 opacity-50" />
+          <Shield className="text-foreground-tertiary size-3" />
         ) : (
-          <ShieldOff className="size-3 opacity-50" />
+          <ShieldOff className="text-foreground-tertiary size-3" />
         )}
         {currentPreset.antiMEV ? "On" : "Off"}
       </div>

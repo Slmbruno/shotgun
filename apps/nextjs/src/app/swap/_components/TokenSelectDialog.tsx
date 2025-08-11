@@ -88,10 +88,10 @@ const TokenSelectDialog = ({
             <p className="text-base font-semibold">{token.denom}</p>
           </div>
         ) : (
-          <p className="text-muted-foreground">Select a token</p>
+          <p className="text-foreground-tertiary">Select a token</p>
         )}
 
-        <ChevronDown className="stroke-muted-foreground size-4" />
+        <ChevronDown className="stroke-foreground-tertiary size-4" />
       </DialogTrigger>
 
       <DialogContent closeButton={false} width={isDesktop ? "md" : "mobile"}>
@@ -100,22 +100,22 @@ const TokenSelectDialog = ({
 
         <DialogBody className="h-[500px] !p-0">
           <div className="relative p-2">
-            <div className="text-muted-foreground/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
+            <div className="text-foreground-tertiary/80 pointer-events-none absolute inset-y-0 start-0 flex items-center justify-center ps-3 peer-disabled:opacity-50">
               <Search size={16} aria-hidden="true" />
             </div>
 
             <Input
               id={id}
-              className="peer text-muted-foreground border-none! ps-9 pe-9"
+              className="peer text-foreground-tertiary border-none! ps-9 pe-9"
               placeholder="Search by token or paste a token address"
-              inputClassname="placeholder:text-muted-foreground"
+              inputClassname="placeholder:text-foreground-tertiary"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
 
             <div className="absolute inset-y-0 end-0 z-30 flex items-center justify-center pe-2">
               {/* {isDesktop ? (
-                <kbd className="text-muted-foreground inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
+                <kbd className="text-foreground-tertiary inline-flex h-5 max-h-full items-center rounded-sm px-1 font-[inherit] text-[0.625rem] font-medium hover:bg-white/[0.02]">
                   Esc
                 </kbd>
               ) : ( */}
@@ -195,7 +195,7 @@ const TokenSelectDialog = ({
                           {token.holders && (
                             <Tooltip>
                               <TooltipTrigger>
-                                <div className="text-muted-foreground flex items-center gap-1 text-xs">
+                                <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
                                   <User2 className="size-3" />
                                   {formatAmount(token.holders, { precision: 2, abbreviate: true })}
                                 </div>
@@ -207,7 +207,7 @@ const TokenSelectDialog = ({
                           )}
                         </div>
 
-                        <p className="text-muted-foreground">
+                        <p className="text-foreground-tertiary">
                           {token.name} · {formatAddress(token.address)}
                         </p>
                       </div>
@@ -215,14 +215,16 @@ const TokenSelectDialog = ({
 
                     {type === "sell" ? (
                       <div className="text-end">
-                        <p className="text-muted-foreground">{token.amount}</p>
-                        <p className="text-muted-foreground">
+                        <p className="text-foreground-tertiary">{token.amount}</p>
+                        <p className="text-foreground-tertiary">
                           {formatCurrency(Number(token.amount) * (token.price ?? 0))}
                         </p>
                       </div>
                     ) : (
                       <div className="text-end">
-                        <p className="text-muted-foreground">{formatCurrency(token.price ?? 0)}</p>
+                        <p className="text-foreground-tertiary">
+                          {formatCurrency(token.price ?? 0)}
+                        </p>
                       </div>
                     )}
                   </div>

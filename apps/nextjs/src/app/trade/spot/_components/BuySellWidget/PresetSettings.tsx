@@ -6,7 +6,7 @@ import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
-import { Checkbox, Input, Separator, Switch, TabSwitch } from "~/components/ui"
+import { Checkbox, Input, Switch, TabSwitch } from "~/components/ui"
 import { Label } from "~/components/ui/Label"
 
 import { useSettingsStore } from "@shotgun/zustand"
@@ -83,12 +83,11 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
         onClick={() => setShowPresetSettings(!showPresetSettings)}
       />
 
-      <Separator />
-
       <div className="p-3">
         <TabSwitch
           role="preset-tab"
           activeTab={activePreset}
+          className="bg-border-secondary/20 border-none"
           onChange={(value) => {
             setTPreset(value)
             setSelectedPreset(value)
@@ -115,6 +114,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
               role="buy-sell-tab-secondary"
               activeTab={presetType}
               variant="buy-sell"
+              className="bg-border-secondary/20 border-none"
               onChange={setPresetType}
               tabs={[
                 { label: "Buy", value: "buy" },
@@ -123,13 +123,11 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
             />
           </div>
 
-          <Separator className="my-4" />
-
-          <div className="flex flex-col gap-4 px-3 pb-2">
+          <div className="flex flex-col gap-4 px-3 pt-4 pb-2">
             <div className="flex gap-3">
               <div className="flex flex-col gap-2">
-                <p className="text-muted-foreground flex items-center gap-1 text-xs">
-                  <Fuel size={12} />
+                <p className="text-foreground-secondary flex items-center gap-1 text-xs">
+                  <Fuel size={12} className="stroke-foreground-tertiary" />
                   Priority Fee
                 </p>
 
@@ -150,8 +148,8 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
               </div>
 
               <div className="flex flex-col gap-2">
-                <p className="text-muted-foreground flex items-center gap-1 text-xs">
-                  <HandCoins size={12} />
+                <p className="text-foreground-secondary flex items-center gap-1 text-xs">
+                  <HandCoins size={12} className="stroke-foreground-tertiary" />
                   Bribe
                 </p>
                 <Input
@@ -171,8 +169,8 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
               </div>
 
               <div className="flex flex-col gap-2">
-                <p className="text-muted-foreground flex items-center gap-1 text-xs">
-                  <Banana size={12} />
+                <p className="text-foreground-secondary flex items-center gap-1 text-xs">
+                  <Banana size={12} className="stroke-foreground-tertiary" />
                   Slippage
                 </p>
                 <Input
@@ -217,7 +215,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <p className="text-muted-foreground flex items-center gap-1 whitespace-nowrap">
+              <p className="text-foreground-tertiary flex items-center gap-1 whitespace-nowrap">
                 {currentPreset.antiMEV ? (
                   <Shield className="size-3 shrink-0" />
                 ) : (

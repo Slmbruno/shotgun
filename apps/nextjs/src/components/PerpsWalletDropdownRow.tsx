@@ -37,7 +37,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
             <p className="font-medium">Perps Wallet</p>
 
             <div className="flex items-center gap-1">
-              <p className="text-muted-foreground text-xs">
+              <p className="text-foreground-tertiary text-xs">
                 {formatAddress(perpsWallet?.address ?? "")}
               </p>
               <CopyButton text={perpsWallet?.address ?? ""} size={12} />
@@ -47,7 +47,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
 
         <div className="flex items-center gap-1">
           <Image src="/USD.png" alt="USD" width={12} height={12} className="rounded-full border" />
-          <p className="text-muted-foreground text-xs">
+          <p className="text-foreground-tertiary text-xs">
             {formatAmount(webData2?.clearinghouseState.withdrawable, {
               precision: 2,
             })}{" "}

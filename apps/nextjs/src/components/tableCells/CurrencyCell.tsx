@@ -15,7 +15,7 @@ const CurrencyCell = ({ vol, orders }: Props) => {
   return (
     <div className="flex flex-col items-end">
       <p>{formatCurrency(vol)}</p>
-      <p className="text-muted-foreground">{`${orders} Order${orders === 1 ? "" : "s"}`}</p>
+      <p className="text-foreground-tertiary">{`${orders} Order${orders === 1 ? "" : "s"}`}</p>
     </div>
   )
 }

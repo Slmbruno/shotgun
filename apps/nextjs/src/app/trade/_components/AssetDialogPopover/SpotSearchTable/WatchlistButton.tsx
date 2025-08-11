@@ -33,7 +33,7 @@ const WatchlistButton = ({ data }: { data: TokenInfo }) => {
       <StarIcon
         className={cn(
           "size-3",
-          isFavorite ? "stroke-primary" : "stroke-muted-foreground hover:stroke-foreground"
+          isFavorite ? "stroke-primary" : "stroke-foreground-tertiary hover:stroke-foreground"
         )}
       />
     </button>

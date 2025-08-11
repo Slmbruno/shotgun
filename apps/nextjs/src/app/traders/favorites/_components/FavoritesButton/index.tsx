@@ -185,7 +185,7 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
 
       <DrawerContent className="h-[75dvh]" onClick={(e) => e.stopPropagation()}>
         <DrawerHeader>
-          <Star size={16} className="stroke-muted-foreground" />
+          <Star size={16} className="stroke-foreground-tertiary" />
           <DrawerTitle>Favorites</DrawerTitle>
         </DrawerHeader>
 

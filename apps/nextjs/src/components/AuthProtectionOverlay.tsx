@@ -18,7 +18,7 @@ const AuthProtectionOverlay = ({ children }: { children: React.ReactNode }) => {
               <p className="text-sm font-medium">Login to use this feature</p>
             </div>
 
-            <p className="text-muted-foreground p-3">
+            <p className="text-foreground-tertiary p-3">
               This feature is only available to registered users.
             </p>
 

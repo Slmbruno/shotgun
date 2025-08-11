@@ -24,14 +24,14 @@ const StatsGroup = ({ title, query, percentage = false }: Props) => {
     <div className="flex items-center justify-between text-xs lg:text-sm">
       <div className="flex items-center gap-1.5">
         <Image alt="" src={PERPS_PROTOCOLS[protocol].image} className="size-4 rounded-full" />
-        <p className="text-muted-foreground text-xs">{PERPS_PROTOCOLS[protocol].name}</p>
+        <p className="text-foreground-tertiary text-xs">{PERPS_PROTOCOLS[protocol].name}</p>
       </div>
 
       <p
         className={cn({
           "text-positive-foreground": value && value > 0,
           "text-destructive-foreground": value && value < 0,
-          "text-muted-foreground": !percentage || value === null,
+          "text-foreground-tertiary": !percentage || value === null,
         })}
       >
         {percentage ? formatPercentage(value) : formatCurrency(value, { abbreviate: true })}

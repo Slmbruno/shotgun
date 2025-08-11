@@ -97,7 +97,7 @@ const GeneralSettingsPage = () => {
         <section className="flex flex-col">
           <div className="mb-7">
             <h2 className="text-xl font-semibold">General Preferences</h2>
-            <p className="text-muted-foreground">
+            <p className="text-foreground-tertiary">
               General notifications keep you updated on key account events and activities.
             </p>
           </div>
@@ -106,7 +106,7 @@ const GeneralSettingsPage = () => {
             <div className="flex items-center justify-between">
               <div className="space-y-2">
                 <p className="font-semibold whitespace-nowrap">Date Format</p>
-                <p className="text-muted-foreground">{dateFormatLabelMap[dateFormat]}</p>
+                <p className="text-foreground-tertiary">{dateFormatLabelMap[dateFormat]}</p>
               </div>
 
               <Select
@@ -131,7 +131,7 @@ const GeneralSettingsPage = () => {
                 <p className="font-semibold whitespace-nowrap">Currency</p>
                 <div className="flex items-center gap-2">
                   <Image className="size-4" src={CURRENCIES[currency.key]?.image} />
-                  <p className="text-muted-foreground">{currency.key}</p>
+                  <p className="text-foreground-tertiary">{currency.key}</p>
                 </div>
               </div>
 
@@ -148,7 +148,7 @@ const GeneralSettingsPage = () => {
                   <p className="font-semibold whitespace-nowrap">Language</p>
                   <div className="flex items-center gap-2">
                     <Image className="size-4" src={undefined} />
-                    <p className="text-muted-foreground">EN</p>
+                    <p className="text-foreground-tertiary">EN</p>
                   </div>
                 </div>
 
@@ -161,7 +161,7 @@ const GeneralSettingsPage = () => {
             <div className="flex items-center justify-between">
               <div className="space-y-2">
                 <p className="font-semibold whitespace-nowrap">Theme</p>
-                <p className="text-muted-foreground">Dark</p>
+                <p className="text-foreground-tertiary">Dark</p>
               </div>
 
               <TabSwitch
@@ -183,7 +183,7 @@ const GeneralSettingsPage = () => {
         <section className="flex flex-col">
           <div className="mb-7">
             <h2 className="text-xl font-semibold">Account Credentials</h2>
-            <p className="text-muted-foreground">
+            <p className="text-foreground-tertiary">
               Update your password to keep your account secure.
             </p>
           </div>
@@ -193,7 +193,7 @@ const GeneralSettingsPage = () => {
               <p className="font-semibold whitespace-nowrap">Email</p>
               <div className="flex items-center gap-2">
                 <Image className="size-4" src="/Google.png" />
-                <p className="text-muted-foreground">{profile?.email}</p>
+                <p className="text-foreground-tertiary">{profile?.email}</p>
               </div>
             </div>
 
@@ -202,7 +202,7 @@ const GeneralSettingsPage = () => {
                 <p className="font-semibold whitespace-nowrap">Linked Telegram</p>
                 <div className="flex items-center gap-2">
                   <Image className="size-4" src="/Telegram.png" />
-                  <p className="text-muted-foreground">Shotgun.fun</p>
+                  <p className="text-foreground-tertiary">Shotgun.fun</p>
                 </div>
               </div>
             </FeatureEnabled>
@@ -211,7 +211,7 @@ const GeneralSettingsPage = () => {
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <p className="font-semibold whitespace-nowrap">Referral Link</p>
-                  <p className="text-muted-foreground">{referralLink}</p>
+                  <p className="text-foreground-tertiary">{referralLink}</p>
                 </div>
 
                 <CopyButton text={referralLink} />
@@ -233,7 +233,7 @@ const GeneralSettingsPage = () => {
           <section className="flex flex-col">
             <div className="mb-7">
               <h2 className="text-xl font-semibold">Global Trade Settings</h2>
-              <p className="text-muted-foreground">
+              <p className="text-foreground-tertiary">
                 General notifications keep you updated on key account events and activities.
               </p>
             </div>
@@ -245,7 +245,7 @@ const GeneralSettingsPage = () => {
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <p className="font-semibold whitespace-nowrap">Slippage</p>
-                  <p className="text-muted-foreground"></p>
+                  <p className="text-foreground-tertiary"></p>
                 </div>
 
                 <div className="flex gap-2">
@@ -257,7 +257,7 @@ const GeneralSettingsPage = () => {
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <p className="font-semibold whitespace-nowrap">MEV</p>
-                  <p className="text-muted-foreground">OFF</p>
+                  <p className="text-foreground-tertiary">OFF</p>
                 </div>
 
                 <Switch />

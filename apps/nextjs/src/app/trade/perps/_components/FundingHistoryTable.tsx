@@ -44,7 +44,7 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
         header: "Date",
         cell: ({ row }) => (
           <div className="flex items-center gap-x-2">
-            <div className="text-muted-foreground text-xs">
+            <div className="text-foreground-tertiary text-xs">
               {formatDistanceToNow(row.original.time)}
             </div>
           </div>

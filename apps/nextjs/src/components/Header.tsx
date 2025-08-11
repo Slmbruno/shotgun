@@ -70,7 +70,7 @@ const ShotgunLogo = () => {
         className="shrink-0"
         width={140}
       />
-      <p className="text-muted-foreground absolute top-2 right-0 text-[8px]">BETA</p>
+      <p className="text-foreground-tertiary absolute top-2 right-0 text-[8px]">BETA</p>
     </div>
   )
 }
@@ -84,7 +84,7 @@ const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void 
       href={nav.route}
       onClick={onClick}
       className={cn(
-        "text-muted-foreground! hover:text-foreground! cursor-pointer px-2 py-2.5 whitespace-nowrap transition-colors lg:px-0 lg:py-1.5",
+        "text-foreground-tertiary! hover:text-foreground! cursor-pointer px-2 py-2.5 whitespace-nowrap transition-colors lg:px-0 lg:py-1.5",
         { "text-foreground": pathname.includes(nav.route) }
       )}
     >
@@ -144,9 +144,7 @@ const Header = () => {
             <NavigationMenuList className="">
               <NavigationMenuItem>
                 <Link href="/trade/spot">
-                  <NavigationMenuTrigger
-                    className={cn({ "text-foreground!": startPath === "trade" })}
-                  >
+                  <NavigationMenuTrigger className={cn({ "text-primary!": startPath === "trade" })}>
                     Trade
                   </NavigationMenuTrigger>
                 </Link>
@@ -173,7 +171,7 @@ const Header = () => {
               <NavigationMenuItem>
                 <Link href="/traders">
                   <NavigationMenuTrigger
-                    className={cn({ "text-foreground!": startPath === "traders" })}
+                    className={cn({ "text-primary!": startPath === "traders" })}
                   >
                     Top Traders
                   </NavigationMenuTrigger>
@@ -201,7 +199,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": startPath === "trenches",
+                    "text-primary!": startPath === "trenches",
                   })}
                 >
                   <Link href="/trenches">Trenches</Link>
@@ -212,7 +210,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": startPath === "trending",
+                    "text-primary!": startPath === "trending",
                   })}
                 >
                   <Link href="/trending">Trending</Link>
@@ -222,7 +220,7 @@ const Header = () => {
               <NavigationMenuItem>
                 <Link href="/portfolio">
                   <NavigationMenuTrigger
-                    className={cn({ "text-foreground!": startPath === "portfolio" })}
+                    className={cn({ "text-primary!": startPath === "portfolio" })}
                   >
                     Portfolio
                   </NavigationMenuTrigger>
@@ -259,7 +257,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": startPath === "affiliates",
+                    "text-primary!": startPath === "affiliates",
                   })}
                 >
                   <Link href="/affiliates">Affiliates</Link>
@@ -270,7 +268,7 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-foreground!": startPath === "swap",
+                    "text-primary!": startPath === "swap",
                   })}
                 >
                   <Link href="/swap">Swap</Link>
@@ -279,9 +277,7 @@ const Header = () => {
 
               <FeatureEnabled featureFlag="DEV_ENV">
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger
-                    className={cn({ "text-foreground!": startPath === "stats" })}
-                  >
+                  <NavigationMenuTrigger className={cn({ "text-primary!": startPath === "stats" })}>
                     Stats
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>

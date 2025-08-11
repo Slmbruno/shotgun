@@ -25,7 +25,6 @@ import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
 import { TxClientProvider } from "~/context/TransactionsClientProvider"
-import { env } from "~/env"
 import HyperliquidSubscriptions from "./trade/perps/hyperliquid-subscriptions"
 
 const geistSans = Geist({
@@ -112,9 +111,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {env.NODE_ENV === "development" && (
+        {/* {env.NODE_ENV === "development" && (
           <Script src="//unpkg.com/react-scan/dist/auto.global.js" strategy="beforeInteractive" />
-        )}
+        )} */}
         <Script
           strategy="beforeInteractive"
           src="/static/charting_library/charting_library.standalone.js"

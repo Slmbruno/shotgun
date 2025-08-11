@@ -87,7 +87,7 @@ const TradePresetsDialog = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="grid size-[34px] place-content-center">
-        <Settings size={16} className="stroke-muted-foreground" />
+        <Settings size={16} className="stroke-foreground-tertiary" />
       </DialogTrigger>
 
       <DialogContent width="md">
@@ -119,7 +119,7 @@ const TradePresetsDialog = () => {
 
           <div className="flex gap-3">
             <div className="flex flex-col gap-2">
-              <p className="text-muted-foreground flex items-center gap-1 text-xs">
+              <p className="text-foreground-tertiary flex items-center gap-1 text-xs">
                 <Fuel size={12} />
                 Priority Fee
               </p>
@@ -140,7 +140,7 @@ const TradePresetsDialog = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <p className="text-muted-foreground flex items-center gap-1 text-xs">
+              <p className="text-foreground-tertiary flex items-center gap-1 text-xs">
                 <HandCoins size={12} />
                 Bribe
               </p>
@@ -161,7 +161,7 @@ const TradePresetsDialog = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <p className="text-muted-foreground flex items-center gap-1 text-xs">
+              <p className="text-foreground-tertiary flex items-center gap-1 text-xs">
                 <Banana size={12} />
                 Slippage
               </p>
@@ -206,7 +206,7 @@ const TradePresetsDialog = () => {
             />
 
             <div className="flex items-center justify-between gap-2">
-              <p className="text-muted-foreground flex items-center gap-1 whitespace-nowrap">
+              <p className="text-foreground-tertiary flex items-center gap-1 whitespace-nowrap">
                 {currentPreset.antiMEV ? (
                   <Shield className="size-3 shrink-0" />
                 ) : (

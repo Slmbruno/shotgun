@@ -35,11 +35,11 @@ const WalletSelectDropdown = ({
         aria-label="Options"
         className="bg-background border-input hover:bg-accent flex items-center gap-2 rounded-md border px-3 py-2"
       >
-        <Wallet className="stroke-muted-foreground size-3" />
+        <Wallet className="stroke-foreground-tertiary size-3" />
         <p className="text-xs font-medium">
           {spotWallets.find((w) => w.address === wallet)?.wallet_name ?? formatAddress(wallet)}
         </p>
-        <ChevronDown className="stroke-muted-foreground size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
+        <ChevronDown className="stroke-foreground-tertiary size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
       </PopoverTrigger>
 
       <PopoverContent
@@ -73,7 +73,7 @@ const WalletSelectDropdown = ({
                 </div>
 
                 <div className="flex items-center gap-1">
-                  <p className="text-muted-foreground text-xs">{formatAddress(entry.address)}</p>
+                  <p className="text-foreground-tertiary text-xs">{formatAddress(entry.address)}</p>
                   <CopyButton text={entry.address} size={12} />
                 </div>
               </div>

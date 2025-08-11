@@ -215,7 +215,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
           <div className="py-4">
             <div className="flex h-9 items-center justify-between gap-1">
               <div className="flex items-center gap-4">
-                <p className="text-muted-foreground">Spending Limits</p>
+                <p className="text-foreground-tertiary">Spending Limits</p>
                 <Switch
                   checked={spendingLimits}
                   onCheckedChange={() => setSpendingLimits(!spendingLimits)}

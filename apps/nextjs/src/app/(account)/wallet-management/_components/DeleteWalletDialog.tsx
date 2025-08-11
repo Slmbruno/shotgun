@@ -46,7 +46,10 @@ const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
             disabled={disabled || spotWallets?.length === 1}
             className={cn(buttonVariants({ variant: "ghost", size: "icon", className: "group" }))}
           >
-            <Trash size={16} className="stroke-muted-foreground group-hover:stroke-destructive" />
+            <Trash
+              size={16}
+              className="stroke-foreground-tertiary group-hover:stroke-destructive"
+            />
           </DialogTrigger>
         </TooltipTrigger>
         <TooltipContent>
@@ -62,7 +65,7 @@ const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
         </DialogHeader>
 
         <DialogBody>
-          <p className="text-muted-foreground">
+          <p className="text-foreground-tertiary">
             This will PERMANENTLY remove this wallet from your list. You will only be able to
             re-import it using its private key.{" "}
           </p>

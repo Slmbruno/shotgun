@@ -53,11 +53,11 @@ export const columns = [
       return (
         <div className="flex w-full flex-col gap-2">
           {longPercentage > 50 ? (
-            <p className="text-muted-foreground">
+            <p className="text-foreground-tertiary">
               Long <span className="text-foreground">{formatPercentage(longPercentage)}</span>
             </p>
           ) : (
-            <p className="text-muted-foreground">
+            <p className="text-foreground-tertiary">
               Short{" "}
               <span className="text-foreground">{formatPercentage(100 - longPercentage)}</span>
             </p>

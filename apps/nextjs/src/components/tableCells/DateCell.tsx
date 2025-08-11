@@ -18,7 +18,7 @@ const DateCell = ({ timestamp, tableId }: DateCellProps) => {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <p className="text-muted-foreground">{actions.formatDate(timestamp, tableId)}</p>
+        <p className="text-foreground-tertiary">{actions.formatDate(timestamp, tableId)}</p>
       </TooltipTrigger>
 
       <TooltipContent align="start">

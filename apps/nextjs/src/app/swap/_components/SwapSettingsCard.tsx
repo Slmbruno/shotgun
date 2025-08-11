@@ -51,14 +51,14 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
     <div className="bg-background from-background/0 to-foreground/[0.04] w-lg overflow-clip rounded-xl border bg-gradient-to-b p-3">
       <div className="">
         <h3 className="text-lg font-semibold">Advanced Settings</h3>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-foreground-tertiary text-sm">
           You have full control over all settings. Please proceed with caution.
         </p>
       </div>
       <Separator className="my-2" />
       <div className="flex flex-col gap-6 p-4">
         <div className="flex items-center justify-between">
-          <div className="text-muted-foreground flex items-center gap-1">
+          <div className="text-foreground-tertiary flex items-center gap-1">
             <p>Slippage</p>
           </div>
 
@@ -104,8 +104,8 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
         </div>
 
         <div className="flex items-start justify-between">
-          <div className="text-muted-foreground flex items-center gap-1">
-            <p className="text-muted-foreground">MEV Protection</p>
+          <div className="text-foreground-tertiary flex items-center gap-1">
+            <p className="text-foreground-tertiary">MEV Protection</p>
             <Tooltip>
               <TooltipTrigger>
                 <Info className="size-3" />
@@ -129,7 +129,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
         <Separator />
 
         <div className="flex flex-col gap-3">
-          <div className="text-muted-foreground flex items-center justify-between gap-1">
+          <div className="text-foreground-tertiary flex items-center justify-between gap-1">
             <div className="flex items-center gap-3">
               <p className="text-foreground">Fees</p>
 
@@ -145,7 +145,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                     })
                   }}
                 />
-                <p className="text-muted-foreground text-xs">{autoFee ? "Auto" : "Manual"}</p>
+                <p className="text-foreground-tertiary text-xs">{autoFee ? "Auto" : "Manual"}</p>
               </div>
             </div>
 
@@ -164,7 +164,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
           </div>
 
           <div className="flex items-center justify-between">
-            <div className="text-muted-foreground flex items-center gap-1">
+            <div className="text-foreground-tertiary flex items-center gap-1">
               <p>Priority</p>
             </div>
             <div className="text-end">
@@ -182,7 +182,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                   }
                 />
               </div>
-              <p className="text-muted-foreground mt-1 text-xs">
+              <p className="text-foreground-tertiary mt-1 text-xs">
                 ≈{formatCurrency(prioFee ? Number(prioFee) * solPrice : 0)}
               </p>
             </div>
@@ -190,7 +190,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
         </div>
 
         <div className="flex items-center justify-between">
-          <div className="text-muted-foreground flex items-center gap-1">
+          <div className="text-foreground-tertiary flex items-center gap-1">
             <p>Bribe</p>
           </div>
 
@@ -203,7 +203,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               suffix="SOL"
               onChange={(e) => setPreset({ ...preset, bribe: parseInputValue(e.target.value) })}
             />
-            <p className="text-muted-foreground mt-1 text-xs">
+            <p className="text-foreground-tertiary mt-1 text-xs">
               ≈{formatCurrency(bribe ? Number(bribe) * solPrice : 0)}
             </p>
           </div>

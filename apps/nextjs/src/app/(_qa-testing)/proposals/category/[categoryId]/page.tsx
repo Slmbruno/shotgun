@@ -106,7 +106,7 @@ function ProposalCategoryPage() {
         ) : !filteredProposals.data || filteredProposals.data.length === 0 ? (
           <div className="bg-background-surface flex h-full w-full flex-1 flex-col items-center justify-center rounded-[20px]">
             <File className="stroke-secondary mb-4 h-8 w-8" />
-            <p className="text-muted-foreground max-w-[170px] text-center text-lg font-medium">
+            <p className="text-foreground-tertiary max-w-[170px] text-center text-lg font-medium">
               There are no Proposals Available
             </p>
           </div>
