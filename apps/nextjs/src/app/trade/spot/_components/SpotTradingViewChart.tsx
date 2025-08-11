@@ -244,6 +244,13 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             ]
           }
 
+          if (bars.length > 0) {
+            const lastCandle = bars[bars.length - 1]!
+            const lastCandleCopy = { ...lastCandle }
+            const key = `${tokenInfo.metadata.address}:${interval}`
+            lastCandles.current.set(key, lastCandleCopy)
+          }
+
           // if (firstDataRequest && bars.length === 0) {
           //   return { bars: [], noData: true }
 
@@ -281,12 +288,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             }
           }
 
-          if (bars.length > 0) {
-            const lastCandle = bars[bars.length - 1]!
-            const key = `${tokenInfo.metadata.address}:${interval}`
-            lastCandles.current.set(key, lastCandle)
-          }
-
           // Update latest bar info if it's the first request
           if (firstDataRequest) {
             // const subIntervalMs = INTERVAL_TO_MS[resolution]
@@ -298,9 +299,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             //   },
             // ])
           }
-          console.log("[CANDLES CALLBACK]:", bars)
           onHistoryCallback(bars, { noData: data.noData })
-
           setIsChartReady(true)
         } catch (error) {
           void onErrorCallback(error as string)
@@ -362,8 +361,21 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         const tradingViewKey = `${tokenInfo.metadata.address}:${RESOLUTIONS_MAP[resolution]}`
 
         const sendAndStoreCandle = (candle: Bar, key: string) => {
-          onRealtimeCallback(candle)
           lastCandles.current.set(key, candle)
+
+          if (isMarketCap && tokenInfo.pool.supply) {
+            const newCandle: Bar = {
+              time: candle.time * 1000,
+              open: candle.open * mCapMultiplier,
+              high: candle.high * mCapMultiplier,
+              low: candle.low * mCapMultiplier,
+              close: candle.close * mCapMultiplier,
+              volume: candle.volume,
+            }
+            onRealtimeCallback(newCandle)
+            return
+          }
+          onRealtimeCallback(candle)
         }
 
         const lastCandleNeedsCorrection = (
@@ -385,16 +397,11 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           tokenInfo.metadata.address,
           intervalString,
           lastCandles.current.get(tradingViewKey),
-          mCapMultiplier,
           (data) => {
             if ("start" in data) {
               const newCandle = {
+                ...data,
                 time: data.start * 1000,
-                open: data.open * mCapMultiplier,
-                high: data.high * mCapMultiplier,
-                low: data.low * mCapMultiplier,
-                close: data.close * mCapMultiplier,
-                volume: data.volume,
               }
 
               const lastCandle = lastCandles.current.get(tradingViewKey)

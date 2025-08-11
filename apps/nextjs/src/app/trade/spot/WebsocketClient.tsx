@@ -137,15 +137,6 @@ class SpotSubscriptionClient {
     }
   }
 
-  private adjustLastCandle(lastCandle: Bar | undefined, mCapMultiplier: number) {
-    if (mCapMultiplier > 0 && lastCandle) {
-      lastCandle.open /= mCapMultiplier
-      lastCandle.high /= mCapMultiplier
-      lastCandle.low /= mCapMultiplier
-      lastCandle.close /= mCapMultiplier
-    }
-  }
-
   private subscribePoolRoom(poolRoom: PoolRoom) {
     if (this.sendMessage) {
       this.sendMessage({ type: "join", room: poolRoom })
@@ -162,19 +153,14 @@ class SpotSubscriptionClient {
     tokenAddress: string,
     intervalString: string,
     lastCandle: Bar | undefined,
-    mCapMultiplier: number,
     callback: (data: Candle) => void
   ): SpotSubscription {
     const roomKey = this.getCandleRoomKey(tokenAddress, intervalString)
     const { intervalSec, poolRoom } = this.getCandleParams(tokenAddress, intervalString)
 
-    this.adjustLastCandle(lastCandle, mCapMultiplier)
+    if (this.setupCandleBuilder) this.setupCandleBuilder(intervalSec, lastCandle)
 
-    if (this.setupCandleBuilder) {
-      this.setupCandleBuilder(intervalSec, lastCandle)
-    }
     this.subscriptions.set(roomKey, callback)
-
     this.subscribePoolRoom(poolRoom)
 
     return {
