@@ -15,7 +15,7 @@ const useExportPrivateKeyMutation = (
   const authToken = useAccountStore((s) => s.authToken)
 
   return useQuery({
-    queryKey: ["export-private-key"],
+    queryKey: ["export-private-key", public_key],
     queryFn: async () => {
       const url = new URL(`${baseUrl}/users/me/wallets/${public_key}/export-private-key`)
 

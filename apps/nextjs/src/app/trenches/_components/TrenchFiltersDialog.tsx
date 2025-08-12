@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { Filter, RefreshCcw } from "lucide-react"
 
+import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import MainTab from "~/components/MainTab"
 import { Button, Checkbox, Input, Separator } from "~/components/ui"
 import {
@@ -13,7 +14,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { marketImageMap, marketLabelMap, markets } from "@shotgun/types/trenches"
+import { markets } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
@@ -333,33 +334,32 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
         <div className="flex flex-col gap-4 px-4 py-3">
           <p className="text-foreground">Protocols</p>
           <div className="flex flex-wrap gap-3">
-            {markets.map((market) => (
-              <Button
-                variant="outline"
-                className={cn(
-                  currentSelectedFilter.markets.includes(market) &&
-                    "border-primary bg-primary/10 text-primary"
-                )}
-                key={market}
-                size="sm"
-                onClick={() => {
-                  setCurrentSelectedFilter({
-                    ...currentSelectedFilter,
-                    markets: currentSelectedFilter.markets.includes(market)
-                      ? currentSelectedFilter.markets.filter((m) => m !== market)
-                      : [...currentSelectedFilter.markets, market],
-                  })
-                }}
-              >
-                <Image
-                  src={marketImageMap[market]}
-                  alt={marketLabelMap[market]}
-                  width={12}
-                  height={12}
-                />
-                {marketLabelMap[market]}
-              </Button>
-            ))}
+            {markets.map((market) => {
+              const marketData = getMarketData(market)
+
+              return (
+                <Button
+                  variant="outline"
+                  className={cn(
+                    currentSelectedFilter.markets.includes(market) &&
+                      "border-primary bg-primary/10 text-primary"
+                  )}
+                  key={market}
+                  size="sm"
+                  onClick={() => {
+                    setCurrentSelectedFilter({
+                      ...currentSelectedFilter,
+                      markets: currentSelectedFilter.markets.includes(market)
+                        ? currentSelectedFilter.markets.filter((m) => m !== market)
+                        : [...currentSelectedFilter.markets, market],
+                    })
+                  }}
+                >
+                  <Image src={marketData.image} alt={marketData.label} width={12} height={12} />
+                  {marketData.label}
+                </Button>
+              )
+            })}
           </div>
         </div>
 

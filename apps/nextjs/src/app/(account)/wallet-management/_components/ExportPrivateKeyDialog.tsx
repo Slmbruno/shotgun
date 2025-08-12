@@ -38,11 +38,11 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
   const isHyperliquid = wallet.chain === ChainKeys.HYPERLIQUID
 
   const { data } = useExportPrivateKeyQuery(executionApiBaseUrl, wallet.address, {
-    enabled: showPrivateKey && wallet.address !== "" && !isHyperliquid,
+    enabled: !isHyperliquid, // TODO
   })
 
   const { data: hyperliquidData } = useHyperliquidPrivateKey({
-    enabled: showPrivateKey && isHyperliquid,
+    enabled: isHyperliquid, // TODO
   })
 
   return (
@@ -106,7 +106,6 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
               <CopyButton text={isHyperliquid ? (hyperliquidData ?? "") : (data?.key ?? "")} />
             </div>
           </div>
-
           <Badge variant="alert" size="lg" className="gap-2">
             <AlertTriangle size={12} className="shrink-0" />
             Warning: Your private keys grant you control over this wallet. DON’T SHARE IT and store

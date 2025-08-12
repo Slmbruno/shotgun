@@ -14,7 +14,7 @@ import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
 
-import { marketColorMap, marketImageMap } from "@shotgun/types/trenches"
+import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
@@ -64,6 +64,19 @@ type Props = {
   initialTradeType: "buy" | "sell"
 }
 
+export const getMarketData = (market: Market | undefined): MarketInfo => {
+  if (!market) {
+    return marketInfoMap[Market.UNKNOWN]
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  if (!marketInfoMap[market]) {
+    return marketInfoMap[Market.UNKNOWN]
+  }
+
+  return marketInfoMap[market]
+}
+
 const BuySellForm = ({ initialTradeType }: Props) => {
   const [buyAmount, setBuyAmount] = useState<string>("")
   const [sellAmount, setSellAmount] = useState<string>("")
@@ -90,6 +103,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     () => presets[activePreset][tradeType],
     [presets, activePreset, tradeType]
   )
+
+  const marketData = useMemo(() => getMarketData(tokenInfo?.pool.market), [tokenInfo])
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -620,11 +635,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                   <div className="relative">
                     <Image
                       alt=""
-                      src={marketImageMap[tokenInfo.pool.market]}
+                      src={marketData.image}
                       className="absolute-center size-4 shrink-0 rounded-full border-2"
                     />
                     <CurveIndicator
-                      colors={marketColorMap[tokenInfo.pool.market]}
+                      colors={marketData.color}
                       percent={100}
                       size={16}
                       borderSize={1}
@@ -648,7 +663,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
                   <Image
                     alt=""
-                    src={marketImageMap[tokenInfo.pool.market]}
+                    src={marketData.image}
                     className="absolute-center size-4 shrink-0 rounded-full border-2"
                   />
                 </div>

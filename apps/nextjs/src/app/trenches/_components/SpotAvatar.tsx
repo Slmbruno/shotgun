@@ -1,14 +1,11 @@
+import { useMemo } from "react"
+
+import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import {
-  Market,
-  marketColorMap,
-  marketGraduatedImageMap,
-  marketImageMap,
-  marketLabelMap,
-} from "@shotgun/types/trenches"
+import { Market } from "@shotgun/types/trenches"
 
 import CurveIndicator from "./CurveIndicator"
 import { GRADUATED_COLORS } from "./TokenRow"
@@ -32,10 +29,12 @@ export const SpotAvatar = ({
   address,
   graduated,
 }: Props) => {
+  const marketData = useMemo(() => getMarketData(market), [market])
+
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <CurveIndicator
-        colors={graduated ? GRADUATED_COLORS : marketColorMap[market]}
+        colors={graduated ? GRADUATED_COLORS : marketData.color}
         percent={graduated ? 100 : percent}
         borderSize={1}
         size={size}
@@ -53,14 +52,14 @@ export const SpotAvatar = ({
           <div className="relative">
             <Image
               alt=""
-              src={graduated ? marketGraduatedImageMap[market] : marketImageMap[market]}
+              src={graduated ? marketData.graduatedImage : marketData.image}
               style={{ width: size / 3.9, height: size / 3.9 }}
               className="bg-background absolute-center right-0 bottom-0 z-10 size-full shrink-0 rounded-full"
             />
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{marketLabelMap[market]}</p>
+          <p>{marketData.label}</p>
         </TooltipContent>
       </Tooltip>
 

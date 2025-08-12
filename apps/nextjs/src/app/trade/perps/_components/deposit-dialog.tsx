@@ -54,7 +54,7 @@ createClient({
   ],
 })
 
-const MIN_DEPOSIT = 2
+const MIN_DEPOSIT = 15
 const TOAST_ID = { id: "deposit-dialog" }
 const connection = new Connection(env.NEXT_PUBLIC_SOLANA_RPC_URL, "confirmed")
 
