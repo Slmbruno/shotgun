@@ -33,7 +33,11 @@ export type SpotTradingTradeWithMaxValue = SpotTransaction & {
 const AllTradesTable = () => {
   const isDesktop = useIsDesktop()
   const router = useRouter()
-  const { transactions: tableData, isTransactionsLoading: isLoading } = useSpotTradingStore()
+  const tableData = useSpotTradingStore((s) => s.transactions)
+  const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
+  const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
+  const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
+  const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -48,6 +52,9 @@ const AllTradesTable = () => {
       [isDesktop]
     )
   )
+
+  const isLoading =
+    isTokenInfoLoading || isTopTradersLoading || isTopHoldersLoading || isTransactionsLoading
 
   const maxUSDValue = useMemo(() => {
     return Math.max(...tableData.map((trade) => trade.volume_usd))

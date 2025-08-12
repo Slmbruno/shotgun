@@ -17,7 +17,7 @@ import TopTradersTable from "./TopTradersTable"
 import WebsocketStatusButton from "./WebsocketStatusButton"
 import YourHoldingsTable from "./YourHoldingsTable"
 
-const tableTabs = ["All Trades", "Your Holdings", "Holders", "Top Traders", "Dev Tokens"] as const
+const tableTabs = ["Pool Trades", "Your Holdings", "Holders", "Top Traders", "Dev Tokens"] as const
 type TableTab = (typeof tableTabs)[number]
 
 type Props = {
@@ -27,23 +27,23 @@ type Props = {
 
 const Tables = ({ token, showTradesPanel }: Props) => {
   const [hideLowHoldings, setHideLowHoldings] = useState(true)
-  const [activeTableTab, setActiveTableTab] = useState<TableTab>("All Trades")
+  const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
 
   const { holders: holdersData, devInfo } = useSpotTradingStore()
 
   const filteredTableTabs = useMemo(() => {
-    return showTradesPanel ? tableTabs.filter((tab) => tab !== "All Trades") : tableTabs
+    return showTradesPanel ? tableTabs.filter((tab) => tab !== "Pool Trades") : tableTabs
   }, [showTradesPanel])
 
   useEffect(() => {
-    setActiveTableTab(showTradesPanel ? "Your Holdings" : "All Trades")
+    setActiveTableTab(showTradesPanel ? "Your Holdings" : "Pool Trades")
   }, [showTradesPanel])
 
   const renderTable = () => {
     switch (activeTableTab) {
-      case "All Trades":
+      case "Pool Trades":
         return <AllTradesTable />
       case "Your Holdings":
         return <YourHoldingsTable hideLowHoldings={hideLowHoldings} />
@@ -75,7 +75,7 @@ const Tables = ({ token, showTradesPanel }: Props) => {
           tabs={filteredTableTabs.map((tab) => ({
             value: tab,
             label:
-              tab === "All Trades" ? (
+              tab === "Pool Trades" ? (
                 <>
                   {tab}
                   <WebsocketStatusButton isPaused={isPaused} />
@@ -114,8 +114,8 @@ const Tables = ({ token, showTradesPanel }: Props) => {
       </div>
 
       <div
-        onMouseEnter={() => activeTableTab === "All Trades" && pause()}
-        onMouseLeave={() => activeTableTab === "All Trades" && resume()}
+        onMouseEnter={() => activeTableTab === "Pool Trades" && pause()}
+        onMouseLeave={() => activeTableTab === "Pool Trades" && resume()}
         className="flex size-full min-h-0 flex-1 flex-col"
       >
         {renderTable()}

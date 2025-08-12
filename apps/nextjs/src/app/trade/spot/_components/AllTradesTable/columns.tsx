@@ -2,12 +2,14 @@ import { useEffect, useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { Filter } from "lucide-react"
 
+import { getMigratedTxHash } from "~/app/trade/spot/_components/getMigratedTxHash"
 import { Badge } from "~/components/ui/Badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { SpotTradingTradeWithMaxValue } from "."
 import AmountCell from "../TradesPanel/AmountCell"
 import AmountHeader from "../TradesPanel/AmountHeader"
@@ -21,11 +23,15 @@ const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 export const TimeAgo = ({
   timestamp,
   className,
+  hash,
 }: {
   timestamp: number | null
   className?: string
+  hash?: string
 }) => {
   const [timeAgo, setTimeAgo] = useState(getTimeDifference(timestamp))
+  const transactions = useSpotTradingStore((s) => s.transactions)
+  const marks = useSpotTradingStore((s) => s.marks)
 
   // Update immediately when timestamp changes
   useEffect(() => {
@@ -40,7 +46,15 @@ export const TimeAgo = ({
     return () => clearInterval(interval)
   }, [timestamp])
 
-  return <p className={cn(className)}>{timeAgo}</p>
+  const migratedEvent = marks.find((m) => m.kind === "MIGRATED")
+  const migratedTxHash = getMigratedTxHash(transactions, migratedEvent?.time)
+  const isMigrated = migratedTxHash && migratedTxHash === hash
+
+  return (
+    <span className={cn("flex items-center gap-1", className)}>
+      {isMigrated ? <span title="Migrated">Ⓜ️</span> : timeAgo}
+    </span>
+  )
 }
 
 export const columns = [
@@ -56,7 +70,7 @@ export const columns = [
             window.open(`https://solscan.io/tx/${row.original.hash}`, "_blank")
           }}
         >
-          <TimeAgo timestamp={row.original.time} />
+          <TimeAgo timestamp={row.original.time} hash={row.original.hash} />
         </TooltipTrigger>
         <TooltipContent>Open in Solscan</TooltipContent>
       </Tooltip>
@@ -116,7 +130,15 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Trader",
-    cell: ({ row }) => <SpotTraderCell data={row.original} className="group-hover:underline" />,
+    cell: ({ row }) => {
+      return (
+        <SpotTraderCell
+          data={row.original}
+          kind={row.original.kind}
+          className="group-hover:underline"
+        />
+      )
+    },
   }),
   columnHelper.display({
     id: "Actions",

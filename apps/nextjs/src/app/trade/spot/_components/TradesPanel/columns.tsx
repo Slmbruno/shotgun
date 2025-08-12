@@ -1,13 +1,20 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { formatAddress } from "@shotgun/utils/format"
+import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
+import TraderCell from "~/app/trade/spot/_components/TradesPanel/TraderCell"
+
+import { useSettingsStore } from "@shotgun/zustand"
 
 import { SpotTradingTradeWithMaxValue } from "."
-import { TimeAgo } from "../AllTradesTable/columns"
 import AmountCell from "./AmountCell"
 import AmountHeader from "./AmountHeader"
 import PriceCell from "./PriceCell"
 import PriceHeader from "./PriceHeader"
+
+const CompactModeSetter: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const compactMode = useSettingsStore((s) => s.trading.compactMode)
+  return <div className={compactMode ? "text-xs" : undefined}>{children}</div>
+}
 
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()
 
@@ -16,36 +23,46 @@ export const columns = [
     id: "Amount",
     header: () => <AmountHeader tableId="trades-panel-amount" />,
     cell: ({ row }) => (
-      <AmountCell
-        tableId="trades-panel-amount"
-        type={row.original.kind}
-        amount={row.original.volume_sol}
-        value={row.original.volume_usd}
-      />
+      <CompactModeSetter>
+        <AmountCell
+          tableId="trades-panel-amount"
+          type={row.original.kind}
+          amount={row.original.volume_sol}
+          value={row.original.volume_usd}
+        />
+      </CompactModeSetter>
     ),
   }),
   columnHelper.display({
     id: "Price",
     header: () => <PriceHeader tableId="trades-panel-price" />,
     cell: ({ row }) => (
-      <PriceCell
-        tableId="trades-panel-price"
-        market_cap={row.original.market_cap_usd}
-        value={row.original.price_usd}
-      />
+      <CompactModeSetter>
+        <PriceCell
+          tableId="trades-panel-price"
+          market_cap={row.original.market_cap_usd}
+          value={row.original.price_usd}
+        />
+      </CompactModeSetter>
     ),
   }),
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => (
-      <p className="text-foreground-tertiary group-hover:text-foreground group-hover:underline">
-        {formatAddress(row.original.wallet, 1)}
-      </p>
+      <CompactModeSetter>
+        <TraderCell wallet={row.original.wallet} kind={row.original.kind} />
+      </CompactModeSetter>
     ),
   }),
   columnHelper.accessor("time", {
     enableSorting: false,
     header: "Age",
-    cell: ({ row }) => <TimeAgo timestamp={row.original.time} />,
+    cell: ({ row }) => (
+      <CompactModeSetter>
+        <span className="flex items-center gap-1">
+          <TimeAgo timestamp={row.original.time} hash={row.original.hash} />
+        </span>
+      </CompactModeSetter>
+    ),
   }),
 ]

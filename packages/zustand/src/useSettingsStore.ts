@@ -7,6 +7,7 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { createOrUpdateUserStorage, getUserStorageByKey } from "./userStorageApi"
 
 interface Actions {
+  setCompactMode: (value: boolean) => void
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
   setTradingAmount: (amount: string, page: TPageKey) => void
@@ -60,6 +61,7 @@ export interface SettingsStoreState {
     trenchPreset: Record<CurveStatus, TPresetKey>
     presets: Record<TPresetKey, TradingPreset>
     amount: Record<TPageKey, string>
+    compactMode: boolean
   }
   swap: TradingPresetSettings
   copyTrading: {
@@ -114,6 +116,7 @@ const initialState: Omit<
       TPageKey,
       string
     >,
+    compactMode: true,
   },
   copyTrading: {
     ctActivePreset: CTPresetKey.CT1,
@@ -232,6 +235,12 @@ const useSettingsStore = create<SettingsStoreState>()(
               state.error = error instanceof Error ? error.message : "Failed to save settings"
             })
           }
+        },
+        setCompactMode: (value: boolean) => {
+          set((state) => {
+            state.trading.compactMode = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
         },
         setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => {
           set((state) => {

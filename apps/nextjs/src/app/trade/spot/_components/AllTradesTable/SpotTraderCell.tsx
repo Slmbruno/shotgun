@@ -1,4 +1,4 @@
-import { ChefHat, Droplets } from "lucide-react"
+import { Droplets, PiggyBank, Trophy } from "lucide-react"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -8,20 +8,62 @@ import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 
+import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { SpotTradingTradeWithMaxValue } from "."
-import useSpotTradingStore from "../../useSpotTradingStore"
 
-const SpotTraderCell = ({
-  data,
-  className,
-}: {
+interface SpotTraderCellProps {
   data: SpotTradingTradeWithMaxValue | TopTrader
   className?: string
-}) => {
-  const devAdddress = useSpotTradingStore((s) => s.tokenInfo?.metadata.dev_address)
+  kind?: string
+}
 
+const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   const address = "wallet" in data ? data.wallet : data.address
+
+  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
+  const userWallets = useAccountStore((s) => s.activeWallets)
+  const topTraders = useSpotTradingStore((s) =>
+    s.topTraders ? s.topTraders.map((t) => t.address) : undefined
+  )
+  const topHolders = useSpotTradingStore((s) =>
+    s.topHolders ? s.topHolders.map((h) => h.address) : undefined
+  )
+
+  const isDev = tokenInfo?.metadata.dev_address === address
+  const isUserWallet = userWallets.includes(address)
+  const isTopTrader = topTraders?.includes(address)
+  const isTopHolder = topHolders?.includes(address)
+
+  if (isDev) {
+    return (
+      <div className={cn("flex items-center gap-1.5")}>
+        <FavoritesButton
+          size={16}
+          traderAddress={address}
+          tableType="spot"
+          type={TraderType.SPOT}
+          protocol={SpotProtocolKeys.SOLANA}
+        />
+        <span
+          className={cn(
+            kind === "buy"
+              ? "bg-positive rounded px-2 text-white"
+              : kind === "sell"
+                ? "bg-destructive rounded px-2 text-white"
+                : "bg-positive rounded px-2 text-white",
+            className
+          )}
+        >
+          DEV
+        </span>
+      </div>
+    )
+  }
+  if (isUserWallet) {
+    return <span className={cn("font-bold", className)}>YOU</span>
+  }
 
   return (
     <div className={cn("flex items-center gap-1.5")}>
@@ -40,16 +82,23 @@ const SpotTraderCell = ({
             protocol={SpotProtocolKeys.SOLANA}
           />
           <p className={cn("text-foreground-tertiary", className)}>{formatAddress(address, 3)}</p>
+          {isTopTrader && (
+            <Tooltip>
+              <TooltipTrigger>
+                <Trophy className="size-4 stroke-white" />
+              </TooltipTrigger>
+              <TooltipContent>Top Trader</TooltipContent>
+            </Tooltip>
+          )}
+          {isTopHolder && (
+            <Tooltip>
+              <TooltipTrigger>
+                <PiggyBank className="size-4 stroke-white" />
+              </TooltipTrigger>
+              <TooltipContent>Top Holder</TooltipContent>
+            </Tooltip>
+          )}
         </>
-      )}
-
-      {devAdddress === address && (
-        <Tooltip>
-          <TooltipTrigger>
-            <ChefHat className="stroke-destructive size-4" />
-          </TooltipTrigger>
-          <TooltipContent>Dev Trader</TooltipContent>
-        </Tooltip>
       )}
     </div>
   )
