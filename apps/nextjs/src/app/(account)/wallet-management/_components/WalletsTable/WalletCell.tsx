@@ -17,7 +17,9 @@ type Props = {
 
 const WalletCell = ({ wallet }: Props) => {
   const router = useRouter()
+
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
+  const { updateWallet } = useAccountStore((s) => s.actions)
 
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
@@ -38,13 +40,10 @@ const WalletCell = ({ wallet }: Props) => {
                       ? wallet.wallet_name
                       : formatAddress(wallet.address)
                   }
-                  disabled={true}
                   className={cn("!pointer-events-none text-base font-medium", {
                     "text-primary": primaryWallet === wallet.address,
                   })}
-                  onUpdate={() => {
-                    // onUpdateWallet({ ...wallet, wallet_name: name })
-                  }}
+                  onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
                 />
               )}
             </div>

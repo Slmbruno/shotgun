@@ -8,6 +8,7 @@ import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalle
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "~/constants/solana"
@@ -24,7 +25,22 @@ const WalletDataContext = createContext<{
 } | null>(null)
 
 export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
-  const { data: wallets, isLoading: isLoadingWallets } = useGetUserWalletsQuery(executionApiBaseUrl)
+  const { data: walletsApi, isLoading: isLoadingWallets } =
+    useGetUserWalletsQuery(executionApiBaseUrl)
+
+  const storeWallets = useAccountStore((s) => s.wallets)
+
+  //todo: there might be a better way to do this
+  const wallets = useMemo(() => {
+    return walletsApi?.map((wallet) => {
+      const storeWallet = storeWallets[wallet.address]
+
+      return {
+        ...wallet,
+        wallet_name: storeWallet?.wallet_name ?? wallet.wallet_name,
+      }
+    })
+  }, [storeWallets, walletsApi])
 
   const { spotWallets, perpsWallet } = useMemo(() => {
     return {

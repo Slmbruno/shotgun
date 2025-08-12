@@ -3,7 +3,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { UserProfile } from "@shotgun/types/account"
+import { UserProfile, Wallet } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
 enableMapSet()
@@ -26,6 +26,9 @@ interface Actions {
   setActiveWallet: (address: string) => void
   setPrimaryWallet: (address: string) => void
 
+  setWallets: (wallets: Record<string, Wallet>) => void
+  updateWallet: (wallet: Wallet) => void
+  removeWallet: (address: string) => void
   setCustomCode: () => void
 
   formatDate: (format: DateFormat) => void
@@ -43,8 +46,9 @@ export interface AccountStoreState {
   username: string | null
   customCode: boolean
   activeWallets: string[]
-  dateFormat: DateFormat
   primaryWallet: string | null
+  wallets: Record<string, Wallet>
+  dateFormat: DateFormat
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
@@ -59,6 +63,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   activeWallets: [],
   dateFormat: DateFormat.EN_GB,
   primaryWallet: null,
+  wallets: {},
   currency: {
     id: null,
     key: CurrencyKeys.USD,
@@ -86,6 +91,21 @@ const useAccountStore = create<AccountStoreState>()(
           },
           updateCurrency(newCurrency) {
             set({ currency: newCurrency }, false, `updateCurrency (${newCurrency.id})`)
+          },
+          updateWallet(wallet: Wallet) {
+            set((state) => ({
+              wallets: { ...state.wallets, [wallet.address]: wallet },
+            }))
+          },
+          removeWallet(address: string) {
+            set((state) => ({
+              wallets: Object.fromEntries(
+                Object.entries(state.wallets).filter(([key]) => key !== address)
+              ),
+            }))
+          },
+          setWallets(wallets) {
+            set({ wallets }, false, `setWallets (${Object.keys(wallets).length})`)
           },
           setActiveWallet(address: string) {
             const currentActiveWallets = get().activeWallets

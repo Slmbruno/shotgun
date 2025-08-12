@@ -31,7 +31,7 @@ type Props = {
 const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const deleteWalletMutation = useDeleteWalletMutation(executionApiBaseUrl)
-  const { setActiveWallet, setPrimaryWallet } = useAccountStore((s) => s.actions)
+  const { setActiveWallet, setPrimaryWallet, removeWallet } = useAccountStore((s) => s.actions)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const { spotWallets } = useWalletDataClient()
@@ -46,6 +46,8 @@ const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
           if (primaryWallet === wallet.address) {
             setPrimaryWallet(spotWallets?.find((w) => w.address !== wallet.address)?.address ?? "")
           }
+
+          removeWallet(wallet.address)
         },
       }
     )
