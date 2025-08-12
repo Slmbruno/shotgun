@@ -4,7 +4,6 @@ import { useAbly } from "ably/react"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
-import { getTimeDifference } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
@@ -30,18 +29,27 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const isJoinedRef = useRef(false)
   const channelRef = useRef<Ably.RealtimeChannel | null>(null)
 
-  // Keep ref in sync with state to avoid stale closures in websocket callback
-  const isPausedRef = useRef(isPaused)
-
-  useEffect(() => {
-    isPausedRef.current = isPaused
-  }, [isPaused])
-
   const trenches = useTrenchesStore((s) => s.trenches)
   const isInitialized = useTrenchesStore((s) => s.isInitialized)
   const isInitializing = useTrenchesStore((s) => s.isInitializing)
   const updateTrenches = useTrenchesStore((s) => s.actions.updateTrenches)
   const initializeStore = useTrenchesStore((s) => s.actions.initializeStore)
+
+  // Keep refs in sync with state to avoid stale closures in websocket callback
+  const isPausedRef = useRef(isPaused)
+  const trenchesRef = useRef(trenches)
+  const updateTrenchesRef = useRef(updateTrenches)
+
+  useEffect(() => {
+    isPausedRef.current = isPaused
+  }, [isPaused])
+
+  useEffect(() => {
+    trenchesRef.current = trenches
+  }, [trenches])
+  useEffect(() => {
+    updateTrenchesRef.current = updateTrenches
+  }, [updateTrenches])
 
   const client = useAbly()
 
@@ -54,12 +62,14 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }, [isInitialized, isInitializing, initializeStore, authToken])
 
   const pause = (trenchType: CurveStatus) => {
+    isPausedRef.current = trenchType
     setIsPaused(trenchType)
   }
 
   const resume = () => {
-    updateTrenches(tempTrenches)
+    updateTrenchesRef.current(tempTrenches)
     setTempTrenches({})
+    isPausedRef.current = null
     setIsPaused(null)
   }
 
@@ -67,71 +77,64 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     return isPausedRef.current === curve_status
   }
 
-  const onWSMessage = useCallback(
-    (data: WebSocketMessage) => {
-      const { data: payload } = data
+  const onWSMessage = useCallback((data: WebSocketMessage) => {
+    const { data: payload } = data
 
-      const pausedItems: Record<string, TrenchData> = {}
-      const regularItems: Record<string, TrenchData> = {}
+    const pausedItems: Record<string, TrenchData> = {}
+    const regularItems: Record<string, TrenchData> = {}
 
-      payload.forEach((updatedToken) => {
-        const currentToken = trenches[updatedToken.token_address]
+    payload.forEach((updatedToken) => {
+      const currentToken = trenchesRef.current[updatedToken.token_address]
 
-        // LOG
-        const currentTimestamp = Date.now()
-        const timeDifferenceInSeconds = currentTimestamp / 1000 - updatedToken.created_time
-        if (updatedToken.curve_status == CurveStatus.LATEST && timeDifferenceInSeconds < 60)
-          console.log(
-            "Token update",
-            " has old token:",
-            currentToken ? true : false,
-            " age: ",
-            getTimeDifference(updatedToken.created_time),
-            "address",
-            updatedToken.token_address,
-            "name",
-            updatedToken.symbol
-          )
-        // LOG
+      function addToPausedItems(token: TrenchData) {
+        pausedItems[token.token_address] = token
+      }
 
-        // no previous token state existed
-        if (!currentToken) {
-          if (!isCurvePaused(updatedToken.curve_status))
-            return (regularItems[updatedToken.token_address] = updatedToken)
-          return (pausedItems[updatedToken.token_address] = updatedToken)
+      function addToRegularItems(token: TrenchData) {
+        regularItems[token.token_address] = token
+      }
+
+      // no previous token state existed
+      if (!currentToken) {
+        if (isCurvePaused(updatedToken.curve_status)) {
+          return addToPausedItems(updatedToken)
         }
 
-        // we have token already
-        if (!isCurvePaused(updatedToken.curve_status) && !isCurvePaused(currentToken.curve_status))
-          return (regularItems[updatedToken.token_address] = updatedToken)
-
-        // either current or updated token curve is paused
-        if (updatedToken.curve_status !== currentToken.curve_status)
-          return (pausedItems[updatedToken.token_address] = updatedToken)
-
-        // curve is paused and current curve == updated curve
-        if (isPausedRef.current !== CurveStatus.GRADUATING)
-          return (regularItems[updatedToken.token_address] = updatedToken)
-
-        // curve is GRADUATING
-        if (currentToken.curve_percent !== updatedToken.curve_percent)
-          // this will change order so we have to add to paused items
-          return (pausedItems[updatedToken.token_address] = updatedToken)
-        return (regularItems[updatedToken.token_address] = updatedToken)
-      })
-
-      if (Object.keys(pausedItems).length > 0) {
-        Object.entries(pausedItems).forEach(([tokenAddress, item]) => {
-          setTempTrenches((prev) => ({ ...prev, [tokenAddress]: item }))
-        })
+        return addToRegularItems(updatedToken)
       }
 
-      if (Object.keys(regularItems).length > 0) {
-        updateTrenches(regularItems)
+      // we already have a token
+      if (!isCurvePaused(updatedToken.curve_status) && !isCurvePaused(currentToken.curve_status)) {
+        return addToRegularItems(updatedToken)
       }
-    },
-    [trenches, updateTrenches]
-  )
+
+      // either current or updated token curve is paused
+      if (updatedToken.curve_status !== currentToken.curve_status) {
+        return addToPausedItems(updatedToken)
+      }
+
+      // curve is paused and current curve == updated curve
+      if (isPausedRef.current !== CurveStatus.GRADUATING) {
+        return addToRegularItems(updatedToken)
+      }
+
+      // curve is GRADUATING
+      if (currentToken.curve_percent !== updatedToken.curve_percent) {
+        // this will change order so we have to add to paused items
+        return addToPausedItems(updatedToken)
+      }
+
+      return addToRegularItems(updatedToken)
+    })
+
+    if (Object.keys(pausedItems).length > 0) {
+      setTempTrenches((prev) => ({ ...prev, ...pausedItems }))
+    }
+
+    if (Object.keys(regularItems).length > 0) {
+      updateTrenchesRef.current(regularItems)
+    }
+  }, [])
 
   const joinChannel = useCallback(() => {
     if (isJoinedRef.current) return
