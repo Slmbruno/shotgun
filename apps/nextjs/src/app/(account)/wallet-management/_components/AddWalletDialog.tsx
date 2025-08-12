@@ -28,6 +28,8 @@ import {
   FormMessage,
 } from "~/components/ui/Form"
 
+import { useAccountStore } from "@shotgun/zustand"
+
 import { executionApiBaseUrl } from "~/constants"
 
 const formSchema = z.object({
@@ -37,6 +39,8 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>
 
 const AddWalletDialog = () => {
+  const { setActiveWallet } = useAccountStore((s) => s.actions)
+
   const addWalletMutation = useAddWalletMutation(executionApiBaseUrl)
 
   const form = useForm<FormData>({
@@ -47,7 +51,14 @@ const AddWalletDialog = () => {
   })
 
   const onSubmit = (data: FormData) => {
-    addWalletMutation.mutate({ wallet_name: data.wallet_name })
+    addWalletMutation.mutate(
+      { wallet_name: data.wallet_name },
+      {
+        onSuccess: (res) => {
+          setActiveWallet(res.address)
+        },
+      }
+    )
   }
 
   return (

@@ -26,7 +26,9 @@ export const columns = [
           size={40}
         />
         <div>
-          <p className="text-base font-medium">{row.original.metadata.symbol}</p>
+          <p className="text-base font-medium group-hover:underline">
+            {row.original.metadata.symbol}
+          </p>
           <div className="flex items-center gap-1">
             <p className="text-foreground-tertiary text-xs">
               {formatAddress(row.original.metadata.address, 3)}

@@ -3,7 +3,7 @@
 import React, { useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Banana, Fuel, HandCoins, Shield, ShieldOff, Zap } from "lucide-react"
+import { Banana, Fuel, HandCoins, Settings, Shield, ShieldOff, Zap } from "lucide-react"
 
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import { Input, Separator } from "~/components/ui"
@@ -120,7 +120,11 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
         <>
           <Separator orientation="vertical" className="bg-input h-9" />
 
-          <TradePresetsDialog />
+          <TradePresetsDialog>
+            <div className="grid size-[34px] place-content-center">
+              <Settings size={16} className="stroke-foreground-tertiary" />
+            </div>
+          </TradePresetsDialog>
         </>
       )}
     </div>

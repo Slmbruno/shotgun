@@ -7,6 +7,7 @@ import { useFavoriteAssets } from "../hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import AssetDialogPopover from "../../_components/AssetDialogPopover"
+import { useSolPrice } from "~/app/swap/_components/Swap"
 import { SpotAvatar } from "~/app/trenches/_components/SpotAvatar"
 import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Card } from "~/components/Card"
@@ -44,6 +45,8 @@ const SpotTradeHeader = () => {
     () => favoriteAssets.some((asset) => asset.address === tokenAddress),
     [favoriteAssets, tokenAddress]
   )
+
+  const solPrice = useSolPrice()
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
@@ -184,10 +187,13 @@ const SpotTradeHeader = () => {
                 height={12}
                 className="size-3 shrink-0 rounded-full border"
               />
-              {formatAmount(realTimeTokenInfo?.pool.global_fees, {
-                abbreviate: true,
-                precision: 2,
-              })}
+              {formatAmount(
+                Number(realTimeTokenInfo?.pool.global_fees) / Number(solPrice.data?.price),
+                {
+                  abbreviate: true,
+                  precision: 2,
+                }
+              )}
             </div>
           </div>
 

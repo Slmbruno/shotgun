@@ -29,7 +29,9 @@ export const columns = [
         />
 
         <div>
-          <p className="text-base font-medium">{row.original.token?.symbol}</p>
+          <p className="text-base font-medium group-hover:underline">
+            {row.original.token?.symbol}
+          </p>
 
           <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
             <p>{formatAddress(row.original.token_address, 3)}</p>

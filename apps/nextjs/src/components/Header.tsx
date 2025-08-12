@@ -316,7 +316,7 @@ const Header = () => {
             <NotificationsDialog />
           </FeatureEnabled>
 
-          <WalletsDropdown />
+          <WalletsDropdown perps />
 
           <SearchBar />
 

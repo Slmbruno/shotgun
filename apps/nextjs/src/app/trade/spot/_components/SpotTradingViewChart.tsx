@@ -478,21 +478,21 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           return {
             format: (price: number) => {
               if (price >= 1_000_000_000_000) {
-                return `${(price / 1_000_000_000_000).toFixed(3)}T`
+                return `$${(price / 1_000_000_000_000).toFixed(3)}T`
               }
               if (price >= 1_000_000_000) {
-                return `${(price / 1_000_000_000).toFixed(3)}B`
+                return `$${(price / 1_000_000_000).toFixed(3)}B`
               }
 
               if (price >= 1000000) {
-                return `${(price / 1_000_000).toFixed(3)}M`
+                return `$${(price / 1_000_000).toFixed(3)}M`
               }
 
               if (price >= 1_000) {
-                return `${(price / 1_000).toFixed(3)}K`
+                return `$${(price / 1_000).toFixed(3)}K`
               }
 
-              return price.toPrecision(3)
+              return `$${price.toPrecision(3)}`
             },
           }
         },

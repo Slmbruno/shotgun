@@ -113,6 +113,7 @@ const DevTokensTable = () => {
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
+                className="group"
                 onClick={(e) => handleClick(e, row.original.metadata.address)}
                 onMouseUp={(e) => onMouseUp(e, row.original.metadata.address)}
               >

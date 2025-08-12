@@ -19,6 +19,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { Wallet } from "@shotgun/types/account"
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
 
@@ -30,11 +31,24 @@ type Props = {
 const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const deleteWalletMutation = useDeleteWalletMutation(executionApiBaseUrl)
+  const { setActiveWallet, setPrimaryWallet } = useAccountStore((s) => s.actions)
+  const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const { spotWallets } = useWalletDataClient()
 
   const onDeleteWallet = () => {
-    deleteWalletMutation.mutate({ public_key: wallet.address })
+    deleteWalletMutation.mutate(
+      { public_key: wallet.address },
+      {
+        onSuccess: () => {
+          setActiveWallet(wallet.address)
+
+          if (primaryWallet === wallet.address) {
+            setPrimaryWallet(spotWallets?.find((w) => w.address !== wallet.address)?.address ?? "")
+          }
+        },
+      }
+    )
     setIsOpen(false)
   }
 

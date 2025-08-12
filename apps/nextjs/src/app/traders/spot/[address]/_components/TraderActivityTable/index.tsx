@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
@@ -37,6 +37,7 @@ type Props = {
 const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
   const { address } = useParams<{ address: string }>()
 
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
   const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
@@ -96,6 +97,21 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
     overscan: 5,
   })
 
+  const handleRowClick = (row: TradeActivity, event: React.MouseEvent) => {
+    if (isLoading) return
+
+    const isCtrlClick = event.ctrlKey || event.metaKey
+    const isMouseMiddleClick = event.button === 1
+
+    const url = `/trade/spot?token=${row.token.token_address}`
+
+    if (isCtrlClick || isMouseMiddleClick) {
+      window.open(url, "_blank")
+    } else {
+      router.push(url)
+    }
+  }
+
   return (
     <>
       <table>
@@ -140,10 +156,11 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                   key={row.id}
                   data-index={virtualRow.index} //needed for dynamic row height measurement
                   ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                  className="absolute"
+                  className="group absolute"
                   style={{
                     transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
                   }}
+                  onClick={(e) => handleRowClick(row.original, e)}
                 >
                   {row.getVisibleCells().map((cell) => {
                     return (

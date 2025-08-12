@@ -19,6 +19,7 @@ interface Actions {
   updateSwapPreset: (preset: TradingPresetSettings) => void
   initializeSettings: (baseUrl: string, authToken: string | null) => Promise<void>
   saveSettings: () => Promise<void>
+  toggleLowHoldings: () => void
 }
 
 export type TradingPreset = {
@@ -56,6 +57,7 @@ export enum TPageKey {
 }
 
 export interface SettingsStoreState {
+  hideLowHoldings: boolean
   trading: {
     selectedPreset: TPresetKey
     trenchPreset: Record<CurveStatus, TPresetKey>
@@ -104,6 +106,7 @@ const initialState: Omit<
   SettingsStoreState,
   "actions" | "isLoading" | "isSaving" | "error" | "isInitialized"
 > = {
+  hideLowHoldings: false,
   trading: {
     selectedPreset: TPresetKey.P1,
     trenchPreset: {
@@ -240,6 +243,16 @@ const useSettingsStore = create<SettingsStoreState>()(
           set((state) => {
             state.trading.compactMode = value
           })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        toggleLowHoldings: () => {
+          set(
+            (state) => {
+              state.hideLowHoldings = !state.hideLowHoldings
+            },
+            false,
+            "toggleLowHoldings"
+          )
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
         setTrenchPreset: (trench: CurveStatus, preset: TPresetKey) => {

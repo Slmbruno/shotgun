@@ -58,7 +58,7 @@ export const columns = [
           className="ml-2 size-5 shrink-0 rounded-full"
         />
 
-        <p className="ml-1">{row.original.token.denom}</p>
+        <p className="ml-1 group-hover:underline">{row.original.token.denom}</p>
       </div>
     ),
   }),

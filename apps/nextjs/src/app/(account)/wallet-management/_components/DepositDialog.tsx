@@ -3,9 +3,11 @@
 import { useState } from "react"
 import { Copy, Timer } from "lucide-react"
 import { QRCode } from "react-qrcode-logo"
+import { toast } from "sonner"
 
 import { Button, Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
+import CopyButton from "~/components/ui/CopyButton"
 import {
   Dialog,
   DialogBody,
@@ -83,7 +85,10 @@ const DepositDialog = ({ address, title, secondary = false }: Props) => {
             />
           </div>
 
-          <p className="text-foreground-tertiary text-center text-xs break-all">{address}</p>
+          <div className="flex w-full items-center justify-center gap-1">
+            <p className="text-foreground-tertiary text-center text-xs break-all">{address}</p>
+            <CopyButton text={address} size={12} />
+          </div>
 
           <div className="mt-4 mb-1">
             <Badge variant="alert" size="lg" className="text-xs">
@@ -93,7 +98,13 @@ const DepositDialog = ({ address, title, secondary = false }: Props) => {
         </DialogBody>
 
         <DialogFooter>
-          <Button className="w-full">
+          <Button
+            className="w-full"
+            onClick={() => {
+              void navigator.clipboard.writeText(address)
+              toast.success("Address copied to clipboard")
+            }}
+          >
             <Copy size={16} />
             Copy Address
           </Button>

@@ -7,6 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatAmount } from "@shotgun/utils/format"
+import { useSettingsStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "../useSpotTradingStore"
 import useWebsocketClient from "../WebsocketClient"
@@ -26,11 +27,11 @@ type Props = {
 }
 
 const Tables = ({ token, showTradesPanel }: Props) => {
-  const [hideLowHoldings, setHideLowHoldings] = useState(true)
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
-
+  const hideLowHoldings = useSettingsStore((s) => s.hideLowHoldings)
+  const { toggleLowHoldings } = useSettingsStore((s) => s.actions)
   const { holders: holdersData, devInfo } = useSpotTradingStore()
 
   const filteredTableTabs = useMemo(() => {
@@ -99,11 +100,7 @@ const Tables = ({ token, showTradesPanel }: Props) => {
           <div className="flex items-center gap-2">
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setHideLowHoldings(!hideLowHoldings)}
-                >
+                <Button size="sm" variant="outline" onClick={toggleLowHoldings}>
                   {hideLowHoldings ? "Show <$0.1" : "Hide <$0.1"}
                 </Button>
               </TooltipTrigger>
