@@ -73,13 +73,16 @@ export function txToaster(
 
           {data.type === "buy" ? (
             <p>
-              Bought {formatAmount(data.outAmount, { abbreviate: true })} {data.outTokenSymbol} for{" "}
-              {formatAmount(data.inAmount, { abbreviate: true })} {data.inTokenSymbol}
+              Bought {formatAmount(data.outAmount, { abbreviate: true, precision: 3 })}{" "}
+              {data.outTokenSymbol} for{" "}
+              {formatAmount(data.inAmount, { abbreviate: true, precision: 3 })} {data.inTokenSymbol}
             </p>
           ) : (
             <p>
-              Sold {formatAmount(data.inAmount, { abbreviate: true })} {data.inTokenSymbol} for{" "}
-              {formatAmount(data.outAmount, { abbreviate: true })} {data.outTokenSymbol}
+              Sold {formatAmount(data.inAmount, { abbreviate: true, precision: 3 })}{" "}
+              {data.inTokenSymbol} for{" "}
+              {formatAmount(data.outAmount, { abbreviate: true, precision: 3 })}{" "}
+              {data.outTokenSymbol}
             </p>
           )}
           <div className="flex items-center gap-2">
