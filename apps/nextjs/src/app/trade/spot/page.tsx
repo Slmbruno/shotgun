@@ -30,8 +30,11 @@ import useWebsocketClient, { WebSocketClientProvider } from "./WebsocketClient"
 function SpotTradingPageInner() {
   const [tokenAddress] = useQueryState(
     "token",
-    parseAsString.withDefault("9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump")
+    parseAsString.withDefault(
+      localStorage.getItem("spot-token-address") ?? "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+    )
   )
+
   const [showTradesPanel, setShowTradesPanel] = useState(true)
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
@@ -42,6 +45,14 @@ function SpotTradingPageInner() {
 
   const [favoriteAssets] = useFavoriteAssets()
   const { subscribe, unsubscribe } = useWebsocketClient()
+
+  useEffect(() => {
+    const spotTokenAddress = localStorage.getItem("spot-token-address")
+
+    if (tokenAddress && spotTokenAddress !== tokenAddress) {
+      localStorage.setItem("spot-token-address", tokenAddress)
+    }
+  }, [tokenAddress])
 
   useEffect(() => {
     void initializeStore(tokenAddress)

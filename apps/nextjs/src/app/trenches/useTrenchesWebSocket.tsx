@@ -78,63 +78,61 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
           return
         }
 
-        // New Token
-        if (!currentToken) {
-          // New Token in the paused trench
-          if (updatedToken.curve_status === isPausedRef.current) {
-            pausedItems[updatedToken.token_address] = updatedToken
-          } else {
-            regularItems[updatedToken.token_address] = updatedToken
-          }
+        const tokenBelongsToPausedTrench = updatedToken.curve_status === isPausedRef.current
 
-          return
-        }
+        if (tokenBelongsToPausedTrench) {
+          const tokenHasChangedStatus = currentToken?.curve_status !== updatedToken.curve_status
 
-        // Token to be updated is not on the paused trench
-        if (isPausedRef.current !== currentToken.curve_status) {
-          if (isPausedRef.current === CurveStatus.LATEST) {
-            regularItems[updatedToken.token_address] = updatedToken
-            return
-          }
-
-          // Token is changing trenches
-          if (
-            isPausedRef.current === CurveStatus.GRADUATING &&
-            updatedToken.curve_status === CurveStatus.GRADUATING
-          ) {
+          if (!currentToken || tokenHasChangedStatus) {
             pausedItems[updatedToken.token_address] = updatedToken
             return
           }
 
-          if (
-            isPausedRef.current === CurveStatus.GRADUATED &&
-            updatedToken.curve_status === CurveStatus.GRADUATED
-          ) {
-            pausedItems[updatedToken.token_address] = updatedToken
+          // Special case for Graduating trench since the sorting is based on curve_percent which can change
+          if (isPausedRef.current === CurveStatus.GRADUATING) {
+            if (currentToken.curve_percent !== updatedToken.curve_percent) {
+              pausedItems[updatedToken.token_address] = updatedToken
+            } else {
+              regularItems[updatedToken.token_address] = updatedToken
+            }
             return
           }
-        }
 
-        // Token is on the paused trench
-
-        // Token has changed status
-        if (currentToken.curve_status !== updatedToken.curve_status) {
-          pausedItems[updatedToken.token_address] = updatedToken
-          return
-        }
-
-        // Special case for Graduating trench since the sorting is based on curve_percent which can change
-        if (isPausedRef.current === CurveStatus.GRADUATING) {
-          if (currentToken.curve_percent !== updatedToken.curve_percent) {
-            pausedItems[updatedToken.token_address] = updatedToken
-          } else {
+          // Token is on the paused trench and has not changed status
+          regularItems[updatedToken.token_address] = updatedToken
+        } else {
+          if (!currentToken) {
             regularItems[updatedToken.token_address] = updatedToken
+            return
           }
+
+          switch (isPausedRef.current) {
+            case CurveStatus.LATEST:
+              regularItems[updatedToken.token_address] = updatedToken
+              break
+            case CurveStatus.GRADUATING:
+              if (updatedToken.curve_status === CurveStatus.GRADUATING) {
+                // Token is changing trenches
+                pausedItems[updatedToken.token_address] = updatedToken
+              } else {
+                regularItems[updatedToken.token_address] = updatedToken
+              }
+              break
+            case CurveStatus.GRADUATED:
+              if (updatedToken.curve_status === CurveStatus.GRADUATED) {
+                // Token is changing trenches
+                pausedItems[updatedToken.token_address] = updatedToken
+              } else {
+                regularItems[updatedToken.token_address] = updatedToken
+              }
+              break
+            default:
+              regularItems[updatedToken.token_address] = updatedToken
+              break
+          }
+
           return
         }
-
-        // Token is on the paused trench and has not changed status
-        regularItems[updatedToken.token_address] = updatedToken
       })
 
       if (Object.keys(pausedItems).length > 0) {

@@ -51,10 +51,17 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
         </div>
 
         <div className="flex items-center gap-1.5 text-[11px] font-medium">
-          <p className="flex items-center gap-1">
-            <User2 className="stroke-foreground-tertiary size-3" />
-            <span> {formatAmount(data.holders, { decimals: 0 })}</span>
-          </p>
+          <Tooltip>
+            <TooltipTrigger>
+              <p className="flex items-center gap-1">
+                <User2 className="stroke-foreground-tertiary size-3" />
+                <span> {formatAmount(data.holders, { decimals: 0 })}</span>
+              </p>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              <p>Holders</p>
+            </TooltipContent>
+          </Tooltip>
 
           <Tooltip>
             <TooltipTrigger>

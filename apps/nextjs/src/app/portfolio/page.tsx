@@ -43,8 +43,9 @@ const PortfolioPage = () => {
             }
           }}
         />
-
-        <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+        {traderType === "Spot" && (
+          <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+        )}
       </div>
 
       {traderType === "Spot" ? (

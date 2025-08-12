@@ -202,7 +202,11 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                <TableRow
+                  key={row.id}
+                  className="group"
+                  onClick={(e) => handleRowClick(row.original, e)}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}

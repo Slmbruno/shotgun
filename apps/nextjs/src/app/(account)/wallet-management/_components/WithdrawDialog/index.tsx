@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useQueryClient } from "@tanstack/react-query"
 import {
@@ -51,14 +51,10 @@ import WalletSelectPopover from "./WalletSelectPopover"
 
 const SOL_FEE = 0.000005 // 5000 lamports
 
-const formSchema = z.object({
-  to_address: z
-    .string()
-    .trim()
-    .min(1, "Address is required")
-    .refine((address) => /^([1-9A-HJ-NP-Za-km-z]{32,44})$/.test(address), "Invalid Solana address"),
-  amount: z.string(),
-})
+type WithdrawFormValues = {
+  to_address: string
+  amount: string
+}
 
 type Props = {
   wallet: Wallet
@@ -74,17 +70,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const [toWallet, setToWallet] = useState("")
   const [fromWallet, setFromWallet] = useState(wallet.address)
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    mode: "onSubmit",
-    defaultValues: {
-      to_address: "",
-      amount: "",
-    },
-  })
   const { formatCurrency } = useCurrencyFormatter()
-
-  const { isSubmitted, errors } = form.formState
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
@@ -92,7 +78,48 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const queryClient = useQueryClient()
   const { totalSolAmount, solValue } = useWalletBalances(fromWallet)
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+  const withdrawSchema = useMemo(
+    () =>
+      z.object({
+        to_address: z
+          .string()
+          .trim()
+          .min(1, "Address is required")
+          .refine(
+            (address) => /^([1-9A-HJ-NP-Za-km-z]{32,44})$/.test(address),
+            "Invalid Solana address"
+          ),
+        amount: z
+          .string()
+          .trim()
+          .min(1, "Amount is required")
+          .refine((v) => Number(v) > 0, "Amount must be greater than 0")
+          .refine(
+            (v) => Number(v) <= Number(totalSolAmount),
+            "Amount must be less than or equal to your balance"
+          ),
+      }),
+    [totalSolAmount]
+  )
+
+  const form = useForm<WithdrawFormValues>({
+    resolver: zodResolver(withdrawSchema),
+    mode: "onChange",
+    criteriaMode: "all",
+    defaultValues: {
+      to_address: "",
+      amount: "",
+    },
+  })
+
+  const { isSubmitted, touchedFields } = form.formState
+
+  // Re-validate when balance or source wallet changes
+  useEffect(() => {
+    void form.trigger(["amount", "to_address"])
+  }, [form, totalSolAmount, fromWallet])
+
+  const onSubmit = (values: WithdrawFormValues) => {
     try {
       setIsValidating(true)
 
@@ -111,6 +138,16 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
     }
 
     setIsWithdrawing(true)
+
+    if (Number(form.getValues("amount")) <= 0) {
+      toast.error("Amount must be greater than 0")
+      setIsWithdrawing(false)
+      return
+    } else if (Number(form.getValues("amount")) > totalSolAmount) {
+      toast.error("Amount must be less than or equal to your balance")
+      setIsWithdrawing(false)
+      return
+    }
 
     const amount = form.getValues("amount")
     const receiverAddress = form.getValues("to_address")
@@ -164,14 +201,21 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
     }
   }
 
-  const isValidAmount = useMemo(
-    () =>
-      Number(form.getValues("amount")) > 0 && Number(form.getValues("amount")) <= totalSolAmount,
-    [form, totalSolAmount]
-  )
-
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        setIsOpen(open)
+        if (!open) {
+          form.reset()
+          setConfirmation(false)
+          setToWallet("")
+          setIsValidating(false)
+          setIsWithdrawing(false)
+          setFromWallet(wallet.address)
+        }
+      }}
+    >
       {icon ? (
         <Tooltip>
           <TooltipTrigger asChild>
@@ -251,7 +295,12 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                     onClick={() =>
                                       form.setValue(
                                         "amount",
-                                        parseInputValue((totalSolAmount / 2).toString(), 9)
+                                        parseInputValue((totalSolAmount / 2).toString(), 9),
+                                        {
+                                          shouldDirty: true,
+                                          shouldTouch: true,
+                                          shouldValidate: true,
+                                        }
                                       )
                                     }
                                     className="bg-input rounded-md px-2 py-1 hover:bg-white/10"
@@ -263,7 +312,12 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                     onClick={() =>
                                       form.setValue(
                                         "amount",
-                                        parseInputValue(totalSolAmount.toString(), 9)
+                                        parseInputValue(totalSolAmount.toString(), 9),
+                                        {
+                                          shouldDirty: true,
+                                          shouldTouch: true,
+                                          shouldValidate: true,
+                                        }
                                       )
                                     }
                                     className="bg-input rounded-md px-2 py-1 hover:bg-white/10"
@@ -305,7 +359,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                   <p className="text-foreground-tertiary mt-2 text-end text-xs">
                                     {formatCurrency(Number(field.value) * solValue)}
                                   </p>
-                                  <FormMessage />
+                                  {(touchedFields.amount || isSubmitted) && <FormMessage />}
                                 </div>
                               </>
                             }
@@ -329,7 +383,6 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                           <Input
                             {...field}
                             prefix={<Search size={16} />}
-                            className={isSubmitted && !errors.to_address ? "border-green-300" : ""}
                             inputSize="large"
                             inputClassname="items-center"
                             placeholder="Paste or Select Receiver Address"
@@ -339,20 +392,18 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                                 walletAddress={fromWallet}
                                 onSubmit={(wallet) => {
                                   setToWallet(wallet.address)
-                                  form.setValue("to_address", wallet.address)
+                                  form.setValue("to_address", wallet.address, {
+                                    shouldDirty: true,
+                                    shouldTouch: true,
+                                    shouldValidate: true,
+                                  })
                                 }}
                               />
                             }
                           />
                         </FormControl>
 
-                        {isSubmitted && (
-                          <FormMessage
-                            className={errors.to_address ? "text-red-500" : "text-green-300"}
-                          >
-                            {errors.to_address ? errors.to_address.message : "Valid Solana address"}
-                          </FormMessage>
-                        )}
+                        {isSubmitted && <FormMessage />}
                       </FormItem>
                     )}
                   />
@@ -370,13 +421,7 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
           )}
           <Button
             className="w-full gap-2"
-            disabled={
-              !fromWallet ||
-              !isValidAmount ||
-              isWithdrawing ||
-              !form.getValues("to_address") ||
-              !form.getValues("amount")
-            }
+            disabled={isWithdrawing || !form.formState.isValid}
             onClick={handleWithdraw}
           >
             {isWithdrawing ? <Loader size={16} /> : <CircleArrowUp size={16} />} Withdraw

@@ -128,10 +128,19 @@ const countChangedFilters = (filters: TrenchFilters, type: FilterType): number =
   let count = 0
 
   if (type === FilterType.AUDIT) {
+    // Include/Exclude keywords
+    if (Array.isArray(filters.include) && filters.include.some((k) => k.trim().length > 0)) {
+      count++
+    }
+    if (Array.isArray(filters.exclude) && filters.exclude.some((k) => k.trim().length > 0)) {
+      count++
+    }
+
     if (filters.dexPaid === true) count++
     if (filters.caEndsInPump === true) count++
 
     const rangeFilters = [
+      "curvePercent",
       "age",
       "top10Percent",
       "devPercent",
@@ -274,7 +283,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                 value: CurveStatus.LATEST,
                 label: (
                   <div className="text-xs">
-                    Latest
+                    New Pairs
                     <span className="text-foreground-tertiary">
                       {totalChangedFilters[CurveStatus.LATEST] > 0 && (
                         <span className="text-primary">

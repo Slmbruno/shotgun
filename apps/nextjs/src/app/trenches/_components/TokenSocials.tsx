@@ -8,6 +8,8 @@ import TiktokIcon from "public/socials/TiktokIcon"
 import XIcon from "public/socials/XIcon"
 import YoutubeIcon from "public/socials/YoutubeIcon"
 
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
+
 import { TokenMetadata } from "@shotgun/types/trending"
 
 type Props = {
@@ -89,26 +91,40 @@ const TokenSocials = ({ data }: Props) => {
         </a>
       )}
 
-      <a
-        onClick={(e) => e.stopPropagation()}
-        target="_blank"
-        rel="noopener,noreferer"
-        // href={`https://x.com/search?q=(${row.original.metadata.symbol} OR ${row.original.address})&src=typed_query&f=live`}
-        href={`https://x.com/search?q=${data.symbol}&src=typed_query&f=live`}
-        className="text-foreground-tertiary! flex items-center text-xs"
-      >
-        <Search className="size-3" /> TT
-      </a>
+      <Tooltip>
+        <TooltipTrigger>
+          <a
+            onClick={(e) => e.stopPropagation()}
+            target="_blank"
+            rel="noopener,noreferer"
+            // href={`https://x.com/search?q=(${row.original.metadata.symbol} OR ${row.original.address})&src=typed_query&f=live`}
+            href={`https://x.com/search?q=$${data.symbol}&src=typed_query&f=live`}
+            className="text-foreground-tertiary! flex items-center text-xs"
+          >
+            <Search className="size-3" /> TT
+          </a>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>Search for {data.symbol} on X</p>
+        </TooltipContent>
+      </Tooltip>
 
-      <a
-        onClick={(e) => e.stopPropagation()}
-        target="_blank"
-        rel="noopener,noreferer"
-        className="text-foreground-tertiary! flex items-center text-xs"
-        href={`https://x.com/search?q=${data.address}&src=typed_query&f=live`}
-      >
-        <Search className="size-3" /> CA
-      </a>
+      <Tooltip>
+        <TooltipTrigger>
+          <a
+            onClick={(e) => e.stopPropagation()}
+            target="_blank"
+            rel="noopener,noreferer"
+            className="text-foreground-tertiary! flex items-center text-xs"
+            href={`https://x.com/search?q=${data.address}&src=typed_query&f=live`}
+          >
+            <Search className="size-3" /> CA
+          </a>
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>Search for Contract Address on X</p>
+        </TooltipContent>
+      </Tooltip>
     </div>
   )
 }

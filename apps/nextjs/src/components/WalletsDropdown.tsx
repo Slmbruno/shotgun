@@ -20,11 +20,12 @@ import Separator from "./ui/Separator"
 
 type Props = {
   trading?: boolean
+  perps?: boolean
   selectedWallet?: string
   size?: "sm" | "md"
 }
 
-const WalletsDropdown = ({ trading, size = "md" }: Props) => {
+const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
   const profile = useAccountStore((s) => s.profile)
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -141,9 +142,13 @@ const WalletsDropdown = ({ trading, size = "md" }: Props) => {
           <SpotWalletDropdownRow key={index} wallet={wallet} />
         ))}
 
-        <Separator />
+        {perps && (
+          <>
+            <Separator />
 
-        {perpsWallet && <PerpsWalletDropdownRow wallet={perpsWallet} />}
+            {perpsWallet && <PerpsWalletDropdownRow wallet={perpsWallet} />}
+          </>
+        )}
       </PopoverContent>
     </Popover>
   )

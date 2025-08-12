@@ -215,6 +215,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
       </div>
     </div>
   )
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -230,7 +231,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           )}
         >
           {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING && (
-            <div className="via-primary/20 animate-wave absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
+            <div className="via-primary/20 animate-wave pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
           )}
 
           <div className="flex justify-between truncate">
@@ -253,6 +254,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           <Badges data={data} className="flex 2xl:hidden" pageKey={pageKey} />
         </div>
       </TooltipTrigger>
+
       <TooltipContent side="top" className="relative">
         <div
           className="absolute inset-0 rounded-md opacity-40"

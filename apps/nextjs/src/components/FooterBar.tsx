@@ -8,6 +8,8 @@ import { TimezoneId } from "public/static/charting_library/charting_library"
 
 import { useDateFormatter } from "@shotgun/hooks"
 
+import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
+
 import { useSettingsStore } from "@shotgun/zustand"
 
 import { Button, Separator } from "./ui"
@@ -143,11 +145,13 @@ const FooterBar = () => {
   return (
     <div className="bg-background fixed right-0 bottom-0 left-0 hidden h-[var(--spacing-footer)] items-center justify-between border-t px-6 py-1.5 lg:flex">
       <div className="flex items-center gap-2">
-        <div className="bg-foreground/10 text-primary flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
-          <Settings2 size={12} /> {getPresetLabel(activePreset)}
-        </div>
+        <TradePresetsDialog>
+          <div className="bg-foreground/10 text-primary flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+            <Settings2 size={12} /> {getPresetLabel(activePreset)}
+          </div>
+        </TradePresetsDialog>
 
-        <WalletsDropdown size="sm" />
+        <WalletsDropdown size="sm" perps />
       </div>
 
       <div className="flex items-center gap-2">

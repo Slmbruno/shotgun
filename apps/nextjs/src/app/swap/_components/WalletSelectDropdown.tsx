@@ -9,7 +9,7 @@ import CopyButton from "~/components/ui/CopyButton"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { cn } from "@shotgun/utils"
-import { formatAddress } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 const WalletSelectDropdown = ({
@@ -23,7 +23,7 @@ const WalletSelectDropdown = ({
 
   const profile = useAccountStore((s) => s.profile)
 
-  const { spotWallets } = useWalletDataClient()
+  const { spotWallets, balancesByWallet } = useWalletDataClient()
 
   if (!spotWallets || spotWallets.length === 0 || !profile) {
     return <></>
@@ -77,6 +77,15 @@ const WalletSelectDropdown = ({
                   <CopyButton text={entry.address} size={12} />
                 </div>
               </div>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <p className="text-foreground-tertiary text-xs">
+                {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0, {
+                  precision: 3,
+                })}{" "}
+                SOL
+              </p>
             </div>
           </div>
         ))}

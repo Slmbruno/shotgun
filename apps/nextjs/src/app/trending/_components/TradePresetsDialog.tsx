@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import Image from "next/image"
-import { Banana, Fuel, HandCoins, Settings, Shield, ShieldOff } from "lucide-react"
+import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
@@ -28,7 +28,7 @@ import {
 import { executionApiBaseUrl } from "~/constants"
 
 // TODO: this is beeng used in multiple places, so we should try to refactor it (buysellwidget, swap, etc)
-const TradePresetsDialog = () => {
+const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false)
   const [presetType, setPresetType] = useState<"buy" | "sell">("buy")
 
@@ -86,9 +86,7 @@ const TradePresetsDialog = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="grid size-[34px] place-content-center">
-        <Settings size={16} className="stroke-foreground-tertiary" />
-      </DialogTrigger>
+      <DialogTrigger>{children}</DialogTrigger>
 
       <DialogContent width="md">
         <DialogHeader>

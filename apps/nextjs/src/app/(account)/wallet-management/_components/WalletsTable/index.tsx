@@ -96,7 +96,7 @@ const WalletsTable = () => {
             prefix={<Search size={16} />}
             inputClassname="placeholder:text-foreground-tertiary"
             placeholder="Search by Address or Wallet Name"
-            className="border-none"
+            className="w-[300px] border-none"
           />
         </div>
 

@@ -4,7 +4,7 @@ import { toast } from "sonner"
 import Loader from "~/components/Loader"
 import { Button } from "~/components/ui"
 
-import { formatAddress } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 type TxToasterSuccessData = {
   status: "success"
@@ -73,11 +73,13 @@ export function txToaster(
 
           {data.type === "buy" ? (
             <p>
-              Bought {data.outAmount} {data.outTokenSymbol} for {data.inAmount} {data.inTokenSymbol}
+              Bought {formatAmount(data.outAmount, { abbreviate: true })} {data.outTokenSymbol} for{" "}
+              {formatAmount(data.inAmount, { abbreviate: true })} {data.inTokenSymbol}
             </p>
           ) : (
             <p>
-              Sold {data.inAmount} {data.inTokenSymbol} for {data.outAmount} {data.outTokenSymbol}
+              Sold {formatAmount(data.inAmount, { abbreviate: true })} {data.inTokenSymbol} for{" "}
+              {formatAmount(data.outAmount, { abbreviate: true })} {data.outTokenSymbol}
             </p>
           )}
           <div className="flex items-center gap-2">
