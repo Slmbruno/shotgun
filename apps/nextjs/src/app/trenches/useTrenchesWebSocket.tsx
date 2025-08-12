@@ -110,10 +110,9 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
           return (pausedItems[updatedToken.token_address] = updatedToken)
 
         // curve is paused and current curve == updated curve
-        if (isPausedRef.current !== CurveStatus.GRADUATING) {
-          console.log("Updating ", updatedToken.symbol, " with transactions: ", updatedToken.txns)
+        if (isPausedRef.current !== CurveStatus.GRADUATING)
           return (regularItems[updatedToken.token_address] = updatedToken)
-        }
+
         // curve is GRADUATING
         if (currentToken.curve_percent !== updatedToken.curve_percent)
           // this will change order so we have to add to paused items
