@@ -476,6 +476,9 @@ importers:
       '@radix-ui/react-toggle':
         specifier: ^1.1.6
         version: 1.1.6(@types/react-dom@19.1.2(@types/react@19.1.1))(@types/react@19.1.1)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      '@react-awesome/use-preserve-input-caret-position':
+        specifier: ^0.0.3
+        version: 0.0.3
       '@reservoir0x/relay-sdk':
         specifier: ^2.3.2
         version: 2.3.2(viem@2.31.0(bufferutil@4.0.9)(typescript@5.7.3)(utf-8-validate@5.0.10)(zod@3.24.1))
@@ -3278,6 +3281,9 @@ packages:
 
   '@radix-ui/rect@1.1.1':
     resolution: {integrity: sha512-HPwpGIzkl28mWyZqG52jiqDJ12waP11Pa1lGoiyUkIEuMLBP0oeK/C89esbXrxsky5we7dfd8U58nm0SgAWpVw==}
+
+  '@react-awesome/use-preserve-input-caret-position@0.0.3':
+    resolution: {integrity: sha512-we+99kOiITiw9wvStcoy/04owgCKrL3fWFm9i/AcnvFX5wpidVKGo80yK2/1/varXjmBQb99mfg7ZTaxX15DvA==}
 
   '@react-native/assets-registry@0.76.6':
     resolution: {integrity: sha512-YI8HoReYiIwdFQs+k9Q9qpFTnsyYikZxgs/UVtVbhKixXDQF6F9LLvj2naOx4cfV+RGybNKxwmDl1vUok/dRFQ==}
@@ -12509,6 +12515,8 @@ snapshots:
   '@radix-ui/rect@1.1.0': {}
 
   '@radix-ui/rect@1.1.1': {}
+
+  '@react-awesome/use-preserve-input-caret-position@0.0.3': {}
 
   '@react-native/assets-registry@0.76.6': {}
 

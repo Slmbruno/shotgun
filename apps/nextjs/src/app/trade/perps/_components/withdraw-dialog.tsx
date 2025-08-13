@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import * as hl from "@nktkas/hyperliquid"
+import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
 import { createClient, Execute, getClient, MAINNET_RELAY_API } from "@reservoir0x/relay-sdk"
 import { useQuery } from "@tanstack/react-query"
 import { ArrowDown, CircleArrowUp, Wallet } from "lucide-react"
@@ -84,6 +85,11 @@ const WithdrawUSDCDialog = () => {
   const [destinationAddress, setDestinationAddress] = useState<string | undefined>(undefined)
   const quoteTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const autoQuoteRef = useRef<NodeJS.Timeout | null>(null)
+  const fromInputRef = useRef<HTMLInputElement>(null)
+  const toInputRef = useRef<HTMLInputElement>(null)
+
+  usePreserveInputCaretPosition(fromInputRef.current, { delimiters: ["."] })
+  usePreserveInputCaretPosition(toInputRef.current, { delimiters: ["."] })
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
@@ -412,7 +418,9 @@ const WithdrawUSDCDialog = () => {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <Input
-                  type="number"
+                  ref={fromInputRef}
+                  type="text"
+                  inputMode="decimal"
                   value={fromAmount}
                   onChange={handleFromAmountChange}
                   placeholder="0.0"
@@ -459,7 +467,9 @@ const WithdrawUSDCDialog = () => {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <Input
-                  type="number"
+                  ref={toInputRef}
+                  type="text"
+                  inputMode="decimal"
                   value={toAmount}
                   onChange={handleToAmountChange}
                   placeholder="0.0"

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
+import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
 import { useMutation } from "@tanstack/react-query"
 import _ from "lodash"
 import { ChevronsRight, Wallet } from "lucide-react"
@@ -90,6 +91,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const [isSimulationValid, setIsSimulationValid] = useState<string | null>("Enter an amount")
 
   const [debouncedBuyAmount, isDebouncing] = useDebounce(buyAmount, 500)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -712,9 +716,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
             <div className="flex items-center justify-between">
               <Input
+                ref={inputRef}
                 type="text"
-                inputMode="numeric"
-                pattern="[0-9]*[.,]?[0-9]*"
+                inputMode="decimal"
                 value={tradeType === "buy" ? buyAmount : sellAmount}
                 disabled={!tokenInfo}
                 placeholder="0.00"

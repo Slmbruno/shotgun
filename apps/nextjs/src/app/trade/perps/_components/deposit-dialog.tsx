@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
+import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
 import { createClient, Execute, getClient, MAINNET_RELAY_API } from "@reservoir0x/relay-sdk"
 import { adaptSolanaWallet } from "@reservoir0x/relay-svm-wallet-adapter"
 import { Connection, VersionedTransaction } from "@solana/web3.js"
@@ -89,6 +90,11 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
 
   const quoteTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const autoQuoteRef = useRef<NodeJS.Timeout | null>(null)
+  const fromInputRef = useRef<HTMLInputElement>(null)
+  const toInputRef = useRef<HTMLInputElement>(null)
+
+  usePreserveInputCaretPosition(fromInputRef.current, { delimiters: ["."] })
+  usePreserveInputCaretPosition(toInputRef.current, { delimiters: ["."] })
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
@@ -265,7 +271,6 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
       (Number(newSolAmount) * (solPrice.data?.price ?? 0)).toString(),
       6
     )
-
     setFromAmount(newSolAmount)
     setToAmount(newUsdcAmount)
   }
@@ -440,6 +445,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <Input
+                  ref={fromInputRef}
                   value={fromAmount}
                   onChange={handleFromAmountChange}
                   placeholder="0.0"
@@ -472,6 +478,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <Input
+                  ref={toInputRef}
                   value={toAmount}
                   onChange={handleToAmountChange}
                   placeholder="0.0"
