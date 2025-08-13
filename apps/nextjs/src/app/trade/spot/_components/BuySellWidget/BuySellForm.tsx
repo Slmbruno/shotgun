@@ -636,6 +636,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       <div className="flex items-center justify-between border-b">
         <MainTab
           disabled
+          className="gap-1"
           activeTab={filterTab}
           onChange={setFilterTab}
           tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}

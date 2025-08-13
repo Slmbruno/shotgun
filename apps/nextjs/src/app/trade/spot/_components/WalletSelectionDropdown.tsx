@@ -44,10 +44,10 @@ const WalletSelectionDropdown = () => {
         aria-label="Options"
         className="hover:bg-accent flex items-center gap-2 rounded-md px-3 py-2"
       >
-        <Wallet size={16} />
+        <Wallet size={12} />
         <p className="font-medium">{activeWallets.length}</p>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center whitespace-nowrap lg:flex">
           <p className="text-foreground-tertiary mx-2">·</p>
           <p className="font-medium">
             {formatAmount(selectedWalletsBalances, { precision: 3 })} SOL
