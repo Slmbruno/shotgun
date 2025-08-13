@@ -9,6 +9,7 @@ import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
 import { useGetTokenStats } from "@shotgun/hooks/trade"
 import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
+import { useSolPrice } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import { Cell } from "~/components/tableCells"
@@ -29,7 +30,7 @@ import WalletSelectionDropdown from "../WalletSelectionDropdown"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
 
-export const MIN_SOL_BUY_AMOUNT = 100000 / 10e9
+export const MIN_SOL_BUY_AMOUNT = 0.0001
 
 const filterTabs = ["Market", "Limit", "Adv."] as const
 type FilterTab = (typeof filterTabs)[number]
@@ -120,8 +121,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     timeframe: "24h",
   })
 
-  const watchlist = useSpotTradingStore((s) => s.watchlist)
-
   const isMigrating = useMemo(() => {
     if (!tokenInfo) return false
 
@@ -136,20 +135,30 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     setTradeType(initialTradeType)
   }, [initialTradeType])
 
+  const solPrice = useSolPrice()
+
   const { inAmountUSD, outSymbol, inSymbol } = useMemo(() => {
-    const solPrice = watchlist[WSOL_ADDRESS]?.price
+    const inSymbol = tradeType === "buy" ? "SOL" : tokenInfo?.metadata.symbol
+    const outSymbol = tradeType === "buy" ? tokenInfo?.metadata.symbol : "SOL"
 
-    if (!solPrice) return { inAmountUSD: 0, outSymbol: "SOL" }
-
-    const inputAmount = Number(buyAmount) || 0
     const tokenPrice = tokenInfo?.pool.price ?? 0
 
+    if (!solPrice.data?.price) return { inAmountUSD: 0, outSymbol, inSymbol }
+
+    const inputAmount = Number(buyAmount) || 0
+
     return {
-      inAmountUSD: inputAmount * (tradeType === "buy" ? solPrice : tokenPrice),
-      outSymbol: tradeType === "buy" ? tokenInfo?.metadata.symbol : "SOL",
-      inSymbol: tradeType === "buy" ? "SOL" : tokenInfo?.metadata.symbol,
+      inAmountUSD: inputAmount * (tradeType === "buy" ? solPrice.data.price : tokenPrice),
+      outSymbol,
+      inSymbol,
     }
-  }, [tradeType, buyAmount, tokenInfo, watchlist])
+  }, [
+    tradeType,
+    tokenInfo?.metadata.symbol,
+    tokenInfo?.pool.price,
+    solPrice.data?.price,
+    buyAmount,
+  ])
 
   const aggregatedInTokenBalance = useMemo(() => {
     if (!tokenInfo) return 0
@@ -205,7 +214,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
           noBalances = false
 
-          valid.push({ wallet, amount: Number(inTokenBalance.balance) })
+          const sellAmount = (Number(sellPercentage) / 100) * Number(inTokenBalance.balance)
+
+          valid.push({ wallet, amount: sellAmount })
         }
 
         const tokenSymbol = tokenInfo.metadata.symbol
@@ -227,10 +238,10 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
         // TODO : improve this
         const validatedArgs = valid.map(({ wallet, amount }) => {
-          const percentageAmount = (Number(sellPercentage) / 100) * amount
-
           return {
-            amountWithDecimals: BigInt(Math.floor(percentageAmount * 10 ** tokenDecimals)),
+            amountWithDecimals: BigInt(
+              Math.floor(amount) * 10 ** (tokenInfo.metadata.decimals ?? 0)
+            ),
             from_token: tokenInfo.metadata.address,
             to_token: WSOL_ADDRESS,
             preset: currentPreset,
@@ -454,6 +465,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         setOutAmount("0")
         return
       }
+
+      // //TODO : percentage
+      // if (Number(debouncedBuyAmount) < MIN_SOL_BUY_AMOUNT) {
+      //   setIsSimulationValid(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
+      //   return
+      // }
 
       const restArgs = buy
         ? {
