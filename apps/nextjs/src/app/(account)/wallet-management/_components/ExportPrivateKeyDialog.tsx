@@ -1,4 +1,7 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { Keypair } from "@solana/web3.js"
+import { useQuery } from "@tanstack/react-query"
+import bs58 from "bs58"
 import { AlertTriangle, Download, Eye, EyeOff, Key } from "lucide-react"
 
 import { useExportPrivateKeyQuery } from "@shotgun/hooks/execution"
@@ -24,6 +27,7 @@ import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
 
 import { executionApiBaseUrl } from "~/constants"
+import { decodeData } from "~/lib/decoder"
 
 type Props = {
   wallet: Wallet
@@ -33,6 +37,7 @@ type Props = {
 const DEFAULT_PK = "******************************************************"
 
 const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
+  const [privateKeyString, setPrivateKeyString] = useState<string>("")
   const [showPrivateKey, setShowPrivateKey] = useState(false)
 
   const isHyperliquid = wallet.chain === ChainKeys.HYPERLIQUID
@@ -44,6 +49,32 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
   const { data: hyperliquidData } = useHyperliquidPrivateKey({
     enabled: isHyperliquid, // TODO
   })
+
+  const solPk = useQuery({
+    queryKey: ["decoded-sol", data?.key],
+    queryFn: async () => {
+      if (!data?.key) return null
+      return await decodeData(data.key)
+    },
+    enabled: !!data?.key,
+  })
+
+  useEffect(() => {
+    if (!solPk.data) return
+
+    const binary = atob(solPk.data)
+    const secretKeyBytes = Uint8Array.from(binary, (c) => c.charCodeAt(0))
+
+    try {
+      Keypair.fromSecretKey(secretKeyBytes)
+    } catch {
+      return
+    }
+
+    const base58Pk = bs58.encode(secretKeyBytes)
+
+    setPrivateKeyString(base58Pk)
+  }, [solPk.data])
 
   return (
     <Dialog>
@@ -100,10 +131,10 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
                 {showPrivateKey
                   ? isHyperliquid
                     ? (hyperliquidData ?? DEFAULT_PK)
-                    : (data?.key ?? DEFAULT_PK)
+                    : privateKeyString || DEFAULT_PK
                   : DEFAULT_PK}
               </p>
-              <CopyButton text={isHyperliquid ? (hyperliquidData ?? "") : (data?.key ?? "")} />
+              <CopyButton text={isHyperliquid ? (hyperliquidData ?? "") : privateKeyString} />
             </div>
           </div>
           <Badge variant="alert" size="lg" className="gap-2">
