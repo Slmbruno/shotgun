@@ -6,6 +6,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import useSpotWalletData from "../_hooks/useSpotWalletData"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import TradeBar from "~/app/trending/_components/TradeBar"
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
@@ -34,6 +35,8 @@ const SpotTraderTabs = ({
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
+  const { spotWallets } = useWalletDataClient()
+
   const pathname = usePathname()
   // const isDesktop = useIsDesktop()
 
@@ -54,7 +57,9 @@ const SpotTraderTabs = ({
     [walletAddress, walletData, userHoldings]
   )
 
-  // const Wrapper = isDesktop ? TableWrapper : "div"
+  const showTradeBar =
+    !pathname.includes("portfolio") &&
+    spotWallets?.every((wallet) => wallet.address !== walletAddress)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -68,7 +73,7 @@ const SpotTraderTabs = ({
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}
         />
-        {!pathname.includes("portfolio") && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
+        {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
       </div>
 
       <TableWrapper>{tableComponents[tab as keyof typeof tableComponents]}</TableWrapper>
