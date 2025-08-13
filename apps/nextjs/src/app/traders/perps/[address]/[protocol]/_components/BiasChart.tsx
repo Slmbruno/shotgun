@@ -58,8 +58,8 @@ const BiasChart = ({ data, isLoading, isLong }: Props) => {
         borderRadius: 0,
         borderColor: "#1B1F30",
         colors: isLong
-          ? ["var(--positive-foreground)", "var(--foreground-tertiary)"]
-          : ["var(--foreground-tertiary)", "var(--destructive-foreground)"],
+          ? ["var(--positive)", "var(--foreground-tertiary)"]
+          : ["var(--foreground-tertiary)", "var(--destructive)"],
         dataLabels: { enabled: false },
         point: {
           events: {

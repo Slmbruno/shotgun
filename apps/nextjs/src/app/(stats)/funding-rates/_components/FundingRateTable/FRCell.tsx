@@ -35,8 +35,8 @@ const FRCell = ({ data, protocol }: Props) => {
         className={cn({
           "text-foreground-tertiary": !percentage,
 
-          "text-positive-foreground": Number(percentage) < 0,
-          "text-destructive-foreground": Number(percentage) > 0,
+          "text-positive": Number(percentage) < 0,
+          "text-destructive": Number(percentage) > 0,
           "[text-shadow:0px_0px_6px_#75D99C80]": Number(percentage) < -0.05,
           "[text-shadow:0px_0px_6px_#EC727E80]": Number(percentage) > 0.05,
         })}

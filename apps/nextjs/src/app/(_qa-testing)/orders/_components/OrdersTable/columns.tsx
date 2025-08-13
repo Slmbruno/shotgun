@@ -81,7 +81,7 @@ export const columns = [
       <div className="flex flex-col gap-1 text-end">
         <div className="flex items-center gap-1">
           {row.original.status === TradeStatus.LIQUIDATED && (
-            <Skull size={8} className="stroke-destructive-foreground size-3 lg:size-4" />
+            <Skull size={8} className="stroke-destructive size-3 lg:size-4" />
           )}
           <Cell value={row.original.realised_pnl} decimals={2} className="text-base font-medium" />
         </div>

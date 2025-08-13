@@ -87,7 +87,7 @@ const TraderInsights = ({ query }: Props) => {
               )}
             </div>
 
-            <div className="text-destructive-foreground flex items-center gap-2 font-medium whitespace-nowrap">
+            <div className="text-destructive flex items-center gap-2 font-medium whitespace-nowrap">
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
               ) : (
@@ -105,7 +105,7 @@ const TraderInsights = ({ query }: Props) => {
               style={{ width: `${bullSentiment}%` }}
             />
             <div
-              className="bg-destructive-foreground ml-auto h-full rounded-r-full"
+              className="bg-destructive ml-auto h-full rounded-r-full"
               style={{ width: `${shortSentiment}%` }}
             />
           </div>

@@ -43,8 +43,8 @@ const OICell = ({ data, protocol }: Props) => {
       <p
         className={cn("text-xs font-semibold", {
           "text-foreground-tertiary": !change_24h,
-          "text-positive-foreground": change_24h > 0,
-          "text-destructive-foreground": change_24h < 0,
+          "text-positive": change_24h > 0,
+          "text-destructive": change_24h < 0,
           "[text-shadow:0px_0px_6px_#EC727E80]": change_24h < -30,
           "[text-shadow:0px_0px_6px_#75D99C80]": change_24h > 30,
         })}

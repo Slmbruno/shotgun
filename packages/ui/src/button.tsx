@@ -11,7 +11,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
-        destructive: "text-destructive-foreground bg-destructive hover:bg-destructive/90 shadow-xs",
+        destructive: "text-destructive bg-destructive hover:bg-destructive/90 shadow-xs",
         outline:
           "border-input bg-background hover:bg-accent hover:text-accent-foreground border shadow-xs",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-xs",

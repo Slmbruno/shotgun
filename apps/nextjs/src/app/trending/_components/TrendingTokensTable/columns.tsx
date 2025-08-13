@@ -104,11 +104,11 @@ export const columns = [
       <div>
         <p>{formatAmount(row.original.pool.txns, { abbreviate: true, precision: 1 })}</p>
         <p className="text-foreground-tertiary text-xs">
-          <span className="text-positive-foreground">
+          <span className="text-positive">
             {formatAmount(row.original.pool.buys, { abbreviate: true, precision: 1 })}
           </span>
           /
-          <span className="text-destructive-foreground">
+          <span className="text-destructive">
             {formatAmount(row.original.pool.sells, { abbreviate: true, precision: 1 })}
           </span>
         </p>

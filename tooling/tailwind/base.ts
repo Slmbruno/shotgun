@@ -44,7 +44,7 @@ export default {
         },
         destructive: {
           DEFAULT: "var(--destructive)",
-          foreground: "var(--destructive-foreground)",
+          foreground: "var(--destructive)",
           hover: "var(--destructive-hover)",
         },
         border: {
@@ -91,7 +91,7 @@ export default {
         positive: {
           DEFAULT: "var(--positive)",
           hover: "var(--positive-hover)",
-          foreground: "var(--positive-foreground)",
+          foreground: "var(--positive)",
         },
         alert: {
           DEFAULT: "var(--alert)",

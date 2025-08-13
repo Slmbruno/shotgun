@@ -123,11 +123,9 @@ const TradersComparison = ({ data, header = true }: Props) => {
     <>
       {header && (
         <div className="-background flex w-full items-center border-y font-semibold">
-          <div className="text-positive-foreground flex w-full items-center justify-end p-2">
-            BULLS
-          </div>
+          <div className="text-positive flex w-full items-center justify-end p-2">BULLS</div>
           <div className="my-auto grid w-[125px] shrink-0 py-3" />
-          <div className="text-destructive-foreground flex w-full items-center p-2">BEARS</div>
+          <div className="text-destructive flex w-full items-center p-2">BEARS</div>
         </div>
       )}
 

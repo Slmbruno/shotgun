@@ -29,8 +29,8 @@ const StatsGroup = ({ title, query, percentage = false }: Props) => {
 
       <p
         className={cn({
-          "text-positive-foreground": value && value > 0,
-          "text-destructive-foreground": value && value < 0,
+          "text-positive": value && value > 0,
+          "text-destructive": value && value < 0,
           "text-foreground-tertiary": !percentage || value === null,
         })}
       >

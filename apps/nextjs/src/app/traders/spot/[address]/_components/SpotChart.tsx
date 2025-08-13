@@ -139,7 +139,7 @@ const SpotChart = ({ query }: Props) => {
                     <div style="position: relative; display: grid; place-content: center;">
                         <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: var(--positive); opacity: 0.1; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
                         <div style="position: absolute; width: 100%; height: 100%; display: grid; place-content: center;">
-                          <p style="color: var(--positive-foreground); font-size: 12px; z-index: 1;">B</p>
+                          <p style="color: var(--positive); font-size: 12px; z-index: 1;">B</p>
                         </div>
                     </div>`
                        : ""
@@ -150,7 +150,7 @@ const SpotChart = ({ query }: Props) => {
                     <div style="position: relative; display: grid; place-content: center;">
                         <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: var(--destructive); opacity: 0.1; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
                         <div style="position: absolute; width: 100%; height: 100%; display: grid; place-content: center;">
-                          <p style="color: var(--destructive-foreground); font-size: 12px; z-index: 1;">S</p>
+                          <p style="color: var(--destructive); font-size: 12px; z-index: 1;">S</p>
                         </div>
                     </div>`
                         : ""

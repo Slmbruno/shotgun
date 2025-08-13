@@ -66,9 +66,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                 <p
                   className={cn(
                     "mr-1",
-                    trade.index_token.price_24h_change > 0
-                      ? "text-positive-foreground"
-                      : "text-destructive-foreground"
+                    trade.index_token.price_24h_change > 0 ? "text-positive" : "text-destructive"
                   )}
                 >
                   {"(" + formatPercentage(trade.index_token.price_24h_change) + ")"}
@@ -79,7 +77,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
             {isOpen && (
               <div>
                 <Badge variant="positive" size="sm" className="gap-1!">
-                  <div className="bg-positive-foreground size-3 rounded-full" />
+                  <div className="bg-positive size-3 rounded-full" />
                   Live
                 </Badge>
               </div>

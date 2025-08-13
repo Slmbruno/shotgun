@@ -72,7 +72,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                 className={cn(
                   "relative grid size-8 place-content-center rounded-sm whitespace-nowrap transition",
                   activePreset === (key as TPresetKey)
-                    ? "text-positive-foreground"
+                    ? "text-positive"
                     : "text-foreground-tertiary hover:bg-accent"
                 )}
               >

@@ -120,10 +120,10 @@ const FundingRateChart = ({ token, protocols }: Props) => {
         zones: [
           {
             value: 0,
-            color: "var(--destructive-foreground)",
-            borderColor: "var(--destructive-foreground)",
+            color: "var(--destructive)",
+            borderColor: "var(--destructive)",
           },
-          { color: "var(--positive-foreground)", borderColor: "var(--positive-foreground)" },
+          { color: "var(--positive)", borderColor: "var(--positive)" },
         ],
       })),
       {

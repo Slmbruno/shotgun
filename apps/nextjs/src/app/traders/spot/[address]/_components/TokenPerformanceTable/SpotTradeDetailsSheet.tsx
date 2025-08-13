@@ -229,13 +229,9 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
 
                   {spotQuery.data && (
                     <p className="text-foreground-tertiary">
-                      <span className="text-positive-foreground">
-                        {spotQuery.data.thirty_day_txs.buy}
-                      </span>
+                      <span className="text-positive">{spotQuery.data.thirty_day_txs.buy}</span>
                       {" / "}
-                      <span className="text-destructive-foreground">
-                        {spotQuery.data.thirty_day_txs.sell}
-                      </span>
+                      <span className="text-destructive">{spotQuery.data.thirty_day_txs.sell}</span>
                     </p>
                   )}
                 </Wrapper>

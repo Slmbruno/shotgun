@@ -62,8 +62,8 @@ export const columns = [
     header: "TXs",
     cell: ({ row }) => (
       <p className="text-foreground-tertiary">
-        <span className="text-positive-foreground">{row.original.buys}</span>/
-        <span className="text-destructive-foreground">{row.original.sells}</span>
+        <span className="text-positive">{row.original.buys}</span>/
+        <span className="text-destructive">{row.original.sells}</span>
       </p>
     ),
   }),

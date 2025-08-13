@@ -125,9 +125,9 @@ const SpotPortfolioStats = ({
                     {Number((summary?.total_losses ?? 0) + (summary?.total_wins ?? 0))}{" "}
                   </p>
                   <p className="text-xxs text-foreground-tertiary">
-                    <span className="text-positive-foreground">{summary?.total_wins}</span>
+                    <span className="text-positive">{summary?.total_wins}</span>
                     {" / "}
-                    <span className="text-destructive-foreground"> {summary?.total_losses}</span>
+                    <span className="text-destructive"> {summary?.total_losses}</span>
                   </p>
                 </div>
               }

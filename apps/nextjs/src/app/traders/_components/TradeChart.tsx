@@ -167,7 +167,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
                       <div style="position: relative; width: 20px; height: 20px; margin: 0; ${index > 0 ? "margin-top: 4px;" : ""}">
                         <div style="position: absolute; border-radius: 4px; width: 20px; height: 20px; background-color: ${event.event_key === "INCREASE" ? "var(--positive)" : event.event_key === "MODIFY_COLLATERAL" ? "var(--alert" : "var(--destructive)"}; opacity: 0.1; transform: rotate(45deg); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);"></div>
                         <div style="position: absolute; width: 100%; height: 100%; display: grid; place-content: center;">
-                          <p style="color: ${event.event_key === "INCREASE" ? "var(--positive-foreground)" : event.event_key === "MODIFY_COLLATERAL" ? "var(--alert-foreground)" : "var(--destructive-foreground)"}; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : event.event_key === "MODIFY_COLLATERAL" ? "M" : "D"}</p>
+                          <p style="color: ${event.event_key === "INCREASE" ? "var(--positive)" : event.event_key === "MODIFY_COLLATERAL" ? "var(--alert-foreground)" : "var(--destructive)"}; font-size: 12px; z-index: 1;">${event.event_key === "INCREASE" ? "I" : event.event_key === "MODIFY_COLLATERAL" ? "M" : "D"}</p>
                         </div>
                       </div>
                     `
@@ -210,9 +210,9 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
     label1.className = cn(
       "text-lg lg:text-2xl",
       pnlColorVal > 0
-        ? "text-positive-foreground"
+        ? "text-positive"
         : pnlColorVal < 0
-          ? "text-destructive-foreground"
+          ? "text-destructive"
           : "text-foreground-tertiary"
     )
   }

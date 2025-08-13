@@ -163,11 +163,11 @@ export const columns = [
       if ("buy_transactions" in row.original && "sell_transactions" in row.original) {
         return (
           <div className="text-foreground-tertiary text-base">
-            <span className="text-positive-foreground">
+            <span className="text-positive">
               {formatAmount(row.original.buy_transactions, { decimals: 0 })}
             </span>
             {" / "}
-            <span className="text-destructive-foreground">
+            <span className="text-destructive">
               {formatAmount(row.original.sell_transactions, { decimals: 0 })}
             </span>
           </div>
