@@ -19,6 +19,11 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
 
   const { formatCurrency } = useCurrencyFormatter()
 
+  const { data: stats24h, isLoading: isLoading24h } = useGetTokenStats(solanaApiBaseUrl, {
+    token: tokenAddress,
+    timeframe: "24h",
+  })
+
   const { data: stats, isLoading } = useGetTokenStats(solanaApiBaseUrl, {
     token: tokenAddress,
     timeframe: timeframe,
@@ -35,17 +40,18 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
         >
           <p className="text-xs">5m</p>
 
-          {isLoading ? (
+          {isLoading24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats?.price_change["5m"]}
+              value={stats24h?.price_change["5m"]}
               percentage
-              decimals={2}
+              decimals={1}
               className="font-medium"
             />
           )}
         </button>
+
         <button
           onClick={() => setTimeframe("1h")}
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
@@ -53,17 +59,18 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
           })}
         >
           <p className="text-xs">1h</p>
-          {isLoading ? (
+          {isLoading24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats?.price_change["1h"]}
+              value={stats24h?.price_change["1h"]}
               percentage
-              decimals={2}
+              decimals={1}
               className="font-medium"
             />
           )}
         </button>
+
         <button
           onClick={() => setTimeframe("6h")}
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
@@ -71,17 +78,18 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
           })}
         >
           <p className="text-xs">6h</p>
-          {isLoading ? (
+          {isLoading24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats?.price_change["6h"]}
+              value={stats24h?.price_change["6h"]}
               percentage
-              decimals={2}
+              decimals={1}
               className="font-medium"
             />
           )}
         </button>
+
         <button
           onClick={() => setTimeframe("24h")}
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
@@ -89,13 +97,13 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
           })}
         >
           <p className="text-xs">24h</p>
-          {isLoading ? (
+          {isLoading24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats?.price_change["24h"]}
+              value={stats24h?.price_change["24h"]}
               percentage
-              decimals={2}
+              decimals={1}
               className="font-medium"
             />
           )}

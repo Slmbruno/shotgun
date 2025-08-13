@@ -162,7 +162,7 @@ export function abbreviate(num: number, options?: FormatOptions) {
     throw new Error("Incompatible abbreviation")
   }
 
-  return (num / val.v).toFixed(options?.precision ?? 2) + val.s
+  return (num / val.v).toFixed(options?.decimals ?? 2) + val.s
 }
 
 export function lamportsToSol(lamports: number): number {
