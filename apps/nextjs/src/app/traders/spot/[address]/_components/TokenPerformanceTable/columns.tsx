@@ -2,7 +2,6 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import SharePnLDialog from "../../../_components/SharePnLDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
-import SellCell from "~/app/trade/spot/_components/YourHoldingsTable/SellCell"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
@@ -12,6 +11,8 @@ import CopyButton from "~/components/ui/CopyButton"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
+
+import SellActionsCell from "./SellActionsCell"
 
 const columnHelper = createColumnHelper<PortfolioHoldings>()
 
@@ -215,34 +216,7 @@ export const columns = [
   columnHelper.display({
     id: "SellActions",
     cell: ({ row }) => {
-      return (
-        <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
-          <SellCell
-            token={{
-              address: row.original.token_address,
-              symbol: row.original.token?.symbol ?? "",
-              decimals: row.original.decimals,
-              image: row.original.token?.image ?? "",
-            }}
-            walletAddress={row.original.wallet_address}
-          />
-
-          {"realized" in row.original &&
-            "roi" in row.original &&
-            "avgBuy" in row.original &&
-            "avgSell" in row.original && (
-              <SharePnLDialog
-                data={{
-                  pnl: row.original.realized,
-                  roi: row.original.roi,
-                  bought: row.original.avgBuy,
-                  sold: row.original.avgSell,
-                  leverage: null,
-                }}
-              />
-            )}
-        </div>
-      )
+      return <SellActionsCell row={row.original} />
     },
   }),
 ]
