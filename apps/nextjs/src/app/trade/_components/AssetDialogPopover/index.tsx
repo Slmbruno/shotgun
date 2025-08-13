@@ -81,6 +81,7 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
           <div className="w-full border-b">
             <MainTab
               activeTab={activeTab}
+              role="trade-search-tab"
               className="w-fit"
               tabs={[
                 { value: TraderType.SPOT, label: "Spot" },
