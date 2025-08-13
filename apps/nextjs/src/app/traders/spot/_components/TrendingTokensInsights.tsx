@@ -13,7 +13,10 @@ import { formatAmount } from "@shotgun/utils/format"
 import { solanaApiBaseUrl } from "~/constants"
 
 const TrendingTokensInsights = () => {
-  const { data } = useTrendingTokensQuery(solanaApiBaseUrl, { timeframe: "24h" })
+  const { data } = useTrendingTokensQuery(solanaApiBaseUrl, {
+    timeframe: "24h",
+    sortBy: "market_cap",
+  })
 
   const { formatCurrency } = useCurrencyFormatter()
   return (

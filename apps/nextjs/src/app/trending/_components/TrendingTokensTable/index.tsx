@@ -28,6 +28,7 @@ import { columns } from "./columns"
 const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
   const { data: tableData, isLoading } = useTrendingTokensQuery(solanaApiBaseUrl, {
     timeframe: tier,
+    sortBy: "market_cap",
   })
   const pageSize = 30
 
