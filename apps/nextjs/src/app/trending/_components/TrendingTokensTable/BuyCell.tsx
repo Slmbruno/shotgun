@@ -153,7 +153,7 @@ const BuyCell = React.memo(
             sendTx({
               hash: entry.hash ?? "",
               type: "buy",
-              inToken: { decimals: 9, symbol: "SOL" },
+              inToken: { address: WSOL_ADDRESS, decimals: 9, symbol: "SOL" },
               outToken: { decimals: token.decimals ?? 0, symbol: token.symbol },
               wallet_address: entry.wallet_address,
             })
