@@ -68,7 +68,8 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
         <Input
           inputSize="large"
           placeholder={minPlaceholder}
-          className="w-full"
+          className={cn("w-full", min !== null && "border-primary")}
+          inputClassname={cn(min !== null ? "text-white" : "")}
           type="number"
           value={min?.toString() ?? ""}
           onChange={handleMinChange}
@@ -76,7 +77,8 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
         <Input
           inputSize="large"
           placeholder={maxPlaceholder}
-          className="w-full"
+          className={cn("w-full", max !== null && "border-primary")}
+          inputClassname={cn(max !== null ? "text-white" : "")}
           type="number"
           value={max?.toString() ?? ""}
           onChange={handleMaxChange}
@@ -413,6 +415,12 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                 inputSize="large"
                 placeholder="Keyword 1,Keyword 2,..."
                 value={currentSelectedFilter.include}
+                className={cn(
+                  currentSelectedFilter.include.some((k) => k.trim().length > 0) && "border-primary"
+                )}
+                inputClassname={cn(
+                  currentSelectedFilter.include.some((k) => k.trim().length > 0) ? "text-white" : ""
+                )}
                 onChange={(e) =>
                   setCurrentSelectedFilter({
                     ...currentSelectedFilter,
@@ -428,6 +436,12 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                 inputSize="large"
                 placeholder="Keyword 1,Keyword 2,..."
                 value={currentSelectedFilter.exclude}
+                className={cn(
+                  currentSelectedFilter.exclude.some((k) => k.trim().length > 0) && "border-primary"
+                )}
+                inputClassname={cn(
+                  currentSelectedFilter.exclude.some((k) => k.trim().length > 0) ? "text-white" : ""
+                )}
                 onChange={(e) =>
                   setCurrentSelectedFilter({
                     ...currentSelectedFilter,

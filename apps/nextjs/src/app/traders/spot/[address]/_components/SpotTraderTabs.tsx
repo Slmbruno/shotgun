@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
+import { usePathname } from "next/navigation"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import useSpotWalletData from "../_hooks/useSpotWalletData"
@@ -33,6 +34,7 @@ const SpotTraderTabs = ({
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
+  const pathname = usePathname()
   // const isDesktop = useIsDesktop()
 
   const walletData = useSpotWalletData(walletAddress)
@@ -66,8 +68,7 @@ const SpotTraderTabs = ({
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}
         />
-
-        <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />
+        {!pathname.includes("portfolio") && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
       </div>
 
       <TableWrapper>{tableComponents[tab as keyof typeof tableComponents]}</TableWrapper>

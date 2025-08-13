@@ -118,7 +118,7 @@ const SpotPortfolioStats = ({
             />
 
             <LeftStatRow
-              label="Trades"
+              label="Wins / Losses"
               value={
                 <div className="flex items-end">
                   <p className="pr-2">
