@@ -198,6 +198,17 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   })
   const [changedFilters, setChangedFilters] = useState<Set<CurveStatus>>(new Set())
 
+  const resetDialogState = () => {
+    setSelectedFilters({
+      [CurveStatus.LATEST]: filters[CurveStatus.LATEST] ?? TRENCHES_FILTERS_DEFAULT,
+      [CurveStatus.GRADUATING]: filters[CurveStatus.GRADUATING] ?? TRENCHES_FILTERS_DEFAULT,
+      [CurveStatus.GRADUATED]: filters[CurveStatus.GRADUATED] ?? TRENCHES_FILTERS_DEFAULT,
+    })
+    setChangedFilters(new Set())
+    setSelectedCurveStatus(trenchType)
+    setFiltersType(FilterType.AUDIT)
+  }
+
   useEffect(() => {
     setSelectedFilters({
       [CurveStatus.LATEST]: filters[CurveStatus.LATEST] ?? TRENCHES_FILTERS_DEFAULT,
@@ -257,7 +268,15 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   }, [selectedFilters])
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog
+      open={isOpen}
+      onOpenChange={(open) => {
+        setIsOpen(open)
+        if (!open) {
+          resetDialogState()
+        }
+      }}
+    >
       <DialogTrigger asChild>
         <Button variant="outline" size="icon" className="relative">
           {totalChangedFilters[trenchType] > 0 && (
