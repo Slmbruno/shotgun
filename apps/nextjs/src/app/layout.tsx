@@ -19,6 +19,7 @@ import { TooltipProvider } from "~/components/ui/Tooltip"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
 
+import { WalletTradesWebsocketProvider } from "~/app/traders/favorites/WalletTradesWebsocketProvider"
 import { AblyClientProvider } from "~/context/AblyClientProvider"
 import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
@@ -135,24 +136,26 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <WalletDataProvider>
                 <AblyClientProvider>
                   <HyperliquidSubscriptions />
-                  <SettingsInitializer>
-                    <Suspense //TODO: CHECK
-                      fallback={
-                        <div className="grid h-screen w-screen place-content-center">
-                          <Loader contained />
-                        </div>
-                      }
-                    >
-                      <ScreenWidthProvider>
-                        <AuthProvider>
-                          <TooltipProvider delayDuration={0}>
-                            <Layout>{children}</Layout>
-                          </TooltipProvider>
-                          <ToasterProvider />
-                        </AuthProvider>
-                      </ScreenWidthProvider>
-                    </Suspense>
-                  </SettingsInitializer>
+                  <WalletTradesWebsocketProvider>
+                    <SettingsInitializer>
+                      <Suspense //TODO: CHECK
+                        fallback={
+                          <div className="grid h-screen w-screen place-content-center">
+                            <Loader contained />
+                          </div>
+                        }
+                      >
+                        <ScreenWidthProvider>
+                          <AuthProvider>
+                            <TooltipProvider delayDuration={0}>
+                              <Layout>{children}</Layout>
+                            </TooltipProvider>
+                            <ToasterProvider />
+                          </AuthProvider>
+                        </ScreenWidthProvider>
+                      </Suspense>
+                    </SettingsInitializer>
+                  </WalletTradesWebsocketProvider>
                 </AblyClientProvider>
               </WalletDataProvider>
             </TxClientProvider>

@@ -1,0 +1,153 @@
+"use client"
+
+import React, { createContext, useCallback, useEffect, useMemo, useRef } from "react"
+import * as Ably from "ably"
+import { useAbly } from "ably/react"
+import { toast } from "sonner"
+
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
+
+import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
+
+import { TraderType } from "@shotgun/types"
+import { formatAddress } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
+
+type UsdSol = {
+  usd: number
+  sol?: number | null
+}
+
+type WalletTradeTokenInfo = {
+  name?: string | null
+  symbol?: string | null
+  image?: string | null
+  decimals?: number | null
+}
+
+type WalletTradeTokenDetails = {
+  address: string
+  amount: number
+  price_usd: number
+  token: WalletTradeTokenInfo
+}
+
+type WalletTrade = {
+  tx: string
+  from_: WalletTradeTokenDetails
+  to: WalletTradeTokenDetails
+  price: UsdSol
+  volume: UsdSol
+  wallet: string
+  program: string
+  time: number
+}
+
+type WalletTradeFull = WalletTrade & {
+  type: "buy" | "sell"
+  pools: string[]
+}
+
+type WalletRoom = `txs:${string}`
+
+type WalletTradesWebsocketContextType = {
+  subscribe: (room: WalletRoom) => void
+  unsubscribe: (room: WalletRoom) => void
+}
+
+const WalletTradesWebsocketContext = createContext<WalletTradesWebsocketContextType | null>(null)
+
+export const WalletTradesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
+  const profile = useAccountStore((s) => s.profile)
+  const { data: favorites } = useGetAllFavoritesQuery("/api", { type: TraderType.SPOT })
+  const client = useAbly()
+  const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
+  const prevFavoritesRef = useRef<string[]>([])
+
+  const subscribe = useCallback(
+    (room: WalletRoom) => {
+      if (channelHandlers.current.has(room)) return
+      const messageHandler = (ablyMessage: Ably.Message) => {
+        const wsMessage = {
+          room,
+          type: "data",
+          data: ablyMessage.data as WalletTradeFull,
+        }
+        const data = wsMessage.data
+        // Find the favorite account for display name
+        const account = favorites?.find((w) => w.wallet === data.wallet)
+        const displayName = account?.name || formatAddress(data.wallet, 1)
+        const direction = data.type === "buy" ? "bought" : "sold"
+        // For "buy", show to.amount and to.token.symbol/name; for "sell", show from_.amount and from_.token.symbol/name
+        const solAmount = data.volume.sol ?? 0
+        const tokenDetails = data.type === "buy" ? data.to : data.from_
+        const symbol = tokenDetails.token.symbol || tokenDetails.token.name || "TOKEN"
+        toast.custom(
+          (t) => (
+            <WalletTradeToast
+              displayName={displayName}
+              direction={direction}
+              solAmount={solAmount}
+              symbol={symbol}
+              tokenImage={tokenDetails.token.image}
+              type={data.type}
+              toastId={t}
+            />
+          ),
+          { position: "bottom-left" }
+        )
+      }
+      void client.channels.get(room).subscribe(messageHandler)
+      channelHandlers.current.set(room, messageHandler)
+    },
+    [client.channels, favorites]
+  )
+
+  const unsubscribe = useCallback(
+    (room: WalletRoom) => {
+      const handler = channelHandlers.current.get(room)
+      if (handler) {
+        client.channels.get(room).unsubscribe(handler)
+        channelHandlers.current.delete(room)
+      }
+    },
+    [client]
+  )
+
+  useEffect(() => {
+    if (!favorites || !profile || client.connection.state !== "connected") return
+
+    const currentWallets = favorites.map((account) => account.wallet)
+    const prevWallets = prevFavoritesRef.current
+
+    currentWallets
+      .filter((wallet) => !prevWallets.includes(wallet))
+      .forEach((wallet) => {
+        subscribe(`txs:${wallet}`)
+      })
+
+    prevWallets
+      .filter((wallet) => !currentWallets.includes(wallet))
+      .forEach((wallet) => {
+        unsubscribe(`txs:${wallet}`)
+      })
+
+    prevFavoritesRef.current = currentWallets
+  }, [client, favorites, profile, subscribe, unsubscribe])
+
+  const contextValue = useMemo(
+    () => ({
+      subscribe,
+      unsubscribe,
+    }),
+    [subscribe, unsubscribe]
+  )
+
+  return (
+    <WalletTradesWebsocketContext.Provider value={contextValue}>
+      {children}
+    </WalletTradesWebsocketContext.Provider>
+  )
+}
+
+export default WalletTradesWebsocketProvider
