@@ -426,7 +426,7 @@ const WithdrawUSDCDialog = () => {
 
               <div className="flex items-center justify-end gap-2 overflow-hidden">
                 <Image src="/usdc-hyperliquid.svg" alt="" width={20} height={20} />{" "}
-                <div className="text-foreground-tertiary font-mono text-lg">{"USDC"}</div>
+                <div className="text-foreground-tertiary text-lg">{"USDC"}</div>
               </div>
             </div>
           </div>
@@ -471,7 +471,7 @@ const WithdrawUSDCDialog = () => {
 
               <div className="flex items-center justify-end gap-2 overflow-hidden">
                 <Image src="/usdc-solana.svg" alt="" width={20} height={20} />{" "}
-                <div className="text-foreground-tertiary font-mono text-lg">{"USDC "}</div>
+                <div className="text-foreground-tertiary text-lg">{"USDC "}</div>
               </div>
             </div>
           </div>

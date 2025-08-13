@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { ChevronDown, Crown, Settings2, Share, Share2Icon, Star } from "lucide-react"
+import { ChevronDown, Crown, Info, Settings2, Share, Share2Icon, Star } from "lucide-react"
 import { parseAsString, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
@@ -13,8 +13,15 @@ import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Card } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Cell } from "~/components/tableCells"
-import { Button, Image, Skeleton } from "~/components/ui"
+import { Button, Image, Separator, Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "~/components/ui/Drawer"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -23,7 +30,10 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
+import TokenInformation from "./TokenInformation"
+import VolumeInsights from "./VolumeInsights"
 
 const SpotTradeHeader = () => {
   const [tokenAddress] = useQueryState(
@@ -40,6 +50,7 @@ const SpotTradeHeader = () => {
   const devInfo = useSpotTradingStore((s) => s.devInfo)
   const isDevInfoLoading = useSpotTradingStore((s) => s.isDevInfoLoading)
 
+  const isDesktop = useIsDesktop()
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
   const isFavorite = useMemo(
     () => favoriteAssets.some((asset) => asset.address === tokenAddress),
@@ -65,9 +76,218 @@ const SpotTradeHeader = () => {
     }
   }
 
+  if (isDesktop) {
+    return (
+      <Card className="scrollbar-hide flex w-full shrink-0 items-center justify-between overflow-x-scroll p-2">
+        <div className="flex items-center gap-10">
+          <AssetDialogPopover selectedTab={TraderType.SPOT}>
+            <div className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
+              <SpotAvatar
+                size={36}
+                address={tokenAddress}
+                token={tokenInfo?.metadata.symbol ?? ""}
+                market={tokenInfo?.pool.market ?? Market.BOOP}
+                percent={realTimeTokenInfo?.pool.curve_percent ?? 0}
+                graduated={realTimeTokenInfo?.metadata.curve_status === CurveStatus.GRADUATED}
+                image={tokenInfo?.metadata.image ?? undefined}
+              />
+
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <p className="text-base font-medium">{realTimeTokenInfo?.metadata.symbol}</p>
+                  <CopyButton text={tokenAddress} size={12} />
+                </div>
+                <div className="flex items-center gap-2">
+                  <p className="text-positive">
+                    {getTimeDifference(Number(realTimeTokenInfo?.metadata.created_time))}
+                  </p>
+
+                  {realTimeTokenInfo?.metadata && (
+                    <TokenSocials data={realTimeTokenInfo.metadata} />
+                  )}
+                </div>
+              </div>
+
+              <ChevronDown className="stroke-foreground-tertiary group-hover:stroke-foreground" />
+            </div>
+          </AssetDialogPopover>
+
+          <div className="flex items-center gap-5">
+            <div className="text-xs">
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                    MCap
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[300px]">Market Capitalization</TooltipContent>
+              </Tooltip>
+
+              <p className="font-medium">
+                {formatCurrency(realTimeTokenInfo?.pool.market_cap, {
+                  abbreviate: true,
+                  precision: 2,
+                })}
+              </p>
+            </div>
+
+            <div className="text-xs">
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                    Price
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
+              </Tooltip>
+              <p className="font-medium">
+                {formatCurrency(realTimeTokenInfo?.pool.price, {
+                  abbreviate: true,
+                  precision: 3,
+                })}
+              </p>
+            </div>
+
+            <div className="text-xs">
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                    Liquidity
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[300px]">
+                  Total liquidity in the pool
+                </TooltipContent>
+              </Tooltip>
+              <p
+                className={cn(
+                  "font-medium",
+                  realTimeTokenInfo?.pool.liquidity && realTimeTokenInfo.pool.liquidity < 5_000
+                    ? "text-alert-foreground"
+                    : "text-foreground"
+                )}
+              >
+                {formatCurrency(realTimeTokenInfo?.pool.liquidity, {
+                  abbreviate: true,
+                  precision: 2,
+                })}
+              </p>
+            </div>
+
+            <div className="text-xs">
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                    Supply
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent className="max-w-[300px]">Total Supply of the token</TooltipContent>
+              </Tooltip>
+              <p className="font-medium">
+                {formatAmount(realTimeTokenInfo?.pool.supply, {
+                  abbreviate: true,
+                  precision: 2,
+                })}
+              </p>
+            </div>
+
+            <div className="text-xs">
+              <p className="text-foreground-tertiary whitespace-nowrap opacity-60">
+                Global Fees Paid
+              </p>
+              <div className="flex items-center gap-1 font-medium">
+                <Image
+                  src="/Solana.svg"
+                  alt=""
+                  width={12}
+                  height={12}
+                  className="size-3 shrink-0 rounded-full border"
+                />
+                {formatAmount(realTimeTokenInfo?.pool.global_fees, {
+                  abbreviate: true,
+                  precision: 2,
+                })}
+              </div>
+            </div>
+
+            {realTimeTokenInfo?.pool.curve_percent !== 100 && (
+              <div className="text-xs">
+                <Tooltip>
+                  <TooltipTrigger>
+                    <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+                      B. Curve
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-[300px]">
+                    Bonding Curve Percentage
+                  </TooltipContent>
+                </Tooltip>
+                <p className="font-medium">
+                  <Cell
+                    value={realTimeTokenInfo?.pool.curve_percent}
+                    percentage
+                    colorCoded={false}
+                  />
+                </p>
+              </div>
+            )}
+
+            <Tooltip>
+              <TooltipTrigger>
+                <div className="ml-1 flex items-center gap-1.5 font-medium">
+                  <Crown className="stroke-alert-foreground size-4" />
+                  {isDevInfoLoading ? <Skeleton className="h-4 w-4" /> : <p>{devInfo?.migrated}</p>}
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Dev Migrations</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
+
+          <FeatureEnabled featureFlag="DEV_ENV">
+            <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
+              <Share className="size-4" />
+              <p className="whitespace-nowrap">Share PnL</p>
+            </div>
+          </FeatureEnabled>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => {
+              void navigator.clipboard.writeText(window.location.href)
+              toast.success("Copied to clipboard")
+            }}
+          >
+            <Share2Icon className="stroke-foreground-secondary size-6" />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={handleClick}>
+            <Star
+              className={cn(
+                "size-6",
+                isFavorite
+                  ? "stroke-primary"
+                  : "stroke-foreground-secondary hover:stroke-foreground"
+              )}
+            />
+          </Button>
+
+          <FeatureEnabled featureFlag="DEV_ENV">
+            <Button variant="ghost" size="icon">
+              <Settings2 className="size-6 stroke-red-500" />
+            </Button>
+          </FeatureEnabled>
+        </div>
+      </Card>
+    )
+  }
+
   return (
-    <Card className="scrollbar-hide flex w-full items-center justify-between overflow-x-scroll p-2">
-      <div className="flex items-center gap-10">
+    <div className="border-b pb-1">
+      <div className="flex items-center justify-between gap-2">
         <AssetDialogPopover selectedTab={TraderType.SPOT}>
           <div className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
             <SpotAvatar
@@ -98,169 +318,145 @@ const SpotTradeHeader = () => {
           </div>
         </AssetDialogPopover>
 
-        <div className="flex items-center gap-5">
-          <div className="text-xs">
-            <Tooltip>
-              <TooltipTrigger>
-                <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                  MCap
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[300px]">Market Capitalization</TooltipContent>
-            </Tooltip>
+        <div className="flex items-center gap-1">
+          <Drawer>
+            <DrawerTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Info className="stroke-foreground-tertiary size-6" />
+              </Button>
+            </DrawerTrigger>
 
-            <p className="font-medium">
-              {formatCurrency(realTimeTokenInfo?.pool.market_cap, {
-                abbreviate: true,
-                precision: 2,
-              })}
-            </p>
-          </div>
+            <DrawerContent className="h-[calc(100dvh-25%)]">
+              <DrawerHeader>
+                <DrawerTitle>Volume Insights</DrawerTitle>
+              </DrawerHeader>
+              <VolumeInsights tokenAddress={tokenAddress} />
 
-          <div className="text-xs">
-            <Tooltip>
-              <TooltipTrigger>
-                <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                  Price
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[300px]">Token Price</TooltipContent>
-            </Tooltip>
-            <p className="font-medium">
-              {formatCurrency(realTimeTokenInfo?.pool.price, {
-                abbreviate: true,
-                precision: 3,
-              })}
-            </p>
-          </div>
+              <Separator />
 
-          <div className="text-xs">
-            <Tooltip>
-              <TooltipTrigger>
-                <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                  Liquidity
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[300px]">Total liquidity in the pool</TooltipContent>
-            </Tooltip>
-            <p
+              <p className="p-4 text-sm font-medium">Token Information</p>
+              <TokenInformation tokenAddress={tokenAddress} />
+            </DrawerContent>
+          </Drawer>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => {
+              void navigator.clipboard.writeText(window.location.href)
+              toast.success("Copied to clipboard")
+            }}
+          >
+            <Share2Icon className="stroke-foreground-tertiary size-6" />
+          </Button>
+
+          <Button variant="ghost" size="icon" onClick={handleClick}>
+            <Star
               className={cn(
-                "font-medium",
-                realTimeTokenInfo?.pool.liquidity && realTimeTokenInfo.pool.liquidity < 5_000
-                  ? "text-alert-foreground"
-                  : "text-foreground"
+                "size-6",
+                isFavorite ? "stroke-primary" : "stroke-foreground-tertiary hover:stroke-foreground"
               )}
-            >
-              {formatCurrency(realTimeTokenInfo?.pool.liquidity, {
-                abbreviate: true,
-                precision: 2,
-              })}
-            </p>
+            />
+          </Button>
+        </div>
+      </div>
+
+      <div className="scrollbar-hide flex items-center gap-5 overflow-x-auto px-2">
+        <div className="text-xs">
+          <div className="text-foreground-tertiary text-xs whitespace-nowrap underline decoration-dotted opacity-60">
+            MCap
           </div>
 
-          <div className="text-xs">
-            <Tooltip>
-              <TooltipTrigger>
-                <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                  Supply
-                </div>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[300px]">Total Supply of the token</TooltipContent>
-            </Tooltip>
-            <p className="font-medium">
-              {formatAmount(realTimeTokenInfo?.pool.supply, {
-                abbreviate: true,
-                precision: 2,
-              })}
-            </p>
-          </div>
-
-          <div className="text-xs">
-            <p className="text-foreground-tertiary whitespace-nowrap opacity-60">
-              Global Fees Paid
-            </p>
-            <div className="flex items-center gap-1 font-medium">
-              <Image
-                src="/Solana.svg"
-                alt=""
-                width={12}
-                height={12}
-                className="size-3 shrink-0 rounded-full border"
-              />
-              {formatAmount(
-                Number(realTimeTokenInfo?.pool.global_fees) / Number(solPrice.data?.price),
-                {
-                  abbreviate: true,
-                  precision: 2,
-                }
-              )}
-            </div>
-          </div>
-
-          {realTimeTokenInfo?.pool.curve_percent !== 100 && (
-            <div className="text-xs">
-              <Tooltip>
-                <TooltipTrigger>
-                  <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                    B. Curve
-                  </div>
-                </TooltipTrigger>
-                <TooltipContent className="max-w-[300px]">Bonding Curve Percentage</TooltipContent>
-              </Tooltip>
-              <p className="font-medium">
-                <Cell value={realTimeTokenInfo?.pool.curve_percent} percentage colorCoded={false} />
-              </p>
-            </div>
-          )}
-
-          <Tooltip>
-            <TooltipTrigger>
-              <div className="ml-1 flex items-center gap-1.5 font-medium">
-                <Crown className="stroke-alert-foreground size-4" />
-                {isDevInfoLoading ? <Skeleton className="h-4 w-4" /> : <p>{devInfo?.migrated}</p>}
-              </div>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Dev Migrations</p>
-            </TooltipContent>
-          </Tooltip>
+          <p className="font-medium">
+            {formatCurrency(realTimeTokenInfo?.pool.market_cap, {
+              abbreviate: true,
+              precision: 2,
+            })}
+          </p>
         </div>
 
-        <FeatureEnabled featureFlag="DEV_ENV">
-          <div className="flex items-center gap-2 p-2.5 font-medium text-red-500">
-            <Share className="size-4" />
-            <p className="whitespace-nowrap">Share PnL</p>
+        <div className="text-xs">
+          <div className="text-foreground-tertiary text-xs whitespace-nowrap opacity-60">Price</div>
+
+          <p className="font-medium">
+            {formatCurrency(realTimeTokenInfo?.pool.price, {
+              abbreviate: true,
+              precision: 3,
+            })}
+          </p>
+        </div>
+
+        <div className="text-xs">
+          <div className="text-foreground-tertiary text-xs whitespace-nowrap opacity-60">
+            Liquidity
           </div>
-        </FeatureEnabled>
-      </div>
 
-      <div className="flex items-center gap-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => {
-            void navigator.clipboard.writeText(window.location.href)
-            toast.success("Copied to clipboard")
-          }}
-        >
-          <Share2Icon className="stroke-foreground-tertiary size-6" />
-        </Button>
-        <Button variant="ghost" size="icon" onClick={handleClick}>
-          <Star
+          <p
             className={cn(
-              "size-6",
-              isFavorite ? "stroke-primary" : "stroke-foreground-tertiary hover:stroke-foreground"
+              "font-medium",
+              realTimeTokenInfo?.pool.liquidity && realTimeTokenInfo.pool.liquidity < 5_000
+                ? "text-alert-foreground"
+                : "text-foreground"
             )}
-          />
-        </Button>
+          >
+            {formatCurrency(realTimeTokenInfo?.pool.liquidity, {
+              abbreviate: true,
+              precision: 2,
+            })}
+          </p>
+        </div>
 
-        <FeatureEnabled featureFlag="DEV_ENV">
-          <Button variant="ghost" size="icon">
-            <Settings2 className="size-6 stroke-red-500" />
-          </Button>
-        </FeatureEnabled>
+        <div className="text-xs">
+          <div className="text-foreground-tertiary text-xs whitespace-nowrap opacity-60">
+            Supply
+          </div>
+
+          <p className="font-medium">
+            {formatAmount(realTimeTokenInfo?.pool.supply, {
+              abbreviate: true,
+              precision: 2,
+            })}
+          </p>
+        </div>
+
+        <div className="text-xs">
+          <p className="text-foreground-tertiary whitespace-nowrap opacity-60">Global Fees Paid</p>
+          <div className="flex items-center gap-1 font-medium">
+            <Image
+              src="/Solana.svg"
+              alt=""
+              width={12}
+              height={12}
+              className="size-3 shrink-0 rounded-full border"
+            />
+            {formatAmount(
+              Number(realTimeTokenInfo?.pool.global_fees) / Number(solPrice.data?.price),
+              {
+                abbreviate: true,
+                precision: 2,
+              }
+            )}
+          </div>
+        </div>
+
+        {realTimeTokenInfo?.pool.curve_percent !== 100 && (
+          <div className="text-xs">
+            <div className="text-foreground-tertiary text-xs whitespace-nowrap opacity-60">
+              B. Curve
+            </div>
+
+            <p className="font-medium">
+              <Cell value={realTimeTokenInfo?.pool.curve_percent} percentage colorCoded={false} />
+            </p>
+          </div>
+        )}
+
+        <div className="ml-1 flex items-center gap-1.5 font-medium">
+          <Crown className="stroke-alert-foreground size-4" />
+          {isDevInfoLoading ? <Skeleton className="h-4 w-4" /> : <p>{devInfo?.migrated}</p>}
+        </div>
       </div>
-    </Card>
+    </div>
   )
 }
 

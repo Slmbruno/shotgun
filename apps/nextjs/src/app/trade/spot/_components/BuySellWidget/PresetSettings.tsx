@@ -18,12 +18,18 @@ import {
 } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
-import CurrentPresetListing from "../CurrentPresetListing"
 import { parseInputValue } from "./utils"
 
-const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?: boolean }) => {
+const PresetSettings = ({
+  tradeType,
+  showPresetSettings = true,
+  onClick,
+}: {
+  tradeType: "buy" | "sell"
+  showPresetSettings?: boolean
+  onClick?: (value: boolean | ((prevState: boolean) => boolean)) => void
+}) => {
   const [presetType, setPresetType] = useState<"buy" | "sell">(tradeType)
-  const [showPresetSettings, setShowPresetSettings] = useState(false)
 
   const presets = useSettingsStore((s) => s.trading.presets)
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
@@ -77,12 +83,12 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
 
   return (
     <>
-      <CurrentPresetListing
+      {/* todo: add current preset listing */}
+      {/* <CurrentPresetListing
         currentPreset={currentPreset}
         className="cursor-pointer justify-center py-2 hover:underline"
         onClick={() => setShowPresetSettings(!showPresetSettings)}
-      />
-
+      /> */}
       <div className="p-3">
         <TabSwitch
           role="preset-tab"
@@ -91,7 +97,7 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell"; showPresets?
           onChange={(value) => {
             setTPreset(value)
             setSelectedPreset(value)
-            setShowPresetSettings((prev) => {
+            onClick?.((prev) => {
               if (!prev) return true
 
               if (activePreset === value) return false

@@ -140,7 +140,7 @@ export default function LeverageDialog({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="text-xs">
+        <Button variant="ghost" className="text-xs" size={"sm"}>
           Leverage <span className="font-semibold">{leverage}x</span>
           <ChevronDown className="h-3 w-3" />
         </Button>

@@ -25,6 +25,7 @@ import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { SHOTGUN_RESOLUTIONS } from "~/app/trade/spot/utils"
 import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
 import { solanaApiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 type ChartData = {
   candles: Candle[]
@@ -108,6 +109,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
   const { theme } = useTheme()
   const { timeZone, setTimeZone } = useDateFormatter()
+
+  const isDesktop = useIsDesktop()
 
   const lastCandles = useRef(new Map<string, Bar>())
   const processedEventsRef = useRef<Set<string>>(new Set())
@@ -471,6 +474,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         "paneProperties.background":
           theme === "system" ? "#0E0F11" : theme === "dark" ? "#0E0F11" : "#fff",
         "paneProperties.backgroundType": "solid",
+        "scalesProperties.fontSize": isDesktop ? 12 : 4,
         "mainSeriesProperties.candleStyle.drawBorder": false,
       },
       custom_formatters: {
@@ -612,7 +616,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     <div
       ref={chartContainerRef}
       id="tv_chart_container"
-      className="h-full w-full"
+      className="size-full"
       style={{ height: "100% !important" }}
     />
   )

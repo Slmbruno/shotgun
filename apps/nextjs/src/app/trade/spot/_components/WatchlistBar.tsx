@@ -16,7 +16,7 @@ export const WatchlistBar = () => {
   const watchlist = useSpotTradingStore((s) => s.watchlist)
 
   return (
-    <div className="flex items-center gap-1.5 border-y px-6 py-2">
+    <div className="hidden items-center gap-1.5 border-y px-6 py-2 lg:flex">
       <div className="flex items-center gap-1">
         <button
           disabled

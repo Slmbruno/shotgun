@@ -118,7 +118,7 @@ const TradesPanel = () => {
   }
 
   return (
-    <div className="relative flex h-full w-[310px] flex-col overflow-visible">
+    <div className="relative flex flex-col overflow-auto">
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2.5">
         <span className="flex flex-row items-center gap-2">
           <p>Pool Trades</p>

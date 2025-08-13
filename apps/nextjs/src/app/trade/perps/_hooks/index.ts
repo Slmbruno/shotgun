@@ -66,8 +66,10 @@ export const usePerpsFavoriteAssets = () => {
   return useLocalStorageState<string[]>("favorite-assets-perps", { defaultValue: [] })
 }
 
+export type DerivedAsset = hl.PerpsUniverse & hl.PerpsAssetCtx & { id: number }
+
 // derived state from webData2 websockets. there might be some possible improvements where the data is transformed on the handler
-export const useHyperliquidAssets = () => {
+export const useHyperliquidAssets = (): DerivedAsset[] => {
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
   return useMemo(() => {
@@ -81,12 +83,14 @@ export const useHyperliquidAssets = () => {
           return null
         }
 
-        return {
+        const derivedAsset: DerivedAsset = {
           // https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids
           id: index,
           ...entry,
           ...assetContext,
         }
+
+        return derivedAsset
       })
       .filter((entry) => entry !== null)
   }, [webData2])

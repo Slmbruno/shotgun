@@ -14,7 +14,6 @@ import Layout from "~/components/Layout"
 import Loader from "~/components/Loader"
 import SettingsInitializer from "~/components/SettingsInitializer"
 import { ThemeProvider } from "~/components/ThemeProvider"
-import { Toaster } from "~/components/ui/Sonner"
 import { TooltipProvider } from "~/components/ui/Tooltip"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
@@ -24,6 +23,7 @@ import { AblyClientProvider } from "~/context/AblyClientProvider"
 import { AuthProvider } from "~/context/AuthContext"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
+import ToasterProvider from "~/context/ToasterProvider"
 import { TxClientProvider } from "~/context/TransactionsClientProvider"
 import HyperliquidSubscriptions from "./trade/perps/hyperliquid-subscriptions"
 
@@ -148,7 +148,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                           <TooltipProvider delayDuration={0}>
                             <Layout>{children}</Layout>
                           </TooltipProvider>
-                          <Toaster richColors visibleToasts={9} />
+                          <ToasterProvider />
                         </AuthProvider>
                       </ScreenWidthProvider>
                     </Suspense>

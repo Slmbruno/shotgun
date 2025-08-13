@@ -11,6 +11,7 @@ interface Props<T> {
   tabs: { value: T; label: string | React.ReactNode }[]
   onChange: (tab: T) => void
   onClick?: () => void
+  disabled?: boolean
   role?: string
   color?: string
   className?: string
@@ -24,6 +25,7 @@ const MainTab = <T extends string | null>({
   role,
   onClick,
   onChange,
+  disabled,
   className = "",
   badge,
 }: Props<T>) => {
@@ -33,12 +35,14 @@ const MainTab = <T extends string | null>({
         <div
           key={index}
           onClick={() => {
+            if (disabled) return
+
             onChange(tab.value)
             onClick && onClick()
           }}
           className={cn(
             "relative flex w-full cursor-pointer place-content-center items-center justify-center gap-2 px-3 py-2 whitespace-nowrap",
-            activeTab === tab.value
+            activeTab === tab.value || disabled
               ? "pointer-events-none"
               : "text-foreground-secondary hover:text-foreground"
           )}

@@ -11,7 +11,7 @@ import OpenOrdersTable from "~/app/trade/perps/_components/OpenOrdersTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
 import TradeHistoryTable from "~/app/trade/perps/_components/TradeHistoryTable"
 import LoginDialog from "~/components/LoginDialog"
-import UnderlineTab from "~/components/ui/UnderlineTab"
+import MainTab from "~/components/MainTab"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { subscriptionClient } from "~/app/trade/perps/utils"
@@ -114,6 +114,7 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
   const computedPositions = useComputePositions(webData2)
 
   if (!accountQuery.data) {
+    //todo: check if this is necessary
     return (
       <div className="mt-6 flex items-center justify-center">
         <div className="text-center">
@@ -126,10 +127,11 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex justify-between px-4 py-[10px]">
-        <UnderlineTab
+      <div className="scrollbar-hide flex overflow-x-auto border-b">
+        <MainTab
           role="ordersFilter"
           activeTab={activeTableTab}
+          className="w-fit"
           onChange={setActiveTableTab}
           tabs={tableTabs.map((tab) => {
             let label = tab.label
@@ -146,6 +148,7 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
           })}
         />
       </div>
+
       {activeTableTab === "openPositions" && (
         <div className="flex-1 overflow-auto">
           <PositionsTable data={computedPositions} onAssetClick={onAssetClick} />

@@ -52,7 +52,7 @@ export default function PnlChart({ data }: { data: ChartData[] }) {
               labelFormatter={(_value, payload) => {
                 return (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-foreground font-mono">
+                    <span className="text-foreground">
                       {/* eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access */}
                       {formatDate(payload[0]?.payload.timestamp, "PPpp")}
                     </span>
@@ -62,7 +62,7 @@ export default function PnlChart({ data }: { data: ChartData[] }) {
               formatter={(value) => {
                 return (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-foreground font-mono font-semibold">
+                    <span className="text-foreground font-semibold">
                       {new Intl.NumberFormat("en-US", {
                         style: "currency",
                         currency: "USD",

@@ -12,8 +12,9 @@ import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 import { useSolPrice } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
+import MainTab from "~/components/MainTab"
 import { Cell } from "~/components/tableCells"
-import { Button, Image, Input, Separator, UnderlineTab } from "~/components/ui"
+import { Button, Image, Input, Separator } from "~/components/ui"
 
 import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
@@ -633,7 +634,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       <Separator />
 
       <div className="flex items-center justify-between border-b">
-        <UnderlineTab
+        <MainTab
           disabled
           activeTab={filterTab}
           onChange={setFilterTab}
@@ -691,6 +692,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
               </div>
             </div>
           )}
+
           <div className="bg-border/50 flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
               <p className="text-foreground-secondary text-xs">

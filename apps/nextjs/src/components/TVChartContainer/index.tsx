@@ -7,6 +7,7 @@ import type {
   ResolutionString,
   Timezone,
 } from "../../../public/static/charting_library"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { widget } from "../../../public/static/charting_library"
 import { datafeed } from "./datafeed"
 
@@ -14,7 +15,8 @@ function createWidgetOptions(
   symbolName: string,
   defaultInterval: ResolutionString,
   container: HTMLDivElement,
-  theme: string | undefined
+  theme: string | undefined,
+  isDesktop: boolean
 ): ChartingLibraryWidgetOptions {
   return {
     symbol: symbolName,
@@ -78,8 +80,9 @@ function createWidgetOptions(
     overrides: {
       // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
       "paneProperties.background":
-        theme === "system" ? "#1E1D1D" : theme === "dark" ? "#1E1D1D" : "#fff",
+        theme === "system" ? "#0E0F11" : theme === "dark" ? "#0E0F11" : "#fff",
       "paneProperties.backgroundType": "solid",
+      "scalesProperties.fontSize": isDesktop ? 12 : 4,
       "mainSeriesProperties.candleStyle.drawBorder": false,
     },
     custom_css_url: "/tradingview.css",
@@ -122,6 +125,8 @@ export default function TVChartContainer({ symbolName, createdTime }: Props) {
   const containerRef = React.useRef<HTMLDivElement | null>(null)
 
   const { theme } = useTheme()
+
+  const isDesktop = useIsDesktop()
 
   const defaultInterval = useMemo(() => {
     if (!createdTime) {
@@ -166,7 +171,9 @@ export default function TVChartContainer({ symbolName, createdTime }: Props) {
 
         containerRef.current = node
 
-        const tvWidget = new widget(createWidgetOptions(symbolName, defaultInterval, node, theme))
+        const tvWidget = new widget(
+          createWidgetOptions(symbolName, defaultInterval, node, theme, isDesktop)
+        )
 
         setupButtons(tvWidget)
 

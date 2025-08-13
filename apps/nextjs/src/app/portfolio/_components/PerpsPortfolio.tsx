@@ -71,7 +71,7 @@ const CustomDay = ({ date, value, isTopPnl }: CustomDayProps) => {
       {value ? (
         <div
           className={cn(
-            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] font-mono text-sm font-medium",
+            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] text-sm font-medium",
             {
               "text-foreground-tertiary": value === 0,
               "text-destructive/80": value < 0,
@@ -89,7 +89,7 @@ const CustomDay = ({ date, value, isTopPnl }: CustomDayProps) => {
       ) : (
         <div
           className={cn(
-            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] font-mono text-sm font-medium text-[#838790]"
+            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] text-sm font-medium text-[#838790]"
           )}
         >
           0
@@ -266,7 +266,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
       {pnl && (
         <div>
           <div
-            className={cn("font-mono text-3xl font-semibold", {
+            className={cn("text-3xl font-semibold", {
               "text-destructive": pnl < 0,
               "text-primary": pnl > 0,
             })}
@@ -275,7 +275,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
             {formatCurrency(pnl)}
           </div>
           {/* <div
-                className={cn("font-mono text-sm", {
+                className={cn("text-sm", {
                   "text-destructive": totalPnl < 0,
                   "text-primary": totalPnl > 0,
                 })}
@@ -287,9 +287,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <div className="text-foreground-tertiary text-xs">Volume</div>
-          <div className="font-mono text-sm font-semibold">
-            {formatCurrency(relevantDataSet?.vlm)}
-          </div>
+          <div className="text-sm font-semibold">{formatCurrency(relevantDataSet?.vlm)}</div>
         </div>
         <div>
           <Tooltip>
@@ -302,11 +300,11 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
               Balance + Unrealized PNL (approximate account value if all positions were closed)
             </TooltipContent>
           </Tooltip>
-          <div className="font-mono text-sm font-semibold">{formatCurrency(accountValue)}</div>
+          <div className="text-sm font-semibold">{formatCurrency(accountValue)}</div>
         </div>
         <div>
           <div className="text-foreground-tertiary text-xs">Trades</div>
-          <div className="font-mono text-sm font-semibold">{userFills?.fills.length}</div>
+          <div className="text-sm font-semibold">{userFills?.fills.length}</div>
         </div>
       </div>
     </div>
@@ -488,7 +486,7 @@ const Content = () => {
             <button
               key={tier}
               className={cn(
-                "font-mono text-sm uppercase",
+                "text-sm uppercase",
                 selectedChartTier !== tier && "text-foreground-tertiary cursor-pointer"
               )}
               onClick={() => setSelectedChartTier(tier)}

@@ -161,7 +161,7 @@ const TableBody = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn("relative font-mono text-xs lg:text-sm", className)} {...props} />
+  <tbody ref={ref} className={cn("relative text-xs lg:text-sm", className)} {...props} />
 ))
 TableBody.displayName = "TableBody"
 

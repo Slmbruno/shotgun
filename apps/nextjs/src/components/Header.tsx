@@ -23,7 +23,6 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 import AccountMenu from "./AccountMenu"
 import { FeatureEnabled } from "./FeatureEnabled"
 import SearchBar from "./SearchBar"
@@ -45,8 +44,6 @@ type NavigationRoute = {
 }
 
 const bottomNavItems: NavigationRoute[] = [
-  { text: "Docs", route: "/docs" },
-  { text: "About", route: "/about" },
   { text: "Telegram", route: SOCIAL_LINKS.TELEGRAM },
   { text: "Twitter", route: SOCIAL_LINKS.TWITTER },
 ]
@@ -55,7 +52,7 @@ const ShotgunLogo = () => {
   const { theme } = useTheme()
 
   return (
-    <div className="relative flex items-center">
+    <div className="relative flex w-[140px] items-center">
       <Image
         alt="shotgun.fun-logo"
         priority
@@ -70,7 +67,7 @@ const ShotgunLogo = () => {
         className="shrink-0"
         width={140}
       />
-      <p className="text-foreground-tertiary absolute top-2 right-0 text-[8px]">BETA</p>
+      <p className="text-foreground-tertiary absolute -top-1 right-0 text-[8px]">BETA</p>
     </div>
   )
 }
@@ -101,36 +98,7 @@ const Header = () => {
 
   const startPath = pathname.split("/")[1]
 
-  const authToken = useAccountStore((s) => s.authToken)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
-
-  const navItems: NavigationRoute[] = [
-    { text: "Overview", route: "/overview" },
-    { text: "Trade", route: "/trade" },
-    { text: "Perps Traders", route: "/traders/perps" },
-    { text: "Spot Traders", route: "/traders/spot" },
-    { text: "Orders", route: "/orders" },
-    { text: "Copy Trade", route: "/copy-trades" },
-    { text: "Markets", route: "/markets" },
-    { text: "Referrals", route: "/affiliates" },
-    { text: "Swap", route: "/swap" },
-    { text: "Liquidations", route: "/liquidations" },
-    { text: "Token Discovery", route: "/token-discovery" },
-    { text: "Hunt Gems", route: "/hunt-gems" },
-    { text: "Trader Leaderboard", route: "/trader-leaderboard" },
-    { text: "Stats", route: "/stats" },
-    { text: "Strategies", route: "/strategies" },
-    { text: "Open Interest", route: "/open-interest" },
-    { text: "Funding Rates", route: "/funding-rates" },
-    { text: "Proposals", route: "/proposals" },
-    { text: "Telegram Bot", route: `https://t.me/PulsarTradeBot?auth__${authToken}` },
-  ]
-
-  const filteredNavItems = navItems.filter((e) =>
-    env.NEXT_PUBLIC_DISABLED_PAGE
-      ? !env.NEXT_PUBLIC_DISABLED_PAGE.split(",").includes(e.text)
-      : true
-  )
 
   if (isDesktop) {
     return (
@@ -341,9 +309,55 @@ const Header = () => {
           </SheetHeader>
 
           <div className="custom-scrollbar flex flex-1 flex-col overflow-auto p-2">
-            {filteredNavItems.map((item, idx) => (
-              <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
-            ))}
+            <Link
+              href="/trade/spot"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "trade" })}
+            >
+              Trade
+            </Link>
+            <Link
+              href="/traders"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "traders" })}
+            >
+              Top Traders
+            </Link>
+            <Link
+              href="/trenches"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "trenches" })}
+            >
+              Trenches
+            </Link>
+            <Link
+              href="/trending"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "trending" })}
+            >
+              Trending
+            </Link>
+            <Link
+              href="/portfolio"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "portfolio" })}
+            >
+              Portfolio
+            </Link>
+            <Link
+              href="/affiliates"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "affiliates" })}
+            >
+              Affiliates
+            </Link>
+            <Link
+              href="/swap"
+              onClick={() => setIsOpen(false)}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "swap" })}
+            >
+              Swap
+            </Link>
           </div>
 
           <div className="custom-scrollbar mt-auto flex flex-col overflow-auto border-t p-2">
@@ -355,7 +369,7 @@ const Header = () => {
       </Sheet>
 
       <div className="absolute-center text-base">
-        <WalletsDropdown />
+        <WalletsDropdown perps />
       </div>
 
       <div className="flex items-center gap-3">

@@ -9,6 +9,7 @@ import { TokenInfo } from "@shotgun/types/trending"
 import { formatAmount } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
 import useWebsocketClient from "../WebsocketClient"
 import AllTradesTable from "./AllTradesTable"
@@ -27,6 +28,7 @@ type Props = {
 }
 
 const Tables = ({ token, showTradesPanel }: Props) => {
+  const isDesktop = useIsDesktop()
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
 
   const { pause, resume, isPaused } = useWebsocketClient()
@@ -65,8 +67,10 @@ const Tables = ({ token, showTradesPanel }: Props) => {
 
   useEffect(() => {}, [showTradesPanel])
 
+  const Wrapper = isDesktop ? TableWrapper : "div"
+
   return (
-    <TableWrapper className="flex h-[700px] flex-col">
+    <Wrapper className="flex size-full flex-col lg:h-[700px]">
       <div className="flex items-center justify-between border-b">
         <MainTab
           role="perps-trader-tab"
@@ -117,7 +121,7 @@ const Tables = ({ token, showTradesPanel }: Props) => {
       >
         {renderTable()}
       </div>
-    </TableWrapper>
+    </Wrapper>
   )
 }
 
