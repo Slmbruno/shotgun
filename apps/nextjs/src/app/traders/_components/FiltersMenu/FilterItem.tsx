@@ -42,7 +42,7 @@ const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilte
 
   // Sync debounced input value back to store when user types
   useEffect(() => {
-    if (debouncedInputValue && filter.isActive) {
+    if (filter.isActive) {
       setFilter(filter.filter, "value", Number(debouncedInputValue))
     }
   }, [debouncedInputValue, setFilter, filter.filter, filter.isActive])
@@ -75,6 +75,7 @@ const FilterItem = <T extends PerpsFilterKey | SpotFilterKey>({ filter, setFilte
           type="number"
           value={inputValue}
           inputClassname="text-right"
+          placeholder="0"
           suffix={filter.symbol}
           prefix={filterTypeLabelMap[filter.type]}
           onChange={(e) => {

@@ -46,14 +46,6 @@ const SpotTradersPage = () => {
         <SpotTable query={spotQuery} />
 
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-3">
-          {/* <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
-              <CardHeader>
-                <CardTitle>
-                  <Filter className="stroke-foreground-tertiary size-3" />
-                  Filters
-                </CardTitle>
-              </CardHeader> */}
-
           <FiltersMenu
             filters={filters}
             resetPagination={resetPagination}
@@ -61,7 +53,6 @@ const SpotTradersPage = () => {
             defaults={SPOT_FILTERS_DEFAULTS}
             setFilter={setFilter}
           />
-          {/* </Card> */}
 
           <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
             <CardHeader>

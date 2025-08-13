@@ -54,7 +54,6 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
     parseAsStringEnum(["Spot", "Perps"]).withDefault("Spot")
   )
 
-  const topTradersOnly = useSpotStore((s) => s.topTradersOnly)
   const { toggleTopTraders } = useSpotStore((s) => s.actions)
 
   const tier = usePerpsStore((s) => s.tier)
@@ -62,7 +61,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
 
   const { toggleOpenOrders, setTier } = usePerpsStore((s) => s.actions)
 
-  const [, setSpotParams] = useSpotQueryState()
+  const [{ topTraders }, setSpotParams] = useSpotQueryState()
   const [, setPerpsParams] = usePerpsQueryState()
 
   const isSpot = traderType === "Spot"
@@ -93,9 +92,12 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
             size="sm"
             type="submit"
             onClick={async () => {
+              await Promise.all([
+                setSpotParams({ topTraders: true, page: 0, tier: SpotTier.ALL_TIME }),
+                setPerpsParams({ openOrders: false, page: 0, tier: Tier.ALL_TIME }),
+              ])
               resetFilters()
               resetPagination()
-              await setPerpsParams(null)
             }}
             variant="ghost"
           >
@@ -119,9 +121,9 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
             <div className="flex flex-1 justify-end">
               {isSpot ? (
                 <Switch
-                  checked={topTradersOnly}
+                  checked={topTraders}
                   onCheckedChange={async () => {
-                    await setSpotParams({ topTraders: !topTradersOnly })
+                    await setSpotParams({ topTraders: !topTraders })
                     toggleTopTraders()
                     resetPagination()
                   }}
