@@ -103,7 +103,7 @@ function SpotTradingPageInner() {
       <div className="flex size-full flex-col lg:gap-1 lg:overflow-y-auto lg:p-1">
         <SpotTradeHeader />
 
-        <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row lg:gap-1">
+        <div className="relative flex flex-col lg:flex-row lg:gap-1">
           {isDesktop ? (
             <>
               <section id="left" className="flex flex-1 flex-col gap-1 overflow-auto">
@@ -175,8 +175,9 @@ function SpotTradingPageInner() {
                     </Card>
                   </ResizableDiv>
                 </div>
-
-                <Tables showTradesPanel={showTradesPanel} />
+                <div className="h-[400px]">
+                  <Tables showTradesPanel={showTradesPanel} />
+                </div>
               </section>
 
               <section id="right" className="hidden min-h-0 w-[364px] flex-col gap-1 lg:flex">
