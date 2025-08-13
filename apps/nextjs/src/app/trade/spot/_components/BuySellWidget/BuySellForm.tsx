@@ -241,7 +241,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         const validatedArgs = valid.map(({ wallet, amount }) => {
           return {
             amountWithDecimals: BigInt(
-              Math.floor(amount) * 10 ** (tokenInfo.metadata.decimals ?? 0)
+              Math.floor(amount * 10 ** (tokenInfo.metadata.decimals ?? 0))
             ),
             from_token: tokenInfo.metadata.address,
             to_token: WSOL_ADDRESS,
