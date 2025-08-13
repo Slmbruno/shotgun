@@ -21,6 +21,7 @@ type TxInfo = {
   type: "buy" | "sell"
   wallet_address: string
   inToken: {
+    address: string
     decimals: number
     symbol: string
   }
@@ -89,7 +90,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
         }
 
         const checkStatus = async () => {
-          const res = await checkTransactionStatus(tx.hash)
+          const res = await checkTransactionStatus(tx.hash, tx.inToken.address)
 
           if (!res || res.status === "pending") {
             // Check for timeout if still pending

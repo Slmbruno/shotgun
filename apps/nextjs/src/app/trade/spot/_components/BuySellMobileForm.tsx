@@ -460,6 +460,7 @@ const BuySellFormMobile = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
             hash: entry.hash,
             wallet_address: entry.wallet_address,
             inToken: {
+              address: buy ? WSOL_ADDRESS : tokenInfo.metadata.address,
               decimals: buy ? 9 : tokenDecimals,
               symbol: buy ? "SOL" : (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address),
             },

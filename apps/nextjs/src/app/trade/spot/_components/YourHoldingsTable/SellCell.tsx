@@ -120,7 +120,11 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
           sendTx({
             hash: entry.hash ?? "",
             type: "sell",
-            inToken: { decimals: token.decimals ?? 0, symbol: token.symbol },
+            inToken: {
+              address: token.address,
+              decimals: token.decimals ?? 0,
+              symbol: token.symbol,
+            },
             outToken: { decimals: 9, symbol: "SOL" },
             wallet_address: entry.wallet_address,
           })

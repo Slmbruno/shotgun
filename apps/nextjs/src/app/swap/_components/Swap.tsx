@@ -304,6 +304,7 @@ const Swap = () => {
         type: "buy",
         hash: res.hash,
         inToken: {
+          address: inToken.address,
           decimals: inToken.decimals,
           symbol: inToken.denom ?? inToken.address,
         },

@@ -70,7 +70,8 @@ type TxStatusCheckResult =
   | null
 
 export const checkTransactionStatus = async (
-  signature: string
+  signature: string,
+  inTokenAddress: string
 ): Promise<TxStatusCheckResult | null> => {
   try {
     const tx = await connection.getParsedTransaction(signature, {
@@ -103,8 +104,25 @@ export const checkTransactionStatus = async (
     const first = instructions.first
     const last = instructions.last
 
-    const inAmount = "tokenAmount" in first.info ? first.info.tokenAmount.amount : first.info.amount
-    const outAmount = "tokenAmount" in last.info ? last.info.tokenAmount.amount : last.info.amount
+    let inInstruction = first
+    let outInstruction = last
+
+    if (first.type === "transferChecked") {
+      if (first.info.mint !== inTokenAddress) {
+        inInstruction = last
+        outInstruction = first
+      }
+    }
+
+    const inAmount =
+      "tokenAmount" in inInstruction.info
+        ? inInstruction.info.tokenAmount.amount
+        : inInstruction.info.amount
+
+    const outAmount =
+      "tokenAmount" in outInstruction.info
+        ? outInstruction.info.tokenAmount.amount
+        : outInstruction.info.amount
 
     return { status: "success", inAmount, outAmount }
   } catch (error) {

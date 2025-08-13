@@ -595,6 +595,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           hash: entry.hash,
           wallet_address: entry.wallet_address,
           inToken: {
+            address: buy ? WSOL_ADDRESS : tokenInfo.metadata.address,
             decimals: buy ? 9 : (tokenDecimals ?? 0),
             symbol: buy ? "SOL" : (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address),
           },
