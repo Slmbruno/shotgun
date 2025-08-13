@@ -14,7 +14,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
-import { markets } from "@shotgun/types/trenches"
+import { marketGroups } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
@@ -124,10 +124,15 @@ const TRENCHES_FILTERS_DEFAULT: TrenchFilters = {
   anySocial: false,
 }
 
-const countChangedFilters = (filters: TrenchFilters, type: FilterType): number => {
+const countChangedFilters = (filters: TrenchFilters, type: FilterType | "all"): number => {
   let count = 0
 
-  if (type === FilterType.AUDIT) {
+  if (type === "all") {
+    // Markets (Protocols)
+    if (Array.isArray(filters.markets) && filters.markets.length > 0) {
+      count++
+    }
+
     // Include/Exclude keywords
     if (Array.isArray(filters.include) && filters.include.some((k) => k.trim().length > 0)) {
       count++
@@ -135,7 +140,7 @@ const countChangedFilters = (filters: TrenchFilters, type: FilterType): number =
     if (Array.isArray(filters.exclude) && filters.exclude.some((k) => k.trim().length > 0)) {
       count++
     }
-
+  } else if (type === FilterType.AUDIT) {
     if (filters.dexPaid === true) count++
     if (filters.caEndsInPump === true) count++
 
@@ -255,15 +260,18 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
       [CurveStatus.LATEST]:
         countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.AUDIT) +
         countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.METRICS) +
-        countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.SOCIALS),
+        countChangedFilters(selectedFilters[CurveStatus.LATEST], FilterType.SOCIALS) +
+        countChangedFilters(selectedFilters[CurveStatus.LATEST], "all"),
       [CurveStatus.GRADUATING]:
         countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.AUDIT) +
         countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.METRICS) +
-        countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.SOCIALS),
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATING], FilterType.SOCIALS) +
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATING], "all"),
       [CurveStatus.GRADUATED]:
         countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.AUDIT) +
         countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.METRICS) +
-        countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.SOCIALS),
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATED], FilterType.SOCIALS) +
+        countChangedFilters(selectedFilters[CurveStatus.GRADUATED], "all"),
     }
   }, [selectedFilters])
 
@@ -362,29 +370,33 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
         <div className="flex flex-col gap-4 px-4 py-3">
           <p className="text-foreground">Protocols</p>
           <div className="flex flex-wrap gap-3">
-            {markets.map((market) => {
-              const marketData = getMarketData(market)
+            {marketGroups.map((marketGroup) => {
+              const marketData = getMarketData(marketGroup.markets[0])
 
               return (
                 <Button
                   variant="outline"
                   className={cn(
-                    currentSelectedFilter.markets.includes(market) &&
+                    currentSelectedFilter.markets.some((m) => marketGroup.markets.includes(m)) &&
                       "border-primary bg-primary/10 text-primary"
                   )}
-                  key={market}
+                  key={marketGroup.label}
                   size="sm"
                   onClick={() => {
                     setCurrentSelectedFilter({
                       ...currentSelectedFilter,
-                      markets: currentSelectedFilter.markets.includes(market)
-                        ? currentSelectedFilter.markets.filter((m) => m !== market)
-                        : [...currentSelectedFilter.markets, market],
+                      markets: currentSelectedFilter.markets.some((m) =>
+                        marketGroup.markets.includes(m)
+                      )
+                        ? currentSelectedFilter.markets.filter(
+                            (m) => !marketGroup.markets.includes(m)
+                          )
+                        : [...currentSelectedFilter.markets, ...marketGroup.markets],
                     })
                   }}
                 >
                   <Image src={marketData.image} alt={marketData.label} width={12} height={12} />
-                  {marketData.label}
+                  {marketGroup.label}
                 </Button>
               )
             })}

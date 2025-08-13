@@ -29,7 +29,7 @@ import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
 const getClassName = (id: string) =>
-  cn("min-w-46", id !== "Actions" && id !== "TXs" ? "flex-1" : "flex-[0.5]", {
+  cn(id !== "Asset" ? "flex-[0.5]" : "min-w-46 flex-1", {
     "justify-end": id === "Actions",
     "shrink-0": id === "Asset",
   })

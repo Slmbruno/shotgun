@@ -29,7 +29,64 @@ export enum Market {
   UNKNOWN = "unknown",
 }
 
-export const markets = Object.values(Market) as Market[]
+type MarketGroup = {
+  label: string
+  markets: Market[]
+}
+export const marketGroups: MarketGroup[] = [
+  {
+    label: "Pump.fun",
+    markets: [Market.PUMPFUN, Market.PUMPFUN_AMM],
+  },
+  {
+    label: "Raydium",
+    markets: [Market.RAYDIUM, Market.RAYDIUM_CPMM, Market.RAYDIUM_CLMM],
+  },
+  {
+    label: "Raydium Launchlab",
+    markets: [Market.RAYDIUM_LAUNCHPAD],
+  },
+  {
+    label: "Dynamic BC",
+    markets: [Market.METEORA_CURVE_DYN_V2, Market.METEORA_CURVE_DLMM, Market.METEORA_CURVE_DYN],
+  },
+  {
+    label: "Meteora",
+    markets: [Market.METEORA, Market.METEORA_CURVE],
+  },
+  {
+    label: "Bonk",
+    markets: [Market.RAYDIUM_LAUNCHPAD_BONK],
+  },
+  {
+    label: "Jupiter Studio",
+    markets: [Market.METEORA_CURVE_JUPITER],
+  },
+  {
+    label: "Moonshot",
+    markets: [Market.METEORA_CURVE_MOONSHOT],
+  },
+  {
+    label: "Bags",
+    markets: [Market.METEORA_CURVE_BAGS],
+  },
+  {
+    label: "Believe",
+    markets: [Market.METEORA_CURVE_BELIEVE],
+  },
+  {
+    label: "Moonit",
+    markets: [Market.MOONSHOT],
+  },
+  {
+    label: "Boop",
+    markets: [Market.BOOP],
+  },
+  {
+    label: "Orca",
+    markets: [Market.ORCA],
+  },
+]
 
 export type MarketInfo = {
   label: string

@@ -278,6 +278,8 @@ const Header = () => {
           </NavigationMenu>
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <SearchBar />
+
           {primaryWallet && <DepositDialog address={primaryWallet} />}
 
           <FeatureEnabled featureFlag="DEV_ENV">
@@ -285,8 +287,6 @@ const Header = () => {
           </FeatureEnabled>
 
           <WalletsDropdown perps />
-
-          <SearchBar />
 
           <AccountMenu />
         </div>

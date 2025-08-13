@@ -19,6 +19,7 @@ import {
 } from "~/components/ui/Table"
 
 import { TopTrader } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
@@ -90,7 +91,17 @@ const HoldersTable = () => {
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} header={header} className="flex-1" />
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(
+                    header.id === "Rank"
+                      ? "w-12"
+                      : header.id === "Trader" || header.id === "Remaining"
+                        ? "flex-1"
+                        : "flex-[0.5]"
+                  )}
+                />
               ))}
             </HeaderTableRow>
           ))}
@@ -107,7 +118,16 @@ const HoldersTable = () => {
                 onMouseUp={(e) => onMouseUp(e, row.original.address)}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="flex-1">
+                  <TableCell
+                    key={cell.id}
+                    className={cn(
+                      cell.column.id === "Rank"
+                        ? "w-12"
+                        : cell.column.id === "Trader" || cell.column.id === "Remaining"
+                          ? "flex-1"
+                          : "flex-[0.5]"
+                    )}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}

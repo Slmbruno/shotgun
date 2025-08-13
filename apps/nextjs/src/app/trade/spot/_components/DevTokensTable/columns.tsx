@@ -93,7 +93,7 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
   }),
   columnHelper.display({
-    header: "Bonding Curve",
+    header: "B. Curve",
     cell: ({ row }) => (
       <div className="flex w-full flex-col gap-1.5">
         <p>{formatPercentage(row.original.pool.curve_percent)}</p>

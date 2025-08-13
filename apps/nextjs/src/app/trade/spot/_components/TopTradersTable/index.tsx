@@ -92,7 +92,13 @@ const TopTradersTable = ({ tokenData }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "Rank" ? "w-12" : "flex-1")}
+                  className={cn(
+                    header.id === "Rank"
+                      ? "w-12"
+                      : header.id === "Trader" || header.id === "Remaining"
+                        ? "flex-1"
+                        : "flex-[0.5]"
+                  )}
                 />
               ))}
             </HeaderTableRow>
@@ -112,7 +118,13 @@ const TopTradersTable = ({ tokenData }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Rank" ? "w-12" : "flex-1")}
+                    className={cn(
+                      cell.column.id === "Rank"
+                        ? "w-12"
+                        : cell.column.id === "Trader" || cell.column.id === "Remaining"
+                          ? "flex-1"
+                          : "flex-[0.5]"
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

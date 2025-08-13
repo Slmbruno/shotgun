@@ -92,7 +92,7 @@ const DevTokensTable = () => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn("flex-1", {
+                  className={cn(header.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]", {
                     "justify-end":
                       header.id === "Liquidity" ||
                       header.id === "MCap" ||
@@ -120,14 +120,17 @@ const DevTokensTable = () => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn("flex-1", {
-                      "justify-end":
-                        cell.column.id === "Liquidity" ||
-                        cell.column.id === "MCap" ||
-                        cell.column.id === "Volume" ||
-                        cell.column.id === "Txns",
-                      "justify-center": cell.column.id === "Migrated",
-                    })}
+                    className={cn(
+                      cell.column.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]",
+                      {
+                        "justify-end":
+                          cell.column.id === "Liquidity" ||
+                          cell.column.id === "MCap" ||
+                          cell.column.id === "Volume" ||
+                          cell.column.id === "Txns",
+                        "justify-center": cell.column.id === "Migrated",
+                      }
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
