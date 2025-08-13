@@ -34,7 +34,8 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
 
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const presets = useSettingsStore((s) => s.trading.presets)
-  const { updateTPreset } = useSettingsStore((s) => s.actions)
+
+  const { updateTPreset, setTPreset } = useSettingsStore((s) => s.actions)
 
   const [selectedPreset, setSelectedPreset] = useState<TPresetKey>(activePreset)
   const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>(presets)
@@ -81,11 +82,21 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
     Object.entries(presetStates).forEach(([key, presetValue]) => {
       updateTPreset(key as TPresetKey, presetValue)
     })
+    setTPreset(selectedPreset)
     setOpen(false)
   }
 
+  const handleOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen)
+
+    if (!isOpen) {
+      setSelectedPreset(activePreset)
+      setPresetStates(presets)
+    }
+  }
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger>{children}</DialogTrigger>
 
       <DialogContent width="md">
