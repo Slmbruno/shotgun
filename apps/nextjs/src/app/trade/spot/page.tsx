@@ -28,12 +28,12 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "./useSpotTradingStore"
 import useWebsocketClient, { WebSocketClientProvider } from "./WebsocketClient"
 
+const DEFAULT_TOKEN_ADDRESS = "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+
 function SpotTradingPageInner() {
-  const [tokenAddress] = useQueryState(
+  const [tokenAddress, setTokenAddress] = useQueryState(
     "token",
-    parseAsString.withDefault(
-      localStorage.getItem("spot-token-address") ?? "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
-    )
+    parseAsString.withDefault(localStorage.getItem("spot-token-address") ?? DEFAULT_TOKEN_ADDRESS)
   )
 
   const [showTradesPanel, setShowTradesPanel] = useState(true)
@@ -56,13 +56,20 @@ function SpotTradingPageInner() {
 
   const isDesktop = useIsDesktop()
 
+  // Ensure token address is always in URL
   useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    if (!urlParams.get("token")) {
+      const fallbackToken = localStorage.getItem("spot-token-address") ?? DEFAULT_TOKEN_ADDRESS
+      void setTokenAddress(fallbackToken)
+    }
+
     const spotTokenAddress = localStorage.getItem("spot-token-address")
 
     if (tokenAddress && spotTokenAddress !== tokenAddress) {
       localStorage.setItem("spot-token-address", tokenAddress)
     }
-  }, [tokenAddress])
+  }, [tokenAddress, setTokenAddress])
 
   useEffect(() => {
     void initializeStore(tokenAddress)

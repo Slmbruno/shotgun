@@ -49,6 +49,21 @@ export default function TradeClient() {
     )
   }, [hyperliquidAssets, selectedAsset])
 
+  // Ensure asset is always in URL
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    if (!urlParams.get("asset")) {
+      const fallbackAsset = localStorage.getItem("perps-asset") ?? "BTC"
+      void setSelectedAsset(fallbackAsset)
+    }
+
+    const perpsAsset = localStorage.getItem("perps-asset")
+
+    if (selectedAsset && perpsAsset !== selectedAsset) {
+      localStorage.setItem("perps-asset", selectedAsset)
+    }
+  }, [selectedAsset, setSelectedAsset])
+
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically
   useEffect(() => {

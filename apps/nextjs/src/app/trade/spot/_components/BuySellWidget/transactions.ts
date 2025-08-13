@@ -342,12 +342,14 @@ function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
   const allInstructions: InstructionInfo[] = []
 
   try {
+    console.log("innerInstructions", innerInstructions)
+
     for (const innerInstruction of innerInstructions) {
       const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
 
-      console.log("instructions", instructions)
       allInstructions.push(...(instructions as unknown as InstructionInfo[]))
     }
+    console.log("allInstructions", allInstructions)
 
     console.log(
       "transfer instructions",
