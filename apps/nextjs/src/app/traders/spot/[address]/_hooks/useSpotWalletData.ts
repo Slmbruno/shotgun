@@ -7,7 +7,7 @@ import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfol
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, USDC_ADDRESS } from "~/constants/solana"
+import { SOL_ADDRESS, USDC_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 
 export type SpotWalletData = {
   data: {
@@ -73,7 +73,12 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
     const tokenHoldings: PortfolioHoldings[] = []
 
     Object.entries(walletBalances[address] ?? {}).forEach(([tokenAddress, pulsarData]) => {
-      if (tokenAddress === SOL_ADDRESS || tokenAddress === USDC_ADDRESS) return
+      if (
+        tokenAddress === SOL_ADDRESS ||
+        tokenAddress === USDC_ADDRESS ||
+        tokenAddress === WSOL_ADDRESS
+      )
+        return
 
       const token = portfolioData.tokens[tokenAddress]
 

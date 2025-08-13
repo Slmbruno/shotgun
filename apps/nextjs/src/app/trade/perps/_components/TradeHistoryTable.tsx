@@ -76,7 +76,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | nu
           return (
             <Badge
               className="inline-flex font-semibold uppercase"
-              variant={row.original.side === "A" ? "destructive" : "positive"}
+              variant={row.original.side === "A" ? "positive" : "destructive"}
             >
               {row.original.side === "A" ? "Buy" : "Sell"}
             </Badge>
