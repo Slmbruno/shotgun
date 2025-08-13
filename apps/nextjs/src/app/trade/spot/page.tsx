@@ -103,10 +103,10 @@ function SpotTradingPageInner() {
       <div className="flex size-full flex-col lg:gap-1 lg:overflow-y-auto lg:p-1">
         <SpotTradeHeader />
 
-        <div className="relative flex flex-col lg:flex-row lg:gap-1">
+        <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row lg:gap-1">
           {isDesktop ? (
             <>
-              <section id="left" className="flex flex-1 flex-col gap-1 overflow-auto">
+              <section id="left" className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex flex-col gap-1">
                   {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
                   <ResizableDiv
