@@ -23,7 +23,6 @@ import {
   INTERVAL_STRING_TO_SEC,
   SHOTGUN_RESOLUTIONS,
 } from "~/app/trade/spot/utils"
-import { WSOL_ADDRESS } from "~/constants/solana"
 import useSpotTradingStore from "./useSpotTradingStore"
 
 type WSMessageType = "join" | "data" | "leave"
@@ -199,7 +198,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const candleBuilderRef = useRef<CandleBuilder | null>(null)
   const candleIntervalSecRef = useRef<number | null>(null)
 
-  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+  const [favoriteAssets] = useFavoriteAssets()
 
   const actions = useSpotTradingStore((s) => s.actions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
@@ -480,24 +479,13 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (client.connection.state === "connected") {
-      const assets = favoriteAssets.map((asset) => asset.address)
-
-      if (!assets.includes(WSOL_ADDRESS)) {
-        setFavoriteAssets((prev) => [
-          ...prev,
-          { address: WSOL_ADDRESS, denom: "SOL", poolAddress: "" },
-        ])
-      }
-
-      favoriteAssets.forEach((asset) => {
-        if (messageQueue.current.find((msg) => msg.room === `price:${WSOL_ADDRESS}`)) return
-
-        subscribe(`price:${asset.address}`)
-      })
+      favoriteAssets.forEach((asset) => subscribe(`price:${asset.address}`))
     }
 
-    return () => unsubscribe(`price:${WSOL_ADDRESS}`)
-  }, [client.connection.state, favoriteAssets, setFavoriteAssets, subscribe, unsubscribe])
+    return () => {
+      favoriteAssets.forEach((asset) => unsubscribe(`price:${asset.address}`))
+    }
+  }, [client.connection.state, favoriteAssets, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({

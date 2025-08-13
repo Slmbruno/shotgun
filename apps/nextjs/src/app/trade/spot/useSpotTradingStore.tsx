@@ -412,7 +412,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
         },
         updateWatchlist: (watchlist) => {
           set((state) => {
-            state.watchlist = watchlist
+            state.watchlist = { ...state.watchlist, ...watchlist }
           })
         },
         setCurrentToken: (tokenAddress) => {

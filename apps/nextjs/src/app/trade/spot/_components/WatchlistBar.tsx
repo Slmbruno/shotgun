@@ -1,9 +1,11 @@
-import { ArrowDown, ArrowUp, LineChart, Star } from "lucide-react"
+import { ArrowDown, ArrowUp, LineChart, Star, X } from "lucide-react"
 
+import { useFavoriteAssets } from "../hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import { Separator } from "~/components/ui"
+import { Button, Separator } from "~/components/ui"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
@@ -12,6 +14,8 @@ import useSpotTradingStore from "../useSpotTradingStore"
 
 export const WatchlistBar = () => {
   const { formatCurrency } = useCurrencyFormatter()
+
+  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
 
   const watchlist = useSpotTradingStore((s) => s.watchlist)
 
@@ -37,28 +41,49 @@ export const WatchlistBar = () => {
         <Separator orientation="vertical" className="h-3" />
 
         <div className="flex items-center gap-3">
-          {Object.entries(watchlist).map(([address, asset]) => (
-            <div key={address} className="flex items-center gap-1 text-xs">
-              <p className="text-foreground-secondary">{asset.denom}</p>
-              <p className="text-foreground-tertiary opacity-60">
-                {formatCurrency(asset.price, { abbreviate: true, precision: 4 })}
-              </p>
+          {favoriteAssets.map((asset) => {
+            const price = watchlist[asset.address]?.price ?? 0
+            const priceChange = watchlist[asset.address]?.price_change ?? 0
 
-              {asset.price_change > 0 ? (
-                <ArrowUp className="stroke-positive size-3" />
-              ) : (
-                <ArrowDown className="stroke-destructive size-3" />
-              )}
-              <p
-                className={cn(
-                  "text-xs",
-                  asset.price_change > 0 ? "text-positive" : "text-destructive"
+            return (
+              <div key={asset.address} className="group flex items-center gap-1 text-xs">
+                <p className="text-foreground-secondary">{asset.denom}</p>
+                <p className="text-foreground-tertiary opacity-60">
+                  {formatCurrency(price, {
+                    abbreviate: true,
+                    precision: 4,
+                  })}
+                </p>
+
+                {priceChange > 0 ? (
+                  <ArrowUp className="stroke-positive size-3" />
+                ) : (
+                  <ArrowDown className="stroke-destructive size-3" />
                 )}
-              >
-                {formatPercentage(asset.price_change)}
-              </p>
-            </div>
-          ))}
+                <p
+                  className={cn("text-xs", priceChange > 0 ? "text-positive" : "text-destructive")}
+                >
+                  {formatPercentage(priceChange)}
+                </p>
+
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="opacity-0 group-hover:opacity-100 hover:bg-transparent"
+                      onClick={() =>
+                        setFavoriteAssets(favoriteAssets.filter((a) => a.address !== asset.address))
+                      }
+                    >
+                      <X className="stroke-foreground-tertiary size-3" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Remove {asset.denom} from watchlist</TooltipContent>
+                </Tooltip>
+              </div>
+            )
+          })}
         </div>
       </>
     </div>
