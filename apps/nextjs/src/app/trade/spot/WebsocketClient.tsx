@@ -59,7 +59,6 @@ type DataRecord =
   | { price: number; type: "price" }
   | { holders: number; type: "holders" }
   | (TokenMetadata & { type: "metadata" })
-  | (SpotTransaction & { type: "transaction" })
 
 type PoolItem =
   | { type: "pool"; pool: Pool }
@@ -71,7 +70,7 @@ type PoolItem =
 type DataMessage = {
   room: TokenRoom
   type: WSMessageType
-  data: DataRecord | null
+  data: DataRecord[] | null
 }
 
 type PriceMessage = {
@@ -278,37 +277,39 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       } else if (isDataMessage(message)) {
         const { data, type } = message
 
-        switch (type) {
-          case "data": {
-            switch (data.type) {
-              case "pool":
-                if (tokenAddress === currentTokenAddress) {
-                  actions.updateTokenInfo(tokenAddress, { pool: data })
-                }
-                break
-              case "price":
-                if (tokenAddress === currentTokenAddress) {
-                  actions.updatePrice(tokenAddress, data.price)
-                }
-                break
-              case "metadata":
-                if (tokenAddress === currentTokenAddress) {
-                  actions.updateTokenInfo(tokenAddress, { metadata: data })
-                }
-                break
-              case "holders":
-                if (tokenAddress === currentTokenAddress) {
-                  actions.updateHolders(tokenAddress, { holders: data.holders })
-                }
-                break
-            }
+        data.forEach((item) => {
+          switch (type) {
+            case "data": {
+              switch (item.type) {
+                case "pool":
+                  if (tokenAddress === currentTokenAddress) {
+                    actions.updateTokenInfo(tokenAddress, { pool: item })
+                  }
+                  break
+                case "price":
+                  if (tokenAddress === currentTokenAddress) {
+                    actions.updatePrice(tokenAddress, item.price)
+                  }
+                  break
+                case "metadata":
+                  if (tokenAddress === currentTokenAddress) {
+                    actions.updateTokenInfo(tokenAddress, { metadata: item })
+                  }
+                  break
+                case "holders":
+                  if (tokenAddress === currentTokenAddress) {
+                    actions.updateHolders(tokenAddress, { holders: item.holders })
+                  }
+                  break
+              }
 
-            break
+              break
+            }
+            default:
+              console.error("Unknown message type:", type)
+              break
           }
-          default:
-            console.error("Unknown message type:", type)
-            break
-        }
+        })
       } else if (isPoolMessage(message)) {
         const { data } = message
         const builder = candleBuilderRef.current
@@ -390,7 +391,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             wsMessage = {
               room: room as TokenRoom,
               type: "data",
-              data: ablyMessage.data as DataRecord,
+              data: ablyMessage.data as DataRecord[],
             }
           }
 
