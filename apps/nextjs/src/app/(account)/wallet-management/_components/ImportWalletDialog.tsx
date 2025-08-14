@@ -21,6 +21,7 @@ import {
 } from "~/components/ui/Dialog"
 import { Label } from "~/components/ui/Label"
 
+import { Wallet } from "@shotgun/types/account"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
@@ -50,7 +51,7 @@ const ImportWalletDialog = () => {
   const [showPrivateKey, setShowPrivateKey] = useState(false)
 
   const authToken = useAccountStore((s) => s.authToken)
-
+  const { setActiveWallet } = useAccountStore((s) => s.actions)
   const { spotWallets } = useWalletDataClient()
   const queryClient = useQueryClient()
 
@@ -83,6 +84,8 @@ const ImportWalletDialog = () => {
       })
 
       if (res.status === 200) {
+        const data = (await res.json()) as Wallet
+        setActiveWallet(data.address)
         toast.success("Wallet Imported")
         await queryClient.invalidateQueries({ queryKey: ["getUserWallets"] })
         setOpen(false)
