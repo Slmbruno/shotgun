@@ -24,7 +24,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, USDC_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
+import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
@@ -69,7 +69,7 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
       Object.entries(tokenBalances).forEach(([tokenAddress, pulsarData]) => {
         if (
           tokenAddress === SOL_ADDRESS ||
-          tokenAddress === USDC_ADDRESS ||
+          tokenAddress === USDC_SOL_ADDRESS ||
           tokenAddress === WSOL_ADDRESS
         )
           return

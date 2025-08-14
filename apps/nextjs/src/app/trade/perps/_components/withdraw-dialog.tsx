@@ -25,6 +25,7 @@ import {
 } from "~/components/ui/Dialog"
 
 import { solanaApiBaseUrl } from "~/constants"
+import { USDC_SOL_ADDRESS } from "~/constants/solana"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import { httpTransport } from "../utils"
 
@@ -33,7 +34,6 @@ const ARBITRUM_CHAIN_ID = 42161
 const HYPERLIQUID_CHAIN_ID = 1337
 
 const USDC_HYPERLIQUID_ADDRESS = "0xaf88d065e77c8cc2239327c5edb3a432268e5831"
-const USDC_SOLANA_ADDRESS = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 
 const TOAST_ID = { id: "withdraw-dialog" }
 
@@ -65,7 +65,7 @@ export const useUSDCSolPrice = () => {
     queryKey: ["usdc-sol-price"],
     queryFn: async () => {
       const res = await fetch(
-        `${solanaApiBaseUrl}/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/price?price_change=false`
+        `${solanaApiBaseUrl}/tokens/${USDC_SOL_ADDRESS}/price?price_change=false`
       )
       return (await res.json()) as { price: number }
     },
@@ -212,7 +212,7 @@ const WithdrawUSDCDialog = () => {
         chainId: ARBITRUM_CHAIN_ID,
         toChainId: SOL_CHAIN_ID,
         currency: USDC_HYPERLIQUID_ADDRESS,
-        toCurrency: USDC_SOLANA_ADDRESS, // USDC - SOL
+        toCurrency: USDC_SOL_ADDRESS,
         amount: (Number(fromAmount) * 1e6).toString(), // Convert to lamports
         tradeType: "EXACT_INPUT",
         options: {
