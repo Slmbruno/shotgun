@@ -766,7 +766,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                   </p>
                 </>
               ) : (
-                <p>{formatAmount(Number(inAmountSOL), { precision: 4 })} SOL</p>
+                <p>≈ {formatAmount(Number(inAmountSOL), { precision: 4 })} SOL</p>
               )}
             </div>
           </div>

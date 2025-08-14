@@ -177,6 +177,7 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
             </div>
 
             <Input
+              suffix="%"
               value={percentage}
               className="w-[100px]"
               onChange={(e) => {
@@ -188,7 +189,6 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
                   )
                 )
               }}
-              suffix="%"
             />
           </div>
 
@@ -197,13 +197,13 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
               className="pb-8"
               max={tokenBalance}
               step={tokenBalance / 50}
+              value={[Number(amount)]}
               onValueChange={(v) => {
                 if (v[0] === undefined) return
 
                 setPercentage(String((v[0] > 0 ? (v[0] / tokenBalance) * 100 : 0).toFixed(0)))
                 setAmount(String(v[0] > 0 ? v[0].toFixed(token.decimals ?? 0) : 0))
               }}
-              value={[Number(amount)]}
             />
 
             {/* TODO: this could be dynamic later on */}
