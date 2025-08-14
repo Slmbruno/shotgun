@@ -20,7 +20,7 @@ const PerpTraderOverview = () => {
 
   if (isDesktop) {
     return (
-      <div className="relative mb-2 grid w-full grid-cols-2 gap-2 lg:grid-cols-3">
+      <div className="relative mb-5 grid w-full grid-cols-2 gap-4 lg:grid-cols-3">
         <PerpTraderStats />
 
         {protocol === PerpsProtocolKeys.HYPERLIQUID ? (

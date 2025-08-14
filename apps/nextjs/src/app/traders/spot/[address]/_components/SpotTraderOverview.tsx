@@ -24,7 +24,7 @@ const SpotTraderOverview = () => {
 
   if (isDesktop) {
     return (
-      <div className="mb-2 grid w-full grid-cols-3 gap-2">
+      <div className="mb-5 grid w-full grid-cols-3 gap-4">
         <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
 
         <PnlChart selectedWallet={address} />

@@ -204,7 +204,7 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
               rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className="group"
+                  className="group even:bg-border-subtle/20 border-none!"
                   onClick={(e) => handleRowClick(row.original, e)}
                 >
                   {row.getVisibleCells().map((cell) => (

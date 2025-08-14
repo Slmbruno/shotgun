@@ -53,11 +53,12 @@ export const columns = [
 
         return (
           <div className="flex flex-col gap-0.5">
-            <Cell value={row.original.unrealized} precision={2} className="text-base" />
+            <Cell value={row.original.unrealized} precision={2} signed />
             <Cell
               value={row.original.unrealized_roi}
               precision={2}
               percentage
+              signed
               className="text-xs opacity-60"
             />
           </div>
@@ -77,10 +78,11 @@ export const columns = [
       if ("realized" in row.original) {
         return (
           <div className="flex flex-col gap-0.5">
-            <Cell value={row.original.realized} precision={2} className="text-base" />
+            <Cell value={row.original.realized} precision={2} signed />
             <Cell
               value={row.original.roi}
               precision={2}
+              signed
               percentage
               className="text-xs opacity-60"
             />
@@ -95,12 +97,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Holdings" />,
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
-        <Cell
-          colorCoded={false}
-          value={row.original.balanceValue}
-          decimals={2}
-          className="text-base"
-        />
+        <Cell colorCoded={false} value={row.original.balanceValue} decimals={2} />
         <p className="text-foreground-tertiary text-xs opacity-60">
           {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
           {row.original.token?.symbol}
@@ -116,13 +113,7 @@ export const columns = [
 
         return (
           <div className="flex flex-col gap-0.5 text-xs">
-            <Cell
-              colorCoded={false}
-              value={row.original.avgBuy}
-              precision={4}
-              decimals={2}
-              className="font-medium"
-            />
+            <Cell colorCoded={false} value={row.original.avgBuy} precision={4} decimals={2} />
 
             <Cell
               colorCoded={false}
@@ -166,13 +157,13 @@ export const columns = [
     cell: ({ row }) => {
       if ("buy_transactions" in row.original && "sell_transactions" in row.original) {
         return (
-          <div className="text-foreground-tertiary">
-            <span className="text-positive">
-              {formatAmount(row.original.buy_transactions, { decimals: 0 })}
+          <div className="text-border-secondary">
+            <span className="text-primary-green">
+              {formatAmount(row.original.buy_transactions, { abbreviate: true, decimals: 0 })}
             </span>
             /
-            <span className="text-destructive">
-              {formatAmount(row.original.sell_transactions, { decimals: 0 })}
+            <span className="text-primary-red">
+              {formatAmount(row.original.sell_transactions, { abbreviate: true, decimals: 0 })}
             </span>
           </div>
         )
@@ -186,15 +177,6 @@ export const columns = [
     cell: ({ row }) => {
       return (
         <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
-          <BuyCell
-            pageKey={TPageKey.SPOT_ADDRESS}
-            token={{
-              address: row.original.token_address,
-              symbol: row.original.token?.symbol ?? "",
-              decimals: row.original.decimals,
-            }}
-          />
-
           {"realized" in row.original &&
             "roi" in row.original &&
             "avgBuy" in row.original &&
@@ -209,6 +191,14 @@ export const columns = [
                 }}
               />
             )}
+          <BuyCell
+            pageKey={TPageKey.SPOT_ADDRESS}
+            token={{
+              address: row.original.token_address,
+              symbol: row.original.token?.symbol ?? "",
+              decimals: row.original.decimals,
+            }}
+          />
         </div>
       )
     },

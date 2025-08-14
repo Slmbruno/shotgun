@@ -51,7 +51,12 @@ export const TimeAgo = ({
   const isMigrated = migratedTxHash && migratedTxHash === hash
 
   return (
-    <span className={cn("text-foreground-tertiary flex items-center gap-1", className)}>
+    <span
+      className={cn(
+        "text-foreground-tertiary hover:text-foreground flex items-center gap-1",
+        className
+      )}
+    >
       {isMigrated ? <span title="Migrated">Ⓜ️</span> : timeAgo}
     </span>
   )

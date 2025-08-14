@@ -6,6 +6,7 @@ import { useVirtualizer } from "@tanstack/react-virtual"
 import { useTradeActivityQuery } from "@shotgun/hooks/spot"
 import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 import {
@@ -23,7 +24,6 @@ import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 20
@@ -45,25 +45,35 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
     chain: ChainKeys.SOLANA,
   })
 
+  const { spotWallets } = useWalletDataClient()
   const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
         Trader: trader,
-        Actions: env.NEXT_PUBLIC_QA_TESTING === "true",
         Tx: isDesktop,
+        Actions: spotWallets?.every((wallet) => wallet.address !== address) ?? false,
       }),
-      [isDesktop, trader]
+      [trader, isDesktop, spotWallets, address]
     )
   )
 
   const flatData = useMemo(() => {
     if (isLoading) {
-      return Array(PAGE_SIZE).fill({}) as TradeActivity[]
+      return Array(PAGE_SIZE).fill({}) as (TradeActivity & { maxValue: number })[]
     }
 
-    return data?.pages.flatMap((page) => page.swapActions) ?? []
+    const maxUSDValue = Math.max(
+      ...(data?.pages.flatMap((page) => page.swapActions) ?? []).map(
+        (trade) => trade.amount * trade.price
+      )
+    )
+
+    return (data?.pages.flatMap((page) => page.swapActions) ?? []).map((trade) => ({
+      ...trade,
+      maxValue: maxUSDValue,
+    }))
   }, [data?.pages, isLoading])
 
   const columnsData = useMemo(
@@ -74,7 +84,7 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
     [isLoading]
   )
 
-  const table = useReactTable<TradeActivity>({
+  const table = useReactTable({
     data: flatData,
     columns: columnsData,
     state: { columnVisibility },
@@ -122,13 +132,10 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
-                    ["justify-end"]:
-                      header.id !== "Token" &&
-                      header.id !== "Trader" &&
-                      header.id !== "Date" &&
-                      header.id !== "Tx",
-                  })}
+                  className={cn(
+                    header.id === "transaction_id" || header.id === "Type" ? "w-16" : "flex-1",
+                    { "justify-end": header.id === "Actions" }
+                  )}
                 />
               ))}
             </HeaderTableRow>
@@ -156,7 +163,9 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                   key={row.id}
                   data-index={virtualRow.index} //needed for dynamic row height measurement
                   ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                  className="group absolute"
+                  className={cn("group absolute border-none!", {
+                    "bg-border-subtle/20": virtualRow.index % 2 !== 0,
+                  })}
                   style={{
                     transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
                   }}
@@ -166,12 +175,13 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                     return (
                       <TableCell
                         key={cell.id}
-                        className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
-                          "justify-end":
-                            cell.column.id !== "Token" &&
-                            cell.column.id !== "Trader" &&
-                            cell.column.id !== "Date",
-                        })}
+                        className={cn(
+                          "group relative",
+                          cell.column.id === "transaction_id" || cell.column.id === "Type"
+                            ? "w-16"
+                            : "flex-1",
+                          { "justify-end": cell.column.id === "Actions" }
+                        )}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>

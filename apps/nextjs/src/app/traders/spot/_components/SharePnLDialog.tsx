@@ -37,7 +37,7 @@ const SharePnLDialog = ({ data }: { data: PnLShareData }) => {
     <Dialog>
       <DialogTrigger asChild>
         <Button onClick={(e) => e.stopPropagation()} variant="ghost" size="icon">
-          <ShareIcon className="size-4" />
+          <ShareIcon className="text-foreground-secondary size-4" />
         </Button>
       </DialogTrigger>
 

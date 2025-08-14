@@ -14,9 +14,10 @@ interface Props {
   value: number
   tableId: string
   type: "buy" | "sell"
+  isSol?: boolean
 }
 
-const AmountCell = ({ amount, value, tableId, type }: Props) => {
+const AmountCell = ({ amount, value, tableId, type, isSol = true }: Props) => {
   const tableFormats = useTablesStore((s) => s.tableFormats)
 
   const isToggled = tableFormats[tableId] ?? true
@@ -33,7 +34,15 @@ const AmountCell = ({ amount, value, tableId, type }: Props) => {
 
   return (
     <div className="flex items-center gap-1">
-      <Image src="/Solana.svg" alt="solana" width={12} height={12} className="size-3 opacity-60" />
+      {isSol && (
+        <Image
+          src="/Solana.svg"
+          alt="solana"
+          width={12}
+          height={12}
+          className="size-3 opacity-60"
+        />
+      )}
       <p className={cn(type === "buy" ? "text-positive" : "text-destructive")}>
         {formatAmount(amount, { precision: 3, abbreviate: true })}
       </p>

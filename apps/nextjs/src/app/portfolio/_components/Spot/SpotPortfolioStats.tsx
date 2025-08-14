@@ -9,41 +9,21 @@ import { Badge } from "~/components/ui/Badge"
 
 import { PortfolioSummary } from "@shotgun/types/portfolio"
 import { cn } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
 
-interface StatRowProps {
+interface StatsRowProps {
   label: string
   value: React.ReactNode
   isLoading: boolean
 }
 
 // TODO: use in similar components
-const StatRow = ({ label, value, isLoading }: StatRowProps) => {
+const StatsRow = ({ label, value, isLoading }: StatsRowProps) => {
   return (
-    <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
+    <div className="flex flex-col gap-1">
       <p className="text-foreground-tertiary text-xs">{label}</p>
 
-      {isLoading ? (
-        <Skeleton className="flex h-4 w-full" />
-      ) : (
-        <p className="font-semibold">{value}</p>
-      )}
-    </div>
-  )
-}
-
-interface LeftStatRowProps {
-  label: string
-  value: React.ReactNode
-  isLoading: boolean
-}
-
-// TODO: use in similar components
-const LeftStatRow = ({ label, value, isLoading }: LeftStatRowProps) => {
-  return (
-    <div>
       {isLoading ? <Skeleton className="flex h-4 w-32" /> : value}
-
-      <p className="text-foreground-tertiary text-xs">{label}</p>
     </div>
   )
 }
@@ -60,18 +40,18 @@ const SpotPortfolioStats = ({
   return (
     <Card className="size-full">
       <CardContent className="size-full">
-        <div
+        {/* <div
           className={cn("absolute -top-px left-6 z-20 h-0.5 w-1/3", {
             "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.5)_50.5%,rgba(43,129,79,0)_100%)]":
               Number(summary?.roi) > 0,
             "bg-[linear-gradient(90deg,rgba(255,0,0,0)_0%,rgba(255,0,0,0.5)_50.5%,rgba(255,0,0,0)_100%)]":
               Number(summary?.roi) < 0,
           })}
-        />
+        /> */}
         <div
           className={cn("absolute -top-1/3 -left-1/4 h-2/3 w-3/4 blur-[90px]", {
-            "bg-positive/20": Number(summary?.roi) > 0,
-            "bg-destructive/20": Number(summary?.roi) < 0,
+            "bg-positive/15": Number(summary?.roi) > 0,
+            "bg-destructive/15": Number(summary?.roi) < 0,
           })}
         />
 
@@ -86,6 +66,7 @@ const SpotPortfolioStats = ({
             ) : (
               <Cell
                 value={summary?.realized}
+                signed
                 className="text-3xl font-semibold! drop-shadow-[0px_0px_6px_#BCFF9E33]"
               />
             )}
@@ -95,46 +76,46 @@ const SpotPortfolioStats = ({
               className="w-fit text-base font-semibold"
               variant={Number(summary?.roi) < 0 ? "destructive" : "positive"}
             >
-              ROI: <Cell value={summary?.roi} percentage />
+              ROI: <Cell value={summary?.roi} percentage signed decimals={2} />
             </Badge>
           </div>
         </div>
 
         <Separator className="my-4" />
 
-        <div className="flex">
+        <div className="flex gap-3">
           <div className="flex flex-1 flex-col gap-2.5">
-            <LeftStatRow
+            <StatsRow
               label="Unr. PnL"
               value={
-                <div className="flex items-center gap-2">
-                  <Cell percentage value={summary?.unrealized_roi} />
+                <div className="flex items-center gap-1.5">
+                  <Cell value={summary?.unrealized} signed />
                   <span className="text-xs">
-                    (<Cell value={summary?.unrealized} />)
+                    <Cell value={summary?.unrealized_roi} percentage decimals={0} signed />
                   </span>
                 </div>
               }
               isLoading={isLoading}
             />
 
-            <LeftStatRow
+            <StatsRow
               label="Wins / Losses"
               value={
                 <div className="flex items-end">
                   <p className="pr-2">
                     {Number((summary?.total_losses ?? 0) + (summary?.total_wins ?? 0))}{" "}
                   </p>
-                  <p className="text-xxs text-foreground-tertiary">
-                    <span className="text-positive">{summary?.total_wins}</span>
+                  <p className="text-xxs text-border-secondary">
+                    <span className="text-primary-green">{summary?.total_wins}</span>
                     {" / "}
-                    <span className="text-destructive"> {summary?.total_losses}</span>
+                    <span className="text-primary-red"> {summary?.total_losses}</span>
                   </p>
                 </div>
               }
               isLoading={isLoading}
             />
 
-            <LeftStatRow
+            <StatsRow
               label="Win Rate"
               isLoading={isLoading}
               value={
@@ -148,23 +129,35 @@ const SpotPortfolioStats = ({
             />
           </div>
 
+          <Separator orientation="vertical" />
+
           <div className="flex flex-1 flex-col gap-2">
-            <StatRow
+            <StatsRow
               label="Total Tokens Traded"
-              value={summary?.total_tokens_traded}
               isLoading={isLoading}
+              value={
+                <p className="text-foreground-secondary">
+                  {formatAmount(summary?.total_tokens_traded, { abbreviate: true, decimals: 0 })}
+                </p>
+              }
             />
-
-            <StatRow
+            <StatsRow
               label="Avg. Order"
-              value={formatCurrency(summary?.average_buy_amount)}
               isLoading={isLoading}
+              value={
+                <p className="text-foreground-secondary">
+                  {formatCurrency(summary?.average_buy_amount)}
+                </p>
+              }
             />
-
-            <StatRow
+            <StatsRow
               label="Total Invested"
-              value={formatCurrency(summary?.total_invested)}
               isLoading={isLoading}
+              value={
+                <p className="text-foreground-secondary">
+                  {formatCurrency(summary?.total_invested)}
+                </p>
+              }
             />
           </div>
         </div>
