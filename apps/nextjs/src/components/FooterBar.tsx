@@ -146,9 +146,9 @@ const FooterBar = () => {
     <div className="bg-background fixed right-0 bottom-0 left-0 hidden h-[var(--spacing-footer)] items-center justify-between border-t px-6 py-1.5 lg:flex">
       <div className="flex items-center gap-2">
         <TradePresetsDialog>
-          <div className="bg-foreground/10 text-primary flex items-center gap-1 rounded px-2 py-1 text-xs font-medium">
+          <Badge variant="primary" className="gap-1">
             <Settings2 size={12} /> {getPresetLabel(activePreset)}
-          </div>
+          </Badge>
         </TradePresetsDialog>
 
         <WalletsDropdown size="sm" perps />
@@ -156,8 +156,8 @@ const FooterBar = () => {
 
       <div className="flex items-center gap-2">
         <Badge variant="positive" className="gap-1">
-          <div className="bg-primary/40 animate relative flex size-3 items-center gap-1 rounded-full">
-            <div className="text-primary bg-primary absolute-center size-2 animate-ping rounded-full" />
+          <div className="bg-positive/40 animate relative flex size-3 items-center gap-1 rounded-full">
+            <div className="text-positive bg-positive absolute-center size-2 animate-ping rounded-full" />
           </div>
           <p>Status: {connectionState}!</p>
         </Badge>

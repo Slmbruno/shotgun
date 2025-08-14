@@ -8,6 +8,7 @@ import CopyTradeCell from "~/components/tableCells/CopyTradeCell"
 
 import { Spot } from "@shotgun/types/spot"
 import { getTimeDifference } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<Spot>()
 
@@ -19,23 +20,17 @@ export const columns = [
 
   columnHelper.display({
     header: "Avg. Order",
-    cell: ({ row }) => (
-      <Cell
-        colorCoded={false}
-        value={row.original.avg_buy_amount}
-        className="text-foreground-tertiary"
-      />
-    ),
+    cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_buy_amount} />,
   }),
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p className="text-foreground-tertiary">{row.original.total_trades}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_trades)}</p>,
   }),
   columnHelper.accessor("last_trade", {
     id: "last_action_timestamp",
     header: "Last Trade",
     cell: ({ row }) => (
-      <p className="text-foreground-tertiary">
+      <p>
         {row.original.last_trade ? getTimeDifference(row.original.last_trade) + " ago" : "--/--"}
       </p>
     ),
@@ -46,11 +41,11 @@ export const columns = [
   }),
   columnHelper.accessor("roi", {
     header: "ROI",
-    cell: ({ row }) => <Cell value={row.original.roi} percentage />,
+    cell: ({ row }) => <Cell value={row.original.roi} percentage signed />,
   }),
   columnHelper.accessor("pnl", {
     header: "PnL",
-    cell: ({ row }) => <Cell value={row.original.pnl} />,
+    cell: ({ row }) => <Cell value={row.original.pnl} signed />,
   }),
   columnHelper.display({
     id: "Copy",

@@ -55,7 +55,7 @@ const SpotTradersPage = () => {
           />
 
           <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
-            <CardHeader>
+            <CardHeader className="py-3.5!">
               <CardTitle>
                 <TrendingUp className="stroke-foreground-tertiary size-4" />
                 Trending Tokens <span className="text-foreground-tertiary">24h</span>
@@ -69,7 +69,7 @@ const SpotTradersPage = () => {
   }
 
   return (
-    <div className="flex size-full flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between border-b p-2 lg:p-0">
         <p className="p-2 font-medium">Spot Discovery</p>
 

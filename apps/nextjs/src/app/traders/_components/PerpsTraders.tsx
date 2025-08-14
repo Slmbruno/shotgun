@@ -69,10 +69,10 @@ const PerpsTraders = () => {
           {/* </Card> */}
 
           <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
-            <CardHeader>
+            <CardHeader className="py-3.5!">
               <CardTitle>
                 <Sparkles className="stroke-foreground-tertiary size-4" />
-                Trader Insights
+                Insights
                 <Tooltip>
                   <TooltipTrigger>
                     <Info className="size-3 opacity-60" />
@@ -94,7 +94,7 @@ const PerpsTraders = () => {
   }
 
   return (
-    <div className="flex size-full flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between border-b p-2 lg:p-0">
         <p className="p-2 font-medium">Perps Discovery</p>
 

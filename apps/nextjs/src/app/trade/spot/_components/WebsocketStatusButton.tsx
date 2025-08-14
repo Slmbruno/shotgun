@@ -11,8 +11,8 @@ const WebsocketStatusButton = ({ isPaused }: Props) => {
   }
 
   return (
-    <div className="bg-primary/40 animate- relative flex size-3 items-center gap-1 rounded-full">
-      <div className="text-primary bg-primary absolute-center size-2 animate-ping rounded-full" />
+    <div className="bg-primary/40 relative flex size-3 items-center gap-1 rounded-full">
+      <div className="text-primary bg-positive absolute-center size-2 animate-ping rounded-full" />
     </div>
   )
 }

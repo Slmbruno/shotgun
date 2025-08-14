@@ -64,19 +64,19 @@ const TraderInsights = ({ query }: Props) => {
 
       <div
         className={cn("relative flex items-center justify-between border-b p-4", {
-          "from-primary/[0.02] to-background/0 bg-gradient-to-r": isLongSentiment,
+          "from-positive/[0.02] to-background/0 bg-gradient-to-r": isLongSentiment,
           "from-destructive/[0.02] to-background/0 bg-gradient-to-l": !isLongSentiment,
         })}
       >
         {isLongSentiment ? (
-          <div className="from-primary/0 via-primary/50 to-primary/0 absolute left-0 h-full w-0.5 bg-gradient-to-b" />
+          <div className="from-positive/0 via-positive/50 to-positive/0 absolute left-0 h-full w-0.5 bg-gradient-to-b" />
         ) : (
           <div className="from-destructive/0 via-destructive/50 to-desfrom-destructive/0 absolute right-0 h-full w-0.5 bg-gradient-to-b" />
         )}
 
         <div className="flex w-full flex-col gap-2">
           <div className="flex justify-between">
-            <div className="text-primary flex items-center gap-2 font-medium whitespace-nowrap">
+            <div className="text-positive flex items-center gap-2 font-medium whitespace-nowrap">
               LONGS{" "}
               {isLoading ? (
                 <Skeleton className="h-4 w-12" />
@@ -101,7 +101,7 @@ const TraderInsights = ({ query }: Props) => {
 
           <div className="bg-input flex h-1 w-full rounded-full">
             <div
-              className="bg-primary h-full rounded-l-full"
+              className="bg-positive h-full rounded-l-full"
               style={{ width: `${bullSentiment}%` }}
             />
             <div

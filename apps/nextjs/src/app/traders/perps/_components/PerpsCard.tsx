@@ -92,7 +92,15 @@ const PerpsCard = ({ data }: Props) => {
 
           <div className="flex items-center gap-1">
             <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
-            <p className="text-foreground-tertiary text-xs">{data.wins + "/" + data.losses}</p>
+            <p className="text-foreground-tertiary text-xs">
+              <span className="text-positive">
+                {formatAmount(data.wins, { abbreviate: true, decimals: 0 })}
+              </span>
+              /
+              <span className="text-destructive">
+                {formatAmount(data.losses, { abbreviate: true, decimals: 0 })}
+              </span>
+            </p>
           </div>
         </div>
       </div>
@@ -100,12 +108,12 @@ const PerpsCard = ({ data }: Props) => {
       <div className="flex flex-1 flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
           <p className="text-foreground-tertiary text-xs whitespace-nowrap">PnL</p>
-          <Cell value={data.pnl} />
+          <Cell value={data.pnl} signed />
         </div>
 
         <div className="flex items-center gap-2">
           <p className="text-foreground-tertiary text-xs whitespace-nowrap">ROI</p>
-          <Cell value={data.roi} percentage decimals={0} />
+          <Cell value={data.roi} percentage decimals={0} signed />
         </div>
       </div>
 

@@ -18,23 +18,17 @@ export const columns = [
   }),
   columnHelper.accessor("avg_volume", {
     header: statsKeysLabelMap.avg_volume,
-    cell: ({ row }) => (
-      <Cell
-        colorCoded={false}
-        value={row.original.avg_volume}
-        className="text-foreground-tertiary"
-      />
-    ),
+    cell: ({ row }) => <Cell colorCoded={false} value={row.original.avg_volume} />,
   }),
   columnHelper.accessor("trade_count", {
     header: statsKeysLabelMap.trade_count,
-    cell: ({ row }) => <p className="text-foreground-tertiary">{row.original.trade_count}</p>,
+    cell: ({ row }) => <p>{row.original.trade_count}</p>,
   }),
   columnHelper.accessor("last_closed_trade", {
     id: "Last Trade",
     header: "Last Trade",
     cell: ({ row }) => (
-      <p className="text-foreground-tertiary">
+      <p>
         {row.original.last_closed_trade
           ? getTimeDifference(row.original.last_closed_trade) + " ago"
           : "--/--"}
@@ -53,7 +47,7 @@ export const columns = [
       const isLong = longPercentage > shortPercentage
 
       return (
-        <div className="w-full">
+        <div className="w-full space-y-1">
           <div className="flex gap-1">
             <p>{isLong ? "LONG" : "SHORT"}</p>
             <Cell
@@ -61,13 +55,16 @@ export const columns = [
               value={isLong ? longPercentage : shortPercentage}
               colorCoded={false}
               decimals={0}
-              className="text-foreground-tertiary"
+              className="text-foreground-secondary"
             />
           </div>
 
           <div className="bg-input flex h-0.5 w-full rounded-full">
             <div
-              className={cn("h-full rounded-l-full", isLong ? "bg-primary" : "bg-destructive")}
+              className={cn(
+                "h-full rounded-l-full",
+                isLong ? "bg-primary-green" : "bg-primary-red"
+              )}
               style={{ width: `${isLong ? longPercentage : shortPercentage}%` }}
             />
           </div>
@@ -82,7 +79,7 @@ export const columns = [
         percentage
         colorCoded={false}
         value={row.original.win_rate}
-        decimals={1}
+        decimals={2}
         className="font-semibold"
       />
     ),
@@ -93,7 +90,7 @@ export const columns = [
   }),
   columnHelper.accessor("pnl", {
     header: statsKeysLabelMap.pnl,
-    cell: ({ row }) => <Cell value={row.original.pnl} precision={3} />,
+    cell: ({ row }) => <Cell value={row.original.pnl} precision={3} signed />,
   }),
   columnHelper.display({
     id: "Copy",

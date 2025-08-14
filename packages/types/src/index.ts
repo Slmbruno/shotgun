@@ -211,7 +211,7 @@ export const statsKeysLabelMap: Record<TierStatsKeys, string> = {
   pnl_ratio: "PnL Ratio",
   total_gain: "Total Gain",
   total_loss: "Total Loss",
-  avg_volume: "Avg. Vol",
+  avg_volume: "Avg. Trade",
   roi: "ROI",
   min_roi: "Min ROI",
   max_roi: "Max ROI",

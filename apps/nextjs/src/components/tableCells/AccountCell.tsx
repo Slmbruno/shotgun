@@ -39,7 +39,6 @@ const AccountCell = ({ data, size }: Props) => {
         })}
       >
         <p className="text-foreground-tertiary">{formatAddress(data.wallet_address, 3)}</p>
-        {/* <CopyButton text={data.wallet_address} size={12} /> */}
       </div>
 
       <FavoritesCell data={data} />

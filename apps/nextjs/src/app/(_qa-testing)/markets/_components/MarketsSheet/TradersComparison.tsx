@@ -129,7 +129,9 @@ const TradersComparison = ({ data, header = true }: Props) => {
         </div>
       )}
 
-      <div className="border-b py-2.5 text-center text-xs font-medium">Trader Breakdown</div>
+      <div className="text-foreground-tertiary border-b py-2.5 text-center text-xs font-medium">
+        Trader Breakdown
+      </div>
 
       <ComparisonRow name="avg_win_rate" percentage />
       <ComparisonRow name="avg_volume" currency />

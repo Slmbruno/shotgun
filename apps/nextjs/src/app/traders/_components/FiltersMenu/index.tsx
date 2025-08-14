@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useMemo } from "react"
-import { Filter as FilterIcon } from "lucide-react"
+import { Filter as FilterIcon, RefreshCcw } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 
 import usePerpsQueryState from "../../perps/_hooks/usePerpsQueryState"
@@ -100,14 +100,15 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
               resetPagination()
             }}
             variant="ghost"
+            className="mr-5 lg:mr-0"
           >
-            Reset
+            <RefreshCcw className="size-3" /> Reset
           </Button>
         </CardTitle>
       </CardHeader>
       <CardContent className="relative flex min-h-0 flex-1 flex-col !p-0">
         {!isDesktop && modal && (
-          <DialogHeader>
+          <DialogHeader className="hidden">
             <DialogTitle>Filters</DialogTitle>
           </DialogHeader>
         )}

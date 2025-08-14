@@ -125,7 +125,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
     <SpotTableScrollRefContext.Provider value={scrollRef}>
       <TableWrapper>
         <table>
-          <TableHeader className="bg-foreground/[0.02]">
+          <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <HeaderTableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
@@ -139,7 +139,6 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                     className={cn({
                       "flex-1": header.id !== "Trader",
                       "flex-[2]": header.id === "Trader",
-                      "justify-end": header.id !== "Trader" && header.id !== "Copy",
                     })}
                   />
                 ))}
@@ -158,10 +157,8 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                       key={cell.id}
                       onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
                       className={cn({
-                        "bg-foreground/[0.02]": cell.column.id === "Trader",
                         "flex-1": cell.column.id !== "Trader",
                         "flex-[2]": cell.column.id === "Trader",
-                        "justify-end": cell.column.id !== "Trader" && cell.column.id !== "Copy",
                       })}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
