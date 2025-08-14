@@ -642,6 +642,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         <MainTab
           disabled
           className="gap-1"
+          role="buy-sell-form-type-tab"
           activeTab={filterTab}
           onChange={setFilterTab}
           tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}
