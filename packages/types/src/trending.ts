@@ -114,7 +114,7 @@ export type DevTokenInfo = TokenInfo & {
     highest_price: number
     pool_id: string
     timestamp: number
-  }
+  } | null
 }
 
 export type HoldersInfo = {

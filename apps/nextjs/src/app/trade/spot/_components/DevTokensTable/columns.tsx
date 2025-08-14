@@ -26,7 +26,7 @@ export const columns = [
           size={40}
         />
         <div>
-          <p className="text-base font-medium group-hover:underline">
+          <p className="max-w-24 truncate text-base font-medium group-hover:underline">
             {row.original.metadata.symbol}
           </p>
           <div className="flex items-center gap-1">
@@ -67,22 +67,25 @@ export const columns = [
   }),
   columnHelper.display({
     header: "MCap ATH",
-    cell: ({ row }) => (
-      <div className="flex w-full flex-col gap-1.5">
-        <Cell value={row.original.ath.highest_market_cap} colorCoded={false} decimals={2} />
+    cell: ({ row }) =>
+      row.original.ath ? (
+        <div className="flex w-full flex-col gap-1.5">
+          <Cell value={row.original.ath.highest_market_cap} colorCoded={false} decimals={2} />
 
-        <div className="bg-foreground/20 h-1 w-full overflow-hidden rounded-full">
-          <span
-            className="bg-foreground-tertiary flex h-full"
-            style={{
-              width: `${
-                (row.original.pool.market_cap / row.original.ath.highest_market_cap) * 100
-              }%`,
-            }}
-          />
+          <div className="bg-foreground/20 h-1 w-full overflow-hidden rounded-full">
+            <span
+              className="bg-foreground-tertiary flex h-full"
+              style={{
+                width: `${
+                  (row.original.pool.market_cap / row.original.ath.highest_market_cap) * 100
+                }%`,
+              }}
+            />
+          </div>
         </div>
-      </div>
-    ),
+      ) : (
+        <></>
+      ),
   }),
   columnHelper.display({
     header: "Txns",

@@ -757,7 +757,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
               <p>{inSymbol}</p>
             </div>
 
-            <div className="text-foreground-tertiary flex h-4 items-center justify-between text-xs">
+            <div className="text-foreground-tertiary flex h-4 max-w-1/2 items-center justify-between truncate text-xs whitespace-nowrap">
               {tradeType === "buy" ? (
                 <>
                   <p>{formatCurrency(inAmountUSD)}</p>
@@ -771,9 +771,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             </div>
           </div>
 
-          <p className="text-foreground-tertiary mt-2 text-xs">
+          <p className="text-foreground-tertiary mt-2 truncate text-xs whitespace-nowrap">
             1 {tokenInfo?.metadata.symbol} ≈{" "}
-            {formatCurrency(tokenInfo?.pool.price ?? 0, { precision: 2 })}{" "}
+            <span>{formatCurrency(tokenInfo?.pool.price ?? 0, { precision: 2 })}</span>{" "}
             <span
               className={cn({
                 "text-positive":

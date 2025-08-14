@@ -94,7 +94,9 @@ const SpotTradeHeader = () => {
 
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <p className="text-base font-medium">{realTimeTokenInfo?.metadata.symbol}</p>
+                  <p className="max-w-24 truncate text-base font-medium">
+                    {realTimeTokenInfo?.metadata.symbol}
+                  </p>
                   <CopyButton text={tokenAddress} size={12} />
                 </div>
                 <div className="flex items-center gap-2">
@@ -112,7 +114,7 @@ const SpotTradeHeader = () => {
             </div>
           </AssetDialogPopover>
 
-          <div className="flex items-center gap-5">
+          <div className="flex w-full items-center gap-5">
             <div className="text-xs">
               <Tooltip>
                 <TooltipTrigger>
