@@ -38,7 +38,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
   const tabKeys = useMemo(() => Object.keys(tabs), [tabs])
 
   return (
-    <div className={cn("border-input flex h-7 items-center rounded-md border lg:h-9")}>
+    <div className="border-input flex h-7 items-center rounded-md border lg:h-9">
       <div className="flex items-center gap-1 pl-2.5">
         <Zap size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
         <Input
@@ -51,7 +51,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
         />
       </div>
 
-      <div className={cn("mx-2 grid size-2 place-content-center lg:size-3")}>
+      <div className="mx-2 grid size-2 place-content-center lg:size-3">
         <Image src="/Solana.svg" width={12} height={12} alt="SOL" />
       </div>
 
@@ -70,7 +70,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                     : setTPreset(key as TPresetKey)
                 }}
                 className={cn(
-                  "relative grid size-6 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-9 lg:text-sm",
+                  "relative grid size-6 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-8 lg:text-sm",
                   activePreset === (key as TPresetKey)
                     ? "text-primary font-semibold"
                     : "text-foreground-tertiary hover:bg-accent"
@@ -82,7 +82,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                   <motion.span
                     layoutId={`pill-tab-${key}-${trenchType}`}
                     transition={{ type: "spring", duration: 0.3 }}
-                    className="bg-border-secondary absolute inset-0 z-0 size-6 rounded-xs transition-colors lg:size-8"
+                    className="bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors"
                   />
                 )}
               </button>
