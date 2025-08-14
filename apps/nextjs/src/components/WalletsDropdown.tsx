@@ -69,12 +69,12 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
       >
         {trading ? (
           <>
-            <div className="flex items-center gap-1">
+            <div className="mr-2 flex items-center gap-1">
               <Wallet size={size === "sm" ? 12 : 16} className="stroke-foreground-tertiary" />
               <p className="text-foreground-tertiary font-medium">{activeWallets.length}</p>
-              <Separator orientation="vertical" className="h-3" />
             </div>
             <div className="flex items-center gap-1">
+              <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
               <p className="font-medium">
                 {formatAmount(selectedWalletsBalances, { precision: 2 })} SOL
               </p>

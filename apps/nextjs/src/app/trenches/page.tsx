@@ -1,11 +1,8 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
-import { BookmarkX, ChevronDown, Crosshair, List, Volume2 } from "lucide-react"
+import React, { useState } from "react"
 
 import Trench from "./_components/Trench"
-import { FeatureEnabled } from "~/components/FeatureEnabled"
-import { Button } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { CurveStatus } from "@shotgun/types/trending"
@@ -17,24 +14,7 @@ import { TrenchesWebSocketClientProvider } from "./useTrenchesWebSocket"
 
 const TrenchesPage = () => {
   const [mobileView, setMobileView] = useState<"new" | "graduating" | "graduated">("new")
-  const headerButtons = useMemo(
-    () => (
-      <div className="flex items-center gap-2 text-red-500">
-        <Button variant="ghost" size="icon">
-          <BookmarkX className="size-4" />
-        </Button>
 
-        <Button variant="ghost" size="icon">
-          <Volume2 className="size-4" />
-        </Button>
-
-        <Button variant="ghost" size="icon">
-          <Crosshair className="size-4" />
-        </Button>
-      </div>
-    ),
-    []
-  )
   const isDesktop = useIsDesktop()
 
   return (
@@ -44,16 +24,6 @@ const TrenchesPage = () => {
           <h1 className="text-2xl">Trenches</h1>
 
           <div className="flex items-center gap-4">
-            <FeatureEnabled featureFlag="DEV_ENV">
-              <Button variant="outline" className="gap-2 text-red-500">
-                <List className="size-4" />
-                Display
-                <ChevronDown className="size-4" />
-              </Button>
-
-              {headerButtons}
-            </FeatureEnabled>
-
             <WalletsDropdown trading />
           </div>
         </div>
