@@ -91,8 +91,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const [isSimulationValid, setIsSimulationValid] = useState<string | null>("Enter an amount")
 
   const [debouncedBuyAmount, isDebouncing] = useDebounce(buyAmount, 500)
-  const inputRef = useRef<HTMLInputElement>(null)
 
+  const inputRef = useRef<HTMLInputElement>(null)
   usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)

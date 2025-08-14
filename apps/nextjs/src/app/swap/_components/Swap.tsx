@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { ArrowRightLeft, ArrowUpDown, RefreshCcw, Rocket, Settings, Wallet } from "lucide-react"
 import { toast } from "sonner"
@@ -24,7 +25,7 @@ import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { WebSocketClientProvider } from "~/app/trade/spot/WebsocketClient"
-import { executionApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import SwapSettingsCard from "./SwapSettingsCard"
@@ -84,7 +85,7 @@ export const useSolPrice = () => {
     queryKey: ["solana-price"],
     queryFn: async () => {
       const res = await fetch(
-        "https://shotgun-api.pulsar.finance/solana/tokens/So11111111111111111111111111111111111111112/price?price_change=false"
+        `${solanaApiBaseUrl}/tokens/So11111111111111111111111111111111111111112/price?price_change=false`
       )
       return (await res.json()) as { price: number }
     },
@@ -119,6 +120,10 @@ const Swap = () => {
   const swapPreset = useSettingsStore((s) => s.swap)
 
   const [debouncedInAmount] = useDebounce(inAmount, 500)
+
+  const inputRef = useRef<HTMLInputElement>(null)
+  usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
+
   const { formatCurrency } = useCurrencyFormatter()
 
   const swapMutation = useSwapMutation()
@@ -396,6 +401,7 @@ const Swap = () => {
 
               <div>
                 <Input
+                  ref={inputRef}
                   type="text"
                   max={inTokenBalance}
                   placeholder="0.0"
@@ -403,7 +409,13 @@ const Swap = () => {
                   inputClassname="text-3xl px-0 text-right"
                   value={inAmount}
                   onChange={(e) => {
-                    const parsedInAmount = parseInputValue(e.target.value, inToken.decimals)
+                    let newValue = e.target.value
+
+                    if (Number(newValue) > inTokenBalance) {
+                      newValue = inTokenBalance.toString()
+                    }
+
+                    const parsedInAmount = parseInputValue(newValue, inToken.decimals)
 
                     if (Number(inAmount) !== Number(parsedInAmount)) {
                       setIsSimulating(true)

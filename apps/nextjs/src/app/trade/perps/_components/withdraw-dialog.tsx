@@ -24,6 +24,7 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { solanaApiBaseUrl } from "~/constants"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import { httpTransport } from "../utils"
 
@@ -64,7 +65,7 @@ export const useUSDCSolPrice = () => {
     queryKey: ["usdc-sol-price"],
     queryFn: async () => {
       const res = await fetch(
-        "https://shotgun-api.pulsar.finance/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/price?price_change=false"
+        `${solanaApiBaseUrl}/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/price?price_change=false`
       )
       return (await res.json()) as { price: number }
     },
