@@ -167,7 +167,7 @@ const TradesPanel = () => {
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className="group relative"
+                  className="group even:bg-border-subtle/20 relative border-none!"
                   onClick={(e) => {
                     e.stopPropagation()
                     handleClick(e, row.original.wallet)

@@ -112,6 +112,7 @@ const HoldersTable = () => {
                 key={row.id}
                 onClick={(e) => handleClick(e, row.original.address)}
                 onMouseUp={(e) => onMouseUp(e, row.original.address)}
+                className="even:bg-border-subtle/20 border-none!"
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell

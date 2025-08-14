@@ -177,6 +177,7 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
                 key={row.id}
                 onMouseUp={(e) => handleMouseUp(e, row.original)}
                 onClick={(e) => handleRowClick(e, row.original)}
+                className="even:bg-border-subtle/20 border-none!"
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className={getClassName(cell.column.id)}>
