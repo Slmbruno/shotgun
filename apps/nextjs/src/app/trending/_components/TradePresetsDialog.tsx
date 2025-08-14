@@ -5,12 +5,11 @@ import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
-import { Button, Checkbox, Input, Switch, TabSwitch } from "~/components/ui"
+import { Checkbox, Input, Switch, TabSwitch } from "~/components/ui"
 import {
   Dialog,
   DialogBody,
   DialogContent,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -90,8 +89,7 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
     setOpen(isOpen)
 
     if (!isOpen) {
-      setSelectedPreset(activePreset)
-      setPresetStates(presets)
+      handleSave()
     }
   }
 
@@ -231,12 +229,6 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
             </div>
           </div>
         </DialogBody>
-
-        <DialogFooter>
-          <Button className="w-full" onClick={handleSave}>
-            Save
-          </Button>
-        </DialogFooter>
       </DialogContent>
     </Dialog>
   )
