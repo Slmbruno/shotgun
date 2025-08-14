@@ -131,7 +131,7 @@ export const Badges = ({
         </div>
       ) : (
         <BuyCell
-          className="absolute right-4 bottom-4 hidden group-hover:flex 2xl:flex"
+          className="absolute right-4 bottom-4 lg:hidden lg:group-hover:flex 2xl:flex"
           pageKey={pageKey}
           trenchType={data.curve_status}
           isMigrating={data.curve_status === CurveStatus.GRADUATING && data.curve_percent === 100}

@@ -288,11 +288,11 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="outline" size="icon" className="relative">
+        <Button variant="outline" size="icon" className="relative size-7 lg:size-9">
           {totalChangedFilters[trenchType] > 0 && (
             <div className="bg-primary absolute top-1.5 right-1.5 flex size-2 items-center justify-center rounded-full text-xs text-white" />
           )}
-          <Filter className="size-4" />
+          <Filter className="size-3 lg:size-4" />
         </Button>
       </DialogTrigger>
 

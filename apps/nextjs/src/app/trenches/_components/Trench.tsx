@@ -67,7 +67,7 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">
       <div className="bg-card flex flex-shrink-0 items-center justify-between border-b py-3 pr-2 pl-4">
         <div className="flex items-center gap-2">
-          <h1 className="text-base font-medium">{title}</h1>
+          <h1 className="font-medium lg:text-base">{title}</h1>
 
           <WebsocketStatusButton isPaused={isPaused === trenchType} />
         </div>
