@@ -1,7 +1,6 @@
 import React from "react"
 
 import SharePnLDialog from "../../../_components/SharePnLDialog"
-import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import SellCell from "~/app/trade/spot/_components/YourHoldingsTable/SellCell"
 
@@ -10,9 +9,9 @@ type Props = {
 }
 
 const SellActionsCell = ({ row }: Props) => {
-  const { spotWallets } = useWalletDataClient()
+  // const { spotWallets } = useWalletDataClient()
 
-  const isSellable = spotWallets?.every((wallet) => wallet.address !== row.wallet_address)
+  const isSellable = row.balanceValue > 0
 
   return (
     <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
