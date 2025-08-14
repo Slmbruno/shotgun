@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react"
+import { Eye, EyeOff } from "lucide-react"
 
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
@@ -104,11 +105,19 @@ const Tables = ({ token, showTradesPanel }: Props) => {
           <div className="flex items-center gap-2">
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button size="sm" variant="outline" onClick={toggleLowHoldings}>
-                  {hideLowHoldings ? "Show <$0.1" : "Hide <$0.1"}
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={toggleLowHoldings}
+                  className="text-foreground-secondary!"
+                >
+                  {hideLowHoldings ? <EyeOff size={12} /> : <Eye size={12} />}
+                  {hideLowHoldings ? "Show Hidden" : "Hide <$0.1"}
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Hide holdings below $0.1</TooltipContent>
+              <TooltipContent>
+                {hideLowHoldings ? "Show holdings below $0.1" : "Hide holdings below $0.1"}
+              </TooltipContent>
             </Tooltip>
           </div>
         )}
