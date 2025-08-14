@@ -1,30 +1,32 @@
 "use client"
 
 import React, { useState } from "react"
-import { ChevronDown, Settings2 } from "lucide-react"
 
 import TradeBar from "./_components/TradeBar"
 import TrendingTokensTable from "./_components/TrendingTokensTable"
-import { FeatureEnabled } from "~/components/FeatureEnabled"
-import { Button, TabSwitch } from "~/components/ui"
+import { TabSwitch } from "~/components/ui"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
 const TokenDiscoveryPage = () => {
   const [tier, setTier] = useState<TrendingTokenTimeframe>("1h")
 
+  const isDesktop = useIsDesktop()
   return (
-    <div className="mx-auto flex size-full flex-col p-6">
+    <div className="mx-auto flex size-full flex-col p-2 lg:p-6">
       <div className="mb-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+        <div className="hidden items-center gap-4 lg:flex">
           <h1 className="text-xl font-bold">Trending Tokens</h1>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex w-full items-center justify-between gap-4 lg:justify-start">
           <TabSwitch
             activeTab={tier}
+            size={isDesktop ? "md" : "sm"}
             className="w-fit"
             onChange={setTier}
             tabs={[
@@ -35,15 +37,7 @@ const TokenDiscoveryPage = () => {
             ]}
           />
 
-          <FeatureEnabled featureFlag="DEV_ENV">
-            <Button variant="outline" className="gap-2 text-red-500">
-              <Settings2 size={16} />
-              Filter
-              <ChevronDown size={16} />
-            </Button>
-          </FeatureEnabled>
-
-          <WalletsDropdown trading />
+          {isDesktop && <WalletsDropdown trading />}
 
           <TradeBar amountPresetKey={TPageKey.TRENDING} settings />
         </div>

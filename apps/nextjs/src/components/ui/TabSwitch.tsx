@@ -56,7 +56,7 @@ const TabSwitch = <T extends string>({
             onChange(tab.value)
           }}
           className={cn(
-            "relative grid w-full place-content-center whitespace-nowrap transition",
+            "relative grid w-full place-content-center text-xs whitespace-nowrap transition lg:text-sm",
             activeTab === tab.value
               ? "text-foreground font-semibold"
               : "text-foreground-secondary hover:bg-accent",
