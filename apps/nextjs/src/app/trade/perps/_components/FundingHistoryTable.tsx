@@ -10,8 +10,8 @@ import {
 } from "@tanstack/react-table"
 import { formatDistanceToNow } from "date-fns"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
-
+import { Cell } from "~/components/tableCells"
+import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
   HeaderTableRow,
@@ -36,8 +36,6 @@ const columnHelper = createColumnHelper<UserFundings[number]>()
 export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
   const router = useRouter()
 
-  const { formatCurrency } = useCurrencyFormatter()
-
   const columns = useMemo(() => {
     return [
       columnHelper.accessor("time", {
@@ -55,7 +53,7 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
         cell: ({ row }) => {
           return (
             <div className="flex items-center gap-x-2">
-              <img src={getAssetLogoHyperliquid(row.original.coin)} className="h-5 w-5" />
+              <Image src={getAssetLogoHyperliquid(row.original.coin)} className="h-5 w-5" />
               <div className="font-medium group-hover:underline">{row.original.coin}</div>
             </div>
           )
@@ -87,13 +85,7 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
       columnHelper.accessor("usdc", {
         header: "Payment",
         cell: ({ row }) => {
-          return (
-            <div>
-              {formatCurrency(row.original.usdc, {
-                precision: 2,
-              })}
-            </div>
-          )
+          return <Cell value={row.original.usdc} precision={2} signed />
         },
       }),
       columnHelper.accessor("nSamples", {
@@ -103,7 +95,7 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
         },
       }),
     ]
-  }, [formatCurrency])
+  }, [])
 
   const table = useReactTable({
     data: data ?? STATIC_ARRAY,
@@ -150,7 +142,7 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
           table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              className="group cursor-pointer"
+              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
               onClick={(e) => handleClick(e, row.original.coin)}
               onMouseUp={(e) => onMouseUp(e, row.original.coin)}
             >

@@ -12,6 +12,8 @@ import {
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { ComputedPosition } from "~/app/trade/perps/_components/account-table"
+import { Cell } from "~/components/tableCells"
+import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
   HeaderTableRow,
@@ -23,8 +25,6 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/table-v2"
-
-import { cn } from "@shotgun/utils"
 
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
 import { env } from "~/env"
@@ -66,11 +66,11 @@ export default function PositionsTable({
         header: "Asset",
         cell: ({ row }) => (
           <div className="flex items-center gap-x-2">
-            <img src={getAssetLogoHyperliquid(row.original.position.coin)} className="h-5 w-5" />
+            <Image src={getAssetLogoHyperliquid(row.original.position.coin)} className="size-7" />
             <div>
               {onAssetClick ? (
                 <button
-                  className="hover:text-foreground/90 cursor-pointer font-medium hover:underline"
+                  className="hover:text-foreground/90 cursor-pointer font-medium group-hover:underline"
                   onClick={() => onAssetClick(row.original.position.coin)}
                 >
                   {row.original.position.coin}
@@ -80,7 +80,7 @@ export default function PositionsTable({
                   {row.original.position.coin}
                 </div>
               )}
-              <div className="text-foreground-tertiary medium text-xs">
+              <div className="text-foreground-secondary text-xs">
                 {row.original.position.leverage.value}x
               </div>
             </div>
@@ -94,7 +94,7 @@ export default function PositionsTable({
 
           return (
             <Badge
-              className="inline-flex font-semibold uppercase"
+              className="inline-flex font-semibold"
               variant={dir === "short" ? "destructive" : "positive"}
             >
               {dir === "short" ? "Short" : "Long"}
@@ -121,16 +121,7 @@ export default function PositionsTable({
       columnHelper.accessor("position.unrealizedPnl", {
         header: "PnL",
         cell: ({ row }) => {
-          return (
-            <div
-              className={cn("p-2", {
-                "text-destructive": Number(row.original.position.unrealizedPnl) < 0,
-                "text-primary": Number(row.original.position.unrealizedPnl) > 0,
-              })}
-            >
-              {formatCurrency(row.original.position.unrealizedPnl)}
-            </div>
-          )
+          return <Cell value={row.original.position.unrealizedPnl} precision={3} signed />
         },
       }),
       columnHelper.accessor("position.marginUsed", {
@@ -164,6 +155,12 @@ export default function PositionsTable({
         },
       }),
       columnHelper.display({
+        header: "Close",
+        cell: ({ row }) => {
+          return <PositionActionsContainer position={row.original.position} />
+        },
+      }),
+      columnHelper.display({
         header: "TP/SL",
         cell: ({ row }) => {
           return (
@@ -178,12 +175,6 @@ export default function PositionsTable({
               />
             </div>
           )
-        },
-      }),
-      columnHelper.display({
-        header: "Close",
-        cell: ({ row }) => {
-          return <PositionActionsContainer position={row.original.position} />
         },
       }),
     ]
@@ -234,7 +225,7 @@ export default function PositionsTable({
           table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              className="group cursor-pointer"
+              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
               onClick={(e) => handleClick(e, row.original.position.coin)}
               onMouseUp={(e) => onMouseUp(e, row.original.position.coin)}
             >

@@ -21,11 +21,10 @@ import SpotSearchTable from "./SpotSearchTable"
 
 type Props = {
   selectedTab: TraderType
-  onSelect?: (coin: string) => void
   children?: React.ReactNode
 }
 
-export default function AssetDialogPopover({ selectedTab, onSelect, children }: Props) {
+export default function AssetDialogPopover({ selectedTab, children }: Props) {
   const [isOpen, setIsOpen] = useState(false)
 
   const [activeTab, setActiveTab] = useState(selectedTab)
@@ -96,7 +95,6 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
               className="h-[400px]"
               data={hyperliquidAssets}
               searchTerm={searchTerm}
-              onSelect={onSelect}
               onClose={() => setIsOpen(false)}
             />
           ) : (
@@ -142,7 +140,6 @@ export default function AssetDialogPopover({ selectedTab, onSelect, children }: 
           <PerpsSearchTable
             data={hyperliquidAssets}
             searchTerm={searchTerm}
-            onSelect={onSelect}
             onClose={() => setIsOpen(false)}
           />
         ) : (

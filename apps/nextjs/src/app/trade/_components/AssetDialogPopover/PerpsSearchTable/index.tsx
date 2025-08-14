@@ -10,9 +10,10 @@ import {
 } from "@tanstack/react-table"
 import { StarIcon } from "lucide-react"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useHyperliquidAssets, usePerpsFavoriteAssets } from "~/app/trade/perps/_hooks"
 
+import { Cell } from "~/components/tableCells"
+import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
   HeaderTableRow,
@@ -23,10 +24,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "~/components/ui/table-v2"
+  TableWrapper,
+} from "~/components/ui/Table"
 
 import { cn } from "@shotgun/utils"
-import { formatPercentage } from "@shotgun/utils/format"
 
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -35,7 +36,6 @@ import { env } from "~/env"
 type Props = {
   data: ReturnType<typeof useHyperliquidAssets>
   searchTerm: string
-  onSelect?: (coin: string) => void
   onClose: () => void
   className?: string
 }
@@ -47,9 +47,7 @@ const columnHelper = createColumnHelper<
 >()
 
 // TODO: virtualizing this would considerably improve performance
-const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Props) => {
-  const { formatCurrency } = useCurrencyFormatter()
-
+const PerpsSearchTable = ({ data, searchTerm, onClose, className }: Props) => {
   const router = useRouter()
 
   const [favoriteAssets, setFavoriteAssets] = usePerpsFavoriteAssets()
@@ -80,13 +78,13 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
                   className={cn(
                     "size-3",
                     favoriteAssets.includes(row.original.name)
-                      ? "stroke-primary"
-                      : "stroke-text-muted hover:stroke-text-secondary"
+                      ? "fill-primary-yellow stroke-primary-yellow hover:fill-primary-yellow/20"
+                      : "fill-border-secondary stroke-border-secondary hover:stroke-primary-yellow"
                   )}
                 />
               </button>
               <div className="flex items-center gap-x-2">
-                <img src={getAssetLogoHyperliquid(row.original.name)} className="size-3" />
+                <Image src={getAssetLogoHyperliquid(row.original.name)} className="size-3" />
                 <div className="text-xs font-medium underline">{row.original.name}</div>
                 <Badge size="sm">{row.original.maxLeverage}x</Badge>
               </div>
@@ -96,45 +94,54 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
       }),
       columnHelper.accessor("midPx", {
         header: "Last Price",
-        cell: ({ row }) => {
-          return formatCurrency(row.original.midPx, { abbreviate: true, precision: 3 })
-        },
+        cell: ({ row }) => (
+          <Cell
+            value={row.original.midPx}
+            colorCoded={false}
+            precision={3}
+            className="text-foreground-secondary"
+          />
+        ),
       }),
       columnHelper.accessor("priceChange", {
         header: "24h Change",
-        cell: ({ row }) => {
-          return (
-            <div
-              className={cn({
-                "text-destructive": Number(row.original.priceChange) < 0,
-                "text-primary": Number(row.original.priceChange) > 0,
-              })}
-            >
-              {formatPercentage(row.original.priceChange * 100)}
-            </div>
-          )
-        },
+        cell: ({ row }) => (
+          <Cell value={row.original.priceChange * 100} percentage signed decimals={2} />
+        ),
       }),
       columnHelper.accessor("funding", {
         header: "8h Funding",
-        cell: ({ row }) => {
-          return <div>{(Number(row.original.funding) * 100).toPrecision(3)}%</div>
-        },
+        cell: ({ row }) => (
+          <Cell
+            value={Number(row.original.funding) * 100}
+            precision={3}
+            colorCoded={false}
+            className="text-foreground-secondary"
+          />
+        ),
       }),
       columnHelper.accessor("dayNtlVlm", {
         header: "Volume",
-        cell: ({ row }) => {
-          return formatCurrency(row.original.dayNtlVlm, { abbreviate: true })
-        },
+        cell: ({ row }) => (
+          <Cell
+            value={row.original.dayNtlVlm}
+            colorCoded={false}
+            className="text-foreground-secondary"
+          />
+        ),
       }),
       columnHelper.accessor("openInterest", {
         header: "Open Interest",
-        cell: ({ row }) => {
-          return formatCurrency(row.original.openInterest, { abbreviate: true })
-        },
+        cell: ({ row }) => (
+          <Cell
+            value={row.original.openInterest}
+            colorCoded={false}
+            className="text-foreground-secondary"
+          />
+        ),
       }),
     ]
-  }, [favoriteAssets, formatCurrency, setFavoriteAssets])
+  }, [favoriteAssets, setFavoriteAssets])
 
   const parsedData = useMemo(() => {
     return data
@@ -182,22 +189,24 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
   })
 
   return (
-    <div className={cn("overflow-auto", className)}>
-      <Table>
+    <TableWrapper className={cn("border-none bg-transparent!", className)}>
+      <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="px-4!"
+                  className={cn("px-4!", header.id === "name" ? "flex-1" : "flex-[0.5]")}
                   header={header}
-                  onSortClick={header.column.getToggleSortingHandler()}
+                  onSortClick={() => header.column.getToggleSortingHandler()}
                 />
               ))}
             </HeaderTableRow>
           ))}
         </TableHeader>
+      </table>
+      <Table>
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
@@ -206,13 +215,18 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
                 style={{ contentVisibility: "auto" }}
                 className="cursor-pointer"
                 onClick={() => {
-                  onSelect?.(row.original.name)
                   router.push(`/trade/perps?asset=${row.original.name}`)
                   onClose()
                 }}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="px-4! py-2.5!">
+                  <TableCell
+                    key={cell.id}
+                    className={cn(
+                      "px-4! py-2.5!",
+                      cell.column.id === "name" ? "flex-1" : "flex-[0.5]"
+                    )}
+                  >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
                 ))}
@@ -223,7 +237,7 @@ const PerpsSearchTable = ({ data, searchTerm, onSelect, onClose, className }: Pr
           )}
         </TableBody>
       </Table>
-    </div>
+    </TableWrapper>
   )
 }
 

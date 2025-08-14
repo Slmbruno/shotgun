@@ -133,10 +133,7 @@ export default function TradeClient() {
         <div className="grid grid-cols-[minmax(700px,_1fr)_364px] gap-1 p-1">
           <div className="flex h-full flex-1 flex-col gap-1">
             <div className="flex flex-col gap-1">
-              <PerpsTradeHeader
-                asset={derivedAsset}
-                onClick={() => setSelectedAsset(derivedAsset.name)}
-              />
+              <PerpsTradeHeader asset={derivedAsset} />
 
               {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
               <ResizableDiv
@@ -204,10 +201,7 @@ export default function TradeClient() {
         </div>
       ) : (
         <>
-          <PerpsTradeHeader
-            asset={derivedAsset}
-            onClick={() => setSelectedAsset(derivedAsset.name)}
-          />
+          <PerpsTradeHeader asset={derivedAsset} />
 
           {mobileView === "markets" ? (
             <div className="flex h-full min-h-0 flex-1 flex-col">

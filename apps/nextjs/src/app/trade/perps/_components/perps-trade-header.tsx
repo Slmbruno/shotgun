@@ -16,7 +16,7 @@ import { cn } from "@shotgun/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { getAssetLogoHyperliquid } from "../utils"
 
-const PerpsTradeHeader = ({ asset, onClick }: { asset: DerivedAsset; onClick: () => void }) => {
+const PerpsTradeHeader = ({ asset }: { asset: DerivedAsset }) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   const [favoriteAssets, setFavoriteAssets] = usePerpsFavoriteAssets()
@@ -42,7 +42,7 @@ const PerpsTradeHeader = ({ asset, onClick }: { asset: DerivedAsset; onClick: ()
     return (
       <Card className="scrollbar-hide flex w-full items-center justify-between overflow-x-scroll p-2">
         <div className="flex items-center gap-10">
-          <AssetDialogPopover selectedTab={TraderType.PERPS} onSelect={onClick}>
+          <AssetDialogPopover selectedTab={TraderType.PERPS}>
             <button className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
               <Image className="size-8" src={getAssetLogoHyperliquid(asset.name)} />
               <span className="text-base font-semibold whitespace-nowrap">{asset.name}-USD</span>
@@ -147,7 +147,7 @@ const PerpsTradeHeader = ({ asset, onClick }: { asset: DerivedAsset; onClick: ()
   return (
     <div className="border-b pb-1">
       <div className="flex h-14 items-center justify-between gap-2">
-        <AssetDialogPopover selectedTab={TraderType.PERPS} onSelect={onClick}>
+        <AssetDialogPopover selectedTab={TraderType.PERPS}>
           <button className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
             <Image className="size-8" src={getAssetLogoHyperliquid(asset.name)} />
             <span className="text-base font-semibold whitespace-nowrap">{asset.name}-USD</span>

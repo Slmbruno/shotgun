@@ -15,6 +15,7 @@ import { toast } from "sonner"
 import { useExchangeClient } from "../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import Button from "~/components/ui/Button"
 import {
@@ -108,8 +109,10 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
         cell: ({ row }) => {
           return (
             <div className="flex items-center gap-x-2">
-              <img src={getAssetLogoHyperliquid(row.original.coin)} className="h-5 w-5" />
-              <div className="font-medium group-hover:underline">{row.original.coin}</div>
+              <Image src={getAssetLogoHyperliquid(row.original.coin)} className="size-7" />
+              <div className="text-foreground-secondary font-medium group-hover:underline">
+                {row.original.coin}
+              </div>
             </div>
           )
         },
@@ -120,7 +123,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
           return (
             <Badge
               className="inline-flex font-semibold uppercase"
-              variant={row.original.side === "A" ? "destructive" : "positive"}
+              variant={row.original.side === "A" ? "positive" : "destructive"}
             >
               {row.original.side === "A" ? "Buy" : "Sell"}
             </Badge>
@@ -203,7 +206,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
           table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              className="group cursor-pointer"
+              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
               onClick={(e) => handleClick(e, row.original.coin)}
               onMouseUp={(e) => onMouseUp(e, row.original.coin)}
             >

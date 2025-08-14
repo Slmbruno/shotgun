@@ -12,6 +12,7 @@ import { formatDistanceToNow } from "date-fns"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
 import {
   HeaderTableRow,
@@ -23,8 +24,6 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/table-v2"
-
-import { cn } from "@shotgun/utils"
 
 import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
@@ -113,21 +112,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | nu
       }),
       columnHelper.accessor("closedPnl", {
         header: "Close PnL",
-        cell: ({ row }) => {
-          return (
-            <p
-              className={cn(
-                Number(row.original.closedPnl) === 0
-                  ? "text-foreground-tertiary"
-                  : Number(row.original.closedPnl) > 0
-                    ? "text-positive"
-                    : "text-destructive"
-              )}
-            >
-              {formatCurrency(row.original.closedPnl, { precision: 2 })}
-            </p>
-          )
-        },
+        cell: ({ row }) => <Cell value={row.original.closedPnl} precision={2} signed />,
       }),
     ]
   }, [formatCurrency])
@@ -177,7 +162,7 @@ export default function TradeHistoryTable({ data }: { data?: hl.WsUserFills | nu
           table.getRowModel().rows.map((row) => (
             <TableRow
               key={row.id}
-              className="group cursor-pointer"
+              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
               onClick={(e) => handleClick(e, row.original.coin)}
               onMouseUp={(e) => onMouseUp(e, row.original.coin)}
             >
