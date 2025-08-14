@@ -142,20 +142,21 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
   const solPrice = useSolPrice()
 
-  const { inAmountUSD, outSymbol, inSymbol } = useMemo(() => {
+  const { inAmountUSD, outSymbol, inSymbol, inAmountSOL } = useMemo(() => {
     const inSymbol = tradeType === "buy" ? "SOL" : tokenInfo?.metadata.symbol
     const outSymbol = tradeType === "buy" ? tokenInfo?.metadata.symbol : "SOL"
 
     const tokenPrice = tokenInfo?.pool.price ?? 0
 
-    if (!solPrice.data?.price) return { inAmountUSD: 0, outSymbol, inSymbol }
+    if (!solPrice.data?.price) return { inAmountUSD: 0, outSymbol, inSymbol, inAmountSOL: 0 }
 
-    const inputAmount = Number(buyAmount) || 0
+    const inputAmount = tradeType === "buy" ? Number(buyAmount) || 0 : Number(sellAmount) || 0
 
     return {
       inAmountUSD: inputAmount * (tradeType === "buy" ? solPrice.data.price : tokenPrice),
       outSymbol,
       inSymbol,
+      inAmountSOL: tradeType === "buy" ? 0 : (inputAmount * tokenPrice) / solPrice.data.price,
     }
   }, [
     tradeType,
@@ -163,6 +164,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     tokenInfo?.pool.price,
     solPrice.data?.price,
     buyAmount,
+    sellAmount,
   ])
 
   const aggregatedInTokenBalance = useMemo(() => {
@@ -193,6 +195,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       if (!Number(sellAmount)) {
         setIsInputValid("Enter an amount")
         setOutAmount("0")
+        return null
+      }
+
+      if (Number(inAmountSOL) < MIN_SOL_BUY_AMOUNT) {
+        toast.info(`Minimum sell amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
 
@@ -353,7 +360,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     validateSellAmount()
   }, [
     activeWallets,
+    buyAmount,
     currentPreset,
+    inAmountSOL,
     sellAmount,
     sellPercentage,
     tokenInfo,
@@ -391,6 +400,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
       for (const wallet of activeWallets) {
         const walletBalance = walletBalances?.[wallet]
+
         if (!walletBalance) {
           console.log("wallet not found", wallet)
 
@@ -402,17 +412,13 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         const inTokenBalance = walletBalance[SOL_ADDRESS]
 
         if (!inTokenBalance || !Number(inTokenBalance.balance)) {
-          invalid.push({
-            address: wallet,
-            error: `No SOL in wallet`,
-          })
+          invalid.push({ address: wallet, error: `No SOL in wallet` })
           continue
         }
 
         noBalances = false
 
         if (Number(inTokenBalance.balance) < Number(buyAmount)) {
-          console.log("insufficient balance", wallet)
           invalid.push({ address: wallet, error: "Insufficient Balance" })
           continue
         }
@@ -724,12 +730,24 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                 disabled={!tokenInfo}
                 placeholder="0.00"
                 onChange={(e) => {
+                  let newValue = e.target.value
+
                   if (tradeType === "buy") {
-                    setBuyAmount(parseInputValue(e.target.value, 9))
+                    // if (Number(newValue) > Number(aggregatedInTokenBalance)) {
+                    //   newValue = aggregatedInTokenBalance.toString()
+                    // }
+
+                    setBuyAmount(parseInputValue(newValue, 9))
                   } else {
-                    setSellAmount(
-                      parseInputValue(e.target.value, tokenInfo?.metadata.decimals ?? 0)
-                    )
+                    if (sellPercentage) {
+                      setSellPercentage("")
+                    }
+
+                    if (Number(newValue) > Number(aggregatedInTokenBalance)) {
+                      newValue = aggregatedInTokenBalance.toString()
+                    }
+
+                    setSellAmount(parseInputValue(newValue, tokenInfo?.metadata.decimals ?? 0))
                   }
                 }}
                 className="w-full border-none hover:bg-transparent!"
@@ -740,13 +758,15 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             </div>
 
             <div className="text-foreground-tertiary flex h-4 items-center justify-between text-xs">
-              {tradeType === "buy" && (
+              {tradeType === "buy" ? (
                 <>
                   <p>{formatCurrency(inAmountUSD)}</p>
                   <p>
                     ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
                   </p>
                 </>
+              ) : (
+                <p>{formatAmount(Number(inAmountSOL), { precision: 4 })} SOL</p>
               )}
             </div>
           </div>

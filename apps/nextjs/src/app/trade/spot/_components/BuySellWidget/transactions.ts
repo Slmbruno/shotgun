@@ -401,14 +401,13 @@ function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
 
 function isInstructionValid(instruction: InstructionInfo) {
   if (instruction.parsed.type === "transfer") {
-    if ("amount" in instruction.parsed.info) {
-      return true
-    }
+    return "amount" in instruction.parsed.info
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (instruction.parsed.type === "transferChecked") {
-    if ("tokenAmount" in instruction.parsed.info) {
-      return true
-    }
+    return "tokenAmount" in instruction.parsed.info
   }
+
+  return false
 }
