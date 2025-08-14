@@ -20,10 +20,10 @@ const TokenDiscoveryPage = () => {
     <div className="mx-auto flex size-full flex-col p-2 lg:p-6">
       <div className="mb-4 flex items-center justify-between">
         <div className="hidden items-center gap-4 lg:flex">
-          <h1 className="text-xl font-bold">Trending Tokens</h1>
+          <h1 className="text-xl font-bold whitespace-nowrap">Trending Tokens</h1>
         </div>
 
-        <div className="flex w-full items-center justify-between gap-4 lg:justify-start">
+        <div className="flex w-full items-center justify-between gap-4 lg:justify-end">
           <TabSwitch
             activeTab={tier}
             size={isDesktop ? "md" : "sm"}
