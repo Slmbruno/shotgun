@@ -51,7 +51,7 @@ export const TimeAgo = ({
   const isMigrated = migratedTxHash && migratedTxHash === hash
 
   return (
-    <span className={cn("flex items-center gap-1", className)}>
+    <span className={cn("text-foreground-tertiary flex items-center gap-1", className)}>
       {isMigrated ? <span title="Migrated">Ⓜ️</span> : timeAgo}
     </span>
   )
@@ -88,18 +88,6 @@ export const columns = [
     ),
   }),
   columnHelper.display({
-    id: "Price",
-    header: () => <PriceHeader tableId="all-trades-table-price" />,
-    cell: ({ row }) => (
-      <PriceCell
-        tableId="all-trades-table-price"
-        market_cap={row.original.market_cap_usd}
-        value={row.original.price_usd}
-      />
-    ),
-  }),
-
-  columnHelper.display({
     header: "Token Amount",
     cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
   }),
@@ -126,6 +114,17 @@ export const columns = [
           value={row.original.volume_usd}
         />
       </div>
+    ),
+  }),
+  columnHelper.display({
+    id: "Price",
+    header: () => <PriceHeader tableId="all-trades-table-price" />,
+    cell: ({ row }) => (
+      <PriceCell
+        tableId="all-trades-table-price"
+        market_cap={row.original.market_cap_usd}
+        value={row.original.price_usd}
+      />
     ),
   }),
   columnHelper.display({

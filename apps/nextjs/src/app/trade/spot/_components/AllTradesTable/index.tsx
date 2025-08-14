@@ -110,9 +110,7 @@ const AllTradesTable = () => {
                   key={header.id}
                   header={header}
                   sortBy="time"
-                  className={cn(header.id === "time" || header.id === "Type" ? "w-16" : "flex-1", {
-                    "justify-end": header.id === "Trader",
-                  })}
+                  className={cn(header.id === "time" || header.id === "Type" ? "w-16" : "flex-1")}
                 />
               ))}
             </HeaderTableRow>
@@ -135,10 +133,7 @@ const AllTradesTable = () => {
                     key={cell.id}
                     className={cn(
                       "group relative py-2!",
-                      cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1",
-                      {
-                        "justify-end": cell.column.id === "Trader",
-                      }
+                      cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1"
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

@@ -1,12 +1,13 @@
 import { createColumnHelper } from "@tanstack/react-table"
-import { Droplets, Filter, Star } from "lucide-react"
+import { Filter } from "lucide-react"
 
 import { Cell } from "~/components/tableCells"
 import { Button } from "~/components/ui"
 
 import { TopTrader } from "@shotgun/types/trending"
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
+import SpotTraderCell from "../AllTradesTable/SpotTraderCell"
 import RemainingCell from "../HoldersTable/RemainingCell"
 
 const columnHelper = createColumnHelper<TopTrader>()
@@ -14,25 +15,11 @@ const columnHelper = createColumnHelper<TopTrader>()
 export const columns = [
   columnHelper.display({
     id: "Rank",
-    cell: ({ row }) => <p>{row.index + 1}</p>,
+    cell: ({ row }) => <p className="text-foreground-tertiary">{row.index + 1}</p>,
   }),
   columnHelper.display({
     header: "Trader",
-    cell: ({ row }) => (
-      <div className="flex items-center gap-2">
-        {row.original.tag ? (
-          <>
-            <Droplets className="size-3 stroke-blue-400" />
-            <p className="text-foreground-tertiary">{row.original.tag}</p>
-          </>
-        ) : (
-          <>
-            <Star className="size-3" />
-            <p>{formatAddress(row.original.address, 3)}</p>
-          </>
-        )}
-      </div>
-    ),
+    cell: ({ row }) => <SpotTraderCell data={row.original} />,
   }),
   columnHelper.display({
     header: "Bought",
@@ -61,9 +48,9 @@ export const columns = [
   columnHelper.display({
     header: "TXs",
     cell: ({ row }) => (
-      <p className="text-foreground-tertiary">
-        <span className="text-positive">{row.original.buys}</span>/
-        <span className="text-destructive">{row.original.sells}</span>
+      <p className="text-border">
+        <span className="text-primary-green">{row.original.buys}</span>/
+        <span className="text-primary-red">{row.original.sells}</span>
       </p>
     ),
   }),

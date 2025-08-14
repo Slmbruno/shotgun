@@ -13,37 +13,43 @@ const columnHelper = createColumnHelper<TopTrader>()
 export const columns = [
   columnHelper.display({
     id: "Rank",
-    cell: ({ row }) => <p>{row.index + 1}</p>,
+    cell: ({ row }) => <p className="text-foreground-tertiary">{row.index + 1}</p>,
   }),
   columnHelper.display({
     header: "Trader",
     cell: ({ row }) => <SpotTraderCell data={row.original} />,
   }),
+  // columnHelper.display({
+  //   header: "Sol Balance",
+  //   cell: ({ row }) => <Cell value={row.original.pnl} precision={2} signed />,
+  // }),
   columnHelper.display({
     header: "Bought",
     cell: ({ row }) => (
-      <div>
-        <p>{formatAmount(row.original.bought_usd, { abbreviate: true })}</p>
-        <p>{formatAmount(row.original.bought, { abbreviate: true })}</p>
+      <div className="flex flex-col gap-0.5">
+        <Cell value={row.original.bought_usd} colorCoded={false} />
+        <p className="text-foreground-tertiary">
+          {formatAmount(row.original.bought, { abbreviate: true })}{" "}
+          {row.original.tokenInfo?.metadata.symbol}
+        </p>
       </div>
     ),
   }),
   columnHelper.display({
     header: "Sold",
     cell: ({ row }) => (
-      <div>
-        <p>{formatAmount(row.original.sold_usd, { abbreviate: true })}</p>
-        <p>{formatAmount(row.original.sold, { abbreviate: true })}</p>
+      <div className="flex flex-col gap-0.5">
+        <Cell value={row.original.sold_usd} colorCoded={false} />
+        <p className="text-foreground-tertiary">
+          {formatAmount(row.original.sold, { abbreviate: true })}{" "}
+          {row.original.tokenInfo?.metadata.symbol}
+        </p>
       </div>
     ),
   }),
   columnHelper.display({
-    header: "TXs",
-    cell: ({ row }) => <p>{formatAmount(row.original.txns, { abbreviate: true, decimals: 0 })}</p>,
-  }),
-  columnHelper.display({
     header: "PnL",
-    cell: ({ row }) => <Cell value={row.original.pnl} precision={2} />,
+    cell: ({ row }) => <Cell value={row.original.pnl} precision={2} signed />,
   }),
   columnHelper.display({
     header: "Remaining",

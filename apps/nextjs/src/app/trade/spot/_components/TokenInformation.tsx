@@ -28,145 +28,151 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-4 px-3 py-4">
-        <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col gap-4 px-3 py-4">
+        <div className="flex items-center justify-evenly gap-4">
+          <div className="flex flex-col items-center gap-1">
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                holders?.top_10_percent && holders.top_10_percent > 15
+                  ? "text-primary-red"
+                  : "text-primary-green"
+              )}
+            >
+              <UserRoundCheck className="size-3" />
+              {isHoldersLoading ? (
+                <Skeleton className="h-5 w-12" />
+              ) : (
+                <p className="font-medium">{formatPercentage(holders?.top_10_percent)}</p>
+              )}
+            </div>
+            <p className="text-foreground-tertiary text-xs">Top 10 H.</p>
+          </div>
+
+          <div className="flex flex-col items-center gap-1">
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                holders?.dev_percent && holders.dev_percent > 25
+                  ? "text-primary-red"
+                  : "text-primary-green"
+              )}
+            >
+              <ChefHat className="size-3" />
+              {isHoldersLoading ? (
+                <Skeleton className="h-5 w-12" />
+              ) : (
+                <p className="font-medium">{formatPercentage(holders?.dev_percent)}</p>
+              )}
+            </div>
+            <p className="text-foreground-tertiary text-xs">Dev H.</p>
+          </div>
+
           <div
             className={cn(
-              "flex items-center gap-1",
-              holders?.top_10_percent && holders.top_10_percent > 15
+              "flex flex-col items-center gap-1",
+              holders?.insiders_percent && holders.insiders_percent > 5
                 ? "text-primary-red"
                 : "text-primary-green"
             )}
           >
-            <UserRoundCheck className="size-3" />
-            {isHoldersLoading ? (
-              <Skeleton className="h-5 w-12" />
-            ) : (
-              <p className="font-medium">{formatPercentage(holders?.top_10_percent)}</p>
-            )}
+            <div className="flex items-center gap-1">
+              <Ghost className="size-3" />
+              {isHoldersLoading ? (
+                <Skeleton className="h-5 w-12" />
+              ) : (
+                <p className="font-medium">{formatPercentage(holders?.insiders_percent)}</p>
+              )}
+            </div>
+            <p className="text-foreground-tertiary text-xs">Insiders</p>
           </div>
-          <p className="text-foreground-tertiary text-xs">Top 10 H.</p>
         </div>
 
-        <div className="flex flex-col items-center gap-1">
+        <div className="flex items-center justify-evenly gap-4">
           <div
             className={cn(
-              "flex items-center gap-1",
-              holders?.dev_percent && holders.dev_percent > 25
+              "flex flex-col items-center gap-1",
+              holders?.snipers_percent && holders.snipers_percent > 5
                 ? "text-primary-red"
                 : "text-primary-green"
             )}
           >
-            <ChefHat className="size-3" />
-            {isHoldersLoading ? (
-              <Skeleton className="h-5 w-12" />
-            ) : (
-              <p className="font-medium">{formatPercentage(holders?.dev_percent)}</p>
-            )}
+            <div className="flex items-center gap-1">
+              <Crosshair className="size-3" />
+              {isHoldersLoading ? (
+                <Skeleton className="h-5 w-12" />
+              ) : (
+                <p className="font-medium">{formatPercentage(holders?.snipers_percent)}</p>
+              )}
+            </div>
+            <p className="text-foreground-tertiary text-xs">Snipers</p>
           </div>
-          <p className="text-foreground-tertiary text-xs">Dev H.</p>
-        </div>
 
-        <div
-          className={cn(
-            "flex flex-col items-center gap-1",
-            holders?.insiders_percent && holders.insiders_percent > 5
-              ? "text-primary-red"
-              : "text-primary-green"
-          )}
-        >
-          <div className="flex items-center gap-1">
-            <Ghost className="size-3" />
-            {isHoldersLoading ? (
-              <Skeleton className="h-5 w-12" />
-            ) : (
-              <p className="font-medium">{formatPercentage(holders?.insiders_percent)}</p>
-            )}
-          </div>
-          <p className="text-foreground-tertiary text-xs">Insiders</p>
-        </div>
-
-        <div
-          className={cn(
-            "flex flex-col items-center gap-1",
-            holders?.snipers_percent && holders.snipers_percent > 5
-              ? "text-primary-red"
-              : "text-primary-green"
-          )}
-        >
-          <div className="flex items-center gap-1">
-            <Crosshair className="size-3" />
-            {isHoldersLoading ? (
-              <Skeleton className="h-5 w-12" />
-            ) : (
-              <p className="font-medium">{formatPercentage(holders?.snipers_percent)}</p>
-            )}
-          </div>
-          <p className="text-foreground-tertiary text-xs">Snipers</p>
-        </div>
-
-        <div
-          className={cn(
-            "flex flex-col items-center gap-1",
-            devInfo?.migrated && devInfo.migrated > 0
-              ? "text-primary-green"
-              : "text-foreground-tertiary"
-          )}
-        >
-          <div className="flex items-center gap-1">
-            <Origami className="size-3" />
-            {isDevInfoLoading ? (
-              <Skeleton className="h-5 w-12" />
-            ) : (
-              <p className="font-medium">
-                {devInfo?.migrated}{" "}
-                <span className="text-foreground-tertiary">/ {devInfo?.total}</span>
-              </p>
-            )}
-          </div>
-          <p className="text-foreground-tertiary text-xs">Migrated</p>
-        </div>
-
-        <div className="flex flex-col items-center gap-1">
           <div
             className={cn(
-              "flex items-center gap-1",
-              realTimeTokenInfo?.pool.burnt && realTimeTokenInfo.pool.burnt > 50
+              "flex flex-col items-center gap-1",
+              devInfo?.migrated && devInfo.migrated > 0
                 ? "text-primary-green"
-                : "text-primary-red"
+                : "text-foreground-tertiary"
             )}
           >
-            <Flame className="size-3" />
-            <p className="font-medium">{formatPercentage(realTimeTokenInfo?.pool.burnt)}</p>
+            <div className="flex items-center gap-1">
+              <Origami className="size-3" />
+              {isDevInfoLoading ? (
+                <Skeleton className="h-5 w-12" />
+              ) : (
+                <p className="font-medium">
+                  {devInfo?.migrated}{" "}
+                  <span className="text-foreground-tertiary">/ {devInfo?.total}</span>
+                </p>
+              )}
+            </div>
+            <p className="text-foreground-tertiary text-xs">Migrated</p>
           </div>
-          <p className="text-foreground-tertiary text-xs">LP Burned</p>
+
+          <div className="flex flex-col items-center gap-1">
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                realTimeTokenInfo?.pool.burnt && realTimeTokenInfo.pool.burnt > 50
+                  ? "text-primary-green"
+                  : "text-primary-red"
+              )}
+            >
+              <Flame className="size-3" />
+              <p className="font-medium">{formatPercentage(realTimeTokenInfo?.pool.burnt)}</p>
+            </div>
+            <p className="text-foreground-tertiary text-xs">LP Burned</p>
+          </div>
         </div>
 
-        <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center gap-1">
-            <UsersRound className="size-3" />
-            {isHoldersLoading ? (
-              <Skeleton className="h-5 w-12" />
-            ) : (
-              <p className="font-medium">
-                {formatAmount(holders?.holders, { abbreviate: true, decimals: 0 })}
-              </p>
-            )}
+        <div className="flex items-center justify-evenly gap-4">
+          <div className="flex flex-col items-center gap-1">
+            <div className="text-foreground-secondary flex items-center gap-1">
+              <UsersRound className="size-3" />
+              {isHoldersLoading ? (
+                <Skeleton className="h-5 w-12" />
+              ) : (
+                <p className="font-medium">
+                  {formatAmount(holders?.holders, { abbreviate: true, decimals: 0 })}
+                </p>
+              )}
+            </div>
+            <p className="text-foreground-tertiary text-xs">Holders</p>
           </div>
-          <p className="text-foreground-tertiary text-xs">Holders</p>
-        </div>
 
-        <div className="flex flex-col items-center gap-1">
-          <div
-            className={cn(
-              "flex items-center gap-1",
-              realTimeTokenInfo?.dex_paid ? "text-primary-green" : "text-primary-red"
-            )}
-          >
-            <Store className={cn("size-3")} />
-            <p className="font-medium">{realTimeTokenInfo?.dex_paid ? "Paid" : "Unpaid"}</p>
+          <div className="flex flex-col items-center gap-1">
+            <div
+              className={cn(
+                "flex items-center gap-1",
+                realTimeTokenInfo?.dex_paid ? "text-primary-green" : "text-primary-red"
+              )}
+            >
+              <Store className={cn("size-3")} />
+              <p className="font-medium">{realTimeTokenInfo?.dex_paid ? "Paid" : "Unpaid"}</p>
+            </div>
+            <p className="text-foreground-tertiary text-xs">Dex Paid</p>
           </div>
-          <p className="text-foreground-tertiary text-xs">Dex Paid</p>
         </div>
       </div>
 

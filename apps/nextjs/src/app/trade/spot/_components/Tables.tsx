@@ -70,7 +70,7 @@ const Tables = ({ token, showTradesPanel }: Props) => {
   const Wrapper = isDesktop ? TableWrapper : "div"
 
   return (
-    <Wrapper className="flex size-full flex-col lg:h-[700px]">
+    <Wrapper className="flex size-full flex-col">
       <div className="flex items-center justify-between border-b">
         <MainTab
           role="perps-trader-tab"

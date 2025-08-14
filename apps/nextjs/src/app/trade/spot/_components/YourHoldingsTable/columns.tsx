@@ -15,17 +15,20 @@ const columnHelper = createColumnHelper<PortfolioHoldings>()
 
 export const columns = [
   columnHelper.display({
+    id: "id",
+    enableSorting: false,
+    cell: ({ row }) => <Identicon string={row.original.wallet_address} size={12} simple />,
+  }),
+  columnHelper.display({
     id: "Asset",
     enableSorting: false,
     header: () => (
       <div className="flex items-center gap-1">
-        <p>Asset</p>
+        <p>Token</p>
       </div>
     ),
     cell: ({ row }) => (
       <div className="flex items-center gap-2.5">
-        <Identicon string={row.original.wallet_address} size={12} simple />
-
         <Image
           alt=""
           src={decodeURIComponent(row.original.token?.image || "") || undefined}
@@ -48,18 +51,13 @@ export const columns = [
     cell: ({ row }) => {
       if ("unrealized" in row.original) {
         if (row.original.unrealized === 0 && row.original.unrealized_roi === 0) {
-          return <Badge variant="destructive">SOLD ALL</Badge>
+          return <Badge variant="secondary">SOLD ALL</Badge>
         }
 
         return (
-          <div className="flex flex-col">
-            <Cell value={row.original.unrealized} precision={2} className="text-base font-medium" />
-            <Cell
-              value={row.original.unrealized_roi}
-              precision={2}
-              percentage
-              className="text-xs"
-            />
+          <div className="flex flex-col text-xs">
+            <Cell value={row.original.unrealized} precision={2} signed />
+            <Cell value={row.original.unrealized_roi} precision={2} percentage signed />
           </div>
         )
       }
@@ -72,13 +70,13 @@ export const columns = [
     cell: ({ row }) => {
       if ("realized" in row.original) {
         if (row.original.realized === 0 && row.original.roi === 0) {
-          return <Badge variant="positive">HODL</Badge>
+          return <Badge variant="secondary">HODL</Badge>
         }
 
         return (
-          <div className="flex flex-col">
-            <Cell value={row.original.realized} precision={2} className="text-base font-medium" />
-            <Cell value={row.original.roi} precision={2} percentage className="text-xs" />
+          <div className="flex flex-col text-xs">
+            <Cell value={row.original.realized} precision={2} />
+            <Cell value={row.original.roi} precision={2} percentage />
           </div>
         )
       }
@@ -89,13 +87,8 @@ export const columns = [
   columnHelper.display({
     header: "Holdings",
     cell: ({ row }) => (
-      <div>
-        <Cell
-          colorCoded={false}
-          value={row.original.balanceValue}
-          decimals={2}
-          className="text-base font-medium"
-        />
+      <div className="text-xs">
+        <Cell colorCoded={false} value={row.original.balanceValue} decimals={2} />
         <p className="text-foreground-tertiary text-xs">
           {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
           {row.original.token?.symbol}
@@ -111,13 +104,7 @@ export const columns = [
 
         return (
           <div className="flex flex-col gap-0.5 text-xs">
-            <Cell
-              colorCoded={false}
-              value={row.original.avgBuy}
-              precision={4}
-              decimals={2}
-              className="font-medium"
-            />
+            <Cell colorCoded={false} value={row.original.avgBuy} precision={4} decimals={2} />
 
             <Cell
               colorCoded={false}
@@ -162,12 +149,12 @@ export const columns = [
     cell: ({ row }) => {
       if ("buy_transactions" in row.original && "sell_transactions" in row.original) {
         return (
-          <div className="text-foreground-tertiary text-base">
-            <span className="text-positive">
+          <div className="text-border-secondary text-xs">
+            <span className="text-primary-green">
               {formatAmount(row.original.buy_transactions, { decimals: 0 })}
             </span>
-            {" / "}
-            <span className="text-destructive">
+            {"/"}
+            <span className="text-primary-red">
               {formatAmount(row.original.sell_transactions, { decimals: 0 })}
             </span>
           </div>

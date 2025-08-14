@@ -95,11 +95,7 @@ const HoldersTable = () => {
                   key={header.id}
                   header={header}
                   className={cn(
-                    header.id === "Rank"
-                      ? "w-12"
-                      : header.id === "Trader" || header.id === "Remaining"
-                        ? "flex-1"
-                        : "flex-[0.5]"
+                    header.id === "Rank" ? "w-12" : header.id === "Trader" ? "flex-1" : "flex-[0.5]"
                   )}
                 />
               ))}
@@ -123,7 +119,7 @@ const HoldersTable = () => {
                     className={cn(
                       cell.column.id === "Rank"
                         ? "w-12"
-                        : cell.column.id === "Trader" || cell.column.id === "Remaining"
+                        : cell.column.id === "Trader"
                           ? "flex-1"
                           : "flex-[0.5]"
                     )}

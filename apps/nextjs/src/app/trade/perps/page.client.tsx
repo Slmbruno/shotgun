@@ -130,7 +130,7 @@ export default function TradeClient() {
       </div>
 
       {isDesktop ? (
-        <div className="grid grid-cols-[minmax(700px,_1fr)_310px] gap-1 p-1">
+        <div className="grid grid-cols-[minmax(700px,_1fr)_364px] gap-1 p-1">
           <div className="flex h-full flex-1 flex-col gap-1">
             <div className="flex flex-col gap-1">
               <PerpsTradeHeader

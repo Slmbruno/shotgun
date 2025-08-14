@@ -41,7 +41,7 @@ export const columns = [
   columnHelper.display({
     header: "Trending Tokens",
     cell: ({ row }) => (
-      <div className="flex items-center">
+      <div className="text-foreground-secondary flex items-center">
         <WatchlistButton data={row.original} />
 
         <Image
@@ -50,19 +50,33 @@ export const columns = [
           src={row.original.metadata.image ? row.original.metadata.image : undefined}
         />
 
-        <p className="text-xs underline">{row.original.metadata.symbol}</p>
+        <p className="group-hover:text-foreground text-xs group-hover:underline">
+          {row.original.metadata.symbol}
+        </p>
       </div>
     ),
   }),
   columnHelper.display({
-    header: "MCap",
+    header: "M Cap",
     cell: ({ row }) => (
-      <Cell value={row.original.pool.market_cap} decimals={2} colorCoded={false} />
+      <Cell
+        value={row.original.pool.market_cap}
+        decimals={2}
+        colorCoded={false}
+        className="text-foreground-secondary"
+      />
     ),
   }),
   columnHelper.display({
     header: "Last Price",
-    cell: ({ row }) => <Cell value={row.original.pool.price} colorCoded={false} precision={2} />,
+    cell: ({ row }) => (
+      <Cell
+        value={row.original.pool.price}
+        colorCoded={false}
+        precision={2}
+        className="text-foreground-secondary"
+      />
+    ),
   }),
   columnHelper.display({
     header: "24h Change",
@@ -72,18 +86,27 @@ export const columns = [
         percentage
         precision={2}
         decimals={2}
+        signed
       />
     ),
   }),
 
   columnHelper.display({
     header: "Volume",
-    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
+    cell: ({ row }) => (
+      <Cell
+        value={row.original.pool.volume}
+        colorCoded={false}
+        className="text-foreground-secondary"
+      />
+    ),
   }),
   columnHelper.display({
     header: "Holders",
     cell: ({ row }) => (
-      <p>{formatAmount(row.original.holders.holders, { abbreviate: true, precision: 2 })}</p>
+      <p className="text-foreground-secondary">
+        {formatAmount(row.original.holders.holders, { abbreviate: true, precision: 2 })}
+      </p>
     ),
   }),
 ]

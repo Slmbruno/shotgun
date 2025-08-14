@@ -3,11 +3,10 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { SpotAvatar } from "~/app/trenches/_components/SpotAvatar"
 import { Cell } from "~/components/tableCells"
 import { Badge } from "~/components/ui/Badge"
-import CopyButton from "~/components/ui/CopyButton"
 
 import { CurveStatus, DevTokenInfo } from "@shotgun/types/trending"
 import { getTimeDifference } from "@shotgun/utils"
-import { formatAddress, formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<DevTokenInfo>()
 
@@ -25,17 +24,9 @@ export const columns = [
           image={row.original.metadata.image ?? undefined}
           size={40}
         />
-        <div>
-          <p className="max-w-24 truncate text-base font-medium group-hover:underline">
-            {row.original.metadata.symbol}
-          </p>
-          <div className="flex items-center gap-1">
-            <p className="text-foreground-tertiary text-xs">
-              {formatAddress(row.original.metadata.address, 3)}
-            </p>
-            <CopyButton text={row.original.metadata.address} size={12} />
-          </div>
-        </div>
+        <p className="max-w-24 truncate text-base font-medium group-hover:underline">
+          {row.original.metadata.symbol}
+        </p>
       </div>
     ),
   }),
@@ -51,7 +42,7 @@ export const columns = [
           row.original.metadata.curve_status === CurveStatus.GRADUATED ? "positive" : "destructive"
         }
       >
-        {row.original.metadata.curve_status === CurveStatus.GRADUATED ? "Yes" : "No"}
+        {row.original.metadata.curve_status === CurveStatus.GRADUATED ? "TRUE" : "FALSE"}
       </Badge>
     ),
   }),

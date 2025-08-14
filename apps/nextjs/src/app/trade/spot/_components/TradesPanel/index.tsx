@@ -36,6 +36,19 @@ export type SpotTradingTradeWithMaxValue = SpotTransaction & {
   maxValue: number
 }
 
+function getClassname(id: string, compactMode: boolean) {
+  const isTimeOrType = id === "time" || id === "Type"
+  const isTrader = id === "Trader"
+
+  return cn("px-2! py-1!", {
+    "w-12": isTimeOrType && compactMode,
+    "w-16": isTimeOrType && !compactMode,
+    "flex-[1.5]": isTrader && compactMode,
+    "flex-1": (!isTimeOrType && !isTrader) || (isTrader && !compactMode),
+    "justify-end": id === "time",
+  })
+}
+
 const TradesPanel = () => {
   const compactMode = useSettingsStore((s) => s.trading.compactMode)
   const setCompactMode = useSettingsStore((s) => s.actions.setCompactMode)
@@ -140,13 +153,7 @@ const TradesPanel = () => {
                     key={header.id}
                     sortBy={"time"}
                     header={header}
-                    className={cn(
-                      "px-2! py-1!",
-                      header.id === "time" || header.id === "Type" ? "w-16" : "flex-1",
-                      {
-                        "justify-end": header.id !== "Amount",
-                      }
-                    )}
+                    className={getClassname(header.id, compactMode)}
                   />
                 ))}
               </HeaderTableRow>
@@ -171,18 +178,11 @@ const TradesPanel = () => {
                   }}
                 >
                   {row.getVisibleCells().map((cell, index) => {
-                    const isTimeOrType = cell.column.id === "time" || cell.column.id === "Type"
-                    const isTrader = cell.column.id === "Trader"
-                    const isAmount = cell.column.id === "Amount"
-                    const className = cn("px-2! py-1!", {
-                      "w-12": isTimeOrType && compactMode,
-                      "w-16": isTimeOrType && !compactMode,
-                      "flex-[1.5]": isTrader && compactMode,
-                      "flex-1": (!isTimeOrType && !isTrader) || (isTrader && !compactMode),
-                      "justify-end": !isAmount,
-                    })
                     return (
-                      <TableCell key={cell.id} className={className}>
+                      <TableCell
+                        key={cell.id}
+                        className={getClassname(cell.column.id, compactMode)}
+                      >
                         {index === 0 && (
                           <span
                             style={{

@@ -107,183 +107,181 @@ function SpotTradingPageInner() {
     <div className="flex size-full flex-col">
       {favoriteAssets.length > 0 && <WatchlistBar />}
 
-      <div className="flex size-full flex-col lg:gap-1 lg:overflow-y-auto lg:p-1">
-        <SpotTradeHeader />
+      {isDesktop ? (
+        <div className="grid size-full grid-cols-[minmax(700px,_1fr)_364px] gap-1 p-1">
+          <div className="flex h-full flex-1 flex-col gap-1">
+            <div className="flex flex-col gap-1">
+              <SpotTradeHeader />
 
-        <div className="relative flex min-h-0 flex-1 flex-col lg:flex-row lg:gap-1">
-          {isDesktop ? (
-            <>
-              <section id="left" className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex flex-col gap-1">
-                  {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
-                  <ResizableDiv
-                    initialHeight={550}
-                    minHeight={200}
-                    maxHeight={890}
-                    persistKey="trade-spot"
-                  >
-                    <Card
-                      className="relative flex h-full"
-                      onMouseEnter={() => setShowRuggedWarning(false)}
-                      onMouseLeave={() => setShowRuggedWarning(true)}
-                    >
-                      {realTimeTokenInfo?.risk.rugged === true && (
-                        <div
-                          className={cn(
-                            "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
-                            { "-z-10 opacity-0": !showRuggedWarning }
-                          )}
-                        >
-                          <div className="flex items-center gap-3">
-                            <AlertTriangle className="stroke-alert size-6" />
-                            <p className="text-white">This token has been Rugged</p>
-                          </div>
-                        </div>
+              {/* 890 is somewhat of a magic number here which represents the entries orderbook is displaying without scrolling */}
+              <ResizableDiv
+                initialHeight={550}
+                minHeight={200}
+                maxHeight={890}
+                persistKey="trade-spot"
+              >
+                <Card
+                  className="relative flex h-full"
+                  onMouseEnter={() => setShowRuggedWarning(false)}
+                  onMouseLeave={() => setShowRuggedWarning(true)}
+                >
+                  {realTimeTokenInfo?.risk.rugged === true && (
+                    <div
+                      className={cn(
+                        "absolute inset-0 z-10 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
+                        { "-z-10 opacity-0": !showRuggedWarning }
                       )}
-
-                      <div className="relative flex-1 overflow-visible">
-                        <div
-                          className={cn(
-                            "absolute top-1/2 z-40 h-6 w-3 -translate-y-1/2 place-content-center",
-                            showTradesPanel ? "-right-2" : "right-0"
-                          )}
-                        >
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <button
-                                className="bg-background hover:bg-accent size-full rounded-md border"
-                                onClick={() => setShowTradesPanel(!showTradesPanel)}
-                              >
-                                <ArrowLeft
-                                  size={8}
-                                  className={cn("mx-auto", { "rotate-180": showTradesPanel })}
-                                />
-                              </button>
-                            </TooltipTrigger>
-                            <TooltipContent side="left">
-                              {showTradesPanel ? "Collapse Trades Panel" : "Expand Trades Panel"}
-                            </TooltipContent>
-                          </Tooltip>
-                        </div>
-
-                        {tokenInfo ? <SpotTradingViewChart tokenInfo={tokenInfo} /> : <Loading />}
-                      </div>
-
-                      <div
-                        className={cn(
-                          "overflow-hidden transition-all duration-300 ease-in-out",
-                          showTradesPanel
-                            ? "w-[310px] border-l opacity-100"
-                            : "pointer-events-none w-0 opacity-0"
-                        )}
-                      >
-                        <TradesPanel />
-                      </div>
-                    </Card>
-                  </ResizableDiv>
-                </div>
-                <div className="h-[400px]">
-                  <Tables showTradesPanel={showTradesPanel} />
-                </div>
-              </section>
-
-              <section id="right" className="hidden min-h-0 w-[364px] flex-col gap-1 lg:flex">
-                <UserStats tokenAddress={tokenAddress} />
-                <BuySellWidget />
-
-                <Card>
-                  <div className="flex items-center justify-between px-3 py-2">
-                    <p className="">Volume Insights</p>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setShowVolumeInsights(!showVolumeInsights)}
                     >
-                      <ChevronDown
-                        className={cn(
-                          "stroke-foreground-tertiary hover:stroke-foreground size-6 transition-transform",
-                          { "rotate-180": showVolumeInsights }
-                        )}
-                      />
-                    </Button>
+                      <div className="flex items-center gap-3">
+                        <AlertTriangle className="stroke-alert size-6" />
+                        <p className="text-white">This token has been Rugged</p>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="relative flex-1 overflow-visible">
+                    <div
+                      className={cn(
+                        "absolute top-1/2 z-40 h-6 w-3 -translate-y-1/2 place-content-center",
+                        showTradesPanel ? "-right-2" : "right-0"
+                      )}
+                    >
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button
+                            className="bg-background hover:bg-accent size-full rounded-md border"
+                            onClick={() => setShowTradesPanel(!showTradesPanel)}
+                          >
+                            <ArrowLeft
+                              size={8}
+                              className={cn("mx-auto", { "rotate-180": showTradesPanel })}
+                            />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent side="left">
+                          {showTradesPanel ? "Collapse Trades Panel" : "Expand Trades Panel"}
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
+
+                    {tokenInfo ? <SpotTradingViewChart tokenInfo={tokenInfo} /> : <Loading />}
                   </div>
 
-                  {showVolumeInsights && <VolumeInsights tokenAddress={tokenAddress} />}
-                </Card>
-
-                <Card className="!p-0">
-                  <div className="flex items-center justify-between px-3 py-2">
-                    <p className="">Token Information</p>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => setShowTokenInfo(!showTokenInfo)}
-                    >
-                      <ChevronDown
-                        className={cn(
-                          "stroke-foreground-tertiary hover:stroke-foreground size-6 transition-transform",
-                          { "rotate-180": showTokenInfo }
-                        )}
-                      />
-                    </Button>
+                  <div
+                    className={cn(
+                      "overflow-hidden transition-all duration-300 ease-in-out",
+                      showTradesPanel
+                        ? "w-[310px] border-l opacity-100"
+                        : "pointer-events-none w-0 opacity-0"
+                    )}
+                  >
+                    <TradesPanel />
                   </div>
-
-                  {showTokenInfo && <TokenInformation tokenAddress={tokenAddress} />}
                 </Card>
-              </section>
-            </>
-          ) : mobileView === "trade" ? (
-            <>
-              <div className="flex h-full min-h-0 flex-1 flex-col">
-                {tokenInfo ? <SpotTradingViewChart tokenInfo={tokenInfo} /> : <Loading />}
+              </ResizableDiv>
+            </div>
+
+            <div className="h-[400px]">
+              <Tables showTradesPanel={showTradesPanel} />
+            </div>
+          </div>
+
+          <div className="hidden min-h-0 flex-col gap-1 lg:flex">
+            <UserStats tokenAddress={tokenAddress} />
+            <BuySellWidget />
+
+            <Card>
+              <div className="flex items-center justify-between px-3 py-2">
+                <p className="">Volume Insights</p>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setShowVolumeInsights(!showVolumeInsights)}
+                >
+                  <ChevronDown
+                    className={cn(
+                      "stroke-foreground-tertiary hover:stroke-foreground size-6 transition-transform",
+                      { "rotate-180": showVolumeInsights }
+                    )}
+                  />
+                </Button>
               </div>
 
-              <BuySellWidget />
-            </>
-          ) : mobileView === "transactions" ? (
-            <div className="flex min-h-0 flex-1 flex-col">
-              <TradesPanel />
-            </div>
-          ) : (
-            <div className="flex h-full min-h-0 flex-1 flex-col">
-              {tokenInfo ? <Tables showTradesPanel /> : <Loading />}
-            </div>
-          )}
-          <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
-            <button
-              className={cn(
-                "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-                mobileView === "trade" && "text-primary"
-              )}
-              onClick={() => setMobileView("trade")}
-            >
-              <BarChartBig className="size-4" />
-              Trade
-            </button>
+              {showVolumeInsights && <VolumeInsights tokenAddress={tokenAddress} />}
+            </Card>
 
-            <button
-              className={cn(
-                "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-                mobileView === "transactions" && "text-primary"
-              )}
-              onClick={() => setMobileView("transactions")}
-            >
-              <List className="size-4" />
-              Transactions
-            </button>
+            <Card className="!p-0">
+              <div className="flex items-center justify-between px-3 py-2">
+                <p className="">Token Information</p>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setShowTokenInfo(!showTokenInfo)}
+                >
+                  <ChevronDown
+                    className={cn(
+                      "stroke-foreground-tertiary hover:stroke-foreground size-6 transition-transform",
+                      { "rotate-180": showTokenInfo }
+                    )}
+                  />
+                </Button>
+              </div>
 
-            <button
-              className={cn(
-                "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-                mobileView === "tables" && "text-primary"
-              )}
-              onClick={() => setMobileView("tables")}
-            >
-              <Table className="size-4" />
-              Tables
-            </button>
+              {showTokenInfo && <TokenInformation tokenAddress={tokenAddress} />}
+            </Card>
           </div>
         </div>
+      ) : mobileView === "trade" ? (
+        <>
+          <div className="flex h-full min-h-0 flex-1 flex-col">
+            {tokenInfo ? <SpotTradingViewChart tokenInfo={tokenInfo} /> : <Loading />}
+          </div>
+
+          <BuySellWidget />
+        </>
+      ) : mobileView === "transactions" ? (
+        <div className="flex min-h-0 flex-1 flex-col">
+          <TradesPanel />
+        </div>
+      ) : (
+        <div className="flex h-full min-h-0 flex-1 flex-col">
+          {tokenInfo ? <Tables showTradesPanel /> : <Loading />}
+        </div>
+      )}
+
+      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            mobileView === "trade" && "text-primary"
+          )}
+          onClick={() => setMobileView("trade")}
+        >
+          <BarChartBig className="size-4" />
+          Trade
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            mobileView === "transactions" && "text-primary"
+          )}
+          onClick={() => setMobileView("transactions")}
+        >
+          <List className="size-4" />
+          Transactions
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            mobileView === "tables" && "text-primary"
+          )}
+          onClick={() => setMobileView("tables")}
+        >
+          <Table className="size-4" />
+          Tables
+        </button>
       </div>
     </div>
   )

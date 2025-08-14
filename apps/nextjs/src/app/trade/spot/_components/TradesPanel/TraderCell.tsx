@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import { PiggyBank, Star, Trophy } from "lucide-react"
+import { PiggyBank, Star, Trophy, UserCircle } from "lucide-react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
@@ -67,17 +67,21 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
       </div>
     )
   }
+
   if (isUserWallet) {
     return (
       <span
-        className={
-          (compactMode ? "text-xs " : "") + "font-bold" + (className ? ` ${className}` : "")
-        }
+        className={cn(
+          "text-primary-yellow flex items-center gap-1",
+          { "text-xs": compactMode },
+          className
+        )}
       >
-        YOU
+        <UserCircle className="size-3" /> YOU
       </span>
     )
   }
+
   return (
     <p
       className={
@@ -86,31 +90,38 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
         (className ? ` ${className}` : "")
       }
     >
+      {formatAddress(wallet, 1)}
+
       {isFavorite && (
         <Tooltip>
           <TooltipTrigger>
-            <Star className="size-3 stroke-white" />
+            <Star className="stroke-primary-yellow fill-primary-yellow size-3" />
           </TooltipTrigger>
-          <TooltipContent>Favorited Trader</TooltipContent>
+          <TooltipContent>Favorite Trader</TooltipContent>
         </Tooltip>
       )}
-      {compactMode && isTopTrader && (
-        <Tooltip>
-          <TooltipTrigger>
-            <Trophy className="size-3 stroke-white" />
-          </TooltipTrigger>
-          <TooltipContent>Top Trader</TooltipContent>
-        </Tooltip>
+
+      {compactMode && (
+        <>
+          {isTopTrader && (
+            <Tooltip>
+              <TooltipTrigger>
+                <Trophy className="size-3 stroke-[#73E4F5]" />
+              </TooltipTrigger>
+              <TooltipContent>Top Trader</TooltipContent>
+            </Tooltip>
+          )}
+
+          {isTopHolder && (
+            <Tooltip>
+              <TooltipTrigger>
+                <PiggyBank className="size-3 stroke-[#BF5FEF]" />
+              </TooltipTrigger>
+              <TooltipContent>Top Holder</TooltipContent>
+            </Tooltip>
+          )}
+        </>
       )}
-      {compactMode && isTopHolder && (
-        <Tooltip>
-          <TooltipTrigger>
-            <PiggyBank className="size-3 stroke-white" />
-          </TooltipTrigger>
-          <TooltipContent>Top Holder</TooltipContent>
-        </Tooltip>
-      )}
-      {formatAddress(wallet, 1)}
     </p>
   )
 }

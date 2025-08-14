@@ -74,10 +74,7 @@ const SpotSearchTable = ({ tableData, isLoading, onClose, className }: Props) =>
                   header={header}
                   className={cn(
                     "px-4!",
-                    header.id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]",
-                    {
-                      "justify-end": header.id !== "Trending Tokens",
-                    }
+                    header.id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]"
                   )}
                 />
               ))}
@@ -90,16 +87,13 @@ const SpotSearchTable = ({ tableData, isLoading, onClose, className }: Props) =>
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={() => handleRowClick(row)}>
+              <TableRow key={row.id} onClick={() => handleRowClick(row)} className="group">
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
                     className={cn(
                       "px-4! py-2.5!",
-                      cell.column.id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]",
-                      {
-                        "justify-end": cell.column.id !== "Trending Tokens",
-                      }
+                      cell.column.id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]"
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

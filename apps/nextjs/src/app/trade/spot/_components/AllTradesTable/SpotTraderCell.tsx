@@ -40,7 +40,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
     return (
       <div className={cn("flex items-center gap-1.5")}>
         <FavoritesButton
-          size={16}
+          size={12}
           traderAddress={address}
           tableType="spot"
           type={TraderType.SPOT}
@@ -81,11 +81,11 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
             type={TraderType.SPOT}
             protocol={SpotProtocolKeys.SOLANA}
           />
-          <p className={cn("text-foreground-tertiary", className)}>{formatAddress(address, 3)}</p>
+          <p className={cn("text-foreground-secondary", className)}>{formatAddress(address, 3)}</p>
           {isTopTrader && (
             <Tooltip>
               <TooltipTrigger>
-                <Trophy className="size-4 stroke-white" />
+                <Trophy className="size-3 stroke-[#73E4F5]" />
               </TooltipTrigger>
               <TooltipContent>Top Trader</TooltipContent>
             </Tooltip>
@@ -93,7 +93,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
           {isTopHolder && (
             <Tooltip>
               <TooltipTrigger>
-                <PiggyBank className="size-4 stroke-white" />
+                <PiggyBank className="size-3 stroke-[#BF5FEF]" />
               </TooltipTrigger>
               <TooltipContent>Top Holder</TooltipContent>
             </Tooltip>

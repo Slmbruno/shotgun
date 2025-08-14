@@ -93,11 +93,6 @@ const DevTokensTable = () => {
                   key={header.id}
                   header={header}
                   className={cn(header.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]", {
-                    "justify-end":
-                      header.id === "Liquidity" ||
-                      header.id === "MCap" ||
-                      header.id === "Volume" ||
-                      header.id === "Txns",
                     "justify-center": header.id === "Migrated",
                   })}
                 />
@@ -122,14 +117,7 @@ const DevTokensTable = () => {
                     key={cell.id}
                     className={cn(
                       cell.column.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]",
-                      {
-                        "justify-end":
-                          cell.column.id === "Liquidity" ||
-                          cell.column.id === "MCap" ||
-                          cell.column.id === "Volume" ||
-                          cell.column.id === "Txns",
-                        "justify-center": cell.column.id === "Migrated",
-                      }
+                      { "justify-center": cell.column.id === "Migrated" }
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

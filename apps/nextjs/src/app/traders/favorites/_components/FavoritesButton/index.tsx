@@ -141,8 +141,10 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
               <Star
                 size={size}
                 className={cn("shrink-0", {
-                  ["stroke-input fill-background/10 hover:fill-accent"]: !favoriteTrader,
-                  ["fill-primary/10 hover:fill-primary/20 stroke-primary"]: favoriteTrader,
+                  ["stroke-foreground-tertiary fill-background/10 hover:stroke-primary-yellow"]:
+                    !favoriteTrader,
+                  ["fill-primary-yellow hover:fill-primary-yellow/20 stroke-primary-yellow"]:
+                    favoriteTrader,
                 })}
               />
             </PopoverTrigger>
@@ -177,8 +179,10 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
         <Star
           size={size}
           className={cn("shrink-0", {
-            ["stroke-input fill-background/10 hover:fill-accent"]: !favoriteTrader,
-            ["fill-primary/10 hover:fill-primary/20 stroke-primary"]: favoriteTrader,
+            ["stroke-foreground-tertiary fill-background/10 hover:stroke-primary-yellow"]:
+              !favoriteTrader,
+            ["fill-primary-yellow hover:fill-primary-yellow/20 stroke-primary-yellow"]:
+              favoriteTrader,
           })}
         />
       </DrawerTrigger>
