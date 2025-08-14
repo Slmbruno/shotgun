@@ -80,13 +80,8 @@ const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(header.id === "Token" ? "flex-[2.5]" : "flex-[1]", {
-                    "justify-end":
-                      header.id !== "Token" &&
-                      header.id !== "Liquidity" &&
-                      header.id !== "Initial Liquidity" &&
-                      header.id !== "Created" &&
-                      header.id !== "TXNs",
+                  className={cn(header.id === "Token" ? "min-w-46 flex-1" : "flex-[0.5]", {
+                    "justify-end": header.id === "Actions",
                   })}
                 />
               ))}
@@ -103,13 +98,8 @@ const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn(cell.column.id === "Token" ? "flex-[2.5]" : "flex-[1]", {
-                      "justify-end":
-                        cell.column.id !== "Token" &&
-                        cell.column.id !== "Liquidity" &&
-                        cell.column.id !== "Initial Liquidity" &&
-                        cell.column.id !== "Created" &&
-                        cell.column.id !== "TXNs",
+                    className={cn(cell.column.id === "Token" ? "min-w-52 flex-1" : "flex-[0.5]", {
+                      "justify-end": cell.column.id === "Actions",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

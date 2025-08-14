@@ -95,7 +95,7 @@ const TabSwitch = <T extends string>({
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
               className={cn(
-                "bg-border-secondary absolute inset-0 z-0 rounded-sm transition-colors",
+                "bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors",
                 {
                   "bg-positive/10":
                     variant === "buy-sell" && (activeTab === "buy" || activeTab === "long"),

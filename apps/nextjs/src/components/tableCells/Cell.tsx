@@ -14,6 +14,7 @@ interface Props {
   colorCoded?: boolean
   decimals?: number
   precision?: number
+  signed?: boolean
 }
 
 const Cell = ({
@@ -23,6 +24,7 @@ const Cell = ({
   className = "",
   decimals = 0,
   precision = 2,
+  signed = false,
 }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -33,8 +35,8 @@ const Cell = ({
   const numberValue = Number(value)
 
   const formattedVal = percentage
-    ? formatPercentage(numberValue, { decimals, abbreviate: true })
-    : formatCurrency(numberValue, { decimals, abbreviate: true, precision })
+    ? formatPercentage(numberValue, { decimals, abbreviate: true, signed })
+    : formatCurrency(numberValue, { decimals, abbreviate: true, precision, signed })
 
   if (colorCoded)
     return (

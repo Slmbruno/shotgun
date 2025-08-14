@@ -3,7 +3,7 @@
 import React, { useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { Banana, Fuel, HandCoins, Settings, Shield, ShieldOff, Zap } from "lucide-react"
+import { Banana, Fuel, HandCoins, Settings2, Shield, ShieldOff, Zap } from "lucide-react"
 
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
 import { Input, Separator } from "~/components/ui"
@@ -51,8 +51,8 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
         />
       </div>
 
-      <div className="border-input mx-2 grid size-[18px] place-content-center rounded-full border bg-black">
-        <Image src="/Solana.svg" width={10} height={10} alt="SOL" />
+      <div className="mx-2 grid size-3 place-content-center">
+        <Image src="/Solana.svg" width={12} height={12} alt="SOL" />
       </div>
 
       <Separator orientation="vertical" className="bg-input h-9" />
@@ -72,7 +72,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                 className={cn(
                   "relative grid size-8 place-content-center rounded-sm whitespace-nowrap transition",
                   activePreset === (key as TPresetKey)
-                    ? "text-positive"
+                    ? "text-primary font-semibold"
                     : "text-foreground-tertiary hover:bg-accent"
                 )}
               >
@@ -82,7 +82,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                   <motion.span
                     layoutId={`pill-tab-${key}-${trenchType}`}
                     transition={{ type: "spring", duration: 0.3 }}
-                    className="bg-foreground/10 absolute inset-0 z-0 rounded-md transition-colors"
+                    className="bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors"
                   />
                 )}
               </button>
@@ -122,7 +122,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
 
           <TradePresetsDialog>
             <div className="grid size-[34px] place-content-center">
-              <Settings size={16} className="stroke-foreground-tertiary" />
+              <Settings2 size={16} className="stroke-foreground-secondary" />
             </div>
           </TradePresetsDialog>
         </>

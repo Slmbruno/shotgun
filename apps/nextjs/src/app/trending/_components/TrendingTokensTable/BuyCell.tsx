@@ -29,10 +29,11 @@ type Props = {
   trenchType?: CurveStatus | null
   pageKey: TPageKey
   className?: string
+  size?: "sm" | "lg"
 }
 
 const BuyCell = React.memo(
-  ({ isMigrating = false, token, trenchType, pageKey, className }: Props) => {
+  ({ isMigrating = false, token, trenchType, pageKey, className, size = "sm" }: Props) => {
     const presets = useSettingsStore((s) => s.trading.presets)
     const activeWallets = useAccountStore((s) => s.activeWallets)
     const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
@@ -169,14 +170,14 @@ const BuyCell = React.memo(
 
     return (
       <Button
-        size="sm"
+        size={size}
         onMouseUp={(e) => {
           e.stopPropagation()
           e.preventDefault()
         }}
         onClick={onSubmit}
         disabled={isMigrating}
-        className={cn("group flex h-6 w-fit items-center gap-1.5 transition-colors", className)}
+        className={cn("group flex w-fit items-center gap-1.5 transition-colors", className)}
       >
         <Zap className="fill-background stroke-background size-3 shrink-0 transition-colors" />
         <p className="text-base font-medium">

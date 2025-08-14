@@ -1,17 +1,14 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
 import { createColumnHelper } from "@tanstack/react-table"
-import { Flame, User2 } from "lucide-react"
 
 import WatchlistButton from "~/app/trade/_components/AssetDialogPopover/SpotSearchTable/WatchlistButton"
+import { SpotAvatar } from "~/app/trenches/_components/SpotAvatar"
 import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Cell } from "~/components/tableCells"
-import { Image } from "~/components/ui"
-import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { TrendingTokenInfo } from "@shotgun/types/trending"
-import { cn, getTimeDifference } from "@shotgun/utils"
-import { formatAmount, formatPercentage } from "@shotgun/utils/format"
+import { CurveStatus, TrendingTokenInfo } from "@shotgun/types/trending"
+import { getTimeDifference } from "@shotgun/utils"
+import { formatAmount } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import BuyCell from "./BuyCell"
@@ -49,10 +46,14 @@ export const columns = [
     header: "Token",
     cell: ({ row }) => (
       <div className="flex items-center gap-3">
-        <Image
-          className="size-14 rounded-full border"
-          alt=""
-          src={row.original.metadata.image ? row.original.metadata.image : undefined}
+        <SpotAvatar
+          address={row.original.metadata.address}
+          token={row.original.metadata.symbol ?? ""}
+          market={row.original.pool.market}
+          percent={row.original.pool.curve_percent}
+          graduated={row.original.metadata.curve_status === CurveStatus.GRADUATED}
+          image={row.original.metadata.image ?? undefined}
+          size={58}
         />
         <div className="flex flex-col gap-2 truncate">
           <div className="flex items-center gap-1">
@@ -69,25 +70,23 @@ export const columns = [
   columnHelper.display({
     header: "Created",
     cell: ({ row }) => (
-      <p className="text-foreground-tertiary">
-        {getTimeDifference(row.original.metadata.created_time)}
+      <p className="text-foreground-secondary">
+        {getTimeDifference(row.original.metadata.created_time)} ago
+      </p>
+    ),
+  }),
+  columnHelper.display({
+    header: "Holders",
+    cell: ({ row }) => (
+      <p className="text-foreground-secondary">
+        {formatAmount(row.original.holders.holders, { abbreviate: true, decimals: 2 })}
       </p>
     ),
   }),
   columnHelper.display({
     header: "Liquidity",
     cell: ({ row }) => (
-      <div>
-        <div className="flex items-center gap-1">
-          <Image className="size-3 rounded-full" alt="" src={"/SOL.jpg"} />
-          <Cell value={row.original.pool.liquidity} colorCoded={false} className="font-medium" />
-        </div>
-        <p className="text-foreground-tertiary text-xs">
-          {formatAmount(row.original.pool.liquidity / row.original.pool.price, {
-            abbreviate: true,
-          })}
-        </p>
-      </div>
+      <Cell value={row.original.pool.liquidity / row.original.pool.price} colorCoded={false} />
     ),
   }),
   columnHelper.display({
@@ -101,18 +100,7 @@ export const columns = [
   columnHelper.display({
     header: "TXNs",
     cell: ({ row }) => (
-      <div>
-        <p>{formatAmount(row.original.pool.txns, { abbreviate: true, precision: 1 })}</p>
-        <p className="text-foreground-tertiary text-xs">
-          <span className="text-positive">
-            {formatAmount(row.original.pool.buys, { abbreviate: true, precision: 1 })}
-          </span>
-          /
-          <span className="text-destructive">
-            {formatAmount(row.original.pool.sells, { abbreviate: true, precision: 1 })}
-          </span>
-        </p>
-      </div>
+      <p>{formatAmount(row.original.pool.txns, { abbreviate: true, precision: 1 })}</p>
     ),
   }),
   columnHelper.display({
@@ -122,61 +110,61 @@ export const columns = [
   columnHelper.display({
     header: "1m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["1m"] * 100} percentage precision={3} />
+      <Cell value={row.original.stats.price_change["1m"] * 100} percentage precision={3} signed />
     ),
   }),
   columnHelper.display({
     header: "5m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["5m"] * 100} percentage precision={3} />
+      <Cell value={row.original.stats.price_change["5m"] * 100} percentage precision={3} signed />
     ),
   }),
   columnHelper.display({
     header: "30m",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["30m"] * 100} percentage precision={3} />
+      <Cell value={row.original.stats.price_change["30m"] * 100} percentage precision={3} signed />
     ),
   }),
   columnHelper.display({
     header: "1h",
     cell: ({ row }) => (
-      <Cell value={row.original.stats.price_change["1h"] * 100} percentage precision={3} />
+      <Cell value={row.original.stats.price_change["1h"] * 100} percentage precision={3} signed />
     ),
   }),
-  columnHelper.display({
-    header: "Audit Log",
-    cell: ({ row }) => (
-      <div className="flex gap-2">
-        <div className="flex flex-col gap-1.5">
-          <Badge
-            size="sm"
-            variant="outline"
-            className={cn(
-              "justify-start",
-              row.original.holders.top_10_percent < 50 ? "text-positive" : "text-destructive"
-            )}
-          >
-            <User2 className="size-3" />
-            <p className="text-foreground-tertiary">
-              {formatPercentage(row.original.holders.top_10_percent)}
-            </p>
-          </Badge>
+  // columnHelper.display({
+  //   header: "Audit Log",
+  //   cell: ({ row }) => (
+  //     <div className="flex gap-2">
+  //       <div className="flex flex-col gap-1.5">
+  //         <Badge
+  //           size="sm"
+  //           variant="outline"
+  //           className={cn(
+  //             "justify-start",
+  //             row.original.holders.top_10_percent < 50 ? "text-positive" : "text-destructive"
+  //           )}
+  //         >
+  //           <User2 className="size-3" />
+  //           <p className="text-foreground-tertiary">
+  //             {formatPercentage(row.original.holders.top_10_percent)}
+  //           </p>
+  //         </Badge>
 
-          <Badge
-            size="sm"
-            variant="outline"
-            className={cn(
-              "justify-start",
-              row.original.pool.burnt > 50 ? "text-positive" : "text-destructive"
-            )}
-          >
-            <Flame className="size-3" />
-            <p className="text-foreground-tertiary">{formatPercentage(row.original.pool.burnt)}</p>
-          </Badge>
-        </div>
-      </div>
-    ),
-  }),
+  //         <Badge
+  //           size="sm"
+  //           variant="outline"
+  //           className={cn(
+  //             "justify-start",
+  //             row.original.pool.burnt > 50 ? "text-positive" : "text-destructive"
+  //           )}
+  //         >
+  //           <Flame className="size-3" />
+  //           <p className="text-foreground-tertiary">{formatPercentage(row.original.pool.burnt)}</p>
+  //         </Badge>
+  //       </div>
+  //     </div>
+  //   ),
+  // }),
   columnHelper.display({
     id: "action",
     cell: ({ row }) => (

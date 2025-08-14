@@ -49,7 +49,7 @@ export const formatPercentage = (
   const numberValue = Number(number)
   const absValue = Math.abs(numberValue)
 
-  const prefix = numberValue < 0 ? "-" : ""
+  const prefix = numberValue < 0 ? "-" : options?.signed ? "+" : ""
 
   if (options?.abbreviate && absValue >= 1_000) {
     return prefix + abbreviate(absValue, options) + "%"
