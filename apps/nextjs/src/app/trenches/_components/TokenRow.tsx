@@ -114,7 +114,7 @@ export const Badges = ({
             </svg>
           </div>
 
-          <Image alt="" src={marketData.graduatedImage} className="size-4 shrink-0 rounded-full" />
+          <Image alt="" src={marketData.graduatedImage} className="size-3 shrink-0 rounded-full" />
         </div>
       ) : (
         <BuyCell
