@@ -108,22 +108,8 @@ export const columns = [
   columnHelper.accessor("avgBuy", {
     header: () => <MinMaxPopver title="Bought Avg" />,
     cell: ({ row }) => {
-      if ("avgBuy" in row.original) {
-        const calculatedPrice = row.original.current_value / row.original.holding
-
-        return (
-          <div className="flex flex-col gap-0.5 text-xs">
-            <Cell colorCoded={false} value={row.original.avgBuy} precision={4} decimals={2} />
-
-            <Cell
-              colorCoded={false}
-              value={calculatedPrice}
-              className="text-foreground-tertiary"
-              precision={4}
-              decimals={2}
-            />
-          </div>
-        )
+      if ("avgBuy" in row.original && row.original.avgBuy) {
+        return <Cell colorCoded={false} value={row.original.avgBuy} precision={4} decimals={2} />
       }
 
       return null
@@ -132,21 +118,8 @@ export const columns = [
   columnHelper.accessor("avgSell", {
     header: () => <MinMaxPopver title="Sold Avg" />,
     cell: ({ row }) => {
-      if ("avgSell" in row.original) {
-        const price = row.original.current_value / row.original.holding
-
-        return (
-          <div className="flex flex-col gap-0.5 text-xs">
-            <Cell colorCoded={false} value={row.original.avgSell} precision={4} decimals={2} />
-            <Cell
-              colorCoded={false}
-              value={price}
-              precision={4}
-              decimals={2}
-              className="text-foreground-tertiary"
-            />
-          </div>
-        )
+      if ("avgSell" in row.original && row.original.avgSell) {
+        return <Cell colorCoded={false} value={row.original.avgSell} precision={4} decimals={2} />
       }
 
       return null

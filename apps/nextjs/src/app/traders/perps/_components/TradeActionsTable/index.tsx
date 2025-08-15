@@ -153,15 +153,7 @@ const TradeActionsTable = ({ trade }: Props) => {
                   header={header}
                   sortDir={SortDir.DESC}
                   sortBy="Time"
-                  className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
-                    ["justify-end"]:
-                      header.id === "Size Delta" ||
-                      header.id === "Price" ||
-                      header.id === "Coll. Delta" ||
-                      header.id === "Market Price" ||
-                      header.id === "Fees" ||
-                      header.id === "Leverage",
-                  })}
+                  className={cn("flex-1")}
                 />
               ))}
             </HeaderTableRow>
@@ -196,18 +188,7 @@ const TradeActionsTable = ({ trade }: Props) => {
                 >
                   {row.getVisibleCells().map((cell) => {
                     return (
-                      <TableCell
-                        key={cell.id}
-                        className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
-                          ["justify-end"]:
-                            cell.column.id === "Size Delta" ||
-                            cell.column.id === "Coll. Delta" ||
-                            cell.column.id === "Market Price" ||
-                            cell.column.id === "Price" ||
-                            cell.column.id === "Fees" ||
-                            cell.column.id === "Leverage",
-                        })}
-                      >
+                      <TableCell key={cell.id} className={cn("flex-1")}>
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     )

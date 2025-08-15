@@ -86,7 +86,7 @@ export const columns = [
   }),
   columnHelper.accessor("roi", {
     header: statsKeysLabelMap.roi,
-    cell: ({ row }) => <Cell percentage value={row.original.roi} />,
+    cell: ({ row }) => <Cell percentage value={row.original.roi} signed />,
   }),
   columnHelper.accessor("pnl", {
     header: statsKeysLabelMap.pnl,

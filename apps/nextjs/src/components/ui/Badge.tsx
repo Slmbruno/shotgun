@@ -5,7 +5,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "@shotgun/utils"
 
 const badgeVariants = cva(
-  "flex items-center justify-center gap-0.5 rounded-md text-xs transition-colors",
+  "flex items-center justify-center gap-0.5 rounded text-xs font-medium transition-colors",
   {
     variants: {
       variant: {

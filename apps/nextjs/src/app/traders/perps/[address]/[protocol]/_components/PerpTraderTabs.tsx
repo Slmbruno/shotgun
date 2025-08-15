@@ -17,7 +17,6 @@ import { SortDir } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { perpsApiBaseUrl } from "~/constants"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import OpenOrdersTable from "./OpenOrdersTable"
 import OrdersHistoryTable from "./OrdersHistoryTable"
@@ -26,8 +25,6 @@ const PerpTraderTabs = () => {
   const [{ page, pageSize, tab }, setParams] = usePerpTraderParams()
 
   const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
-
-  const isDesktop = useIsDesktop()
 
   const pathname = usePathname()
   const { address } = useParams<{ address: string }>()
@@ -113,24 +110,24 @@ const PerpTraderTabs = () => {
     }
   }
 
-  const Wrapper = isDesktop ? TableWrapper : "div"
-
   return (
-    <Wrapper className="flex min-h-0 flex-1 flex-col">
-      <div className="border-b">
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex items-center justify-between">
         <MainTab
           role="perps-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"
           activeTab={tab}
-          badge={openTradesQuery.data?.total}
           onChange={(tab) => void setParams({ tab })}
           onClick={() => void setParams({ page: 0, pageSize: 20 })}
-          tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+          tabs={tabs.map((tab) => ({
+            value: tab,
+            label: tab === "Open Orders" ? `${tab} (${openTradesQuery.data?.total})` : tab,
+          }))}
         />
       </div>
 
-      {renderSelectedTab()}
-    </Wrapper>
+      <TableWrapper>{renderSelectedTab()}</TableWrapper>
+    </div>
   )
 }
 

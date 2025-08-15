@@ -23,6 +23,7 @@ const RankStats = ({ traderAddress, protocol }: Props) => {
         </div>
 
         <div className="grid size-full place-content-center">
+          <div className="absolute-center size-full h-1/2 w-1/3 rounded-full bg-white/[0.08] blur-[50px]" />
           <PolarChart traderAddress={traderAddress} protocol={protocol} />
         </div>
       </CardContent>

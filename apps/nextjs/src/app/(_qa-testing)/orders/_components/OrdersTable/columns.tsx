@@ -78,12 +78,12 @@ export const columns = [
     id: "PnL",
     header: () => <MinMaxPopver title="PnL" />,
     cell: ({ row }) => (
-      <div className="flex flex-col gap-1 text-end">
+      <div className="flex flex-col gap-1">
         <div className="flex items-center gap-1">
+          <Cell value={row.original.realised_pnl} decimals={2} className="text-base font-medium" />
           {row.original.status === TradeStatus.LIQUIDATED && (
             <Skull size={8} className="stroke-destructive size-3 lg:size-4" />
           )}
-          <Cell value={row.original.realised_pnl} decimals={2} className="text-base font-medium" />
         </div>
         <Cell value={row.original.roi} decimals={2} percentage className="text-xs opacity-60" />
       </div>
@@ -94,7 +94,7 @@ export const columns = [
     cell: ({ row }) => <p>{row.original.fills}</p>,
   }),
   columnHelper.display({
-    header: "Share",
+    id: "Share",
     cell: ({ row }) => (
       <div onClick={(e) => e.stopPropagation()}>
         <SharePnLDialog

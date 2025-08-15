@@ -1,21 +1,31 @@
 "use client"
 
 import { createColumnHelper } from "@tanstack/react-table"
-import { ArrowBigDown, ArrowBigUp, ArrowRightLeft, Circle, CircleOff, Skull } from "lucide-react"
-import SolscanIcon from "public/external/SolscanIcon"
 
 import { Cell, DateCell } from "../../../../../components/tableCells"
 import { DateHeader } from "~/components/DateHeader"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Badge } from "~/components/ui/Badge"
+import { Badge, BadgeProps } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { TradeAction } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<TradeAction>()
+
+// columnHelper.display({
+//   header: "Tx",
+//   cell: ({ row }) => (
+//     <a
+//       target="_blank"
+//       href={`${PERPS_PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
+//     >
+//       <SolscanIcon className="fill-foreground-tertiary hover:fill-foreground size-4" />
+//     </a>
+//   ),
+// }),
 
 export const columns = [
   columnHelper.display({
@@ -34,7 +44,6 @@ export const columns = [
     ),
   }),
   columnHelper.accessor("block_time", {
-    id: "Date",
     header: () => <DateHeader tableId="trade-actions-table" />,
     enableSorting: true,
     cell: ({ row }) => (
@@ -44,72 +53,53 @@ export const columns = [
   columnHelper.display({
     header: "Action",
     cell: ({ row }) => {
-      if (row.original.is_close) {
-        return (
-          <Badge
-            size="sm"
-            variant={
-              row.original.type === "LIQUIDATE"
-                ? "destructive"
-                : row.original.type === "MODIFY_COLLATERAL"
-                  ? "alert"
-                  : "secondary"
-            }
-          >
-            {row.original.type === "LIQUIDATE" ? (
-              <>
-                <Skull size={12} />
-                <p className="capitalize">{row.original.type.toLowerCase()}</p>
-              </>
-            ) : row.original.type === "MODIFY_COLLATERAL" ? (
-              <>
-                <ArrowRightLeft size={12} />
-                <p className="capitalize">Modified</p>
-              </>
-            ) : (
-              <>
-                <CircleOff size={12} />
-                <p className="capitalize">Close</p>
-              </>
-            )}
-          </Badge>
-        )
+      let label = "Closed"
+      let variant: BadgeProps["variant"] = "secondary"
+
+      const isCloseType =
+        row.original.type === "LIQUIDATE" || row.original.type === "MODIFY_COLLATERAL"
+
+      const isClosed = row.original.is_close && !isCloseType
+      const isOpen = row.original.is_open
+
+      switch (row.original.type) {
+        case "DECREASE":
+          variant = "destructive"
+          label = "Decreased"
+          break
+        case "MODIFY_COLLATERAL":
+          variant = "alert"
+          label = "Modified"
+          break
+        case "LIQUIDATE":
+          variant = "destructive"
+          label = "Liquidated"
+          break
+        case "INCREASE":
+          variant = "positive"
+          label = "Increased"
+          break
+        default:
+          break
       }
 
-      if (row.original.is_open)
-        return (
-          <Badge size="sm" variant="secondary">
-            <Circle size={12} />
-            <p className="capitalize">Open</p>
-          </Badge>
-        )
+      if (isClosed) {
+        variant = "secondary"
+        label = "Closed"
+      } else if (isOpen) {
+        variant = "secondary"
+        label = "Opened"
+      }
 
       return (
         <Badge
           size="sm"
-          variant={
-            row.original.type === "DECREASE" || row.original.type === "LIQUIDATE"
-              ? "destructive"
-              : row.original.type === "INCREASE"
-                ? "positive"
-                : "alert"
-          }
+          variant={variant}
+          className={cn("capitalize", {
+            "border-destructive border border-dashed": row.original.type === "LIQUIDATE",
+          })}
         >
-          {row.original.type === "DECREASE" ? (
-            <ArrowBigDown size={12} />
-          ) : row.original.type === "INCREASE" ? (
-            <ArrowBigUp size={12} />
-          ) : row.original.type === "LIQUIDATE" ? (
-            <Skull size={12} />
-          ) : (
-            <ArrowRightLeft size={12} />
-          )}
-
-          <p className="capitalize">
-            {row.original.type === "MODIFY_COLLATERAL"
-              ? "Modified"
-              : row.original.type.replaceAll("_", " ").toLowerCase()}
-          </p>
+          {label}
         </Badge>
       )
     },
@@ -142,21 +132,10 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.fee} colorCoded={false} />,
   }),
   columnHelper.accessor("leverage", {
-    id: "Leverage",
+    id: "Lev.",
     enableSorting: false,
     header: () => <MinMaxPopver title="Leverage" />,
     cell: ({ row }) =>
       row.original.leverage ? <p>{formatAmount(row.original.leverage)}x</p> : "-- / --",
-  }),
-  columnHelper.display({
-    header: "Tx",
-    cell: ({ row }) => (
-      <a
-        target="_blank"
-        href={`${PERPS_PROTOCOLS[row.original.protocol].explorer}/tx/${row.original.tx_hash}`}
-      >
-        <SolscanIcon className="fill-foreground-tertiary hover:fill-foreground size-4" />
-      </a>
-    ),
   }),
 ]

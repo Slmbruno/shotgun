@@ -77,17 +77,14 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
         // Find the favorite account for display name
         const account = favorites?.find((w) => w.wallet === data.wallet)
         const displayName = account?.name || formatAddress(data.wallet, 1)
-        const direction = data.type === "buy" ? "bought" : "sold"
-        // For "buy", show to.amount and to.token.symbol/name; for "sell", show from_.amount and from_.token.symbol/name
-        const solAmount = data.volume.sol ?? 0
         const tokenDetails = data.type === "buy" ? data.to : data.from_
         const symbol = tokenDetails.token.symbol || tokenDetails.token.name || "TOKEN"
+
         toast.custom(
           (t) => (
             <WalletTradeToast
               displayName={displayName}
-              direction={direction}
-              solAmount={solAmount}
+              solAmount={Number(data.volume.sol)}
               symbol={symbol}
               tokenImage={tokenDetails.token.image}
               type={data.type}

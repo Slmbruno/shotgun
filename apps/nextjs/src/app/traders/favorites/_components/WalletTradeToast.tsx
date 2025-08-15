@@ -1,15 +1,14 @@
 import React from "react"
-import Image from "next/image"
-import { XIcon } from "lucide-react"
+import { Star, XIcon } from "lucide-react"
 import { toast } from "sonner"
 
-import { Button } from "~/components/ui"
+import { Button, Image } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 
 import { formatSolAmount } from "@shotgun/utils/format"
 
 type WalletTradeToastProps = {
   displayName: string
-  direction: string
   solAmount: number
   symbol: string
   tokenImage?: string | null
@@ -17,18 +16,8 @@ type WalletTradeToastProps = {
   toastId: string | number
 }
 
-function isValidImageUrl(url: string) {
-  try {
-    new URL(url)
-    return true
-  } catch {
-    return false
-  }
-}
-
 function WalletTradeToast({
   displayName,
-  direction,
   solAmount,
   symbol,
   tokenImage,
@@ -39,15 +28,21 @@ function WalletTradeToast({
     <div className="bg-muted text-foreground relative w-sm space-y-2 rounded-md border p-4 shadow-lg">
       <div className="flex items-center justify-between text-sm">
         <div className="flex flex-wrap items-center gap-2">
-          ⭐️&nbsp;
+          <Star className="stroke-primary-yellow fill-primary-yellow size-4" />
           {displayName}
-          <span className={type === "buy" ? "text-positive" : "text-destructive"}>{direction}</span>
+          <Badge variant={type === "buy" ? "positive" : "destructive"}>
+            {type === "buy" ? "Bought" : "Sold"}
+          </Badge>
           <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
-          {formatSolAmount(solAmount)} SOL of
+          {formatSolAmount(solAmount)} of
           <span className="flex items-center gap-1">
-            {tokenImage && isValidImageUrl(tokenImage) ? (
-              <Image src={tokenImage} alt={symbol} width={24} height={24} unoptimized />
-            ) : null}
+            <Image
+              src={tokenImage ?? undefined}
+              alt={symbol}
+              width={20}
+              height={20}
+              className="size-5 rounded-full"
+            />
             {symbol}
           </span>
         </div>

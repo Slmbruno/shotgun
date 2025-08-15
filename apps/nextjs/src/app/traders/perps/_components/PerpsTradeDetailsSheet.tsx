@@ -2,13 +2,13 @@
 
 import React, { useState } from "react"
 import { useParams } from "next/navigation"
-import { ArrowUpRight, Skull } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import TradeChart from "../../_components/TradeChart"
 import { Image, Separator } from "../../../../components/ui"
-import { Sheet, SheetContent, SheetDescription, SheetHeader } from "../../../../components/ui/Sheet"
+import { Sheet, SheetContent, SheetHeader } from "../../../../components/ui/Sheet"
 import LiquidationBar from "~/components/LiquidationBar"
 import MainTab from "~/components/MainTab"
 import { EntryCell } from "~/components/tableCells"
@@ -49,9 +49,8 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isDesktop ? "right" : "bottom"} className="h-[92%] lg:h-full">
         <div className="flex size-full flex-col">
-          <SheetHeader className="pt-4">
+          <SheetHeader>
             <DialogTitle>Trade Details</DialogTitle>
-            <SheetDescription />
           </SheetHeader>
 
           <div className="flex w-full justify-between border-y px-4 py-3">
@@ -110,8 +109,11 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                   <p className="text-foreground-tertiary">Liquidation Price</p>
                   <div className="flex items-center gap-2">
                     {trade.status === TradeStatus.LIQUIDATED ? (
-                      <Badge size="sm" variant="destructive">
-                        <Skull className="size-3" />
+                      <Badge
+                        size="sm"
+                        variant="destructive"
+                        className="border-destructive border border-dashed"
+                      >
                         Liquidated
                       </Badge>
                     ) : (

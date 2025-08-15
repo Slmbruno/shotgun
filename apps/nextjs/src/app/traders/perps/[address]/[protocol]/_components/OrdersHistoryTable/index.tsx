@@ -186,11 +186,7 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
                     "flex-1": header.id === "Asset" || header.id === "Type" || header.id === "Date",
                     "flex-[3]":
                       header.id !== "Asset" && header.id !== "Type" && header.id !== "Date",
-                    ["justify-end"]:
-                      header.id === "Entry Price" ||
-                      header.id === "Unr. PnL" ||
-                      header.id === "PnL" ||
-                      header.id === "Fills",
+                    ["justify-end"]: header.id === "Share",
                   })}
                 />
               ))}
@@ -203,7 +199,11 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleRowClick(e, row.original)}
+                className="group even:bg-border-subtle/20 border-none!"
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
@@ -216,11 +216,7 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
                         cell.column.id !== "Asset" &&
                         cell.column.id !== "Type" &&
                         cell.column.id !== "Date",
-                      ["justify-end"]:
-                        cell.column.id === "Entry Price" ||
-                        cell.column.id === "Unr. PnL" ||
-                        cell.column.id === "Fills" ||
-                        cell.column.id === "PnL",
+                      ["justify-end"]: cell.column.id === "Share",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

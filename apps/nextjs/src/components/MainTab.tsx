@@ -4,8 +4,6 @@ import { motion } from "framer-motion"
 
 import { cn } from "@shotgun/utils"
 
-import { Badge } from "./ui/Badge"
-
 interface Props<T> {
   activeTab: T
   tabs: { value: T; label: string | React.ReactNode }[]
@@ -16,7 +14,6 @@ interface Props<T> {
   color?: string
   className?: string
   size?: "small" | "medium" | "large"
-  badge?: number
 }
 
 const MainTab = <T extends string | null>({
@@ -27,7 +24,6 @@ const MainTab = <T extends string | null>({
   onChange,
   disabled,
   className = "",
-  badge,
 }: Props<T>) => {
   return (
     <div className={cn("relative flex gap-4 transition-all", className)}>
@@ -48,10 +44,6 @@ const MainTab = <T extends string | null>({
           )}
         >
           {tab.label}
-
-          {badge !== undefined && (
-            <Badge className={cn("", index === 0 ? "block" : "hidden")}>{badge}</Badge>
-          )}
 
           {activeTab === tab.value && (
             <motion.span

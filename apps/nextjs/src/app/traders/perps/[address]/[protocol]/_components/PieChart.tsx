@@ -7,7 +7,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
 import NoDataOverlay from "~/components/NoDataOverlay"
-import { Skeleton } from "~/components/ui"
+import { Image, Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 
 import { cn } from "@shotgun/utils"
@@ -32,37 +32,45 @@ const COLORS = [
 type AssetIndicatorProps = {
   label?: string
   color?: string
+  image?: string
   percentage?: string
   address?: string
   amount?: number
 }
 
-const AssetIndicator = ({ label, percentage, color, address, amount }: AssetIndicatorProps) => {
+const AssetIndicator = ({ label, percentage, address, amount, image }: AssetIndicatorProps) => {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="flex w-full items-center justify-between gap-2 text-xs whitespace-nowrap">
-      <div className="flex items-center gap-1 truncate">
-        <div
-          className="h-0.5 w-2 shrink-0 rounded-full"
-          style={{ backgroundColor: color ?? "var(--muted)" }}
+    <div className="flex w-full items-center justify-between gap-2 text-end text-xs whitespace-nowrap">
+      <div className="flex flex-1 items-center gap-1.5 truncate">
+        <Image
+          src={image}
+          alt=""
+          width={12}
+          height={12}
+          className="rounded-full border"
+          // style={{ borderColor: color ?? "var(--muted)" }}
         />
-        <span className={cn("text-foreground-tertiary ml-2")}>{label ?? "N / A"}</span>
+
+        <span className={cn("text-foreground-tertiary")}>{label ?? "N / A"}</span>
+
         {address && <CopyButton text={address} size={12} />}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="grid flex-1 grid-cols-2 items-center gap-2">
         <p className="text-foreground-tertiary">
           {formatCurrency(Number(amount), { decimals: 2, abbreviate: true })}
         </p>
-        <p className={cn("text-left")}>{percentage ?? "N / A"}</p>
+
+        <p className={cn("text-foreground-secondary border-l pl-2")}>{percentage ?? "N / A"}</p>
       </div>
     </div>
   )
 }
 
 interface Props {
-  data: (Highcharts.PointOptionsObject & { address?: string })[]
+  data: (Highcharts.PointOptionsObject & { address?: string; image?: string })[]
   totalValue: number
   isLoading: boolean
 }
@@ -105,8 +113,8 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
         type: "pie",
         data: data.length === 0 ? [{ label: "", x: 0, y: 1 }] : data,
         innerSize: "80%",
-        borderWidth: 1,
-        borderColor: "transparent",
+        borderWidth: 2,
+        borderColor: "var(--background)",
         borderRadius: 0,
         colors: COLORS,
         dataLabels: { enabled: false },
@@ -147,6 +155,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
                 label={asset.label}
                 color={COLORS[index]}
                 address={asset.address}
+                image={asset.image}
                 percentage={formatPercentage(
                   Number(asset.y) !== 0 ? (Number(asset.y) / totalValue) * 100 : 0
                 )}

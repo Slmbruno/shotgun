@@ -90,7 +90,7 @@ const SpotTraderHeader = () => {
             </Tooltip>
           </FeatureEnabled>
 
-          <TraderOptions />
+          {/* <TraderOptions /> */}
         </div>
 
         {/* <FeatureEnabled featureFlag="QA_TESTING">

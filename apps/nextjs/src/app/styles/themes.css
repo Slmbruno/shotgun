@@ -12,12 +12,12 @@
   --chart-3: hsla(232 91% 70% / 1);
   --chart-4: hsla(258 94% 69% / 1);
   --chart-5: hsla(329 63% 62% / 1);
-  --chartprimary-1: hsla(91 67% 47% / 1);
-  --chartprimary-2: hsla(91 44% 19% / 1);
-  --chartprimary-3: hsla(91 40% 58% / 1);
-  --chartprimary-4: hsla(91 17% 39% / 1);
-  --chartprimary-5: hsla(92 25% 75% / 1);
-  --chartprimary-6: hsla(91 81% 23% / 1);
+  --chartprimary-1: hsla(87 80% 64% / 1);
+  --chartprimary-2: hsla(333 85% 62% / 1);
+  --chartprimary-3: hsla(280 82% 65% / 1);
+  --chartprimary-4: hsla(188 87% 71% / 1);
+  --chartprimary-5: hsla(46 87% 71% / 1);
+  --chartprimary-6: hsla(21 87% 71% / 1);
   --destructive: hsla(0 72% 51% / 1);
   --foreground: hsla(0 0% 4% / 1);
   --foreground-secondary: hsla(233 9% 81% / 1);
@@ -64,12 +64,12 @@
   --chart-5: hsla(329 46% 58% / 1); /* to be updated */
   --chart-fill-primary: hsla(87 100% 55% / 0.1); /* to be updated */
   --chart-fill-secondary: hsla(130 3% 43% / 0.3); /* to be updated */
-  --chartprimary-1: hsla(96 61% 70% / 1); /* to be updated */
-  --chartprimary-2: hsla(96 47% 42% / 1); /* to be updated */
-  --chartprimary-3: hsla(96 53% 82% / 1); /* to be updated */
-  --chartprimary-4: hsla(96 47% 42% / 1); /* to be updated */
-  --chartprimary-5: hsla(97 23% 29% / 1); /* to be updated */
-  --chartprimary-6: hsla(97 30% 88% / 1); /* to be updated */
+  --chartprimary-1: hsla(87 80% 64% / 1);
+  --chartprimary-2: hsla(333 85% 62% / 1);
+  --chartprimary-3: hsla(280 82% 65% / 1);
+  --chartprimary-4: hsla(188 87% 71% / 1);
+  --chartprimary-5: hsla(46 87% 71% / 1);
+  --chartprimary-6: hsla(21 87% 71% / 1);
 
   --destructive: hsla(338 85% 62% / 1);
   --destructive-hover: hsla(338 89% 74% / 1); /* new */

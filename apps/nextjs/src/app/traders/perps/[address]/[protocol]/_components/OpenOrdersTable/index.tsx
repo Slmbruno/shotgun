@@ -203,7 +203,11 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+              <TableRow
+                key={row.id}
+                onClick={(e) => handleRowClick(e, row.original)}
+                className="group even:bg-border-subtle/20 border-none!"
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
