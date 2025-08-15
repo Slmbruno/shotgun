@@ -113,6 +113,7 @@ export const columns = [
           )}
         />
         <AmountCell
+          isSol
           tableId="all-trades-table-amount"
           type={row.original.kind}
           amount={row.original.volume_sol}

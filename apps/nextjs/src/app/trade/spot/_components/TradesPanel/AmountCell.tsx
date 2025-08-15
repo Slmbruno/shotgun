@@ -1,7 +1,9 @@
 "use client"
 
+import { useMemo } from "react"
 import Image from "next/image"
 
+import { useSolPrice } from "~/app/swap/_components/Swap"
 import { Cell } from "~/components/tableCells"
 
 import { cn } from "@shotgun/utils"
@@ -9,18 +11,38 @@ import { formatAmount } from "@shotgun/utils/format"
 
 import { useTablesStore } from "~/stores/tableDateFormat"
 
-interface Props {
+type SolArgs = {
+  isSol: true
+}
+
+type TokenArgs = {
+  isSol: false
+  tokenPrice: number
+}
+
+type Props = {
   amount: number
   value: number
   tableId: string
   type: "buy" | "sell"
-  isSol?: boolean
-}
+} & (SolArgs | TokenArgs)
 
-const AmountCell = ({ amount, value, tableId, type, isSol = true }: Props) => {
+const AmountCell = (props: Props) => {
+  const { amount, value, tableId, type, isSol } = props
+
   const tableFormats = useTablesStore((s) => s.tableFormats)
 
+  const solPriceData = useSolPrice()
+
   const isToggled = tableFormats[tableId] ?? true
+
+  const solAmount = useMemo(() => {
+    if (isSol) return amount
+
+    const solPrice = solPriceData.data?.price ?? 0
+
+    return (amount * props.tokenPrice) / solPrice
+  }, [amount, isSol, solPriceData.data?.price, props])
 
   if (isToggled) {
     return (
@@ -34,17 +56,13 @@ const AmountCell = ({ amount, value, tableId, type, isSol = true }: Props) => {
 
   return (
     <div className="flex items-center gap-1">
-      {isSol && (
-        <Image
-          src="/Solana.svg"
-          alt="solana"
-          width={12}
-          height={12}
-          className="size-3 opacity-60"
-        />
-      )}
+      <Image src="/Solana.svg" alt="solana" width={12} height={12} className="size-3 opacity-60" />
+
       <p className={cn(type === "buy" ? "text-positive" : "text-destructive")}>
-        {formatAmount(amount, { precision: 3, abbreviate: true })}
+        {formatAmount(solAmount, {
+          precision: 3,
+          abbreviate: true,
+        })}
       </p>
     </div>
   )

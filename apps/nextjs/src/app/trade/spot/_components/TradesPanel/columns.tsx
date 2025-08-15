@@ -25,6 +25,7 @@ export const columns = [
     cell: ({ row }) => (
       <CompactModeSetter>
         <AmountCell
+          isSol
           tableId="trades-panel-amount"
           type={row.original.kind}
           amount={row.original.volume_sol}

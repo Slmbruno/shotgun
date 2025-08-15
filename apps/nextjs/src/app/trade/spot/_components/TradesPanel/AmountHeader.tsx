@@ -13,10 +13,13 @@ const AmountHeader = ({ tableId }: Props) => {
   const [isSpinning, setIsSpinning] = useState(false)
 
   const { actions } = useTablesStore()
+  const tableFormats = useTablesStore((s) => s.tableFormats)
+
+  const isToggled = tableFormats[tableId] ?? true
 
   return (
     <div className="mr-2 flex items-center gap-1">
-      <span>Amount</span>
+      <span>{isToggled ? "USD" : "SOL"} Amount</span>
       <button
         onClick={() => {
           setIsSpinning(true)

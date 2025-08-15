@@ -39,14 +39,19 @@ export const useTablesStore = create<TablesStoreState>((set, get) => ({
       const isTimeDifference = get().tableFormats[tableId] ?? true
 
       if (isTimeDifference) {
-        return getTimeDifference(timestamp) + " ago"
+        return getTimeDifference(timestamp) /* + " ago" */
       }
 
-      return new Date(timestamp * 1000).toLocaleDateString(dateFormat, {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      })
+      const date = new Date(timestamp * 1000)
+
+      const month = date.toLocaleDateString(dateFormat, { month: "short" })
+      const day = date.getDate()
+      const year = date.getFullYear()
+      const hours = date.getHours().toString().padStart(2, "0")
+      const minutes = date.getMinutes().toString().padStart(2, "0")
+      const seconds = date.getSeconds().toString().padStart(2, "0")
+
+      return `${month}.${day},${year}@${hours}:${minutes}:${seconds}`
     },
   },
 }))

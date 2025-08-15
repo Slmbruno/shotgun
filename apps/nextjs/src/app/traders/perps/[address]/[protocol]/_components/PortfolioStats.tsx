@@ -68,7 +68,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
 
     return { tokenData: mappedEntries, totalAssetsValue, solAssetsValue }
   }, [traderAddress, walletBalances])
-
+  console.log(tokenData)
   return (
     <Card className="size-full">
       <CardContent className="size-full justify-between">
@@ -96,6 +96,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             </div>
           </div>
         </div>
+
         <div>
           <p>
             {isLoading ? (
@@ -105,24 +106,24 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             )}
           </p>
 
-          <div className="mt-3 flex items-center">
-            <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs">
+          <div className="mt-3 flex flex-col sm:flex-row lg:flex-col xl:flex-row xl:items-center">
+            <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs whitespace-nowrap">
               Token Balance:{" "}
-              <span className="text-foreground-secondary font-medium">
+              <span className="text-foreground-secondary font-medium xl:hidden 2xl:block">
                 {tokenData.length} Tokens
               </span>
-              {formatCurrency(totalAssetsValue - solAssetsValue.value)}
+              {formatCurrency(totalAssetsValue - solAssetsValue.value, { abbreviate: true })}
             </p>
 
-            <Separator orientation="vertical" className="mx-2 h-3" />
+            <Separator orientation="vertical" className="mx-2 h-3 lg:hidden xl:block" />
 
-            <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs">
+            <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs whitespace-nowrap">
               SOL Balance:{" "}
-              <span className="text-foreground-secondary flex items-center gap-1 font-medium">
+              <span className="text-foreground-secondary flex items-center gap-1 font-medium xl:hidden 2xl:flex">
                 <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
                 {formatAmount(solAssetsValue.amount, { decimals: 2 })}
               </span>
-              ({formatCurrency(solAssetsValue.value)})
+              ({formatCurrency(solAssetsValue.value, { abbreviate: true })})
             </p>
           </div>
 

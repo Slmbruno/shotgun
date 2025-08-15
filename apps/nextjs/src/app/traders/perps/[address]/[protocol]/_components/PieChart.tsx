@@ -42,7 +42,7 @@ const AssetIndicator = ({ label, percentage, address, amount, image }: AssetIndi
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
-    <div className="flex w-full items-center justify-between gap-2 text-end text-xs whitespace-nowrap">
+    <div className="flex w-full items-center justify-between gap-1 text-end text-xs whitespace-nowrap">
       <div className="flex flex-1 items-center gap-1.5 truncate">
         <Image
           src={image}
@@ -53,17 +53,17 @@ const AssetIndicator = ({ label, percentage, address, amount, image }: AssetIndi
           // style={{ borderColor: color ?? "var(--muted)" }}
         />
 
-        <span className={cn("text-foreground-tertiary")}>{label ?? "N / A"}</span>
+        <span className={cn("text-foreground-tertiary truncate")}>{label ?? "N / A"}</span>
 
         {address && <CopyButton text={address} size={12} />}
       </div>
 
-      <div className="grid flex-1 grid-cols-2 items-center gap-2">
-        <p className="text-foreground-tertiary">
+      <div className="grid flex-1 grid-cols-2 items-center gap-1">
+        <p className="text-foreground-tertiary lg:hidden xl:block">
           {formatCurrency(Number(amount), { decimals: 2, abbreviate: true })}
         </p>
 
-        <p className={cn("text-foreground-secondary border-l pl-2")}>{percentage ?? "N / A"}</p>
+        <p className={cn("text-foreground-secondary border-l pl-1")}>{percentage ?? "N / A"}</p>
       </div>
     </div>
   )
@@ -129,13 +129,13 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
   return (
     <div className="w-full">
       <div className="flex w-full justify-end">
-        <p className="text-foreground-tertiary w-1/2 text-center text-xs font-medium">
+        <p className="text-foreground-tertiary w-[40%] text-center text-xs font-medium sm:w-1/2">
           Token Allocation
         </p>
       </div>
 
       <div className="relative flex flex-1 gap-3">
-        <div className="my-auto grid h-fit flex-1 grid-cols-1 justify-center gap-x-3 gap-y-2">
+        <div className="my-auto grid h-fit flex-[0.6] grid-cols-1 justify-center gap-x-3 gap-y-2 lg:flex-1">
           {isLoading ? (
             Array.from({ length: 6 }).map((_, index) => (
               <Skeleton key={index} className="flex h-4 w-full" />
@@ -165,7 +165,7 @@ const PieChart = ({ data, totalValue, isLoading }: Props) => {
           )}
         </div>
 
-        <div className="relative my-auto grid size-32 flex-1">
+        <div className="relative my-auto grid size-32 flex-[0.4] sm:flex-1">
           {isLoading ? (
             <Loader contained />
           ) : (

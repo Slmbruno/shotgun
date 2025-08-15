@@ -1,16 +1,15 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
-import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
 import AmountCell from "~/app/trade/spot/_components/TradesPanel/AmountCell"
 import AmountHeader from "~/app/trade/spot/_components/TradesPanel/AmountHeader"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
+import { AgeCell, AgeHeader } from "~/components/AgeCell"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
-import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
@@ -20,29 +19,15 @@ import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 const columnHelper = createColumnHelper<TradeActivity & { maxValue: number }>()
 
 export const columns = [
-  // columnHelper.accessor("block_time", {
-  //   id: "Date",
-  //   enableSorting: false,
-  //   cell: ({ row }) => (
-  //     <DateCell timestamp={row.original.block_time} tableId="trader-activity-table" />
-  //   ),
-  // }),
-  columnHelper.accessor("transaction_id", {
+  columnHelper.accessor("block_time", {
     enableSorting: false,
-    header: "Age",
+    header: () => <AgeHeader tableId="trader-activity-table" />,
     cell: ({ row }) => (
-      <Tooltip>
-        <TooltipTrigger
-          className="hover:underline"
-          onClick={(e) => {
-            e.stopPropagation()
-            window.open(`https://solscan.io/tx/${row.original.transaction_id}`, "_blank")
-          }}
-        >
-          <TimeAgo timestamp={row.original.block_time} hash={row.original.transaction_id} />
-        </TooltipTrigger>
-        <TooltipContent>Open in Solscan</TooltipContent>
-      </Tooltip>
+      <AgeCell
+        timestamp={row.original.block_time}
+        txURL={`https://solscan.io/tx/${row.original.transaction_id}`}
+        tableId="trader-activity-table"
+      />
     ),
   }),
   columnHelper.display({
@@ -95,16 +80,11 @@ export const columns = [
     header: () => <MinMaxPopver title="Token Amount" />,
     cell: ({ row }) => (
       <p>
-        {formatAmount(row.original.amount, { abbreviate: true })} {row.original.token.denom}
+        {formatAmount(row.original.amount, { abbreviate: true, precision: 2 })}{" "}
+        {row.original.token.denom}
       </p>
     ),
   }),
-  // columnHelper.accessor("amount", {
-  //   id: "Total USD",
-  //   enableSorting: false,
-  //   header: () => <MinMaxPopver title="Total USD" />,
-  //   cell: ({ row }) => <Cell value={row.original.amount * row.original.price} colorCoded={false} />,
-  // }),
   columnHelper.display({
     id: "Total USD",
     header: () => <AmountHeader tableId="trader-activity-table-amount" />,
@@ -129,6 +109,7 @@ export const columns = [
             type={row.original.action_type === "BUY" ? "buy" : "sell"}
             amount={row.original.amount}
             value={usdValue}
+            tokenPrice={row.original.price}
             isSol={false}
           />
         </div>
@@ -145,6 +126,7 @@ export const columns = [
     id: "Actions",
     cell: ({ row }) => (
       <BuyCell
+        className="!h-7"
         pageKey={TPageKey.SPOT_ADDRESS}
         token={{
           address: row.original.token.token_address,

@@ -24,6 +24,7 @@ import { cn } from "@shotgun/utils"
 
 import { spotApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { useTablesStore } from "~/stores/tableDateFormat"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 20
@@ -121,6 +122,7 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
       router.push(url)
     }
   }
+  const isTimeDifference = useTablesStore((s) => s.tableFormats["trader-activity-table"])
 
   return (
     <>
@@ -132,10 +134,13 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn(
-                    header.id === "transaction_id" || header.id === "Type" ? "w-16" : "flex-1",
-                    { "justify-end": header.id === "Actions" }
-                  )}
+                  className={cn("group relative py-3!", {
+                    "w-16":
+                      header.id === "Type" || (header.id === "block_time" && isTimeDifference),
+                    "w-48": header.id === "block_time" && !isTimeDifference,
+                    "flex-1": header.id !== "Type" && header.id !== "block_time",
+                    "justify-end": header.id === "Actions",
+                  })}
                 />
               ))}
             </HeaderTableRow>
@@ -175,13 +180,14 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                     return (
                       <TableCell
                         key={cell.id}
-                        className={cn(
-                          "group relative",
-                          cell.column.id === "transaction_id" || cell.column.id === "Type"
-                            ? "w-16"
-                            : "flex-1",
-                          { "justify-end": cell.column.id === "Actions" }
-                        )}
+                        className={cn("group relative py-3!", {
+                          "w-16":
+                            cell.column.id === "Type" ||
+                            (cell.column.id === "block_time" && isTimeDifference),
+                          "w-48": cell.column.id === "block_time" && !isTimeDifference,
+                          "flex-1": cell.column.id !== "Type" && cell.column.id !== "block_time",
+                          "justify-end": cell.column.id === "Actions",
+                        })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
