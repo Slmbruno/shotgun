@@ -16,7 +16,6 @@ import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import CurveIndicator from "./CurveIndicator"
 import { SpotAvatar } from "./SpotAvatar"
 import SpotMetadata from "./SpotMetadata"
 
@@ -98,17 +97,13 @@ export const Badges = ({
       </div>
 
       {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING ? (
-        <div className="absolute right-4 bottom-4 flex items-center gap-2">
-          <Image
-            alt=""
-            src={marketData.image}
-            className="absolute-center size-4 shrink-0 rounded-full border-2"
-          />
+        <div className="absolute right-4 bottom-4 flex items-center gap-1">
+          <Image alt="" src={marketData.image} className="left-0 size-3 shrink-0 rounded-full" />
 
           <div>
             <ChevronsRight className="size-3 stroke-[url(#grad)]" />
 
-            <svg width="0" height="0" className="absolute-center">
+            <svg width="0" height="0">
               <defs>
                 <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#E2AC4B" />
@@ -119,15 +114,7 @@ export const Badges = ({
             </svg>
           </div>
 
-          <div className="relative">
-            <CurveIndicator colors={GRADUATED_COLORS} percent={100} size={16} />
-
-            <Image
-              alt=""
-              src={marketData.graduatedImage}
-              className="absolute-center size-4 shrink-0 rounded-full border-2"
-            />
-          </div>
+          <Image alt="" src={marketData.graduatedImage} className="size-4 shrink-0 rounded-full" />
         </div>
       ) : (
         <BuyCell
