@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { Calendar } from "lucide-react"
 
 import { Card, CardContent } from "~/components/Card"
-import LineChart from "~/components/LineChart"
+import GreenRedChart from "~/components/GreenRedChart"
 import Loader from "~/components/Loader"
 import { Button } from "~/components/ui"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/ui/Dialog"
@@ -121,13 +121,13 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
 
   return (
     <Card>
-      <CardContent className="flex h-full flex-col gap-5">
-        <div className="flex items-center justify-between">
+      <CardContent className="flex h-full flex-col gap-5 p-0!">
+        <div className="flex items-center justify-between px-4 pt-4">
           <p className="font-medium">PnL Chart</p>
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="h-4!">
                 <Calendar size={16} className="stroke-foreground-tertiary" />
               </Button>
             </DialogTrigger>
@@ -154,11 +154,11 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
             </DialogContent>
           </Dialog>
         </div>
-        <div className="flex h-full min-h-[100px] flex-1">
+        <div className="flex h-full min-h-0 min-w-0 flex-1">
           {isLoading ? (
             <Loader contained />
           ) : (
-            <LineChart data={timeseriesData} axes={false} zoom={false} />
+            <GreenRedChart data={timeseriesData} axes={false} zoom={false} />
           )}
         </div>
       </CardContent>

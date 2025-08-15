@@ -57,6 +57,11 @@
   --chart-up: hsla(170 87% 32% / 1); /* new */
   --chart-red: hsla(355 88% 58% / 1); /* new */
 
+  --chart-positive: hsla(140 68% 53% / 0.6);
+  --chart-positive-fill: hsla(140 68% 53% / 0.06);
+  --chart-negative: hsla(338 85% 62% / 0.6);
+  --chart-negative-fill: hsla(338 85% 62% / 0.06);
+
   --chart-1: hsla(87 100% 55% / 1); /* to be updated */
   --chart-2: hsla(101 54% 73% / 1); /* to be updated */
   --chart-3: hsla(239 39% 70% / 1); /* to be updated */

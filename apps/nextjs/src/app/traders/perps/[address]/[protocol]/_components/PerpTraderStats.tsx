@@ -258,46 +258,50 @@ const PerpTraderStats = () => {
 
           <Separator orientation="vertical" />
 
-          <div className="flex flex-1 flex-col gap-2">
-            <StatsRow
-              label="Last Trade"
-              isLoading={tierStatsQuery.isLoading}
-              value={<p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}</p>}
-            />
-
-            {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
+          <div className="grid flex-1 grid-cols-2 gap-2">
+            <div className="flex flex-col gap-2.5">
               <StatsRow
-                label="Avg. Leverage"
+                label="Last Trade"
                 isLoading={tierStatsQuery.isLoading}
-                value={<p>{tierStatsQuery.data?.avg_leverage}x</p>}
+                value={<p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}</p>}
               />
-            )}
 
-            <StatsRow
-              label="Runtime"
-              isLoading={tierStatsQuery.isLoading}
-              value={<p>{getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}</p>}
-            />
-
-            {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
-              <>
+              {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
                 <StatsRow
-                  label="L / S Ratio"
+                  label="Avg. Leverage"
                   isLoading={tierStatsQuery.isLoading}
-                  value={
-                    <p>
-                      {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
-                      {lsRatio.isLong ? "LONG" : "SHORT"}
-                    </p>
-                  }
+                  value={<p>{tierStatsQuery.data?.avg_leverage}x</p>}
                 />
-                <StatsRow
-                  label="Followers"
-                  isLoading={followersQuery.isLoading}
-                  value={<p>{followersQuery.data?.count}</p>}
-                />
-              </>
-            )}
+              )}
+
+              <StatsRow
+                label="Runtime"
+                isLoading={tierStatsQuery.isLoading}
+                value={<p>{getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}</p>}
+              />
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
+                <>
+                  <StatsRow
+                    label="L / S Ratio"
+                    isLoading={tierStatsQuery.isLoading}
+                    value={
+                      <p>
+                        {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
+                        {lsRatio.isLong ? "Long" : "Short"}
+                      </p>
+                    }
+                  />
+                  <StatsRow
+                    label="Followers"
+                    isLoading={followersQuery.isLoading}
+                    value={<p>{followersQuery.data?.count}</p>}
+                  />
+                </>
+              )}
+            </div>
           </div>
         </div>
       </CardContent>

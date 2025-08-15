@@ -31,65 +31,57 @@ interface Props {
 const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { maxValue, minValue } = useSeriesMinMax(data)
-
-  // Add small buffer to ensure plot lines are visible
-  const range = maxValue - minValue
-  const buffer = range * 0.05 // 5% buffer
-  const adjustedMin = minValue - buffer
-  const adjustedMax = maxValue + buffer
+  const { maxValue, minValue, defaultColor } = useSeriesMinMax(data)
 
   const yAxisOptions = {
     ...defaultChartOptions.yAxis,
-    min: adjustedMin,
-    max: adjustedMax,
+    min: minValue,
+    max: maxValue,
     gridLineWidth: 0,
     labels: { enabled: false },
-    startOnTick: false,
-    endOnTick: false,
   }
 
   const options: Highcharts.Options = {
     ...defaultChartOptions,
     chart: {
       ...defaultChartOptions.chart,
-      type: "areaspline",
-
-      backgroundColor: "transparent",
+      type: "line",
+      marginLeft: 0,
+      marginRight: 0,
+      marginBottom: axes ? 20 : 0,
       zooming: { ...zoomingOptions, type: zoom ? "x" : undefined },
     },
     series: data.map((line, index) => {
-      const positiveColor = "var(--chart-positive)"
-      const negativeColor = "var(--chart-negative)"
+      const color = line.color ?? defaultColor
+
+      const fillColorStart = Highcharts.color(color).setOpacity(0.1).get() as string
+      // const fillColorEnd = Highcharts.color(color).setOpacity(0).get().toString()
 
       return {
         ...line,
-        type: "areaspline",
+        type: "line",
         id: line.identifier ?? "",
         data: line.data,
-        animation: { defer: index * 1000 },
+        color,
+        animation: { defer: index * 1000 }, // animation delay
         yAxis: index,
-        threshold: 0,
-        color: positiveColor,
-        lineWidth: 1,
+        threshold: 0, // INVERTED APPEARENCE
         zones: [
           {
             value: 0,
-            color: negativeColor,
             fillColor: {
               linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
               stops: [
                 [0, "transparent"],
-                [1, "var(--chart-negative-fill)"],
+                [1, fillColorStart],
               ],
             },
           },
           {
-            color: positiveColor,
             fillColor: {
               linearGradient: { x1: 0, x2: 0, y1: 0, y2: 1 },
               stops: [
-                [0, "var(--chart-positive-fill)"],
+                [0, fillColorStart],
                 [1, "transparent"],
               ],
             },
@@ -105,17 +97,14 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
       tickWidth: 0,
       crosshair: {
         dashStyle: "Dash",
+        color: defaultColor,
       },
       dateTimeLabelFormats: { day: "%d %b" },
     },
     yAxis: [
       {
         ...yAxisOptions,
-        plotLines: [
-          { value: 0, width: 1, color: "var(--border)", dashStyle: "Dash" },
-          { value: maxValue, width: 1, color: "var(--border)", dashStyle: "Dash" },
-          { value: minValue, width: 1, color: "var(--border)", dashStyle: "Dash" },
-        ],
+        plotLines: [{ value: 0, width: 1, color: "var(--muted)" }],
       },
       {
         ...yAxisOptions,
@@ -130,6 +119,7 @@ const LineChart = ({ data, axes = true, zoom = true, displayTooltip = true }: Pr
         lineWidth: 1,
         marker: { enabled: false },
         animation: { duration: 1000 },
+        threshold: null,
         states: { select: { color: "var(--muted)" } },
       },
     },
