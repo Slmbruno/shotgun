@@ -135,7 +135,7 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
       <ComparisonRow name="avg_volume" currency />
       <ComparisonRow name="avg_leverage" leverage />
       <ComparisonRow name="avg_trade_count" />
-      <ComparisonRow name="avg_pnl" />
+      <ComparisonRow name="avg_pnl" currency />
       <ComparisonRow name="avg_roi" percentage />
       <ComparisonRow name="avg_profit_rate" percentage />
     </ScrollView>
