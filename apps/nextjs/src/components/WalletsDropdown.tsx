@@ -87,7 +87,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
               <p className="text-foreground-tertiary font-medium">{activeWallets.length}</p>
             </div>
 
-            <div className="flex justify-center gap-2 min-[1090px]:flex lg:hidden">
+            <div className="flex justify-center gap-2 min-[1090px]:flex! lg:hidden">
               <div className="flex items-center gap-1">
                 <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
                 <p className="font-medium">
