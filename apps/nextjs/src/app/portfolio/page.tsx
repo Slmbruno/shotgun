@@ -29,7 +29,7 @@ const PortfolioPage = () => {
 
   return (
     <div className="max-w-container mx-auto flex size-full flex-col gap-2 pt-4 lg:p-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between px-4 lg:px-0">
         <MainTab
           role="portfolio-nav"
           activeTab={traderType}
