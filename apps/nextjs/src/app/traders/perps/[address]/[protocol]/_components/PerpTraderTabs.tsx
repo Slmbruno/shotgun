@@ -15,6 +15,7 @@ import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { env } from "~/env"
@@ -111,8 +112,8 @@ const PerpTraderTabs = () => {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <div className="flex items-center justify-between">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mb-3 hidden items-center justify-between lg:flex">
         <MainTab
           role="perps-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"
@@ -127,6 +128,28 @@ const PerpTraderTabs = () => {
       </div>
 
       <TableWrapper>{renderSelectedTab()}</TableWrapper>
+
+      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            tab === "Open Orders" && "text-primary"
+          )}
+          onClick={() => setParams({ tab: "Open Orders" })}
+        >
+          Open Orders
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            tab === "Order History" && "text-primary"
+          )}
+          onClick={() => setParams({ tab: "Order History" })}
+        >
+          Order History
+        </button>
+      </div>
     </div>
   )
 }

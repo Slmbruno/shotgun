@@ -70,6 +70,7 @@
   --chartprimary-4: hsla(188 87% 71% / 1);
   --chartprimary-5: hsla(46 87% 71% / 1);
   --chartprimary-6: hsla(21 87% 71% / 1);
+  --chart-foreground: hsla(0 0% 99% / 0.08);
 
   --destructive: hsla(338 85% 62% / 1);
   --destructive-hover: hsla(338 89% 74% / 1); /* new */

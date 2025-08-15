@@ -5,6 +5,7 @@ import variablePie from "highcharts/modules/variable-pie"
 
 import Loader from "~/components/Loader"
 
+import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
 import { defaultChartOptions } from "~/constants/charts"
@@ -25,10 +26,9 @@ interface Props {
   data: Highcharts.PointOptionsObject[]
   totalValue: number
   isLoading: boolean
-  isLong: boolean
 }
 
-const BiasChart = ({ data, isLoading, isLong }: Props) => {
+const BiasChart = ({ data, isLoading }: Props) => {
   const [currentItem, setCurrentItem] = useState<Highcharts.PointOptionsObject | null>(null)
 
   const highestValueItem =
@@ -56,10 +56,9 @@ const BiasChart = ({ data, isLoading, isLong }: Props) => {
         data: data.length === 0 ? [{ label: "", x: 0, y: 1 }] : data,
         innerSize: "88%",
         borderRadius: 0,
-        borderColor: "#1B1F30",
-        colors: isLong
-          ? ["var(--positive)", "var(--foreground-tertiary)"]
-          : ["var(--foreground-tertiary)", "var(--destructive)"],
+        borderWidth: 2,
+        borderColor: "var(--card)",
+        colors: ["var(--foreground-tertiary)", "var(--chart-foreground)"],
         dataLabels: { enabled: false },
         point: {
           events: {
@@ -74,6 +73,8 @@ const BiasChart = ({ data, isLoading, isLong }: Props) => {
 
   return (
     <div className="relative grid size-full h-[220px] place-content-center">
+      <div className="absolute-center size-full h-1/2 w-1/3 rounded-full bg-white/[0.08] blur-[50px]" />
+
       {isLoading ? (
         <Loader contained />
       ) : (
@@ -89,10 +90,17 @@ const BiasChart = ({ data, isLoading, isLong }: Props) => {
             <>
               {displayItem?.y && (
                 <Overlay>
-                  <p className="mb-1 font-semibold">
-                    {formatPercentage(displayItem.x, { decimals: 0 })}
+                  <p
+                    className={cn(
+                      "mb-1 text-xs font-semibold",
+                      displayItem.label === "Long" ? "text-positive" : "text-destructive"
+                    )}
+                  >
+                    {displayItem.label}
                   </p>
-                  <p className="text-text-secondary text-lg font-medium">{displayItem.label}</p>
+                  <p className="text-text-secondary text-lg font-medium">
+                    {formatPercentage(displayItem.x, { decimals: 2 })}
+                  </p>
                 </Overlay>
               )}
             </>

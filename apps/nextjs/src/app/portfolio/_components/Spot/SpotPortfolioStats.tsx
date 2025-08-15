@@ -18,7 +18,7 @@ interface StatsRowProps {
 }
 
 // TODO: use in similar components
-const StatsRow = ({ label, value, isLoading }: StatsRowProps) => {
+export const StatsRow = ({ label, value, isLoading }: StatsRowProps) => {
   return (
     <div className="flex flex-col gap-1">
       <p className="text-foreground-tertiary text-xs">{label}</p>

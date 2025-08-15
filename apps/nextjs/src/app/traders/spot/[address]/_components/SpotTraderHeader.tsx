@@ -1,21 +1,24 @@
 "use client"
 
 import React from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useParams, usePathname, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import TraderHeader from "~/app/traders/_components/TraderHeader"
 import TraderOptions from "~/app/traders/_components/TraderOptions"
 import { FavoritesButton } from "~/app/traders/favorites/_components"
+import TradeBar from "~/app/trending/_components/TradeBar"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -29,11 +32,17 @@ const SpotTraderHeader = () => {
 
   const statsQuery = useSpotPortfolioQuery(solanaApiBaseUrl, address)
 
+  const { spotWallets } = useWalletDataClient()
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
   const favoriteUser = React.useMemo(
     () => favoritesQuery.data?.find((t) => t.wallet === address),
     [address, favoritesQuery.data]
   )
+
+  const pathname = usePathname()
+
+  const showTradeBar =
+    !pathname.includes("portfolio") && spotWallets?.every((wallet) => wallet.address !== address)
 
   if (isDesktop) {
     return (
@@ -116,6 +125,8 @@ const SpotTraderHeader = () => {
 
         <TraderOptions />
       </div>
+      {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
+
       {/* 
       <FeatureEnabled featureFlag="QA_TESTING">
         <CopyTradeSheet data={spotAddressStatsQuery.data}>

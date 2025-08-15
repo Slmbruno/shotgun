@@ -22,8 +22,11 @@ const ProtocolToggle = () => {
 
   if (availableProtocols.length === 0) {
     return (
-      <Badge className="bg-muted text-foreground! h-9!">
-        <Image className="size-4 shrink-0 rounded-full" src={PERPS_PROTOCOLS[protocol].image} />
+      <Badge variant="outline" className="h-9! gap-2">
+        <Image
+          className="size-4 shrink-0 rounded-full border"
+          src={PERPS_PROTOCOLS[protocol].image}
+        />
         {protocol}
       </Badge>
     )
@@ -31,7 +34,7 @@ const ProtocolToggle = () => {
 
   if (availableProtocols.length === 1 && availableProtocols[0]) {
     return (
-      <Badge className="bg-muted text-foreground! h-9!">
+      <Badge variant="outline" className="h-9! gap-2">
         <Image
           className="size-4 shrink-0 rounded-full"
           src={PERPS_PROTOCOLS[availableProtocols[0].protocol].image}

@@ -11,6 +11,7 @@ import {
   useHyperliquidTimeSeriesQuery,
 } from "@shotgun/hooks/perps/hyperliquid"
 
+import { StatsRow } from "~/app/portfolio/_components/Spot/SpotPortfolioStats"
 import { Card, CardContent } from "~/components/Card"
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
@@ -123,31 +124,21 @@ const PerpTraderStats = () => {
     return { value: isLong ? longPercentage : shortPercentage, isLong }
   }, [tierStatsQuery.data])
 
-  //TODO
-  const Wrapper = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="flex items-center justify-between gap-4 text-xs whitespace-nowrap">
-      <p className="text-foreground-tertiary text-xs whitespace-nowrap">{title}</p>
-      <p className="font-semibold">
-        {tierStatsQuery.isLoading ? <Skeleton className="flex h-4 w-full" /> : children}
-      </p>
-    </div>
-  )
-
   return (
     <Card className="size-full">
       <CardContent className="relative size-full">
-        <div
+        {/* <div
           className={cn("absolute -top-px left-6 z-20 h-0.5 w-1/3", {
             "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.5)_50.5%,rgba(43,129,79,0)_100%)]":
               Number(tierStatsQuery.data?.roi) > 0,
             "bg-[linear-gradient(90deg,rgba(255,0,0,0)_0%,rgba(255,0,0,0.5)_50.5%,rgba(255,0,0,0)_100%)]":
               Number(tierStatsQuery.data?.roi) < 0,
           })}
-        />
+        /> */}
         <div
           className={cn("absolute -top-1/3 -left-1/4 h-2/3 w-3/4 blur-[90px]", {
-            "bg-positive/20": Number(tierStatsQuery.data?.roi) > 0,
-            "bg-destructive/20": Number(tierStatsQuery.data?.roi) < 0,
+            "bg-positive/15": Number(tierStatsQuery.data?.roi) > 0,
+            "bg-destructive/15": Number(tierStatsQuery.data?.roi) < 0,
           })}
         />
 
@@ -197,6 +188,7 @@ const PerpTraderStats = () => {
               <Skeleton className="flex h-8 w-32" />
             ) : (
               <Cell
+                signed
                 value={tierStatsQuery.data?.pnl}
                 className="text-3xl font-semibold! drop-shadow-[0px_0px_6px_#BCFF9E33]"
               />
@@ -206,7 +198,7 @@ const PerpTraderStats = () => {
               className="w-fit text-base font-semibold"
               variant={Number(tierStatsQuery.data?.roi) < 0 ? "destructive" : "positive"}
             >
-              ROI: <Cell value={tierStatsQuery.data?.roi} percentage />
+              ROI: <Cell signed value={tierStatsQuery.data?.roi} percentage />
             </Badge>
           </div>
 
@@ -217,34 +209,39 @@ const PerpTraderStats = () => {
 
         <Separator className="my-4" />
 
-        <div className="flex">
+        <div className="flex gap-3">
           <div className="flex flex-1 flex-col gap-2.5">
-            <div className="flex-1">
-              <div className="font-semibold">
-                {formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}
-              </div>
-              <p className="text-foreground-tertiary text-xs">Avg. Vol</p>
-            </div>
+            <StatsRow
+              label="Avg. Vol"
+              value={
+                <p>{formatCurrency(tierStatsQuery.data?.avg_volume ?? 0, { abbreviate: true })}</p>
+              }
+              isLoading={tierStatsQuery.isLoading}
+            />
 
-            <div className="flex-1">
-              <div className="font-semibold">
-                {tierStatsQuery.isLoading ? (
-                  <Skeleton className="flex h-5 w-32" />
-                ) : (
-                  <p>
-                    {tierStatsQuery.data?.trade_count ?? (
-                      <span className="text-foreground-tertiary">--/--</span>
-                    )}
+            <StatsRow
+              label="Trades"
+              value={
+                <div className="flex items-end">
+                  <p className="pr-2">
+                    {Number(
+                      (tierStatsQuery.data?.losses ?? 0) + (tierStatsQuery.data?.wins ?? 0)
+                    )}{" "}
                   </p>
-                )}
-              </div>
-              <p className="text-foreground-tertiary text-xs">Trades</p>
-            </div>
+                  <p className="text-xxs text-border-secondary">
+                    <span className="text-primary-green">{tierStatsQuery.data?.wins}</span>
+                    {" / "}
+                    <span className="text-primary-red"> {tierStatsQuery.data?.losses}</span>
+                  </p>
+                </div>
+              }
+              isLoading={tierStatsQuery.isLoading}
+            />
 
-            <div className="flex-1">
-              {tierStatsQuery.isLoading ? (
-                <Skeleton className="flex h-5 w-32" />
-              ) : (
+            <StatsRow
+              label="Win Rate"
+              isLoading={tierStatsQuery.isLoading}
+              value={
                 <Cell
                   percentage
                   colorCoded={false}
@@ -255,29 +252,50 @@ const PerpTraderStats = () => {
                       : null
                   }
                 />
-              )}
-              <p className="text-foreground-tertiary text-xs">Win Rate</p>
-            </div>
+              }
+            />
           </div>
 
+          <Separator orientation="vertical" />
+
           <div className="flex flex-1 flex-col gap-2">
-            <Wrapper title="Last Trade">
-              {getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}
-            </Wrapper>
+            <StatsRow
+              label="Last Trade"
+              isLoading={tierStatsQuery.isLoading}
+              value={<p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}</p>}
+            />
+
             {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
-              <Wrapper title="Avg. Leverage">{tierStatsQuery.data?.avg_leverage}x</Wrapper>
+              <StatsRow
+                label="Avg. Leverage"
+                isLoading={tierStatsQuery.isLoading}
+                value={<p>{tierStatsQuery.data?.avg_leverage}x</p>}
+              />
             )}
-            <Wrapper title="Runtime">
-              {getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}
-            </Wrapper>
+
+            <StatsRow
+              label="Runtime"
+              isLoading={tierStatsQuery.isLoading}
+              value={<p>{getTimeDifference(tierStatsQuery.data?.first_open_trade ?? 0)}</p>}
+            />
 
             {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
               <>
-                <Wrapper title="L / S Ratio">
-                  {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
-                  {lsRatio.isLong ? "LONG" : "SHORT"}
-                </Wrapper>
-                <Wrapper title="Followers">{followersQuery.data?.count}</Wrapper>
+                <StatsRow
+                  label="L / S Ratio"
+                  isLoading={tierStatsQuery.isLoading}
+                  value={
+                    <p>
+                      {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
+                      {lsRatio.isLong ? "LONG" : "SHORT"}
+                    </p>
+                  }
+                />
+                <StatsRow
+                  label="Followers"
+                  isLoading={followersQuery.isLoading}
+                  value={<p>{followersQuery.data?.count}</p>}
+                />
               </>
             )}
           </div>

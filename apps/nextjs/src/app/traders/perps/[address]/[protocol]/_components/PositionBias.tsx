@@ -1,3 +1,4 @@
+import { useMemo } from "react"
 import { useParams } from "next/navigation"
 
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
@@ -18,6 +19,13 @@ const PositionBias = () => {
     PerpsProtocolKeys.HYPERLIQUID
   )
 
+  const { longPercent, shortPercent } = useMemo(() => {
+    return {
+      longPercent: hyperliquidData?.bias.longPercentage ?? 0,
+      shortPercent: hyperliquidData?.bias.shortPercentage ?? 0,
+    }
+  }, [hyperliquidData])
+
   return (
     <Card className="h-[314px]">
       <CardContent className="relative flex h-full flex-col gap-2">
@@ -30,26 +38,11 @@ const PositionBias = () => {
 
         <BiasChart
           data={[
-            {
-              label: "Long",
-              x: hyperliquidData?.bias.longPercentage ?? 0,
-              y: hyperliquidData?.bias.longPercentage ?? 0,
-            },
-            {
-              label: "Short",
-              x: hyperliquidData?.bias.shortPercentage ?? 0,
-              y: hyperliquidData?.bias.shortPercentage ?? 0,
-            },
+            { label: "Long", x: longPercent, y: longPercent },
+            { label: "Short", x: shortPercent, y: shortPercent },
           ]}
-          totalValue={
-            (hyperliquidData?.bias.longPercentage ?? 0) +
-            (hyperliquidData?.bias.shortPercentage ?? 0)
-          }
+          totalValue={longPercent + shortPercent}
           isLoading={isLoading}
-          isLong={
-            (hyperliquidData?.bias.longPercentage ?? 0) >
-            (hyperliquidData?.bias.shortPercentage ?? 0)
-          }
         />
       </CardContent>
     </Card>

@@ -50,15 +50,12 @@ export const columns = [
     id: "Entry Price",
     header: () => <MinMaxPopver title="Entry Price" />,
     cell: ({ row }) => (
-      <>
-        {console.log(row.original.entry_price)}
-        <Cell
-          value={row.original.entry_price}
-          colorCoded={false}
-          decimals={3}
-          className="text-base font-medium"
-        />
-      </>
+      <Cell
+        value={row.original.entry_price}
+        colorCoded={false}
+        decimals={3}
+        className="text-base font-medium"
+      />
     ),
   }),
   columnHelper.display({

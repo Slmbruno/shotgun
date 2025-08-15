@@ -12,6 +12,7 @@ import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
+import { cn } from "@shotgun/utils"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import TokenHoldingsTable from "./TokenHoldingsTable"
@@ -62,8 +63,8 @@ const SpotTraderTabs = ({
     spotWallets?.every((wallet) => wallet.address !== walletAddress)
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <div className="flex items-center justify-between">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mb-3 hidden items-center justify-between lg:flex">
         <MainTab
           role="spot-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit lg:overflow-hidden"
@@ -77,6 +78,28 @@ const SpotTraderTabs = ({
       </div>
 
       <TableWrapper>{tableComponents[tab as keyof typeof tableComponents]}</TableWrapper>
+
+      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            tab === "Token Performance" && "text-primary"
+          )}
+          onClick={() => setParams({ tab: "Token Performance" })}
+        >
+          Token Performance
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            tab === "Trader Activity" && "text-primary"
+          )}
+          onClick={() => setParams({ tab: "Trader Activity" })}
+        >
+          Trader Activity
+        </button>
+      </div>
     </div>
   )
 }

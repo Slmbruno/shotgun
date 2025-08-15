@@ -120,16 +120,18 @@ const PerpTraderHeader = () => {
           <TraderOptions />
         </div>
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <CopyTradeSheet data={perpsAllTimeStatsQuery.data}>
-            <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-              Copy Trader
-            </button>
-          </CopyTradeSheet>
-        </FeatureEnabled>
-      </div>
+        <div className="flex items-center gap-2">
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <CopyTradeSheet data={perpsAllTimeStatsQuery.data}>
+              <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
+                Copy Trader
+              </button>
+            </CopyTradeSheet>
+          </FeatureEnabled>
 
-      <ProtocolToggle />
+          <ProtocolToggle />
+        </div>
+      </div>
     </div>
   )
 }
