@@ -87,28 +87,30 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
               <p className="text-foreground-tertiary font-medium">{activeWallets.length}</p>
             </div>
 
-            <div className="flex items-center gap-1">
-              <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
-              <p className="font-medium">
-                {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })}
-              </p>
-            </div>
+            <div className="flex justify-center gap-2 min-[1090px]:flex lg:hidden">
+              <div className="flex items-center gap-1">
+                <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
+                <p className="font-medium">
+                  {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })}
+                </p>
+              </div>
 
-            <Separator orientation="vertical" className="h-3" />
+              <Separator orientation="vertical" className="h-3" />
 
-            <div className="flex items-center gap-1">
-              <Image
-                src="/USD.png"
-                alt="USD"
-                width={12}
-                height={12}
-                className="rounded-full border"
-              />
-              <p className="text-xs font-medium">
-                {formatAmount(webData2?.clearinghouseState.withdrawable, {
-                  precision: 2,
-                })}
-              </p>
+              <div className="flex items-center gap-1">
+                <Image
+                  src="/USD.png"
+                  alt="USD"
+                  width={12}
+                  height={12}
+                  className="rounded-full border"
+                />
+                <p className="text-xs font-medium">
+                  {formatAmount(webData2?.clearinghouseState.withdrawable, {
+                    precision: 2,
+                  })}
+                </p>
+              </div>
             </div>
           </>
         )}

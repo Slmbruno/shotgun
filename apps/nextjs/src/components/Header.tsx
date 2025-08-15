@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -13,7 +12,6 @@ import {
   Menu,
   PieChart,
 } from "lucide-react"
-import { useTheme } from "next-themes"
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
@@ -49,11 +47,12 @@ const bottomNavItems: NavigationRoute[] = [
 ]
 
 const ShotgunLogo = () => {
-  const { theme } = useTheme()
+  // const { theme } = useTheme()
 
   return (
-    <div className="relative flex w-[140px] items-center">
-      <Image
+    <div className="relative">
+      <div className="size-6 shrink-0 bg-[url('/sg_LogoIcon.svg')] bg-contain bg-center bg-no-repeat 2xl:h-20 2xl:w-[140px] 2xl:bg-[url('/sg_Logotype.svg')]" />
+      {/* <Image
         alt="shotgun.fun-logo"
         priority
         src={
@@ -65,8 +64,8 @@ const ShotgunLogo = () => {
         }
         height={80}
         className="shrink-0"
-        width={140}
-      />
+        width={140} 
+      />*/}
       <p className="text-foreground-tertiary absolute -top-1 right-0 text-[8px]">BETA</p>
     </div>
   )
@@ -107,7 +106,7 @@ const Header = () => {
           <ShotgunLogo />
         </Link>
 
-        <nav className="mx-7 flex h-full items-center gap-4">
+        <nav className="mx-5 flex h-full items-center gap-4 xl:mx-7">
           <NavigationMenu viewport={false}>
             <NavigationMenuList className="">
               <NavigationMenuItem>

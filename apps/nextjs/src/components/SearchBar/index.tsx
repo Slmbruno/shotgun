@@ -11,7 +11,7 @@ import { SearchResponse } from "@shotgun/types/search"
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import Loader from "../Loader"
-import { Input, Skeleton } from "../ui"
+import { Button, Input, Skeleton } from "../ui"
 import {
   Dialog,
   DialogBody,
@@ -110,24 +110,25 @@ const SearchBar = () => {
     <div ref={searchBarRef} onClick={(e) => e.stopPropagation()} className="relative">
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger asChild>
-          {isDesktop ? (
-            <button className="bg-foreground/[0.04] relative flex h-9 items-center gap-2 rounded-md px-3">
-              <Search className="size-4" />
-              <p className="text-foreground-tertiary mr-16 whitespace-nowrap">
-                Search for an address
-              </p>
+          <button className="bg-foreground/[0.04] relative hidden h-9 items-center gap-2 rounded-md px-3 xl:flex">
+            <Search className="size-4" />
 
-              <div className="text-foreground-tertiary pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
-                <kbd className="text-foreground-tertiary/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
-                  {isMacOS ? "⌘K" : "Ctrl+K"}
-                </kbd>
-              </div>
-            </button>
-          ) : (
-            <div className="grid place-content-center">
-              <Search className="size-4" />
+            <p className="text-foreground-tertiary mr-12 whitespace-nowrap">
+              Search for an address
+            </p>
+
+            <div className="text-foreground-tertiary pointer-events-none absolute inset-y-0 end-0 flex items-center justify-center pe-2">
+              <kbd className="text-foreground-tertiary/70 inline-flex h-5 max-h-full items-center rounded-sm bg-white/[0.02] px-1 font-[inherit] text-[0.625rem] font-medium">
+                {isMacOS ? "⌘K" : "Ctrl+K"}
+              </kbd>
             </div>
-          )}
+          </button>
+        </DialogTrigger>
+
+        <DialogTrigger asChild className="xl:hidden">
+          <Button variant="ghost" size="icon">
+            <Search className="size-4" />
+          </Button>
         </DialogTrigger>
 
         <DialogContent
