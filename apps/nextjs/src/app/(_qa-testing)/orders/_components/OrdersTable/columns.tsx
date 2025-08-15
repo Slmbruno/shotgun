@@ -1,10 +1,11 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Skull } from "lucide-react"
 
+import { PerpsTradeDetailsSheetCell } from "~/app/traders/perps/[address]/[protocol]/_components/OpenOrdersTable/SizeCell"
 import SharePnLDialog from "~/app/traders/spot/_components/SharePnLDialog"
-import { DateHeader } from "~/components/DateHeader"
+import { AgeCell, AgeHeader } from "~/components/AgeCell"
 import MinMaxPopver from "~/components/MinMaxPopver"
-import { Cell, DateCell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
+import { Cell, LiquidationCell, TraderAddressCell } from "~/components/tableCells"
 import AssetCell from "~/components/tableCells/AssetCell"
 import { Badge } from "~/components/ui/Badge"
 
@@ -16,11 +17,10 @@ const columnHelper = createColumnHelper<Trade>()
 
 export const columns = [
   columnHelper.accessor("close_block_time", {
-    id: "Date",
-    header: () => <DateHeader tableId="orders-table" />,
+    header: () => <AgeHeader tableId="orders-table" />,
     enableSorting: true,
     cell: ({ row }) => (
-      <DateCell timestamp={row.original.close_block_time ?? 0} tableId="orders-table" />
+      <AgeCell timestamp={row.original.close_block_time ?? 0} tableId="orders-table" />
     ),
   }),
   columnHelper.display({
@@ -59,16 +59,8 @@ export const columns = [
     cell: ({ row }) => <LiquidationCell data={row.original} />,
   }),
   columnHelper.accessor("entry_price", {
-    id: "Entry Price",
     header: () => <MinMaxPopver title="Entry Price" />,
-    cell: ({ row }) => (
-      <Cell
-        value={row.original.entry_price}
-        colorCoded={false}
-        precision={2}
-        className="text-base font-medium"
-      />
-    ),
+    cell: ({ row }) => <Cell value={row.original.entry_price} colorCoded={false} precision={2} />,
   }),
   columnHelper.display({
     header: "Paid Fees",
@@ -80,12 +72,12 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-1">
-          <Cell value={row.original.realised_pnl} decimals={2} className="text-base font-medium" />
+          <Cell value={row.original.realised_pnl} decimals={2} />
           {row.original.status === TradeStatus.LIQUIDATED && (
             <Skull size={8} className="stroke-destructive size-3 lg:size-4" />
           )}
         </div>
-        <Cell value={row.original.roi} decimals={2} percentage className="text-xs opacity-60" />
+        <Cell value={row.original.roi} decimals={2} percentage className="text-xs" />
       </div>
     ),
   }),
@@ -94,7 +86,7 @@ export const columns = [
     cell: ({ row }) => <p>{row.original.fills}</p>,
   }),
   columnHelper.display({
-    id: "Share",
+    id: "actions",
     cell: ({ row }) => (
       <div onClick={(e) => e.stopPropagation()}>
         <SharePnLDialog
@@ -107,6 +99,8 @@ export const columns = [
             type: row.original.is_long ? "long" : "short",
           }}
         />
+
+        <PerpsTradeDetailsSheetCell trade={row.original} />
       </div>
     ),
   }),

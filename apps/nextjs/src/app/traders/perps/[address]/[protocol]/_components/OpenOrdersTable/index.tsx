@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
@@ -9,7 +10,6 @@ import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 import { PerpsSortType } from "~/app/traders/perps/_hooks/usePerpsQueryState"
 import { useColumnVisibility } from "~/hooks"
 
-import PerpsTradeDetailsSheet from "~/app/traders/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -38,15 +38,12 @@ interface Props {
 }
 
 const OpenOrdersTable = ({ address, protocol }: Props) => {
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
-
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
   const isHyperLiquid = protocol === PerpsProtocolKeys.HYPERLIQUID
 
-  const [{ openTradeId, page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
-    openTradeId: parseAsString,
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsString.withDefault("Date"),
@@ -59,10 +56,10 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
         Protocols: env.NEXT_PUBLIC_DEV_ENV === "true",
         Size: isDesktop,
         Leverage: isDesktop,
-        Health: isDesktop,
+        Health: isDesktop && protocol !== PerpsProtocolKeys.DYDX,
         Protocol: isDesktop,
       }),
-      [isDesktop]
+      [isDesktop, protocol]
     )
   )
 
@@ -126,34 +123,12 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
     manualPagination: true,
   })
 
-  // Automatically open the trade details sheet if tradeId is in the URL
-  useEffect(() => {
-    if (!openTradeId || !tableData) return
-
-    const trade = tableData.response.find((trade) => trade.id === openTradeId)
-
-    if (trade) {
-      setSelectedTrade(trade)
-      setIsDialogOpen(true)
-    }
-  }, [openTradeId, tableData])
-
-  const handleRowClick = async (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    trade: Trade
-  ) => {
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
 
-    setSelectedTrade(trade)
-    setIsDialogOpen(true)
-    await setParams({ openTradeId: trade.id })
-  }
-
-  const handleDialogClose = async () => {
-    setIsDialogOpen(false)
-    await setParams({ openTradeId: null })
+    router.push(`/trade/perps?asset=${trade.index_token.denom}`)
   }
 
   const onHeaderClick = async (headerName: string) => {
@@ -190,7 +165,7 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                       header.id === "Asset" || header.id === "Type" || header.id === "Share",
                     "flex-[3]":
                       header.id !== "Asset" && header.id !== "Type" && header.id !== "Share",
-                    // ["justify-end"]: header.id !== "Unr. PnL" && header.id !== "Entry Price",
+                    ["justify-end"]: header.id === "actions",
                   })}
                 />
               ))}
@@ -211,11 +186,10 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn({
+                    className={cn("group py-3!", {
                       "flex-[1.5]": cell.column.id === "Asset" || cell.column.id === "Type",
                       "flex-[3]": cell.column.id !== "Asset" && cell.column.id !== "Type",
-                      // ["justify-end"]:
-                      //   cell.column.id !== "Unr. PnL" && cell.column.id !== "Entry Price",
+                      ["justify-end"]: cell.column.id === "actions",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -240,15 +214,6 @@ const OpenOrdersTable = ({ address, protocol }: Props) => {
           pageCap={isDesktop ? 3 : 1}
           showPageSize={isDesktop}
           label="Orders"
-        />
-      )}
-
-      {selectedTrade && (
-        <PerpsTradeDetailsSheet
-          key={selectedTrade.id}
-          trade={selectedTrade}
-          isOpen={isDialogOpen}
-          onClose={handleDialogClose}
         />
       )}
     </>

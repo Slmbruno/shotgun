@@ -285,12 +285,14 @@ const PerpTraderStats = () => {
               {protocol !== PerpsProtocolKeys.HYPERLIQUID && (
                 <>
                   <StatsRow
-                    label="L / S Ratio"
+                    label="L/S Ratio"
                     isLoading={tierStatsQuery.isLoading}
                     value={
-                      <p>
+                      <p className="flex items-center gap-1">
+                        <span className={cn(lsRatio.isLong ? "text-positive" : "text-destructive")}>
+                          {lsRatio.isLong ? "LONG" : "SHORT"}
+                        </span>
                         {formatPercentage(lsRatio.value, { decimals: 0 })}{" "}
-                        {lsRatio.isLong ? "Long" : "Short"}
                       </p>
                     }
                   />

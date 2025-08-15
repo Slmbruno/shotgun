@@ -62,7 +62,7 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
   }, [fills])
 
   return (
-    <Card className="size-full h-[314px]">
+    <Card className="size-full">
       <CardContent className="flex size-full flex-col">
         <div className="mb-3 flex items-center justify-between gap-1">
           <h1 className="text-center text-base font-medium">Top Traded Assets</h1>

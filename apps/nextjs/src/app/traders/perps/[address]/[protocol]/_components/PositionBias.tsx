@@ -27,7 +27,7 @@ const PositionBias = () => {
   }, [hyperliquidData])
 
   return (
-    <Card className="h-[314px]">
+    <Card>
       <CardContent className="relative flex h-full flex-col gap-2">
         <div className="flex flex-col gap-1">
           <h1 className="text-center text-base font-medium">Position Bias</h1>

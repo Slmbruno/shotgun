@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useMemo } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import usePerpTraderParams from "../../_hooks/usePerpTraderParams"
@@ -10,7 +11,6 @@ import { PerpsSortType } from "~/app/traders/perps/_hooks/usePerpsQueryState"
 import { useColumnVisibility } from "~/hooks"
 
 import { columns } from "~/app/(_qa-testing)/orders/_components/OrdersTable/columns"
-import PerpsTradeDetailsSheet from "~/app/traders/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -38,11 +38,9 @@ interface Props {
 }
 
 const OrdersHistoryTable = ({ address, protocol }: Props) => {
-  const [{ closedTradeId, page, pageSize, sortBy, sortDir }, setParams] = usePerpTraderParams()
+  const [{ page, pageSize, sortBy, sortDir }, setParams] = usePerpTraderParams()
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [selectedTrade, setSelectedTrade] = useState<Trade | null>(null)
-
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
   const isHyperLiquid = useMemo(() => protocol === PerpsProtocolKeys.HYPERLIQUID, [protocol])
@@ -123,34 +121,12 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
     manualPagination: true,
   })
 
-  // Automatically open the trade details sheet if closedTradeId is in the URL
-  useEffect(() => {
-    if (!closedTradeId || !tableData) return
-
-    const trade = tableData.response.find((trade) => trade.id === closedTradeId)
-
-    if (trade) {
-      setSelectedTrade(trade)
-      setIsDialogOpen(true)
-    }
-  }, [closedTradeId, tableData])
-
-  const handleRowClick = async (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    trade: Trade
-  ) => {
+  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
 
-    setSelectedTrade(trade)
-    setIsDialogOpen(true)
-    await setParams({ closedTradeId: trade.id })
-  }
-
-  const handleDialogClose = async () => {
-    setIsDialogOpen(false)
-    await setParams({ closedTradeId: null })
+    router.push(`/trade/perps?asset=${trade.index_token.denom}`)
   }
 
   const onHeaderClick = async (headerName: string) => {
@@ -182,12 +158,7 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onSortClick={() => onHeaderClick(header.id)}
-                  className={cn({
-                    "flex-1": header.id === "Asset" || header.id === "Type" || header.id === "Date",
-                    "flex-[3]":
-                      header.id !== "Asset" && header.id !== "Type" && header.id !== "Date",
-                    ["justify-end"]: header.id === "Share",
-                  })}
+                  className={cn("flex-1", { "justify-end": header.id === "actions" })}
                 />
               ))}
             </HeaderTableRow>
@@ -207,16 +178,8 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cn({
-                      "flex-1":
-                        cell.column.id === "Asset" ||
-                        cell.column.id === "Type" ||
-                        cell.column.id === "Date",
-                      "flex-[3]":
-                        cell.column.id !== "Asset" &&
-                        cell.column.id !== "Type" &&
-                        cell.column.id !== "Date",
-                      ["justify-end"]: cell.column.id === "Share",
+                    className={cn("flex-1 py-3!", {
+                      "justify-end": cell.column.id === "actions",
                     })}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -241,15 +204,6 @@ const OrdersHistoryTable = ({ address, protocol }: Props) => {
           showPageSize={isDesktop}
           pageCap={isDesktop ? 3 : 1}
           label="Orders"
-        />
-      )}
-
-      {selectedTrade && (
-        <PerpsTradeDetailsSheet
-          key={selectedTrade.id}
-          trade={selectedTrade}
-          isOpen={isDialogOpen}
-          onClose={handleDialogClose}
         />
       )}
     </>
