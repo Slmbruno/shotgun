@@ -198,7 +198,7 @@ const TradeChart = ({ trade, axes = true, zoom = true, displayTooltip = true }: 
 
     const percentage = Number(point.value)
 
-    label1.innerText = formatCurrency(Number(point.y), { precision: 4 })
+    label1.innerText = formatCurrency(Number(point.y), { precision: 2 })
     label2.innerText = "ROI: " + formatPercentage(percentage)
     label2.className = badgeVariants({
       variant: percentage === 0 ? "secondary" : percentage > 0 ? "positive" : "destructive",

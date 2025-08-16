@@ -212,7 +212,7 @@ const SpotTradeHeader = () => {
               </div>
             </div>
 
-            {realTimeTokenInfo?.pool.curve_percent !== 100 && (
+            {realTimeTokenInfo?.metadata.curve_status !== CurveStatus.GRADUATED && (
               <div className="text-xs">
                 <Tooltip>
                   <TooltipTrigger>

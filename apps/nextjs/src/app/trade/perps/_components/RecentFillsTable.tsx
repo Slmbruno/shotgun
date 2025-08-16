@@ -77,7 +77,7 @@ function RecentFillsTable({ data }: { data?: hl.Fill[] | null }) {
               className="inline-flex font-semibold uppercase"
               variant={row.original.side === "A" ? "positive" : "destructive"}
             >
-              {row.original.side === "A" ? "Buy" : "Sell"}
+              {row.original.dir}
             </Badge>
           )
         },

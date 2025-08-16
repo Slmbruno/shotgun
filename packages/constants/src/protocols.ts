@@ -32,7 +32,7 @@ export const PERPS_PROTOCOLS: Record<PerpsProtocolKeys, PerpsProtocolInfo> = {
     chain: ChainKeys.HYPERLIQUID,
     chainName: ChainKeys.HYPERLIQUID,
     image: "/protocols/HYPERLIQUID-logo.png",
-    explorer: "",
+    explorer: "https://app.hyperliquid.xyz/explorer",
   },
   [PerpsProtocolKeys.GMX_V2]: {
     key: PerpsProtocolKeys.GMX_V2,
@@ -83,6 +83,7 @@ export const PERPS_PROTOCOLS: Record<PerpsProtocolKeys, PerpsProtocolInfo> = {
     chain: ChainKeys.DYDX,
     chainName: ChainKeys.DYDX,
     image: "/protocols/DYDX-logo.png",
+    explorer: "https://www.mintscan.io/dydx",
   },
   [PerpsProtocolKeys.GATE]: {
     key: PerpsProtocolKeys.GATE,
