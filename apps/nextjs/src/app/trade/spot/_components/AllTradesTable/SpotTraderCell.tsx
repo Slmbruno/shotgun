@@ -1,4 +1,5 @@
-import { Droplets, PiggyBank, Trophy } from "lucide-react"
+import { useMemo } from "react"
+import { Droplets, Ghost, PiggyBank, Trophy } from "lucide-react"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -36,6 +37,14 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   const isTopTrader = topTraders?.includes(address)
   const isTopHolder = topHolders?.includes(address)
 
+  const isInsider = useMemo(() => {
+    if ("remaining" in data) {
+      return data.remaining + data.sold > data.bought
+    }
+
+    return false
+  }, [data])
+  console.log(isInsider)
   if (isDev) {
     return (
       <div className={cn("flex items-center gap-1.5")}>
@@ -82,10 +91,19 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
             protocol={SpotProtocolKeys.SOLANA}
           />
           <p className={cn("text-foreground-secondary", className)}>{formatAddress(address, 3)}</p>
+
+          {isInsider && (
+            <Tooltip>
+              <TooltipTrigger>
+                <Ghost className="stroke-chartprimary-2 size-3" />
+              </TooltipTrigger>
+            </Tooltip>
+          )}
+
           {isTopTrader && (
             <Tooltip>
               <TooltipTrigger>
-                <Trophy className="size-3 stroke-[#73E4F5]" />
+                <Trophy className="stroke-chartprimary-4 size-3" />
               </TooltipTrigger>
               <TooltipContent>Top Trader</TooltipContent>
             </Tooltip>
@@ -93,7 +111,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
           {isTopHolder && (
             <Tooltip>
               <TooltipTrigger>
-                <PiggyBank className="size-3 stroke-[#BF5FEF]" />
+                <PiggyBank className="stroke-chartprimary-3 size-3" />
               </TooltipTrigger>
               <TooltipContent>Top Holder</TooltipContent>
             </Tooltip>
