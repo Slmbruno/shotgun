@@ -72,10 +72,13 @@ function RecentFillsTable({ data }: { data?: hl.Fill[] | null }) {
       columnHelper.accessor("side", {
         header: "Type",
         cell: ({ row }) => {
+          const isLong = row.original.dir === "Open Long" || row.original.dir === "Close Long"
+          const isShort = row.original.dir === "Open Short" || row.original.dir === "Close Short"
+
           return (
             <Badge
               className="inline-flex font-semibold uppercase"
-              variant={row.original.side === "A" ? "positive" : "destructive"}
+              variant={isLong ? "positive" : isShort ? "destructive" : "secondary"}
             >
               {row.original.dir}
             </Badge>

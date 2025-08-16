@@ -140,15 +140,17 @@ export const columns = [
   columnHelper.display({
     id: "Actions",
     cell: ({ row }) => (
-      <SellCell
-        token={{
-          address: row.original.token_address,
-          symbol: row.original.token?.symbol ?? "",
-          decimals: row.original.decimals,
-          image: row.original.token?.image ?? "",
-        }}
-        walletAddress={row.original.wallet_address}
-      />
+      <div onClick={(e) => e.stopPropagation()}>
+        <SellCell
+          token={{
+            address: row.original.token_address,
+            symbol: row.original.token?.symbol ?? "",
+            decimals: row.original.decimals,
+            image: row.original.token?.image ?? "",
+          }}
+          walletAddress={row.original.wallet_address}
+        />
+      </div>
     ),
   }),
 ]

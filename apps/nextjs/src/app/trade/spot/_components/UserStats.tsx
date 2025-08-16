@@ -48,39 +48,41 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
   }, [isLoadingBalances, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
 
   return (
-    <div className="bg-card col-span-4 flex rounded-md border py-2">
-      <div className="flex-1 space-y-1 px-2 text-center">
+    <div className="bg-card col-span-4 flex h-[75px] shrink-0 rounded-md border py-2">
+      <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Bought</p>
         <Cell value={walletStats.bought} precision={2} />
       </div>
 
       <Separator orientation="vertical" />
 
-      <div className="flex-1 space-y-1 px-2 text-center">
+      <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Holdings</p>
         <Cell value={walletStats.holdings} colorCoded={false} precision={2} />
       </div>
 
       <Separator orientation="vertical" />
 
-      <div className="flex-1 space-y-1 px-2 text-center">
+      <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Sold</p>
         <Cell value={walletStats.sold} precision={2} />
       </div>
 
       <Separator orientation="vertical" />
 
-      <div className="flex-1 space-y-1 px-2 text-center whitespace-nowrap">
+      <div className="flex flex-1 flex-col justify-center px-2 text-center whitespace-nowrap">
         <p className="text-foreground-tertiary">PnL</p>
-        <Cell value={walletStats.pnl} precision={2} />
-        <span
-          className={cn("text-foreground-tertiary text-xs", {
-            "text-primary-green": walletStats.pnl > 0,
-            "text-primary-red": walletStats.pnl < 0,
-          })}
-        >
-          (<Cell value={walletStats.roi} percentage />)
-        </span>
+        <div className="flex items-center justify-center gap-1">
+          <Cell value={walletStats.pnl} precision={2} />
+          <span
+            className={cn("text-foreground-tertiary text-xs", {
+              "text-primary-green": walletStats.pnl > 0,
+              "text-primary-red": walletStats.pnl < 0,
+            })}
+          >
+            (<Cell value={walletStats.roi} percentage />)
+          </span>
+        </div>
       </div>
     </div>
   )

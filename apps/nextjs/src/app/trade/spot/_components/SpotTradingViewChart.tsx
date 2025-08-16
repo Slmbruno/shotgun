@@ -347,7 +347,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                 return {
                   id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`, // More robust ID
                   time: entry.time,
-                  text: `Dev Migrated ${volume} at ${price}`,
+                  text: `Token Migrated`,
                   color: "blue",
                   label: "M",
                   labelFontColor: "white",
