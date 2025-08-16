@@ -121,7 +121,25 @@ export default function PositionsTable({
       columnHelper.accessor("position.unrealizedPnl", {
         header: "Unr. PnL",
         cell: ({ row }) => {
-          return <Cell value={row.original.position.unrealizedPnl} precision={3} signed />
+          const unrealizedPnl = row.original.position.unrealizedPnl
+          const unrealizedRoi =
+            (Number(row.original.position.unrealizedPnl) /
+              Number(row.original.position.marginUsed)) *
+            100
+
+          return (
+            <div className="flex flex-col gap-1">
+              <Cell value={unrealizedPnl} precision={3} signed />
+              <Cell
+                value={unrealizedRoi}
+                precision={3}
+                signed
+                percentage
+                decimals={2}
+                className="text-xs"
+              />
+            </div>
+          )
         },
       }),
       columnHelper.accessor("position.marginUsed", {

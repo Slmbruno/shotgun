@@ -66,7 +66,9 @@ const ShotgunLogo = () => {
         className="shrink-0"
         width={140} 
       />*/}
-      <p className="text-foreground-tertiary absolute -top-1 right-0 text-[8px]">BETA</p>
+      <p className="text-foreground-tertiary absolute -top-1 right-0 text-[8px] lg:hidden 2xl:block">
+        BETA
+      </p>
     </div>
   )
 }

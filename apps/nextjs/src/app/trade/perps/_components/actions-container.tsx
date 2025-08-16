@@ -564,13 +564,8 @@ const ActionsContainer = ({
           </div>
           <div className="flex justify-between">
             <p>Current Position</p>
-            <p
-              className={cn({
-                "text-destructive": Number(currentPosition) < 0,
-                "text-positive": Number(currentPosition) > 0,
-              })}
-            >
-              {currentPosition ?? 0} {assetName}
+            <p>
+              {Math.abs(Number(currentPosition))} {assetName}
             </p>
           </div>
           <div className="flex justify-between">
