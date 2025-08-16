@@ -10,8 +10,6 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
 import AccountTable from "~/app/trade/perps/_components/account-table"
-import PerpTraderStats from "~/app/traders/perps/[address]/[protocol]/_components/PerpTraderStats"
-import PositionBias from "~/app/traders/perps/[address]/[protocol]/_components/PositionBias"
 import TopTradedAssets from "~/app/traders/perps/[address]/[protocol]/_components/TopTradedAssets"
 import { Card } from "~/components/Card"
 import { Calendar } from "~/components/ui/Calendar"
@@ -501,18 +499,16 @@ const Content = () => {
             </button>
           ))}
           </div> 
-
+    */}
           <Card className="relative p-4">
             <Performance selectedChartTier={"max"} />
-          </Card> */}
+          </Card>
 
-          <PerpTraderStats address={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
+          {/* <PositionBias address={userAddress} /> */}
 
-          <PositionBias address={userAddress} />
-
-          {/* <Card className="p-4">
-          <PerpsMetrics selectedChartTier={"max"} />
-          </Card> */}
+          <Card className="p-4">
+            <PerpsMetrics selectedChartTier={"max"} />
+          </Card>
 
           {/* TODO: this should be wrapped in a card for better composition. same for mobile variant bellow */}
           {/* Performance card composition is also weird due to the gradient and relative positioning */}
@@ -521,6 +517,7 @@ const Content = () => {
         </Card> */}
           <TopTradedAssetsHyperliquid fills={userFills?.fills ?? []} />
         </div>
+
         <AccountTable />
       </>
     )

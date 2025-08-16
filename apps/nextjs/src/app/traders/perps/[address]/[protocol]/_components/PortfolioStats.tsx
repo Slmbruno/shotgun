@@ -68,7 +68,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
 
     return { tokenData: mappedEntries, totalAssetsValue, solAssetsValue }
   }, [traderAddress, walletBalances])
-  console.log(tokenData)
+
   return (
     <Card className="size-full">
       <CardContent className="size-full justify-between">
