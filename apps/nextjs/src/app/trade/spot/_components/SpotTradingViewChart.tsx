@@ -6,6 +6,7 @@ import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFor
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatValueWithPrecision } from "@shotgun/utils/format"
+import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import type {
   Bar,
@@ -104,7 +105,9 @@ const STATIC_OPTIONS = {
 
 export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
   const [isChartReady, setIsChartReady] = useState(false)
-  const [isMarketCap, setIsMarketCap] = useState(true)
+
+  const isMarketCap = useSettingsStore((s) => s.isMarketCap)
+  const { setIsMarketCap } = useSettingsStore((s) => s.actions)
   //   const [selectedCurrency, setSelectedCurrency] = useState<"USD" | "SOL">("USD")
 
   const { theme } = useTheme()
@@ -564,9 +567,10 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           mCapButton.classList.add("apply-common-tooltip")
 
           mCapButton.addEventListener("click", () => {
-            setIsMarketCap(!isMarketCap)
+            const newIsMarketCap = !isMarketCap
+            setIsMarketCap(newIsMarketCap)
 
-            mCapButton.innerHTML = isMarketCap
+            mCapButton.innerHTML = newIsMarketCap
               ? "<p><span style='color: #7ed676;'>Market Cap</span>/Price</p>"
               : "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
           })

@@ -33,13 +33,13 @@ const WalletSelectDropdown = ({
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
         aria-label="Options"
-        className="bg-background border-input hover:bg-accent flex items-center gap-2 rounded-md border px-3 py-2"
+        className="bg-background border-input hover:bg-accent flex max-w-44 items-center gap-2 rounded-md border px-3 py-2"
       >
-        <Wallet className="stroke-foreground-tertiary size-3" />
-        <p className="text-xs font-medium">
+        <Wallet className="stroke-foreground-tertiary size-3 flex-shrink-0" />
+        <p className="truncate text-xs font-medium">
           {spotWallets.find((w) => w.address === wallet)?.wallet_name ?? formatAddress(wallet)}
         </p>
-        <ChevronDown className="stroke-foreground-tertiary size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
+        <ChevronDown className="stroke-foreground-tertiary size-4 flex-shrink-0 transition-transform duration-200 data-[state=open]:rotate-180" />
       </PopoverTrigger>
 
       <PopoverContent
@@ -52,7 +52,7 @@ const WalletSelectDropdown = ({
           <div
             key={entry.address}
             className={cn(
-              "hover:bg-accent flex w-full cursor-pointer items-center justify-between p-3",
+              "hover:bg-accent flex w-full cursor-pointer items-center justify-between gap-1 p-3",
               {
                 "from-primary/[0.02] to-primary/10 bg-gradient-to-r": wallet === entry.address,
               }
@@ -62,18 +62,20 @@ const WalletSelectDropdown = ({
               setIsOpen(false)
             }}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
               <Identicon size={32} string={entry.address} />
 
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1">
-                  <p className="font-medium">
+                  <p className="truncate font-medium">
                     {entry.wallet_name !== "" ? entry.wallet_name : formatAddress(entry.address)}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-1">
-                  <p className="text-foreground-tertiary text-xs">{formatAddress(entry.address)}</p>
+                  <p className="text-foreground-tertiary truncate text-xs">
+                    {formatAddress(entry.address)}
+                  </p>
                   <CopyButton text={entry.address} size={12} />
                 </div>
               </div>

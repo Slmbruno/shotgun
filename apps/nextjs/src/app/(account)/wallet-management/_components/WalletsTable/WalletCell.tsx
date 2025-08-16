@@ -24,34 +24,35 @@ const WalletCell = ({ wallet }: Props) => {
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   return (
-    <div className="flex flex-1 items-center gap-3">
-      <div onClick={() => router.push(`/my-wallet/${wallet.address}`)}>
-        <div className="flex items-center gap-2.5">
-          <Identicon string={wallet.address} size={32} />
+    <div
+      className="flex flex-1 items-center gap-3"
+      onClick={() => router.push(`/my-wallet/${wallet.address}`)}
+    >
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <Identicon string={wallet.address} size={32} className="flex-shrink-0" />
 
-          <div onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center gap-2">
-              {isHyperliquidWallet ? (
-                <p className="text-base font-medium">{wallet.wallet_name}</p>
-              ) : (
-                <InlineEditableText
-                  text={
-                    wallet.wallet_name && wallet.wallet_name !== ""
-                      ? wallet.wallet_name
-                      : formatAddress(wallet.address)
-                  }
-                  className={cn("!pointer-events-none text-base font-medium", {
-                    "text-primary": primaryWallet === wallet.address,
-                  })}
-                  onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
-                />
-              )}
-            </div>
+        <div onClick={(e) => e.stopPropagation()} className="min-w-0 flex-1">
+          <div className="flex min-w-0 items-center gap-2">
+            {isHyperliquidWallet ? (
+              <p className="text-base font-medium">{wallet.wallet_name}</p>
+            ) : (
+              <InlineEditableText
+                text={
+                  wallet.wallet_name && wallet.wallet_name !== ""
+                    ? wallet.wallet_name
+                    : formatAddress(wallet.address)
+                }
+                className={cn("!pointer-events-none max-w-32 truncate text-base font-medium", {
+                  "text-primary": primaryWallet === wallet.address,
+                })}
+                onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
+              />
+            )}
+          </div>
 
-            <div className="flex items-center gap-1">
-              <p className="text-foreground-tertiary text-xs">{formatAddress(wallet.address)}</p>
-              <CopyButton text={wallet.address} size={12} />
-            </div>
+          <div className="flex items-center gap-1">
+            <p className="text-foreground-tertiary text-xs">{formatAddress(wallet.address)}</p>
+            <CopyButton text={wallet.address} size={12} />
           </div>
         </div>
       </div>

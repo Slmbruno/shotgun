@@ -26,11 +26,11 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
 
   return (
     <div
-      className={cn("flex w-full items-center justify-between px-4 py-3", {
+      className={cn("flex w-full items-center justify-between gap-2 px-4 py-3", {
         // "from-primary/10 to-background/0 bg-gradient-to-r": activeWallets.includes(wallet.address),
       })}
     >
-      <div className="flex items-center">
+      <div className="flex min-w-0 flex-1 items-center">
         <Checkbox
           checked={activeWallets.includes(wallet.address)}
           onCheckedChange={() => setActiveWallet(wallet.address)}
@@ -38,18 +38,23 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
 
         <Identicon size={32} string={wallet.address} className="mr-2.5 ml-4" />
 
-        <div>
+        <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1">
-            <p className="font-medium">
+            <p className="truncate font-medium">
               {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
             </p>
             {primaryWallet === wallet.address && (
-              <Star size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
+              <Star
+                size={12}
+                className="stroke-foreground-tertiary fill-foreground-tertiary flex-shrink-0"
+              />
             )}
           </div>
 
           <div className="flex items-center gap-1">
-            <p className="text-foreground-tertiary text-xs">{formatAddress(wallet.address)}</p>
+            <p className="text-foreground-tertiary truncate text-xs">
+              {formatAddress(wallet.address)}
+            </p>
             <CopyButton text={wallet.address} size={12} />
           </div>
         </div>

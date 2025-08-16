@@ -6,7 +6,7 @@ import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import { useBatchSwapMutation } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { useWalletDataClient } from "~/app/trade/spot/_components/useWalletData"
-import { Button, Image, Input, Slider } from "~/components/ui"
+import { Button, Image, Input, Separator, Slider } from "~/components/ui"
 import {
   Dialog,
   DialogBody,
@@ -253,7 +253,11 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
             </div>
           </div>
 
-          <CurrentPresetListing currentPreset={currentPreset} />
+          <div className="flex items-center gap-2">
+            <p className="text-primary">{selectedPreset}</p>
+            <Separator orientation="vertical" className="h-3" />
+            <CurrentPresetListing currentPreset={currentPreset} />
+          </div>
         </DialogBody>
 
         <DialogFooter>

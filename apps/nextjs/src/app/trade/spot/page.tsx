@@ -22,6 +22,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { cn } from "@shotgun/utils"
 import { formatValueWithPrecision } from "@shotgun/utils/format"
+import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import Loading from "~/app/loading"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -36,7 +37,6 @@ function SpotTradingPageInner() {
     parseAsString.withDefault(localStorage.getItem("spot-token-address") ?? DEFAULT_TOKEN_ADDRESS)
   )
 
-  const [showTradesPanel, setShowTradesPanel] = useState(true)
   const [showVolumeInsights, setShowVolumeInsights] = useState(true)
   const [showTokenInfo, setShowTokenInfo] = useState(true)
 
@@ -50,6 +50,8 @@ function SpotTradingPageInner() {
   const { initializeStore, resetStore } = useSpotTradingStore((s) => s.actions)
 
   const [showRuggedWarning, setShowRuggedWarning] = useState(tokenInfo?.risk.rugged === true)
+  const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
+  const { setShowTradesPanel } = useSettingsStore((s) => s.actions)
 
   const [favoriteAssets] = useFavoriteAssets()
   const { subscribe, unsubscribe } = useWebsocketClient()
@@ -181,7 +183,7 @@ function SpotTradingPageInner() {
               </ResizableDiv>
             </div>
 
-            <div className="h-[400px]">
+            <div className="h-[700px]">
               <Tables showTradesPanel={showTradesPanel} />
             </div>
           </div>

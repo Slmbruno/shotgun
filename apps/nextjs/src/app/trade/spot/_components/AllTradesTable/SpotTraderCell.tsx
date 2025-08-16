@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { Droplets, Ghost, PiggyBank, Trophy } from "lucide-react"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
+import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -44,7 +45,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
 
     return false
   }, [data])
-  console.log(isInsider)
+
   if (isDev) {
     return (
       <div className={cn("flex items-center gap-1.5")}>
@@ -70,6 +71,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
       </div>
     )
   }
+
   if (isUserWallet) {
     return <span className={cn("font-bold", className)}>YOU</span>
   }
@@ -80,6 +82,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
         <>
           <Droplets className="size-3 stroke-blue-400" />
           <p className={cn("text-foreground-tertiary", className)}>{data.tag}</p>
+          <CopyButton text={address} size={12} />
         </>
       ) : (
         <>
@@ -91,6 +94,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
             protocol={SpotProtocolKeys.SOLANA}
           />
           <p className={cn("text-foreground-secondary", className)}>{formatAddress(address, 3)}</p>
+          <CopyButton text={address} size={12} />
 
           {isInsider && (
             <Tooltip>

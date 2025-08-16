@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react"
 import { ArrowLeft, ArrowUpRight, BarChartBig, BookOpen, StarIcon } from "lucide-react"
-import { useQueryState } from "nuqs"
+import { parseAsString, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import {
@@ -27,9 +27,10 @@ import { formatPercentage } from "@shotgun/utils/format"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 export default function TradeClient() {
-  const [selectedAsset, setSelectedAsset] = useQueryState("asset", {
-    defaultValue: "BTC",
-  })
+  const [selectedAsset, setSelectedAsset] = useQueryState(
+    "asset",
+    parseAsString.withDefault(localStorage.getItem("perps-asset") ?? "BTC")
+  )
 
   const [mobileView, setMobileView] = useState<"markets" | "order-book">("markets")
   const [showOrderBookListing, setShowOrderBookListing] = useState(false)

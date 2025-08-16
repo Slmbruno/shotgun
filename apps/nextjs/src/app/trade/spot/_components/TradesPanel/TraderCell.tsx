@@ -3,6 +3,7 @@ import { PiggyBank, Star, Trophy, UserCircle } from "lucide-react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
+import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -64,6 +65,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
         >
           DEV
         </span>
+        <CopyButton text={wallet} size={12} />
       </div>
     )
   }
@@ -83,7 +85,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
   }
 
   return (
-    <p
+    <div
       className={
         "text-foreground-tertiary group-hover:text-foreground flex items-center gap-1.5 group-hover:underline " +
         (compactMode ? "text-xs" : "") +
@@ -91,6 +93,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
       }
     >
       {formatAddress(wallet, 1)}
+      <CopyButton text={wallet} size={12} />
 
       {isFavorite && (
         <Tooltip>
@@ -122,7 +125,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
           )}
         </>
       )}
-    </p>
+    </div>
   )
 }
 

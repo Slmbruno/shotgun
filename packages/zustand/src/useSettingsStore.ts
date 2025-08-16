@@ -20,6 +20,8 @@ interface Actions {
   initializeSettings: (baseUrl: string, authToken: string | null) => Promise<void>
   saveSettings: () => Promise<void>
   toggleLowHoldings: () => void
+  setShowTradesPanel: (value: boolean) => void
+  setIsMarketCap: (value: boolean) => void
 }
 
 export type TradingPreset = {
@@ -58,6 +60,8 @@ export enum TPageKey {
 
 export interface SettingsStoreState {
   hideLowHoldings: boolean
+  tradesPanel: boolean
+  isMarketCap: boolean
   trading: {
     selectedPreset: TPresetKey
     trenchPreset: Record<CurveStatus, TPresetKey>
@@ -107,6 +111,8 @@ const initialState: Omit<
   "actions" | "isLoading" | "isSaving" | "error" | "isInitialized"
 > = {
   hideLowHoldings: false,
+  tradesPanel: true,
+  isMarketCap: true,
   trading: {
     selectedPreset: TPresetKey.P1,
     trenchPreset: {
@@ -163,6 +169,7 @@ const useSettingsStore = create<SettingsStoreState>()(
               swap?: Partial<TradingPresetSettings>
               copyTrading?: Partial<typeof initialState.copyTrading>
               favorites?: Partial<typeof initialState.favorites>
+              isMarketCap?: boolean
             }
 
             set((state) => {
@@ -177,6 +184,9 @@ const useSettingsStore = create<SettingsStoreState>()(
               }
               if (parsedSettings.favorites) {
                 state.favorites = { ...state.favorites, ...parsedSettings.favorites }
+              }
+              if (typeof parsedSettings.isMarketCap === "boolean") {
+                state.isMarketCap = parsedSettings.isMarketCap
               }
               state.isLoading = false
               state.isInitialized = true
@@ -214,6 +224,7 @@ const useSettingsStore = create<SettingsStoreState>()(
             swap: state.swap,
             copyTrading: state.copyTrading,
             favorites: state.favorites,
+            isMarketCap: state.isMarketCap,
           }
 
           set((state) => {
@@ -338,6 +349,18 @@ const useSettingsStore = create<SettingsStoreState>()(
         updateSwapPreset: (preset: TradingPresetSettings) => {
           set((state) => {
             state.swap = preset
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setShowTradesPanel: (value: boolean) => {
+          set((state) => {
+            state.tradesPanel = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setIsMarketCap: (value: boolean) => {
+          set((state) => {
+            state.isMarketCap = value
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
