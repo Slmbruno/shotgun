@@ -157,14 +157,18 @@ export default function PositionsTable({
       columnHelper.display({
         header: "Close",
         cell: ({ row }) => {
-          return <PositionActionsContainer position={row.original.position} />
+          return (
+            <div onClick={(e) => e.stopPropagation()}>
+              <PositionActionsContainer position={row.original.position} />
+            </div>
+          )
         },
       }),
       columnHelper.display({
         header: "TP/SL",
         cell: ({ row }) => {
           return (
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
               {row.original.takeProfit?.triggerPx ?? "--"} /{" "}
               {row.original.stopLoss?.triggerPx ?? "--"}
               <TPSLDialog
