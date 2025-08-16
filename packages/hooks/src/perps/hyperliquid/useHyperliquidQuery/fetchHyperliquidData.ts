@@ -416,8 +416,6 @@ function getTraderStats(trades: Trade[], address: string, fills: hl.Fill[]): Tra
   const totalVol = trades.reduce((acc, trade) => acc + trade.size, 0)
   const totalPnl = trades.reduce((sum, t) => sum + (t.realised_pnl || 0), 0)
 
-  const firstTrade = trades[trades.length - 1]
-
   const pnl = totalPnl - totalFees
 
   return {
@@ -427,14 +425,14 @@ function getTraderStats(trades: Trade[], address: string, fills: hl.Fill[]): Tra
     pnl,
     total_gain: totalGain,
     total_loss: totalLoss,
-    avg_volume: totalVol / trades.length,
+    avg_volume: trades.length === 0 ? 0 : totalVol / trades.length,
     roi: (pnl / totalVol) * 100,
     trade_count: trades.length,
     wins,
     losses,
     win_rate: wins > 0 ? (wins / trades.length) * 100 : 0,
     avg_duration: durations.reduce((a, b) => a + b, 0) / durations.length,
-    first_open_trade: firstTrade?.open_block_time ?? null,
+    first_open_trade: fills.length > 0 ? fills[fills.length - 1]!.time / 1000 : null,
     last_closed_trade: fills.length > 0 ? fills[0]!.time / 1000 : null,
     profit_rate: Number((totalGain / totalVol) * 100),
     has_open_trade: false,
