@@ -484,7 +484,7 @@ const Content = () => {
   if (isDesktop) {
     return (
       <>
-        <div className="grid h-[314px] grid-cols-3 gap-2">
+        <div className="grid h-[344px] grid-cols-3 gap-2">
           {/* <div className="col-span-3 flex justify-end gap-4">
           {chartTiers.map((tier) => (
             <button
@@ -526,7 +526,7 @@ const Content = () => {
   return (
     <>
       <Carousel opts={{ loop: true }}>
-        <CarouselContent className="h-[314px] px-3">
+        <CarouselContent className="h-[344px] px-3">
           <CarouselItem>
             <Card className="relative h-full p-4">
               <Performance selectedChartTier={"max"} />

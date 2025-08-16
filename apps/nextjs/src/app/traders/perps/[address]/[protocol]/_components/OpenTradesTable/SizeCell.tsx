@@ -1,3 +1,4 @@
+import { usePathname } from "next/navigation"
 import { Row } from "@tanstack/react-table"
 import { LineChart } from "lucide-react"
 import { parseAsString, useQueryStates } from "nuqs"
@@ -47,9 +48,13 @@ export const PositionValueCell = ({ row }: Props) => {
 export const PerpsTradeDetailsSheetCell = ({ trade }: { trade: Trade }) => {
   const [{ openTradeId }, setParams] = useQueryStates({ openTradeId: parseAsString })
 
+  const pathname = usePathname()
+
   const handleDialogClose = async () => {
     await setParams({ openTradeId: null })
   }
+
+  if (!pathname.includes("traders")) return
 
   return (
     <>

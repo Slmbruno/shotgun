@@ -10,9 +10,12 @@ import FundingHistoryTable from "~/app/trade/perps/_components/FundingHistoryTab
 import OpenTradesTable from "~/app/trade/perps/_components/OpenTradesTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
 import RecentFillsTable from "~/app/trade/perps/_components/RecentFillsTable"
+import ClosedTradesTable from "~/app/traders/perps/[address]/[protocol]/_components/ClosedTradesTable"
 import LoginDialog from "~/components/LoginDialog"
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
+
+import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { subscriptionClient } from "~/app/trade/perps/utils"
@@ -67,10 +70,10 @@ const tableTabs = [
     key: "recentFills",
     label: "Recent Fills",
   },
-  // {
-  //   key: "closedTrades",
-  //   label: "Closed Trades",
-  // },
+  {
+    key: "closedTrades",
+    label: "Closed Trades",
+  },
   {
     key: "fundingHistory",
     label: "Funding History",
@@ -160,9 +163,9 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
         )}
         {activeTableTab === "limitOrders" && <OpenTradesTable data={webData2?.openOrders} />}
         {activeTableTab === "recentFills" && <RecentFillsTable data={userFills?.fills} />}
-        {/* {activeTableTab === "closedTrades" && (
+        {activeTableTab === "closedTrades" && (
           <ClosedTradesTable address={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
-        )} */}
+        )}
         {activeTableTab === "fundingHistory" && (
           <FundingHistoryTable data={userFundings?.fundings} />
         )}
