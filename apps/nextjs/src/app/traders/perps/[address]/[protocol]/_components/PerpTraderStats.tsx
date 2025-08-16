@@ -1,5 +1,4 @@
 import React, { useMemo } from "react"
-import { useParams } from "next/navigation"
 
 import usePerpTraderParams from "../_hooks/usePerpTraderParams"
 import { useTraderTimeSeries } from "../../../_hooks"
@@ -33,12 +32,14 @@ import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
 import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
 import PnLTimeSeries from "./PnLTimeSeries"
 
-const PerpTraderStats = () => {
+const PerpTraderStats = ({
+  address,
+  protocol,
+}: {
+  address: string
+  protocol: PerpsProtocolKeys
+}) => {
   const [{ tier, hyperliquidTier }, setParams] = usePerpTraderParams()
-
-  const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
-
-  const { address } = useParams<{ address: string }>()
 
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -198,7 +199,7 @@ const PerpTraderStats = () => {
               className="w-fit text-base font-semibold"
               variant={Number(tierStatsQuery.data?.roi) < 0 ? "destructive" : "positive"}
             >
-              ROI: <Cell signed value={tierStatsQuery.data?.roi} percentage />
+              ROI: <Cell signed value={tierStatsQuery.data?.roi} percentage decimals={2} />
             </Badge>
           </div>
 
@@ -220,7 +221,7 @@ const PerpTraderStats = () => {
             />
 
             <StatsRow
-              label="Trades"
+              label="Wins / Losses"
               value={
                 <div className="flex items-end">
                   <p className="pr-2">
@@ -246,11 +247,7 @@ const PerpTraderStats = () => {
                   percentage
                   colorCoded={false}
                   className="font-semibold"
-                  value={
-                    tierStatsQuery.data?.wins && tierStatsQuery.data.trade_count
-                      ? (tierStatsQuery.data.wins / tierStatsQuery.data.trade_count) * 100
-                      : null
-                  }
+                  value={tierStatsQuery.data?.win_rate}
                 />
               }
             />
@@ -261,9 +258,9 @@ const PerpTraderStats = () => {
           <div className="grid flex-1 grid-cols-2 gap-2">
             <div className="flex flex-col gap-2.5">
               <StatsRow
-                label="Last Trade"
+                label="Recent Activity"
                 isLoading={tierStatsQuery.isLoading}
-                value={<p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)}</p>}
+                value={<p>{getTimeDifference(tierStatsQuery.data?.last_closed_trade ?? 0)} ago</p>}
               />
 
               {protocol !== PerpsProtocolKeys.HYPERLIQUID && (

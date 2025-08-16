@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import { Skull } from "lucide-react"
 
-import { PerpsTradeDetailsSheetCell } from "~/app/traders/perps/[address]/[protocol]/_components/OpenOrdersTable/SizeCell"
+import { PerpsTradeDetailsSheetCell } from "~/app/traders/perps/[address]/[protocol]/_components/OpenTradesTable/SizeCell"
 import SharePnLDialog from "~/app/traders/spot/_components/SharePnLDialog"
 import { AgeCell, AgeHeader } from "~/components/AgeCell"
 import MinMaxPopver from "~/components/MinMaxPopver"
@@ -83,7 +83,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Fills",
-    cell: ({ row }) => <p>{row.original.fills}</p>,
+    cell: ({ row }) => <p>{row.original.hyperliquid_info?.fills}</p>,
   }),
   columnHelper.display({
     id: "actions",

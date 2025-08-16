@@ -57,8 +57,39 @@ export const columns = [
     header: "Health",
     cell: ({ row }) => <LiquidationBar data={row.original} />,
   }),
+  // columnHelper.display({
+  //   header: "Close",
+  //   cell: ({ row }) => {
+  //     return <PositionActionsContainer position={row.original.hyperliquid_info?.position} />
+  //   },
+  // }),
+  // columnHelper.display({
+  //   header: "TP/SL",
+  //   cell: ({ row }) => {
+  //     return (
+  //       <div className="flex items-center gap-1">
+  //         {row.original.hyperliquid_info?.takeProfit?.triggerPx ?? "--"} /{" "}
+  //         {row.original.hyperliquid_info?.stopLoss?.triggerPx ?? "--"}
+  //         <TPSLDialog
+  //           position={row.original.hyperliquid_info?.position}
+  //           markPrice={Number(row.original.index_token.price).toString()}
+  //           takeProfit={row.original.hyperliquid_info?.takeProfit}
+  //           stopLoss={row.original.hyperliquid_info?.stopLoss}
+  //         />
+  //       </div>
+  //     )
+  //   },
+  // }),
+  columnHelper.display({
+    header: "Fills",
+    cell: ({ row }) => <p>{row.original.hyperliquid_info?.fills}</p>,
+  }),
   columnHelper.display({
     id: "actions",
-    cell: ({ row }) => <PerpsTradeDetailsSheetCell trade={row.original} />,
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <PerpsTradeDetailsSheetCell trade={row.original} />
+      </div>
+    ),
   }),
 ]

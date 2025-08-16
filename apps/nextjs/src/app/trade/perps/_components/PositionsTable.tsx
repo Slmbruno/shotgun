@@ -119,7 +119,7 @@ export default function PositionsTable({
         },
       }),
       columnHelper.accessor("position.unrealizedPnl", {
-        header: "PnL",
+        header: "Unr. PnL",
         cell: ({ row }) => {
           return <Cell value={row.original.position.unrealizedPnl} precision={3} signed />
         },
@@ -137,7 +137,7 @@ export default function PositionsTable({
         },
       }),
       columnHelper.accessor("markPrice", {
-        header: "Mark Price",
+        header: "Current Price",
         cell: ({ row }) => {
           return <div>{formatCurrency(row.original.markPrice)}</div>
         },

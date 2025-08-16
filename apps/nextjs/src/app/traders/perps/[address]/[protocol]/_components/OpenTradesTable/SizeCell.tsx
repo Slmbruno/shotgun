@@ -41,7 +41,7 @@ export const PositionValueCell = ({ row }: Props) => {
     ? row.original.uiSize * (row.original.index_token.price ?? 0)
     : row.original.size
 
-  return <p>{formatCurrency(sizeValue, { precision: 2 })}</p>
+  return <p>{formatCurrency(sizeValue)}</p>
 }
 
 export const PerpsTradeDetailsSheetCell = ({ trade }: { trade: Trade }) => {

@@ -1,3 +1,5 @@
+import * as hl from "@nktkas/hyperliquid"
+
 import { PerpToken } from "./perps"
 import { PerpsProtocolKeys } from "./protocols"
 
@@ -274,7 +276,12 @@ export interface Trade {
   size: number
   uiSize: number
   status: TradeStatus
-  fills?: number
+  hyperliquid_info?: {
+    fills: number
+    position: hl.AssetPosition["position"] | null
+    takeProfit: hl.FrontendOrder | null
+    stopLoss: hl.FrontendOrder | null
+  }
 }
 
 export interface TradeAction {

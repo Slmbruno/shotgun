@@ -8,8 +8,8 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { formatDistanceToNow } from "date-fns"
 
+import { AgeCell, AgeHeader } from "~/components/AgeCell"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -39,13 +39,10 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
   const columns = useMemo(() => {
     return [
       columnHelper.accessor("time", {
-        header: "Date",
+        header: () => <AgeHeader tableId="funding-history-table" />,
+        enableSorting: true,
         cell: ({ row }) => (
-          <div className="flex items-center gap-x-2">
-            <div className="text-foreground-tertiary text-xs">
-              {formatDistanceToNow(row.original.time)}
-            </div>
-          </div>
+          <AgeCell timestamp={row.original.time / 1000} tableId="funding-history-table" />
         ),
       }),
       columnHelper.accessor("coin", {
@@ -59,18 +56,8 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
           )
         },
       }),
-      columnHelper.accessor("szi", {
-        header: "Size",
-        cell: ({ row }) => {
-          return (
-            <div>
-              {row.original.szi} {row.original.coin}
-            </div>
-          )
-        },
-      }),
       columnHelper.display({
-        header: "Position Side",
+        header: "Type",
         cell: ({ row }) => {
           return (
             <Badge
@@ -79,6 +66,16 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
             >
               {Number(row.original.szi) > 0 ? "Long" : "Short"}
             </Badge>
+          )
+        },
+      }),
+      columnHelper.accessor("szi", {
+        header: "Size",
+        cell: ({ row }) => {
+          return (
+            <div>
+              {row.original.szi} {row.original.coin}
+            </div>
           )
         },
       }),

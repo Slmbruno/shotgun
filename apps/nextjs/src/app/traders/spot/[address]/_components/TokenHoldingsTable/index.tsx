@@ -33,6 +33,7 @@ import { columns } from "../TokenPerformanceTable/columns"
 const getClassName = (id: string) =>
   cn("min-w-36 flex-1", {
     "sticky left-0 z-20": id === "Token",
+    "justify-end": id === "buy-actions" || id === "sell-actions",
   })
 
 const sortBy = "Holdings"
@@ -60,8 +61,8 @@ const TokenHoldingsTable = ({
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
-        SellActions: userHoldings ?? false,
-        BuyActions: env.NEXT_PUBLIC_QA_TESTING === "true" && !userHoldings,
+        "sell-actions": userHoldings ?? false,
+        "buy-actions": env.NEXT_PUBLIC_QA_TESTING === "true" && !userHoldings,
       }),
       [userHoldings]
     )
@@ -164,7 +165,11 @@ const TokenHoldingsTable = ({
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                <TableRow
+                  key={row.id}
+                  className="group even:bg-border-subtle/20 border-none!"
+                  onClick={(e) => handleRowClick(row.original, e)}
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -223,7 +228,10 @@ const TokenHoldingsTable = ({
         <TableBody>
           {rows.length > 0 ? (
             rows.map((row) => (
-              <TableRow key={row.id} /*  onClick={(e) => handleRowClick(e, row.original)} */>
+              <TableRow
+                key={row.id}
+                /*  onClick={(e) => handleRowClick(e, row.original)} */
+              >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}

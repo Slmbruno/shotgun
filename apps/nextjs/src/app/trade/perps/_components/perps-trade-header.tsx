@@ -55,7 +55,7 @@ const PerpsTradeHeader = ({ asset }: { asset: DerivedAsset }) => {
               <Tooltip>
                 <TooltipTrigger>
                   <div className="text-foreground-tertiary underline-offset-1.5 text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-                    Mark Price
+                    Current Price
                   </div>
                 </TooltipTrigger>
                 <TooltipContent className="max-w-[300px]">
@@ -180,7 +180,7 @@ const PerpsTradeHeader = ({ asset }: { asset: DerivedAsset }) => {
 
       <div className="scrollbar-hide flex items-center gap-5 overflow-x-auto px-2 text-xs">
         <div>
-          <div className="text-foreground-tertiary whitespace-nowrap opacity-60">Mark Price</div>
+          <div className="text-foreground-tertiary whitespace-nowrap opacity-60">Current Price</div>
           <div>{formatCurrency(asset.markPx)}</div>
         </div>
         <div>

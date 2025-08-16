@@ -9,6 +9,7 @@ import { useTraderTradesQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 
 import { ActivityFeed } from "../../../_components"
+import RecentFillsTable from "~/app/trade/perps/_components/RecentFillsTable"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
@@ -19,8 +20,8 @@ import { cn } from "@shotgun/utils"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import OpenOrdersTable from "./OpenOrdersTable"
-import OrdersHistoryTable from "./OrdersHistoryTable"
+import ClosedTradesTable from "./ClosedTradesTable"
+import OpenTradesTable from "./OpenTradesTable"
 
 const PerpTraderTabs = () => {
   const [{ page, pageSize, tab }, setParams] = usePerpTraderParams()
@@ -66,7 +67,7 @@ const PerpTraderTabs = () => {
 
   //TODO: duplicated
   const tabs = useMemo(() => {
-    const tabs = ["Open Orders", "Order History"]
+    const tabs = ["Open Trades", "Recent Fills", "Closed Trades"]
 
     if (pathname.includes("my-wallet")) {
       tabs.push("Deposit / Withdrawal", "Transaction History")
@@ -85,7 +86,7 @@ const PerpTraderTabs = () => {
     if (!openTradesQuery.data || tab !== null || isLoading) return
 
     const shouldBeOpenOrders = openTradesQuery.data.total > 0
-    const targetTab = shouldBeOpenOrders ? "Open Orders" : "Order History"
+    const targetTab = shouldBeOpenOrders ? "Open Trades" : "Closed Trades"
 
     void setParams({ tab: targetTab })
   }, [openTradesQuery.data, tab, isLoading])
@@ -96,10 +97,12 @@ const PerpTraderTabs = () => {
     }
 
     switch (tab) {
-      case "Open Orders":
-        return <OpenOrdersTable address={address} protocol={protocol} />
-      case "Order History":
-        return <OrdersHistoryTable address={address} protocol={protocol} />
+      case "Open Trades":
+        return <OpenTradesTable address={address} protocol={protocol} />
+      case "Recent Fills":
+        return <RecentFillsTable data={hyperliquidData?.fills ?? []} />
+      case "Closed Trades":
+        return <ClosedTradesTable address={address} protocol={protocol} />
       case "Activity Feed":
         return <ActivityFeed query={activityFeedQuery} className="rounded-lg bg-white/2" />
       default:
@@ -120,10 +123,14 @@ const PerpTraderTabs = () => {
           activeTab={tab}
           onChange={(tab) => void setParams({ tab })}
           onClick={() => void setParams({ page: 0, pageSize: 20 })}
-          tabs={tabs.map((tab) => ({
-            value: tab,
-            label: tab === "Open Orders" ? `${tab} (${openTradesQuery.data?.total})` : tab,
-          }))}
+          tabs={tabs
+            .filter((tab) =>
+              protocol === PerpsProtocolKeys.HYPERLIQUID ? true : tab !== "Recent Fills"
+            )
+            .map((tab) => ({
+              value: tab,
+              label: tab === "Open Trades" ? `${tab} (${openTradesQuery.data?.total})` : tab,
+            }))}
         />
       </div>
 
@@ -133,21 +140,31 @@ const PerpTraderTabs = () => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Open Orders" && "text-primary"
+            tab === "Open Trades" && "text-primary"
           )}
-          onClick={() => setParams({ tab: "Open Orders" })}
+          onClick={() => setParams({ tab: "Open Trades" })}
         >
-          Open Orders
+          Open Trades
         </button>
 
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Order History" && "text-primary"
+            tab === "Recent Fills" && "text-primary"
           )}
-          onClick={() => setParams({ tab: "Order History" })}
+          onClick={() => setParams({ tab: "Recent Fills" })}
         >
-          Order History
+          Recent Fills
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            tab === "Closed Trades" && "text-primary"
+          )}
+          onClick={() => setParams({ tab: "Closed Trades" })}
+        >
+          Closed Trades
         </button>
       </div>
     </div>

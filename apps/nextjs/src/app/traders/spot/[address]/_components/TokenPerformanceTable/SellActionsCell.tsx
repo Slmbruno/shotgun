@@ -15,18 +15,6 @@ const SellActionsCell = ({ row }: Props) => {
 
   return (
     <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
-      {isSellable && (
-        <SellCell
-          token={{
-            address: row.token_address,
-            symbol: row.token?.symbol ?? "",
-            decimals: row.decimals,
-            image: row.token?.image ?? "",
-          }}
-          walletAddress={row.wallet_address}
-        />
-      )}
-
       {"realized" in row && "roi" in row && "avgBuy" in row && "avgSell" in row && (
         <SharePnLDialog
           data={{
@@ -36,6 +24,18 @@ const SellActionsCell = ({ row }: Props) => {
             sold: row.avgSell,
             leverage: null,
           }}
+        />
+      )}
+
+      {isSellable && (
+        <SellCell
+          token={{
+            address: row.token_address,
+            symbol: row.token?.symbol ?? "",
+            decimals: row.decimals,
+            image: row.token?.image ?? "",
+          }}
+          walletAddress={row.wallet_address}
         />
       )}
     </div>

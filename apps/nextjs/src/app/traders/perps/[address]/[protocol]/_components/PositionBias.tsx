@@ -1,5 +1,4 @@
 import { useMemo } from "react"
-import { useParams } from "next/navigation"
 
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 
@@ -10,9 +9,7 @@ import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { perpsApiBaseUrl } from "~/constants"
 import BiasChart from "./BiasChart"
 
-const PositionBias = () => {
-  const { address } = useParams<{ address: string }>()
-
+const PositionBias = ({ address }: { address: string }) => {
   const { data: hyperliquidData, isLoading } = useHyperliquidQuery(
     perpsApiBaseUrl,
     address,

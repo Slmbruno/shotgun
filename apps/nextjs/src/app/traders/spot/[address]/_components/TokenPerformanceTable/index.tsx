@@ -36,6 +36,7 @@ import { columns } from "./columns"
 const getClassName = (id: string) =>
   cn("min-w-36 flex-1", {
     "sticky left-0 z-20": id === "Token",
+    "justify-end": id === "buy-actions" || id === "sell-actions",
   })
 
 type TokenPerformanceTableProps = {
@@ -70,8 +71,8 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
     useCallback(
       () => ({
         Holdings: true,
-        SellActions: spotWallets?.some((wallet) => wallet.address === address) ?? false,
-        BuyActions: spotWallets?.every((wallet) => wallet.address !== address) ?? false,
+        "sell-actions": spotWallets?.some((wallet) => wallet.address === address) ?? false,
+        "buy-actions": spotWallets?.every((wallet) => wallet.address !== address) ?? false,
       }),
       [address, spotWallets]
     )

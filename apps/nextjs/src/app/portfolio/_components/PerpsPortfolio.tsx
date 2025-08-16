@@ -10,6 +10,8 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
 import AccountTable from "~/app/trade/perps/_components/account-table"
+import PerpTraderStats from "~/app/traders/perps/[address]/[protocol]/_components/PerpTraderStats"
+import PositionBias from "~/app/traders/perps/[address]/[protocol]/_components/PositionBias"
 import TopTradedAssets from "~/app/traders/perps/[address]/[protocol]/_components/TopTradedAssets"
 import { Card } from "~/components/Card"
 import { Calendar } from "~/components/ui/Calendar"
@@ -172,8 +174,7 @@ export const CustomCalendar = ({
   )
 }
 
-const chartTiers = ["1d", "7d", "30d", "max"] as const
-
+export const chartTiers = ["1d", "7d", "30d", "max"] as const
 type Tier = (typeof chartTiers)[number]
 
 const getDateFormatFromTier = (tier: Tier, timestamp: number) => {
@@ -232,12 +233,17 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
 
   const pnl = Number(relevantDataSet?.pnlHistory.at(-1)?.[1] ?? 0)
 
-  const allUnrealizedPnl =
+  const openPositionsEquity =
     webData2?.clearinghouseState.assetPositions.reduce((acc, entry) => {
-      return acc + Number(entry.position.unrealizedPnl)
+      return acc + Number(entry.position.unrealizedPnl) + Number(entry.position.marginUsed)
     }, 0) ?? 0
 
-  const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + allUnrealizedPnl
+  // const limitOrdersEquity =
+  //   webData2?.openOrders.reduce((acc, entry) => {
+  //     return acc + entry.side==='B'? Number(entry.)
+  //   }, 0) ?? 0
+
+  const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + openPositionsEquity
 
   return (
     <div className="flex h-full flex-col justify-between">
@@ -297,7 +303,8 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
               </div>
             </TooltipTrigger>
             <TooltipContent className="max-w-[300px]">
-              Balance + Unrealized PNL (approximate account value if all positions were closed)
+              Balance + Unrealized PNL + Margin Used (approximate account value if all positions
+              were closed)
             </TooltipContent>
           </Tooltip>
           <div className="text-sm font-semibold">{formatCurrency(accountValue)}</div>
@@ -471,8 +478,6 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
 }
 
 const Content = () => {
-  const [selectedChartTier, setSelectedChartTier] = useState<Tier>("1d")
-
   const userAddress = useHyperliquidAddressWithFallback()
   const isDesktop = useIsDesktop()
 
@@ -480,8 +485,9 @@ const Content = () => {
 
   if (isDesktop) {
     return (
-      <div className="grid h-full grid-cols-3 grid-rows-[auto_314px_1fr] gap-2">
-        <div className="col-span-3 flex justify-end gap-4">
+      <>
+        <div className="grid h-[314px] grid-cols-3 gap-2">
+          {/* <div className="col-span-3 flex justify-end gap-4">
           {chartTiers.map((tier) => (
             <button
               key={tier}
@@ -494,39 +500,44 @@ const Content = () => {
               {tier}
             </button>
           ))}
-        </div>
-        <Card className="relative p-4">
-          <Performance selectedChartTier={selectedChartTier} />
-        </Card>
-        <Card className="p-4">
-          <PerpsMetrics selectedChartTier={selectedChartTier} />
-        </Card>
-        {/* TODO: this should be wrapped in a card for better composition. same for mobile variant bellow */}
-        {/* Performance card composition is also weird due to the gradient and relative positioning */}
+          </div> 
 
-        {/* <Card className="flex flex-col p-4">
+          <Card className="relative p-4">
+            <Performance selectedChartTier={"max"} />
+          </Card> */}
+
+          <PerpTraderStats address={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
+
+          <PositionBias address={userAddress} />
+
+          {/* <Card className="p-4">
+          <PerpsMetrics selectedChartTier={"max"} />
+          </Card> */}
+
+          {/* TODO: this should be wrapped in a card for better composition. same for mobile variant bellow */}
+          {/* Performance card composition is also weird due to the gradient and relative positioning */}
+          {/* <Card className="flex flex-col p-4">
           <h2 className="mb-5 text-sm font-medium">Portfolio</h2>
         </Card> */}
-        <TopTradedAssetsHyperliquid fills={userFills?.fills ?? []} />
-        <Card className="col-span-3 overflow-auto">
-          <AccountTable />
-        </Card>
-      </div>
+          <TopTradedAssetsHyperliquid fills={userFills?.fills ?? []} />
+        </div>
+        <AccountTable />
+      </>
     )
   }
 
   return (
-    <div className="flex h-full flex-col gap-2 p-6">
+    <>
       <Carousel opts={{ loop: true }}>
-        <CarouselContent className="h-[314px]">
+        <CarouselContent className="h-[314px] px-3">
           <CarouselItem>
             <Card className="relative h-full p-4">
-              <Performance selectedChartTier={selectedChartTier} />
+              <Performance selectedChartTier={"max"} />
             </Card>
           </CarouselItem>
           <CarouselItem>
             <Card className="h-full p-4">
-              <PerpsMetrics selectedChartTier={selectedChartTier} />
+              <PerpsMetrics selectedChartTier={"max"} />
             </Card>
           </CarouselItem>
           <CarouselItem>
@@ -538,7 +549,7 @@ const Content = () => {
       <Card className="flex-1 overflow-auto">
         <AccountTable />
       </Card>
-    </div>
+    </>
   )
 }
 

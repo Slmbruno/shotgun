@@ -42,6 +42,7 @@ const TPSLDialog = ({ position, markPrice, takeProfit, stopLoss }: TPSLDialogPro
           <Edit2Icon className="size-3" />
         </Button>
       </DialogTrigger>
+
       <TPSLDialogContent
         key={String(isOpen)}
         position={position}
@@ -220,7 +221,7 @@ const TPSLDialogContent = ({
             <div>{position.entryPx}</div>
           </div>
           <div className="flex justify-between">
-            <div className="text-foreground-tertiary">Mark Price</div>
+            <div className="text-foreground-tertiary">Current Price</div>
             <div>{markPrice}</div>
           </div>
           {takeProfit ? (

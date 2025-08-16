@@ -123,7 +123,7 @@ export const columns = [
     cell: ({ row }) => <Cell value={row.original.price} precision={4} colorCoded={false} />,
   }),
   columnHelper.display({
-    id: "Actions",
+    id: "actions",
     cell: ({ row }) => (
       <BuyCell
         className="!h-7"

@@ -87,7 +87,7 @@ const STATIC_ARRAY: hl.WsWebData2["openOrders"] = []
 
 const columnHelper = createColumnHelper<hl.WsWebData2["openOrders"][number]>()
 
-export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
+export default function OpenTradesTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
   const router = useRouter()
 
   const { formatCurrency } = useCurrencyFormatter()
@@ -154,9 +154,7 @@ export default function OpenOrdersTable({ data }: { data?: hl.WsWebData2["openOr
       }),
       columnHelper.display({
         header: "Cancel",
-        cell: ({ row }) => {
-          return <CancelOrderButton oid={row.original.oid} coin={row.original.coin} />
-        },
+        cell: ({ row }) => <CancelOrderButton oid={row.original.oid} coin={row.original.coin} />,
       }),
     ]
   }, [formatCurrency])

@@ -101,7 +101,7 @@ const TradeActionsTable = ({ trade }: Props) => {
 
     return hyperliquidData?.actionsByTrade[trade.id] ?? []
   }, [isHyperliquid, trade, hyperliquidData?.actionsByTrade, data?.pages])
-
+  console.log("tableData", tableData)
   const flatData = useMemo(() => {
     if (isLoading) {
       return Array(20).fill({}) as TradeAction[]

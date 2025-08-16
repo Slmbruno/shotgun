@@ -59,7 +59,7 @@ export const columns = [
               precision={2}
               percentage
               signed
-              className="text-xs opacity-60"
+              className="text-xs"
             />
           </div>
         )
@@ -79,13 +79,7 @@ export const columns = [
         return (
           <div className="flex flex-col gap-0.5">
             <Cell value={row.original.realized} precision={2} signed />
-            <Cell
-              value={row.original.roi}
-              precision={2}
-              signed
-              percentage
-              className="text-xs opacity-60"
-            />
+            <Cell value={row.original.roi} precision={2} signed percentage className="text-xs" />
           </div>
         )
       }
@@ -98,7 +92,7 @@ export const columns = [
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
         <Cell colorCoded={false} value={row.original.balanceValue} decimals={2} />
-        <p className="text-foreground-tertiary text-xs opacity-60">
+        <p className="text-foreground-tertiary text-xs">
           {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
           {row.original.token?.symbol}
         </p>
@@ -146,7 +140,7 @@ export const columns = [
     },
   }),
   columnHelper.display({
-    id: "BuyActions",
+    id: "buy-actions",
     cell: ({ row }) => {
       return (
         <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
@@ -164,6 +158,7 @@ export const columns = [
                 }}
               />
             )}
+
           <BuyCell
             pageKey={TPageKey.SPOT_ADDRESS}
             token={{
@@ -177,7 +172,7 @@ export const columns = [
     },
   }),
   columnHelper.display({
-    id: "SellActions",
+    id: "sell-actions",
     cell: ({ row }) => {
       return <SellActionsCell row={row.original} />
     },

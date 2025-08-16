@@ -54,9 +54,9 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
       () => ({
         Trader: trader,
         Tx: isDesktop,
-        Actions: spotWallets?.every((wallet) => wallet.address !== address) ?? false,
+        actions: spotWallets?.every((wallet) => wallet.address !== traderAddress) ?? false,
       }),
-      [trader, isDesktop, spotWallets, address]
+      [trader, isDesktop, spotWallets, traderAddress]
     )
   )
 
@@ -139,7 +139,7 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                       header.id === "Type" || (header.id === "block_time" && isTimeDifference),
                     "w-48": header.id === "block_time" && !isTimeDifference,
                     "flex-1": header.id !== "Type" && header.id !== "block_time",
-                    "justify-end": header.id === "Actions",
+                    "justify-end": header.id === "actions",
                   })}
                 />
               ))}
@@ -186,7 +186,7 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
                             (cell.column.id === "block_time" && isTimeDifference),
                           "w-48": cell.column.id === "block_time" && !isTimeDifference,
                           "flex-1": cell.column.id !== "Type" && cell.column.id !== "block_time",
-                          "justify-end": cell.column.id === "Actions",
+                          "justify-end": cell.column.id === "actions",
                         })}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

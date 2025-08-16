@@ -25,6 +25,8 @@ export const useTablesStore = create<TablesStoreState>((set, get) => ({
     "trades-panel-price": true,
     "trades-panel-amount": true,
     "trader-activity-table-amount": true,
+    "funding-history-table": true,
+    "recent-fills-table": true,
   },
   actions: {
     toggleFormat: (tableId: string) =>

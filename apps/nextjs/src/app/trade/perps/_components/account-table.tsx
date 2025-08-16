@@ -7,11 +7,12 @@ import { useHyperliquidAddressWithFallback } from "../_hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
 import FundingHistoryTable from "~/app/trade/perps/_components/FundingHistoryTable"
-import OpenOrdersTable from "~/app/trade/perps/_components/OpenOrdersTable"
+import OpenTradesTable from "~/app/trade/perps/_components/OpenTradesTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
-import TradeHistoryTable from "~/app/trade/perps/_components/TradeHistoryTable"
+import RecentFillsTable from "~/app/trade/perps/_components/RecentFillsTable"
 import LoginDialog from "~/components/LoginDialog"
 import MainTab from "~/components/MainTab"
+import { TableWrapper } from "~/components/ui/Table"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { subscriptionClient } from "~/app/trade/perps/utils"
@@ -56,16 +57,20 @@ export type ComputedPosition = ReturnType<typeof useComputePositions>[number]
 const tableTabs = [
   {
     key: "openPositions",
-    label: "Your Open Positions",
+    label: "Your Open Trades",
   },
   {
     key: "limitOrders",
     label: "Limit Orders",
   },
   {
-    key: "tradeHistory",
-    label: "Trade History",
+    key: "recentFills",
+    label: "Recent Fills",
   },
+  // {
+  //   key: "closedTrades",
+  //   label: "Closed Trades",
+  // },
   {
     key: "fundingHistory",
     label: "Funding History",
@@ -126,12 +131,12 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="scrollbar-hide flex overflow-x-auto border-b">
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="mb-3 hidden items-center justify-between lg:flex">
         <MainTab
           role="ordersFilter"
           activeTab={activeTableTab}
-          className="w-fit"
+          className="scrollbar-hide w-full overflow-scroll lg:w-fit"
           onChange={setActiveTableTab}
           tabs={tableTabs.map((tab) => {
             let label = tab.label
@@ -149,26 +154,19 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
         />
       </div>
 
-      {activeTableTab === "openPositions" && (
-        <div className="flex-1 overflow-auto">
+      <TableWrapper>
+        {activeTableTab === "openPositions" && (
           <PositionsTable data={computedPositions} onAssetClick={onAssetClick} />
-        </div>
-      )}
-      {activeTableTab === "limitOrders" && (
-        <div className="flex-1 overflow-auto">
-          <OpenOrdersTable data={webData2?.openOrders} />
-        </div>
-      )}
-      {activeTableTab === "tradeHistory" && (
-        <div className="flex-1 overflow-auto">
-          <TradeHistoryTable data={userFills} />
-        </div>
-      )}
-      {activeTableTab === "fundingHistory" && (
-        <div className="flex-1 overflow-auto">
+        )}
+        {activeTableTab === "limitOrders" && <OpenTradesTable data={webData2?.openOrders} />}
+        {activeTableTab === "recentFills" && <RecentFillsTable data={userFills?.fills} />}
+        {/* {activeTableTab === "closedTrades" && (
+          <ClosedTradesTable address={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
+        )} */}
+        {activeTableTab === "fundingHistory" && (
           <FundingHistoryTable data={userFundings?.fundings} />
-        </div>
-      )}
+        )}
+      </TableWrapper>
     </div>
   )
 }

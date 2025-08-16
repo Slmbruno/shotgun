@@ -21,10 +21,10 @@ const PerpTraderOverview = () => {
   if (isDesktop) {
     return (
       <div className="mb-5 grid w-full grid-cols-3 gap-4">
-        <PerpTraderStats />
+        <PerpTraderStats address={address} protocol={protocol} />
 
         {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
-          <PositionBias />
+          <PositionBias address={address} />
         ) : (
           <RankStats protocol={protocol} traderAddress={address} />
         )}
@@ -42,12 +42,12 @@ const PerpTraderOverview = () => {
     >
       <CarouselContent>
         <CarouselItem>
-          <PerpTraderStats />
+          <PerpTraderStats address={address} protocol={protocol} />
         </CarouselItem>
 
         {protocol == PerpsProtocolKeys.HYPERLIQUID ? (
           <CarouselItem>
-            <PositionBias />
+            <PositionBias address={address} />
           </CarouselItem>
         ) : (
           <CarouselItem>

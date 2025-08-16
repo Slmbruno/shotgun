@@ -12,7 +12,8 @@ function formatOpenTrade(
   fills: hl.Fill[],
   walletAddress: `0x${string}`,
   metaAndAssetCtxs: hl.PerpsMetaAndAssetCtxs,
-  tokensMetadata: Record<string, TokenMetadata>
+  tokensMetadata: Record<string, TokenMetadata>,
+  coinOrderMap: Record<string, hl.FrontendOrder[]>
 ): Trade | null {
   if (fills.length === 0) return null
 
@@ -24,8 +25,12 @@ function formatOpenTrade(
   const position = assetPos.position
   const coin = position.coin
 
-  const currPriceIdx = metaAndAssetCtxs[0].universe.findIndex((table) => table.name === coin)
-  const currPrice = metaAndAssetCtxs[1][currPriceIdx]?.markPx
+  const assetIndex = metaAndAssetCtxs[0].universe.findIndex((table) => table.name === coin)
+  const assetCtx = metaAndAssetCtxs[1][assetIndex]
+  const currPrice = assetCtx?.markPx
+
+  const tpSlOrders = coinOrderMap[coin] ?? []
+
   const fee = fills.reduce((acc, f) => acc + Number(f.fee), 0)
   const avgPrice = fills.reduce((acc, f) => acc + Number(f.px), 0) / fills.length
 
@@ -59,6 +64,15 @@ function formatOpenTrade(
     size: Number(position.szi) /*  * Number(position.entryPx) */, // TODO : check if this is correct
     uiSize: Math.abs(Number(position.szi)),
     status: TradeStatus.OPEN,
+
+    hyperliquid_info: {
+      fills: fills.length,
+      position,
+      // match either 'Take Profit Market' or 'Take Profit Limit'
+      takeProfit: tpSlOrders.find((order) => order.orderType.includes("Take Profit")) ?? null,
+      // match either 'Stop Market' or 'Stop Limit'
+      stopLoss: tpSlOrders.find((order) => order.orderType.includes("Stop")) ?? null,
+    },
 
     // Unavailable
     close_block_number: null,
@@ -127,7 +141,13 @@ function formatClosedTrade(
     size: /* trade.position ?? */ size, // TODO : check if position is correct
     uiSize: /* trade.position ?? */ Math.abs(size), // TODO : check if position is correct
     status: TradeStatus.CLOSE,
-    fills: fills.length,
+
+    hyperliquid_info: {
+      fills: fills.length,
+      position: null,
+      takeProfit: null,
+      stopLoss: null,
+    },
 
     // Unavailable
     funding: null,
@@ -144,105 +164,59 @@ function formatClosedTrade(
   return summarizedTrade
 }
 
-type RawTrade = {
-  fills?: hl.Fill[]
-  start_time: number | null
-  position: number
-  is_long: boolean | null
-}
+function processTradesFromFills(fillsForCoin: hl.Fill[]): {
+  closedTrades: RawTrade[]
+  openTrade: RawTrade | null
+} {
+  const closedTrades: RawTrade[] = []
 
-// Group and summarize trades from all fills
-async function buildTradeSummaries(
-  fills: hl.Fill[],
-  assetPositions: hl.AssetPosition[],
-  address: `0x${string}`,
-  apiBaseUrl: string,
-  metaAndAssetCtxs: hl.PerpsMetaAndAssetCtxs
-): Promise<{
-  trades: { open: Trade[]; closed: Trade[] }
-  fillsByTrade: Record<string, hl.Fill[]>
-}> {
-  const fillsByCoin: Record<string, hl.Fill[]> = {}
-
-  for (const fill of fills) {
-    const coin = fill.coin
-
-    if (coin.startsWith("@") || coin === "PURR/USDC") continue
-
-    if (!fillsByCoin[coin]) {
-      fillsByCoin[coin] = []
-    }
-
-    fillsByCoin[coin].push({ ...fill, time: fill.time })
+  let currentTrade = {
+    fills: [] as hl.Fill[],
+    start_time: null as Date | null,
+    position: 0,
+    is_long: null as boolean | null,
   }
 
-  const tokensMetadata = await fetchTokensMetadata(apiBaseUrl, Object.keys(fillsByCoin))
+  for (const fill of [...fillsForCoin].sort((a, b) => a.time - b.time)) {
+    const direction = fill.dir
 
-  const closedTrades: Trade[] = []
-  const openTrades: Trade[] = []
+    const size = parseFloat(fill.sz)
 
-  const fillsByTrade: Record<string, hl.Fill[]> = {}
-  const openTradesFills: Record<string, hl.Fill[]> = {}
+    const isStartingNewPosition =
+      parseFloat(fill.startPosition.toString() || "0") === 0 && direction.includes("Open")
 
-  // Iterate through fills for each coin/token
-  for (const coinFills of Object.values(fillsByCoin)) {
-    let currTrade: RawTrade = {
-      fills: [],
-      start_time: null,
-      position: 0,
-      is_long: null,
-    }
+    const isContinuingLong = direction.includes("Long") && currentTrade.is_long
+    const isContinuingShort = direction.includes("Short") && !currentTrade.is_long
 
-    // Process fills in chronological order
-    for (const fill of coinFills.sort((a, b) => a.time - b.time)) {
-      let fillMatched = false
-      const size = Number(fill.sz)
+    const isMatchingDirection =
+      currentTrade.fills.length > 0 && (isContinuingLong || isContinuingShort)
 
-      const isOpening = fill.dir.includes("Open")
-      const isLong = fill.dir.includes("Long")
+    if (isStartingNewPosition) {
+      // Complete any existing trade before starting new one
+      if (currentTrade.fills.length > 0) {
+        closedTrades.push(currentTrade)
+      }
 
-      // If starting a new position (startPosition = 0 and opening a new trade)
-      if (Number(fill.startPosition) === 0 && isOpening) {
-        // If there was a previous trade, finalize it and add to closed trades
-        if (currTrade.fills && currTrade.fills.length > 0) {
-          fillMatched = true //TODO: check if this is correct
+      // Initialize new trade
+      currentTrade = {
+        fills: [fill],
+        start_time: new Date(fill.time),
+        position: size,
+        is_long: direction.includes("Long"),
+      }
+    } else if (isMatchingDirection) {
+      currentTrade.fills.push(fill)
 
-          const trade = formatClosedTrade(currTrade, address, tokensMetadata)
+      if (direction.includes("Open")) {
+        currentTrade.position += size
+      } else {
+        currentTrade.position -= size
 
-          if (trade) {
-            closedTrades.push(trade) // This is a closed trade since we have all fills from open to close
-            fillsByTrade[trade.id] = currTrade.fills
-          }
-        }
+        // Position closed (within threshold)
+        if (Math.abs(currentTrade.position) < 1e-4) {
+          closedTrades.push(currentTrade)
 
-        // Start tracking new trade
-        currTrade = {
-          fills: [fill],
-          start_time: fill.time,
-          position: size,
-          is_long: isLong,
-        }
-        // If continuing existing trade (same direction - long/short)
-      } else if (
-        currTrade.fills &&
-        currTrade.fills.length > 0 &&
-        ((isLong && currTrade.is_long) || (!isLong && !currTrade.is_long))
-      ) {
-        fillMatched = true
-        currTrade.fills.push(fill)
-        currTrade.position += isOpening ? size : -size
-
-        // If position is effectively zero (accounting for dust), close the trade
-        if (Math.abs(currTrade.position) < 1e-4) {
-          const trade = formatClosedTrade(currTrade, address, tokensMetadata)
-
-          if (trade) {
-            closedTrades.push(trade) // This is a closed trade since position is zero
-            fillsByTrade[trade.id] = currTrade.fills
-          }
-
-          // Reset current trade tracking
-          currTrade = {
+          currentTrade = {
             fills: [],
             start_time: null,
             position: 0,
@@ -250,36 +224,110 @@ async function buildTradeSummaries(
           }
         }
       }
-
-      // If fill doesn't match any existing trade, add it to open trades fills
-      if (!fillMatched) {
-        const currentFills = openTradesFills[fill.coin]
-
-        if (!currentFills) {
-          openTradesFills[fill.coin] = [fill]
-        } else {
-          currentFills.push(fill)
-        }
-      }
     }
   }
 
-  assetPositions
-    .map((assetPos) => {
-      const fills = openTradesFills[assetPos.position.coin]
+  const openTrade = currentTrade.fills.length > 0 ? currentTrade : null
 
-      if (!fills) return null
+  return { closedTrades, openTrade }
+}
 
-      const trade = formatOpenTrade(assetPos, fills, address, metaAndAssetCtxs, tokensMetadata)
+type RawTrade = {
+  fills?: hl.Fill[]
+  start_time: Date | null
+  position: number
+  is_long: boolean | null
+}
 
-      if (trade) {
-        openTrades.push(trade)
-        fillsByTrade[trade.id] = fills
-      }
+async function buildTradeSummaries(
+  fills: hl.Fill[],
+  assetPositions: hl.AssetPosition[],
+  address: `0x${string}`,
+  apiBaseUrl: string,
+  metaAndAssetCtxs: hl.PerpsMetaAndAssetCtxs,
+  openOrders: hl.FrontendOrder[]
+): Promise<{
+  trades: { open: Trade[]; closed: Trade[] }
+  fillsByTrade: Record<string, hl.Fill[]>
+}> {
+  const normalizedFills = fills.map((fill) => ({ ...fill, time: parseInt(fill.time.toString()) }))
 
-      return trade
+  const uniqueCoins = new Set<string>()
+
+  normalizedFills.forEach((fill) => {
+    const coin = fill.coin
+
+    if (!coin.startsWith("@") && coin !== "PURR/USDC") {
+      uniqueCoins.add(coin)
+    }
+  })
+
+  const sortedCoins = Array.from(uniqueCoins).sort()
+
+  const allOpenTrades: RawTrade[] = []
+  const allClosedTrades: RawTrade[] = []
+
+  const tokensMetadata = await fetchTokensMetadata(apiBaseUrl, sortedCoins)
+
+  const fillsByTrade: Record<string, hl.Fill[]> = {}
+
+  for (const coin of sortedCoins) {
+    const coinFills = normalizedFills.filter((fill) => fill.coin === coin)
+
+    const { closedTrades, openTrade } = processTradesFromFills(coinFills)
+
+    if (closedTrades.length > 0) {
+      allClosedTrades.push(...closedTrades)
+    }
+
+    if (openTrade) {
+      allOpenTrades.push(openTrade)
+    }
+  }
+
+  const closedTrades: Trade[] = []
+
+  for (const rawTrade of allClosedTrades) {
+    const trade = formatClosedTrade(rawTrade, address, tokensMetadata)
+
+    if (trade) {
+      closedTrades.push(trade)
+      fillsByTrade[trade.id] = rawTrade.fills ?? []
+    }
+  }
+
+  const openTrades: Trade[] = []
+  const coinOrderMap: Record<string, hl.FrontendOrder[]> = {}
+
+  // Build coin to orders mapping for TP/SL info
+  openOrders
+    .filter((order) => order.isPositionTpsl)
+    .forEach((order) => {
+      coinOrderMap[order.coin] = [...(coinOrderMap[order.coin] ?? []), order]
     })
-    .filter((trade) => trade !== null)
+
+  for (const openTrade of allOpenTrades) {
+    if (!openTrade.fills?.length) continue
+
+    const coin = openTrade.fills[0]?.coin
+    const assetPosition = assetPositions.find((pos) => pos.position.coin === coin)
+
+    if (!assetPosition) continue
+
+    const trade = formatOpenTrade(
+      assetPosition,
+      openTrade.fills,
+      address,
+      metaAndAssetCtxs,
+      tokensMetadata,
+      coinOrderMap
+    )
+
+    if (trade) {
+      openTrades.push(trade)
+      fillsByTrade[trade.id] = openTrade.fills
+    }
+  }
 
   return {
     trades: {
@@ -342,7 +390,7 @@ function getTopAssets(trades: Trade[]): Record<string, TokenPerformance> {
   return sortedAssets
 }
 
-function getTraderStats(trades: Trade[], address: string): TraderStats {
+function getTraderStats(trades: Trade[], address: string, fills: hl.Fill[]): TraderStats {
   let wins = 0
   let losses = 0
   let totalGain = 0
@@ -368,8 +416,7 @@ function getTraderStats(trades: Trade[], address: string): TraderStats {
   const totalVol = trades.reduce((acc, trade) => acc + trade.size, 0)
   const totalPnl = trades.reduce((sum, t) => sum + (t.realised_pnl || 0), 0)
 
-  const firstTrade = trades[0]
-  const lastTrade = trades[trades.length - 1]
+  const firstTrade = trades[trades.length - 1]
 
   const pnl = totalPnl - totalFees
 
@@ -385,10 +432,10 @@ function getTraderStats(trades: Trade[], address: string): TraderStats {
     trade_count: trades.length,
     wins,
     losses,
-    win_rate: wins / trades.length,
+    win_rate: wins > 0 ? (wins / trades.length) * 100 : 0,
     avg_duration: durations.reduce((a, b) => a + b, 0) / durations.length,
     first_open_trade: firstTrade?.open_block_time ?? null,
-    last_closed_trade: lastTrade?.close_block_time ?? null,
+    last_closed_trade: fills.length > 0 ? fills[0]!.time / 1000 : null,
     profit_rate: Number((totalGain / totalVol) * 100),
     has_open_trade: false,
 
@@ -511,6 +558,7 @@ export async function fetchHyperliquidData(
 ): Promise<HyperliquidData> {
   const metaAndAssetCtxs = await infoClient.metaAndAssetCtxs()
   const clearingHouseState = await infoClient.clearinghouseState({ user: address })
+  const openOrders = await infoClient.frontendOpenOrders({ user: address })
 
   const userFills = await getUserFills(address)
 
@@ -519,11 +567,12 @@ export async function fetchHyperliquidData(
     clearingHouseState.assetPositions,
     address,
     apiBaseUrl,
-    metaAndAssetCtxs
+    metaAndAssetCtxs,
+    openOrders
   )
   const bias = getBias(trades.closed)
   const statsByAsset = getTopAssets(trades.closed)
-  const traderStats = getTraderStats(trades.closed, address)
+  const traderStats = getTraderStats(trades.closed, address, userFills)
   const actionsByTrade = getActionsByTrade(trades, fillsByTrade)
 
   return {
