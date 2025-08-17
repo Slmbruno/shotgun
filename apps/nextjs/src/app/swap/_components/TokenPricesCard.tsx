@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react"
+import React, { useEffect, useState } from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
@@ -6,8 +6,7 @@ import { SwapToken } from "@shotgun/types/swap"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
 
-import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
-import useWebsocketClient from "~/app/trade/spot/WebsocketClient"
+import { solanaApiBaseUrl } from "~/constants"
 import { WSOL_ADDRESS } from "~/constants/solana"
 
 function parseTokenAddress(address: string) {
@@ -25,25 +24,31 @@ const TokenPricesCard = ({
 }) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const watchlist = useSpotTradingStore((s) => s.watchlist)
-
-  const { subscribe, unsubscribe } = useWebsocketClient()
+  const [inTokenData, setInTokenData] = useState<{
+    price: number
+    price_change_24h: number
+  } | null>(null)
+  const [outTokenData, setOutTokenData] = useState<{
+    price: number
+    price_change_24h: number
+  } | null>(null)
 
   useEffect(() => {
-    subscribe(`price:${parseTokenAddress(inToken.address)}`)
-    subscribe(`price:${parseTokenAddress(outToken.address)}`)
-    return () => {
-      unsubscribe(`price:${parseTokenAddress(inToken.address)}`)
-      unsubscribe(`price:${parseTokenAddress(outToken.address)}`)
+    const getSolPrice = async (address: string) => {
+      try {
+        const res = await fetch(
+          `${solanaApiBaseUrl}/tokens/${parseTokenAddress(address)}/price?price_change=true`
+        )
+        return (await res.json()) as { price: number; price_change_24h: number }
+      } catch (error) {
+        console.error("Failed to fetch token price:", error)
+        return { price: 0, price_change_24h: 0 }
+      }
     }
-  }, [inToken.address, outToken.address, subscribe, unsubscribe])
 
-  const { inTokenChange, outTokenChange } = useMemo(() => {
-    return {
-      inTokenChange: watchlist[parseTokenAddress(inToken.address)]?.price_change ?? 0,
-      outTokenChange: watchlist[parseTokenAddress(outToken.address)]?.price_change ?? 0,
-    }
-  }, [watchlist, inToken.address, outToken.address])
+    void getSolPrice(inToken.address).then((data) => setInTokenData(data))
+    void getSolPrice(outToken.address).then((data) => setOutTokenData(data))
+  }, [inToken.address, outToken.address])
 
   return (
     <div
@@ -55,11 +60,13 @@ const TokenPricesCard = ({
     >
       <div className="flex items-center gap-1">
         <p>{inToken.denom}</p>
-        <p>≈ {formatCurrency(inToken.price ?? 0)}</p>
+        <p>≈ {formatCurrency(inTokenData?.price ?? inToken.price ?? 0)}</p>
 
-        {inTokenChange !== 0 ? (
-          <p className={cn(inTokenChange > 0 ? "text-positive" : "text-destructive")}>
-            ({formatPercentage(inTokenChange)})
+        {inTokenData && inTokenData.price_change_24h !== 0 ? (
+          <p
+            className={cn(inTokenData.price_change_24h > 0 ? "text-positive" : "text-destructive")}
+          >
+            ({formatPercentage(inTokenData.price_change_24h)})
           </p>
         ) : (
           <p className="text-foreground-tertiary">-- / --</p>
@@ -68,11 +75,13 @@ const TokenPricesCard = ({
 
       <div className="flex items-center gap-1">
         <p>{outToken.denom}</p>
-        <p>≈ {formatCurrency(outToken.price ?? 0)}</p>
+        <p>≈ {formatCurrency(outTokenData?.price ?? outToken.price ?? 0)}</p>
 
-        {outTokenChange !== 0 ? (
-          <p className={cn(outTokenChange > 0 ? "text-positive" : "text-destructive")}>
-            ({formatPercentage(outTokenChange)})
+        {outTokenData && outTokenData.price_change_24h !== 0 ? (
+          <p
+            className={cn(outTokenData.price_change_24h > 0 ? "text-positive" : "text-destructive")}
+          >
+            ({formatPercentage(outTokenData.price_change_24h)})
           </p>
         ) : (
           <p className="text-foreground-tertiary">-- / --</p>

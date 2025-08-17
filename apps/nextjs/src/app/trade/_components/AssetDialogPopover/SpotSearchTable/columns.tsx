@@ -80,15 +80,18 @@ export const columns = [
   }),
   columnHelper.display({
     header: "24h Change",
-    cell: ({ row }) => (
-      <Cell
-        value={row.original.stats.price_change["24h"] * 100}
-        percentage
-        precision={2}
-        decimals={2}
-        signed
-      />
-    ),
+    cell: ({ row }) => {
+      if (row.original.stats.price_change["24h"])
+        return (
+          <Cell
+            value={row.original.stats.price_change["24h"] * 100}
+            percentage
+            precision={2}
+            decimals={2}
+            signed
+          />
+        )
+    },
   }),
 
   columnHelper.display({
