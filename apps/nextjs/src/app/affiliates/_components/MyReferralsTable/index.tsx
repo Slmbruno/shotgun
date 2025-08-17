@@ -80,7 +80,7 @@ const MyReferralsTable = () => {
   })
 
   return (
-    <TableWrapper className="min-h-[832px]">
+    <TableWrapper className="lg:min-h-[832px]">
       <AuthProtectionOverlay>
         <table>
           <TableHeader>
@@ -105,7 +105,7 @@ const MyReferralsTable = () => {
           </TableHeader>
         </table>
 
-        <Table className="min-h-[756px]">
+        <Table className="lg:min-h-[756px]">
           <TableBody>
             {table.getRowModel().rows.length ? (
               table.getRowModel().rows.map((row) => (
