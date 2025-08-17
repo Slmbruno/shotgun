@@ -28,12 +28,6 @@ const ActionCell = ({ wallet }: Props) => {
 
   return (
     <div className="flex flex-[0.5] items-center justify-end gap-2">
-      {isHyperliquidWallet ? (
-        <DepositUSDCDialog manage />
-      ) : (
-        <DepositDialog title="Deposit" address={wallet.address} secondary />
-      )}
-
       {isHyperliquidWallet ? <WithdrawUSDCDialog /> : <WithdrawDialog wallet={wallet} icon />}
 
       <ExportPrivateKeyDialog wallet={wallet} icon />
@@ -64,6 +58,12 @@ const ActionCell = ({ wallet }: Props) => {
       </Tooltip>
 
       <DeleteWalletDialog wallet={wallet} disabled={isHyperliquidWallet} />
+
+      {isHyperliquidWallet ? (
+        <DepositUSDCDialog manage />
+      ) : (
+        <DepositDialog title="Deposit" address={wallet.address} />
+      )}
     </div>
   )
 }

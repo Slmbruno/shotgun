@@ -36,11 +36,11 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
                 setIsOpen(false)
               }}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
                 <Identicon string={wallet.address} />
 
-                <div className="text-start">
-                  <p className="font-medium">
+                <div className="min-w-0 text-start">
+                  <p className="truncate font-medium">
                     {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
                   </p>
                   <p className="text-foreground-tertiary">{formatAddress(wallet.address)}</p>

@@ -383,7 +383,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogTrigger asChild>
-        <Button variant={manage ? "ghost" : "default"} size={manage ? "sm" : "default"}>
+        <Button variant="default" size={manage ? "sm" : "default"}>
           {manage ? "Deposit" : "Add Funds"}
         </Button>
       </DialogTrigger>
@@ -409,7 +409,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
             />
           </div>
 
-          <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+          <div className="border-input bg-border-secondary/20 flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
               <div className="text-foreground-tertiary text-xs">Convert</div>
               <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
@@ -466,7 +466,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
             <ArrowDown className="stroke-foreground-tertiary size-4" />
           </div>
 
-          <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+          <div className="border-input bg-border-secondary/20 flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
               <div className="text-foreground-tertiary text-xs">To</div>
               <div className="text-foreground-tertiary flex items-center gap-1 text-xs">

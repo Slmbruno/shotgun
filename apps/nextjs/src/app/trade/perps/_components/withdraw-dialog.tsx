@@ -382,7 +382,7 @@ const WithdrawUSDCDialog = () => {
           <p className="text-foreground-tertiary text-xs">
             Hyperliquid takes a fixed 1$ fee on withdrawals
           </p>
-          <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+          <div className="bg-border-secondary/20 flex flex-col gap-2 rounded-md border p-3">
             <div className="flex items-center justify-between">
               <div className="text-foreground-tertiary text-xs">Withdraw</div>
               <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
@@ -440,8 +440,8 @@ const WithdrawUSDCDialog = () => {
             </div>
           </div>
 
-          <div className="hover:bg-accent mx-auto grid size-10 place-content-center rounded-full">
-            <ArrowDown className="stroke-foreground-tertiary size-4" />
+          <div className="bg-border/50 border-border-secondary mx-auto grid size-10 place-content-center rounded-full border">
+            <ArrowDown className="size-4" />
           </div>
 
           <div>
@@ -462,7 +462,7 @@ const WithdrawUSDCDialog = () => {
             />
           </div>
 
-          <div className="border-input bg-card flex flex-col gap-2 rounded-md border p-3">
+          <div className="border-border-secondary bg-border-secondary/20 flex flex-col gap-2 rounded-md border p-3">
             <div className="text-foreground-tertiary text-xs">To</div>
 
             <div className="grid grid-cols-2 gap-2">

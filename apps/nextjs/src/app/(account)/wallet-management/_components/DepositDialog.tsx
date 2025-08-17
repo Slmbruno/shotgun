@@ -24,16 +24,15 @@ import { formatAmount } from "@shotgun/utils/format"
 type Props = {
   title?: string
   address: string
-  secondary?: boolean
 }
 
-const DepositDialog = ({ address, title, secondary = false }: Props) => {
+const DepositDialog = ({ address, title }: Props) => {
   const [open, setOpen] = useState(false)
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="w-fit" size="sm" variant={secondary ? "ghost" : "default"}>
+        <Button className="w-fit" size="sm">
           {title ?? "Deposit"}
         </Button>
       </DialogTrigger>

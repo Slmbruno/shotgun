@@ -61,9 +61,6 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
           <section className="flex flex-col">
             <div className="mb-7">
               <h2 className="text-xl font-semibold">Wallet Details</h2>
-              <p className="text-foreground-tertiary">
-                Update your password to keep your account secure.
-              </p>
             </div>
 
             <div className="space-y-4">

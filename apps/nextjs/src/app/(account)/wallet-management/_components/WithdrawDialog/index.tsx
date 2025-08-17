@@ -369,8 +369,8 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                     )}
                   />
 
-                  <div className="bg-background border-muted mx-auto my-4 grid size-9 shrink-0 place-content-center rounded-full border-2 hover:bg-white/10">
-                    <ArrowDown className="stroke-text-secondary size-4" />
+                  <div className="bg-border/50 border-border-secondary mx-auto my-4 grid size-9 shrink-0 place-content-center rounded-full border">
+                    <ArrowDown className="size-4" />
                   </div>
 
                   <FormField

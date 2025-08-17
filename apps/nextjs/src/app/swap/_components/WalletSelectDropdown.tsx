@@ -33,7 +33,7 @@ const WalletSelectDropdown = ({
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
         aria-label="Options"
-        className="bg-background border-input hover:bg-accent flex max-w-44 items-center gap-2 rounded-md border px-3 py-2"
+        className="border-input hover:bg-accent flex max-w-44 items-center gap-2 rounded-md border px-3 py-2"
       >
         <Wallet className="stroke-foreground-tertiary size-3 flex-shrink-0" />
         <p className="truncate text-xs font-medium">

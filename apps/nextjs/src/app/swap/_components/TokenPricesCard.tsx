@@ -54,7 +54,7 @@ const TokenPricesCard = ({
     <div
       className={cn(
         "transition-all duration-300 ease-in-out",
-        showSettings ? "-translate-x-[calc(50%+10px)]" : "translate-x-0",
+        showSettings ? "lg:-translate-x-[calc(50%+10px)]" : "lg:translate-x-0",
         "bg-card z-20 mt-5 flex items-center justify-between rounded-xl p-3"
       )}
     >

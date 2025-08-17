@@ -149,7 +149,7 @@ const TradesPanel = () => {
       typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
         ? (element) => element.getBoundingClientRect().height
         : undefined,
-    overscan: 15,
+    overscan: 8,
   })
 
   const onMouseUp = (event: React.MouseEvent, wallet: string) => {

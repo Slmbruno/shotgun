@@ -24,7 +24,7 @@ const Wrapper = ({ error, children, className, size, disabled }: WrapperProps) =
       },
       error
         ? "border-destructive focus-within:border-destructive"
-        : "border-foreground/[0.12] focus-within:border-text",
+        : "border-border-secondary focus-within:border-text",
       className
     )}
   >

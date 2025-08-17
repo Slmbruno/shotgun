@@ -9,8 +9,9 @@ import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
 import { useAffiliateQuery } from "@shotgun/hooks/affiliates"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
+import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
-import { Button, Image, Input, Separator, Switch, TabSwitch } from "~/components/ui"
+import { Button, Image, Separator, Switch, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import {
   Select,
@@ -92,7 +93,7 @@ const GeneralSettingsPage = () => {
   const referralLink = `${window.location.host}/@${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
-    <div className="max-w-container mx-auto flex size-full flex-col">
+    <div className="mx-auto flex size-full max-w-6xl flex-col">
       <div className="px-3 py-6">
         <section className="flex flex-col">
           <div className="mb-7">
@@ -183,9 +184,6 @@ const GeneralSettingsPage = () => {
         <section className="flex flex-col">
           <div className="mb-7">
             <h2 className="text-xl font-semibold">Account Credentials</h2>
-            <p className="text-foreground-tertiary">
-              Update your password to keep your account secure.
-            </p>
           </div>
 
           <div className="space-y-5">
@@ -193,25 +191,17 @@ const GeneralSettingsPage = () => {
               <p className="font-semibold whitespace-nowrap">Email</p>
               <div className="flex items-center gap-2">
                 <Image className="size-4" src="/Google.png" />
-                <p className="text-foreground-tertiary">{profile?.email}</p>
+                <p className="text-foreground-secondary">{profile?.email}</p>
               </div>
             </div>
 
-            <FeatureEnabled featureFlag="QA_TESTING">
-              <div className="space-y-2">
-                <p className="font-semibold whitespace-nowrap">Linked Telegram</p>
-                <div className="flex items-center gap-2">
-                  <Image className="size-4" src="/Telegram.png" />
-                  <p className="text-foreground-tertiary">Shotgun.fun</p>
-                </div>
-              </div>
-            </FeatureEnabled>
+            <Separator />
 
             {affiliateQuery.data && (
               <div className="flex items-center justify-between">
                 <div className="space-y-2">
                   <p className="font-semibold whitespace-nowrap">Referral Link</p>
-                  <p className="text-foreground-tertiary">{referralLink}</p>
+                  <p className="text-foreground-secondary">{referralLink}</p>
                 </div>
 
                 <CopyButton text={referralLink} />
@@ -227,44 +217,27 @@ const GeneralSettingsPage = () => {
           </div>
         </section>
 
-        <FeatureEnabled featureFlag="QA_TESTING">
-          <Separator className="my-6" />
+        <Separator className="my-6" />
 
-          <section className="flex flex-col">
-            <div className="mb-7">
-              <h2 className="text-xl font-semibold">Global Trade Settings</h2>
-              <p className="text-foreground-tertiary">
-                General notifications keep you updated on key account events and activities.
-              </p>
-            </div>
+        <section className="flex flex-col">
+          <div className="mb-7">
+            <h2 className="text-xl font-semibold">Global Trade Settings</h2>
+            <p className="text-foreground-tertiary">
+              General notifications keep you updated on key account events and activities.
+            </p>
+          </div>
 
-            <div className="space-y-5">
-              <div className="mt-8 flex justify-between">
-                <p className="text-base font-semibold">Global Trade Settings</p>
-              </div>
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="font-semibold whitespace-nowrap">Slippage</p>
-                  <p className="text-foreground-tertiary"></p>
-                </div>
+          <div className="flex items-center justify-between">
+            <p className="font-semibold whitespace-nowrap">Presets</p>
 
-                <div className="flex gap-2">
-                  <Button variant="outline">Auto</Button>
-                  <Input value={0} suffix="%" className="w-24" onChange={() => {}} />
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="space-y-2">
-                  <p className="font-semibold whitespace-nowrap">MEV</p>
-                  <p className="text-foreground-tertiary">OFF</p>
-                </div>
-
-                <Switch />
-              </div>
-            </div>
-          </section>
-        </FeatureEnabled>
+            <TradePresetsDialog>
+              <Button variant="ghost">
+                <Edit className="size-4" />
+                Edit
+              </Button>
+            </TradePresetsDialog>
+          </div>
+        </section>
 
         {(changedCurrency || changedDateFormat) && (
           <div className="mt-8 flex justify-end">

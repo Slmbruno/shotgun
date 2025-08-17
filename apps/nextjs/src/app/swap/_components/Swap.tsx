@@ -18,6 +18,7 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 import { Button, Input, Skeleton } from "~/components/ui"
+import { Drawer, DrawerContent, DrawerTrigger } from "~/components/ui/Drawer"
 
 import { SwapToken } from "@shotgun/types/swap"
 import { cn } from "@shotgun/utils"
@@ -27,6 +28,7 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { WebSocketClientProvider } from "~/app/trade/spot/WebsocketClient"
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useTxClient from "~/context/TransactionsClientProvider"
 import SwapSettingsCard from "./SwapSettingsCard"
 import { txSendFailedToaster } from "./SwapToaster"
@@ -266,7 +268,7 @@ const Swap = () => {
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [runSimulation, debouncedInAmount])
+  }, [debouncedInAmount])
 
   const onSwap = async () => {
     if (!args) {
@@ -324,14 +326,14 @@ const Swap = () => {
     setOutToken(inToken)
     setInToken(outToken)
   }
-
+  const isDesktop = useIsDesktop()
   return (
     <WebSocketClientProvider>
       <div className="relative mx-auto">
         <div
           className={cn(
-            "bg-background from-background/0 to-foreground/[0.04] relative z-20 flex w-lg flex-col gap-3 overflow-clip rounded-xl border bg-gradient-to-b p-3 transition-all duration-300 ease-in-out",
-            showSettings ? "-translate-x-[calc(50%+10px)]" : "translate-x-0"
+            "bg-background from-background/0 to-foreground/[0.04] relative z-20 flex w-full flex-col gap-3 overflow-clip rounded-xl border bg-gradient-to-b p-3 transition-all duration-300 ease-in-out lg:w-lg",
+            showSettings ? "lg:-translate-x-[calc(50%+10px)]" : "lg:translate-x-0"
           )}
         >
           <div className="flex items-start justify-between">
@@ -349,11 +351,31 @@ const Swap = () => {
             </div>
 
             <div className="flex items-center gap-2">
-              {tab === "manual" && (
-                <Button variant="ghost" size="icon" onClick={() => setShowSettings(!showSettings)}>
-                  <Settings className="stroke-foreground-tertiary size-4" />
-                </Button>
-              )}
+              {tab === "manual" &&
+                (isDesktop ? (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setShowSettings(!showSettings)}
+                  >
+                    <Settings className="stroke-foreground-tertiary size-4" />
+                  </Button>
+                ) : (
+                  <Drawer open={showSettings} onOpenChange={setShowSettings}>
+                    <DrawerTrigger asChild>
+                      <Button variant="ghost" size="icon">
+                        <Settings className="stroke-foreground-tertiary size-4" />
+                      </Button>
+                    </DrawerTrigger>
+
+                    <DrawerContent className="p-2">
+                      <SwapSettingsCard
+                        solPrice={inToken.price ?? 0}
+                        onClose={() => setShowSettings(false)}
+                      />
+                    </DrawerContent>
+                  </Drawer>
+                ))}
 
               <Button
                 variant="ghost"
@@ -369,7 +391,9 @@ const Swap = () => {
                 />
               </Button>
 
-              <WalletSelectDropdown wallet={swapWallet} setSelectedWallet={setSwapWallet} />
+              {isDesktop && (
+                <WalletSelectDropdown wallet={swapWallet} setSelectedWallet={setSwapWallet} />
+              )}
             </div>
           </div>
 
@@ -512,20 +536,24 @@ const Swap = () => {
           )}
         </div>
 
-        <div
-          className={cn(
-            "transition-all duration-300 ease-in-out",
-            showSettings ? "translate-x-[calc(50%+10px)] opacity-100" : "translate-x-0 opacity-0",
-            "absolute top-0 left-0 z-10"
-          )}
-        >
-          {tab === "manual" && (
-            <SwapSettingsCard
-              solPrice={inToken.price ?? 0}
-              onClose={() => setShowSettings(false)}
-            />
-          )}
-        </div>
+        {isDesktop && (
+          <div
+            className={cn(
+              "transition-all duration-300 ease-in-out",
+              showSettings
+                ? "lg:translate-x-[calc(50%+10px)] lg:opacity-100"
+                : "lg:translate-x-0 lg:opacity-0",
+              "absolute top-0 left-0 z-10"
+            )}
+          >
+            {tab === "manual" && (
+              <SwapSettingsCard
+                solPrice={inToken.price ?? 0}
+                onClose={() => setShowSettings(false)}
+              />
+            )}
+          </div>
+        )}
 
         <TokenPricesCard showSettings={showSettings} inToken={inToken} outToken={outToken} />
       </div>
@@ -552,15 +580,15 @@ function SwapWrapper({
   decimals?: number
 }) {
   return (
-    <section className="bg-card rounded-xl border p-4">
+    <section className="bg-card rounded-xl border p-2 lg:p-4">
       <div className="mb-3 flex items-center justify-between">
-        <p className="text-xs font-semibold">{title}</p>
+        <p className="truncate text-xs font-semibold whitespace-nowrap">{title}</p>
 
         {activeWallets.length > 0 && (
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1">
               <Wallet className="stroke-foreground-tertiary size-3" />
-              <p className="text-foreground-tertiary">
+              <p className="text-foreground-tertiary truncate">
                 {amount} {denom}
               </p>
             </div>
@@ -569,13 +597,13 @@ function SwapWrapper({
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => setAmount((amount / 2).toFixed(decimals ?? 0).toString())}
-                  className="bg-input rounded-md px-2 py-1 hover:bg-white/10"
+                  className="bg-input rounded-md px-1 py-0.5 hover:bg-white/10 lg:px-2 lg:py-1"
                 >
                   HALF
                 </button>
                 <button
                   onClick={() => setAmount(amount.toString())}
-                  className="bg-input rounded-md px-2 py-1 hover:bg-white/10"
+                  className="bg-input rounded-md px-1 py-0.5 hover:bg-white/10 lg:px-2 lg:py-1"
                 >
                   MAX
                 </button>

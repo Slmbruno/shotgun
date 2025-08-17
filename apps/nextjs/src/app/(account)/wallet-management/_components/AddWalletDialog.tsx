@@ -2,7 +2,6 @@
 
 import React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Plus } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
@@ -64,9 +63,7 @@ const AddWalletDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button className="gap-2">
-          <Plus size={16} /> Create New Wallet
-        </Button>
+        <Button className="gap-2">Create New Wallet</Button>
       </DialogTrigger>
 
       <DialogContent>

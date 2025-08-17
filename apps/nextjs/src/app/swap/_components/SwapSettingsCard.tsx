@@ -14,6 +14,7 @@ import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { executionApiBaseUrl } from "~/constants"
 import { WSOL_ADDRESS } from "~/constants/solana"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {
   const swapPreset = useSettingsStore((s) => s.swap)
@@ -34,6 +35,8 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
   const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
 
+  const isDesktop = useIsDesktop()
+
   const onSave = () => {
     updateSwapPreset({
       slippage: customSlippage ? customSlippage : slippage,
@@ -46,16 +49,28 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
 
     onClose()
   }
+  const Wrapper = ({ children }: { children: React.ReactNode }) => {
+    if (isDesktop) {
+      return (
+        <div className="bg-background from-background/0 to-foreground/[0.04] w-full overflow-clip rounded-xl border bg-gradient-to-b p-3 lg:w-lg">
+          {children}
+        </div>
+      )
+    }
+    return <>{children}</>
+  }
 
   return (
-    <div className="bg-background from-background/0 to-foreground/[0.04] w-lg overflow-clip rounded-xl border bg-gradient-to-b p-3">
-      <div className="">
+    <Wrapper>
+      <div className="mt-4 lg:mt-0">
         <h3 className="text-lg font-semibold">Advanced Settings</h3>
         <p className="text-foreground-tertiary text-sm">
           You have full control over all settings. Please proceed with caution.
         </p>
       </div>
+
       <Separator className="my-2" />
+
       <div className="flex flex-col gap-6 p-4">
         <div className="flex items-center justify-between">
           <div className="text-foreground-tertiary flex items-center gap-1">
@@ -218,7 +233,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
           Save
         </Button>
       </div>
-    </div>
+    </Wrapper>
   )
 }
 
