@@ -7,14 +7,12 @@ import { toast } from "sonner"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
-import { useGetTokenStats } from "@shotgun/hooks/trade"
 import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
 import { useSolPrice } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
 import MainTab from "~/components/MainTab"
-import { Cell } from "~/components/tableCells"
 import { Button, Image, Input, Separator } from "~/components/ui"
 
 import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
@@ -23,7 +21,7 @@ import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import useSpotTradingStore from "../../useSpotTradingStore"
@@ -121,10 +119,10 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
   const { walletBalances } = useWalletDataClient()
 
-  const { data: tokenStats } = useGetTokenStats(solanaApiBaseUrl, {
-    token: tokenInfo?.metadata.address ?? "",
-    timeframe: "24h",
-  })
+  // const { data: tokenStats } = useGetTokenStats(solanaApiBaseUrl, {
+  //   token: tokenInfo?.metadata.address ?? "",
+  //   timeframe: "24h",
+  // })
 
   const isMigrating = useMemo(() => {
     if (!tokenInfo) return false
@@ -714,7 +712,10 @@ const BuySellForm = ({ initialTradeType }: Props) => {
               {tradeType === "sell" && (
                 <div className="flex items-center gap-1">
                   <Wallet className="stroke-foreground-tertiary size-3" />
-                  <p className="text-foreground-tertiary text-xs">
+                  <p
+                    className="text-foreground-tertiary hover:text-foreground text-xs hover:cursor-pointer hover:underline"
+                    onClick={() => setSellAmount(aggregatedInTokenBalance.toString())}
+                  >
                     {aggregatedInTokenBalance} {tokenInfo?.metadata.symbol}
                   </p>
                 </div>
@@ -756,22 +757,22 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
               <p>{inSymbol}</p>
             </div>
-
-            <div className="text-foreground-tertiary flex h-4 max-w-1/2 items-center justify-between truncate text-xs whitespace-nowrap">
-              {tradeType === "buy" ? (
-                <>
-                  <p>{formatCurrency(inAmountUSD)}</p>
-                  <p>
-                    ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
-                  </p>
-                </>
-              ) : (
-                <p>≈ {formatAmount(Number(inAmountSOL), { precision: 4 })} SOL</p>
-              )}
-            </div>
           </div>
 
-          <p className="text-foreground-tertiary mt-2 truncate text-xs whitespace-nowrap">
+          <div className="text-foreground-tertiary mt-2 flex h-4 items-center justify-between truncate text-xs whitespace-nowrap">
+            {tradeType === "buy" ? (
+              <>
+                <p className="max-w-1/2 truncate">{formatCurrency(inAmountUSD)}</p>
+                <p className="max-w-1/2 truncate">
+                  ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
+                </p>
+              </>
+            ) : (
+              <p>≈ {formatAmount(Number(inAmountSOL), { precision: 4 })} SOL</p>
+            )}
+          </div>
+
+          {/* <p className="text-foreground-tertiary mt-2 truncate text-xs whitespace-nowrap">
             1 {tokenInfo?.metadata.symbol} ≈{" "}
             <span>{formatCurrency(tokenInfo?.pool.price ?? 0, { precision: 2 })}</span>{" "}
             <span
@@ -786,7 +787,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             >
               (<Cell value={tokenStats?.price_change["24h"]} percentage />)
             </span>
-          </p>
+          </p> */}
 
           <div
             className={cn("mb-8 grid h-[94px] gap-1.5 py-2", {
