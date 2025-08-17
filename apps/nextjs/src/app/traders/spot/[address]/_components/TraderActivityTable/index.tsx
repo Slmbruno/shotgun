@@ -71,10 +71,12 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
       )
     )
 
-    return (data?.pages.flatMap((page) => page.swapActions) ?? []).map((trade) => ({
-      ...trade,
-      maxValue: maxUSDValue,
-    }))
+    return (data?.pages.flatMap((page) => page.swapActions) ?? [])
+      .map((trade) => ({
+        ...trade,
+        maxValue: maxUSDValue,
+      }))
+      .filter((trade) => trade.token.denom !== "SOL")
   }, [data?.pages, isLoading])
 
   const columnsData = useMemo(
