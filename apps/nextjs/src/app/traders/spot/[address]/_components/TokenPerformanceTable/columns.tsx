@@ -159,14 +159,16 @@ export const columns = [
               />
             )}
 
-          <BuyCell
-            pageKey={TPageKey.SPOT_ADDRESS}
-            token={{
-              address: row.original.token_address,
-              symbol: row.original.token?.symbol ?? "",
-              decimals: row.original.decimals,
-            }}
-          />
+          {row.original.balanceValue > 0 && (
+            <BuyCell
+              pageKey={TPageKey.SPOT_ADDRESS}
+              token={{
+                address: row.original.token_address,
+                symbol: row.original.token?.symbol ?? "",
+                decimals: row.original.decimals,
+              }}
+            />
+          )}
         </div>
       )
     },

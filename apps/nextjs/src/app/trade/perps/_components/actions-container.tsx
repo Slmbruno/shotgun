@@ -7,7 +7,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import TabSwitchV2 from "../../spot/_components/TabSwitchV2"
 import MainTab from "~/components/MainTab"
-import { Button, Checkbox, Input, Slider } from "~/components/ui"
+import { Button, Checkbox, Image, Input, Slider } from "~/components/ui"
 import {
   Drawer,
   DrawerContent,
@@ -565,7 +565,7 @@ const ActionsContainer = ({
           <div className="flex justify-between">
             <p>Current Position</p>
             <p>
-              {Math.abs(Number(currentPosition))} {assetName}
+              {currentPosition ? Math.abs(Number(currentPosition)) : 0} {assetName}
             </p>
           </div>
           <div className="flex justify-between">
@@ -576,6 +576,7 @@ const ActionsContainer = ({
       </div>
     )
   }
+
   return (
     <Drawer>
       <div className="flex items-center gap-4 p-4">
@@ -661,7 +662,7 @@ const ActionsContainer = ({
                     ? formatHyperliquidSize(Number(amount) / Number(derivedPrice), szDecimals)
                     : 0}
                 </div>
-                <img src={getAssetLogoHyperliquid(assetName)} alt="" className="size-5" />
+                <Image src={getAssetLogoHyperliquid(assetName)} alt="" className="size-5" />
               </div>
             </div>
           </div>
@@ -796,6 +797,7 @@ const ActionsContainer = ({
                     }}
                   />
                 </div>
+
                 <div className="flex items-center gap-3">
                   <Input
                     type="number"
@@ -849,6 +851,7 @@ const ActionsContainer = ({
             <p>Available Balance</p>
             <p>{formatCurrency(availableToTrade)}</p>
           </div>
+
           <div className="flex justify-between">
             <p>Current Position</p>
             <p
@@ -860,6 +863,7 @@ const ActionsContainer = ({
               {currentPosition ?? 0} {assetName}
             </p>
           </div>
+
           <div className="flex justify-between">
             <p>Perps Account Value</p>
             <p>{formatCurrency(webData2?.clearinghouseState.marginSummary.accountValue)}</p>

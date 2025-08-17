@@ -1,8 +1,9 @@
 "use client"
 
-import React, { useCallback, useMemo } from "react"
+import React, { useCallback, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { ChefHat, UserCircle } from "lucide-react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useColumnVisibility } from "~/hooks"
@@ -29,6 +30,7 @@ import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import useWebsocketClient from "../../WebsocketClient"
+import useWalletDataClient from "../useWalletData"
 import WebsocketStatusButton from "../WebsocketStatusButton"
 import { columns } from "./columns"
 
@@ -55,6 +57,7 @@ const TradesPanel = () => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
   const { pause, resume } = useWebsocketClient()
+  const [filter, setFilter] = useState<"dev" | "you" | null>(null)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -70,12 +73,14 @@ const TradesPanel = () => {
   )
   const { isPaused } = useWebsocketClient()
 
+  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
   const tableData = useSpotTradingStore((s) => s.transactions)
   const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
   const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
   const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
   const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
 
+  const { spotWallets } = useWalletDataClient()
   const { isLoading: isFavoritesLoading } = useGetAllFavoritesQuery(apiBaseUrl, {
     type: TraderType.SPOT,
   })
@@ -96,8 +101,21 @@ const TradesPanel = () => {
       return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
     }
 
-    return tableData.map((trade) => ({ ...trade, maxValue: maxUSDValue }))
-  }, [isLoading, maxUSDValue, tableData])
+    //todo: map this into the table data to avoid unnecessary compute on the table cells
+    return tableData
+      .filter((trade) => {
+        if (filter === "dev") {
+          return trade.wallet === tokenInfo?.metadata.dev_address
+        }
+
+        if (filter === "you") {
+          return spotWallets?.some((wallet) => wallet.address === trade.wallet)
+        }
+
+        return true
+      })
+      .map((trade) => ({ ...trade, maxValue: maxUSDValue }))
+  }, [filter, isLoading, maxUSDValue, spotWallets, tableData, tokenInfo?.metadata.dev_address])
 
   const columnsData = useMemo(
     () =>
@@ -134,11 +152,30 @@ const TradesPanel = () => {
     <div className="relative flex size-full flex-col overflow-y-auto">
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2.5">
         <span className="flex flex-row items-center gap-2">
-          <p>Pool Trades</p>
+          <p className="text-xs whitespace-nowrap">Pool Trades</p>
           <WebsocketStatusButton isPaused={isPaused} />
         </span>
-        <div className="flex items-center gap-2">
-          <p>Compact</p>
+
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
+            className={cn(
+              "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
+              { "text-primary!": filter === "dev" }
+            )}
+          >
+            <ChefHat className="size-3" /> Dev
+          </button>
+          <button
+            onClick={() => setFilter((prev) => (prev === "you" ? null : "you"))}
+            className={cn(
+              "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
+              { "text-primary!": filter === "you" }
+            )}
+          >
+            <UserCircle className="size-3" /> You
+          </button>
+
           <Switch checked={compactMode} onCheckedChange={setCompactMode}></Switch>
         </div>
       </div>

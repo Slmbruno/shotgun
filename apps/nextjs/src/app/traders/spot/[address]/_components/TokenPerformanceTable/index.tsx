@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useParams, usePathname, useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
@@ -63,19 +63,22 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
 
   const { address } = useParams()
   const { spotWallets } = useWalletDataClient()
-
+  const pathname = usePathname()
   const router = useRouter()
   const isDesktop = useIsDesktop()
+  console.log("pathname", pathname)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(
-      () => ({
+    useCallback(() => {
+      const isPortfolio = pathname.includes("portfolio")
+      const isUserWallet = spotWallets?.some((wallet) => wallet.address === address) ?? false
+
+      return {
         Holdings: true,
-        "sell-actions": spotWallets?.some((wallet) => wallet.address === address) ?? false,
-        "buy-actions": spotWallets?.every((wallet) => wallet.address !== address) ?? false,
-      }),
-      [address, spotWallets]
-    )
+        "sell-actions": isPortfolio || isUserWallet,
+        "buy-actions": !isPortfolio && !isUserWallet,
+      }
+    }, [address, pathname, spotWallets])
   )
 
   const tableData = useMemo(() => {
