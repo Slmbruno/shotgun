@@ -65,7 +65,7 @@ const ReferralsPage = () => {
   const referralLink = `${env.NEXT_PUBLIC_LANDING_URL}/@${affiliateQuery.data?.affiliate_code ?? ""}`
 
   return (
-    <div className="max-w-container mx-auto flex w-full flex-col lg:py-10">
+    <div className="mx-auto flex w-full max-w-6xl flex-col lg:py-10">
       <h1 className="mb-8 text-2xl font-medium">Call your friends and get paid!</h1>
 
       <div className="flex flex-col gap-5">

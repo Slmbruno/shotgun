@@ -67,7 +67,7 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
       <CardContent className="flex h-full flex-col justify-between">
         <p className="text-foreground-tertiary">Rewards</p>
         <div className="flex flex-col gap-7">
-          <div className="text-destructive flex items-center gap-2 text-5xl font-semibold">
+          <div className="flex items-center gap-2 text-5xl font-semibold">
             {claimableQuery.isLoading ? "..." : formatSolAmount(lamportsToSol(claimableLamports))}
             <Image src="/Solana.svg" alt="SOL" width={32} height={32} />
           </div>
