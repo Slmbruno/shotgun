@@ -364,9 +364,12 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     )
   }, [relevantDataSet, selectedChartTier])
 
+  // TODO: refactor this to use the usePnlMetrics hook
   const { dailyPnlMap, monthStreaks, firstMonth, lastMonth } = useMemo(() => {
+    const timeseries = perpsPortfolioQuery.data?.[7][1].pnlHistory ?? []
+
     const localDailyPnlHistoryMap = new Map(
-      perpsPortfolioQuery.data?.[7][1].pnlHistory.map((entry) => {
+      timeseries.map((entry) => {
         const dateKey = parseDate(new Date(entry[0]))
 
         return [dateKey, Number(entry[1])]
@@ -380,8 +383,8 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     const topPnlMap = new Map<number, { day: number; value: number }>()
     const monthStreaks = new Map<number, { currStreak: number; maxStreak: number }>()
 
-    perpsPortfolioQuery.data?.[7][1].pnlHistory.forEach((entry) => {
-      const dateKey = parseDate(new Date(entry[0]))
+    for (const [dateKey, pnl] of dailyTotalEntries) {
+      const month = dateKey.split("-")[1]
 
       let closestValue = 0
 
@@ -391,13 +394,10 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
           return false
         }
 
-        // stop loop
         return true
       })
 
-      const dayPnL = Number(entry[1]) - closestValue
-
-      const month = dateKey.split("-")[1]
+      const dayPnL = Number(pnl) - closestValue
 
       if (dayPnL > 0) {
         const updatedCurrStreak = (monthStreaks.get(Number(month))?.currStreak ?? 0) + 1
@@ -428,7 +428,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
       }
 
       dailyPnL.push([dateKey, dayPnL])
-    })
+    }
 
     return {
       dailyPnlMap: new Map(
@@ -438,14 +438,8 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
         ])
       ),
       monthStreaks,
-      firstMonth: new Date(Number(perpsPortfolioQuery.data?.[7][1].pnlHistory[0]?.[0])),
-      lastMonth: new Date(
-        Number(
-          perpsPortfolioQuery.data?.[7][1].pnlHistory[
-            perpsPortfolioQuery.data[7][1].pnlHistory.length - 1
-          ]?.[0]
-        )
-      ),
+      firstMonth: new Date(Number(timeseries[0]?.[0] ?? 0) * 1000),
+      lastMonth: new Date(Number(timeseries[timeseries.length - 1]?.[0] ?? 0) * 1000),
     }
   }, [perpsPortfolioQuery.data])
 
