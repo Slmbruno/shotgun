@@ -185,9 +185,9 @@ export default function TradeClient() {
               </ResizableDiv>
             </div>
 
-            <Card className="h-[400px]">
+            <div className="h-[400px]">
               <AccountTable onAssetClick={setSelectedAsset} />
-            </Card>
+            </div>
           </div>
 
           <Card className="h-full">

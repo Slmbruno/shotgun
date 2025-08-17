@@ -7,7 +7,7 @@ import { useHyperliquidAddressWithFallback } from "../_hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
 import FundingHistoryTable from "~/app/trade/perps/_components/FundingHistoryTable"
-import OpenTradesTable from "~/app/trade/perps/_components/OpenTradesTable"
+import LimitOrdersTable from "~/app/trade/perps/_components/LimitOrdersTable"
 import PositionsTable from "~/app/trade/perps/_components/PositionsTable"
 import RecentFillsTable from "~/app/trade/perps/_components/RecentFillsTable"
 import ClosedTradesTable from "~/app/traders/perps/[address]/[protocol]/_components/ClosedTradesTable"
@@ -134,8 +134,8 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="mb-3 hidden items-center justify-between lg:flex">
+    <TableWrapper className="flex min-h-0 flex-1 flex-col">
+      <div className="flex items-center justify-between border-b pr-2">
         <MainTab
           role="ordersFilter"
           activeTab={activeTableTab}
@@ -157,20 +157,16 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
         />
       </div>
 
-      <TableWrapper>
-        {activeTableTab === "openPositions" && (
-          <PositionsTable data={computedPositions} onAssetClick={onAssetClick} />
-        )}
-        {activeTableTab === "limitOrders" && <OpenTradesTable data={webData2?.openOrders} />}
-        {activeTableTab === "recentFills" && <RecentFillsTable data={userFills?.fills} />}
-        {activeTableTab === "closedTrades" && (
-          <ClosedTradesTable address={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
-        )}
-        {activeTableTab === "fundingHistory" && (
-          <FundingHistoryTable data={userFundings?.fundings} />
-        )}
-      </TableWrapper>
-    </div>
+      {activeTableTab === "openPositions" && (
+        <PositionsTable data={computedPositions} onAssetClick={onAssetClick} />
+      )}
+      {activeTableTab === "limitOrders" && <LimitOrdersTable data={webData2?.openOrders} />}
+      {activeTableTab === "recentFills" && <RecentFillsTable data={userFills?.fills} />}
+      {activeTableTab === "closedTrades" && (
+        <ClosedTradesTable address={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
+      )}
+      {activeTableTab === "fundingHistory" && <FundingHistoryTable data={userFundings?.fundings} />}
+    </TableWrapper>
   )
 }
 

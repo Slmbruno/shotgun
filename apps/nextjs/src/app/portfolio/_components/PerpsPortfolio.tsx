@@ -237,9 +237,9 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     }, 0) ?? 0
 
   // const limitOrdersEquity =
-  //   webData2?.openOrders.reduce((acc, entry) => {
-  //     return acc + entry.side==='B'? Number(entry.)
-  //   }, 0) ?? 0
+  // webData2?.openOrders.reduce((acc, entry) => {
+  //   return acc + (entry.side === "B" ? Number(entry.sz) / Number(entry.limitPx) : 0)
+  // }, 0) ?? 0
 
   const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + openPositionsEquity
 
@@ -537,9 +537,8 @@ const Content = () => {
         </CarouselContent>
         <CarouselFooter />
       </Carousel>
-      <Card className="flex-1 overflow-auto">
-        <AccountTable />
-      </Card>
+
+      <AccountTable />
     </>
   )
 }

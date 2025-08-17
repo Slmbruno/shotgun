@@ -9,12 +9,12 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { formatDistanceToNow } from "date-fns"
 import { toast } from "sonner"
 
 import { useExchangeClient } from "../_hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { AgeCell, AgeHeader } from "~/components/AgeCell"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import Button from "~/components/ui/Button"
@@ -87,7 +87,7 @@ const STATIC_ARRAY: hl.WsWebData2["openOrders"] = []
 
 const columnHelper = createColumnHelper<hl.WsWebData2["openOrders"][number]>()
 
-export default function OpenTradesTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
+export default function LimitOrdersTable({ data }: { data?: hl.WsWebData2["openOrders"] }) {
   const router = useRouter()
 
   const { formatCurrency } = useCurrencyFormatter()
@@ -95,15 +95,13 @@ export default function OpenTradesTable({ data }: { data?: hl.WsWebData2["openOr
   const columns = useMemo(() => {
     return [
       columnHelper.accessor("timestamp", {
-        header: "Date",
+        header: () => <AgeHeader tableId="limit-orders-table" />,
+        enableSorting: true,
         cell: ({ row }) => (
-          <div className="flex items-center gap-x-2">
-            <div className="text-foreground-tertiary text-xs">
-              {formatDistanceToNow(row.original.timestamp)}
-            </div>
-          </div>
+          <AgeCell timestamp={row.original.timestamp / 1000} tableId="limit-orders-table" />
         ),
       }),
+
       columnHelper.accessor("coin", {
         header: "Asset",
         cell: ({ row }) => {
