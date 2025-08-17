@@ -24,13 +24,14 @@ import { cn } from "@shotgun/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import useSpotTradingStore from "../../useSpotTradingStore"
+import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
 export type SpotTradingTradeWithMaxValue = SpotTransaction & {
   maxValue: number
 }
 
-const AllTradesTable = () => {
+const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
   const isDesktop = useIsDesktop()
   const router = useRouter()
   const tableData = useSpotTradingStore((s) => s.transactions)
@@ -38,6 +39,8 @@ const AllTradesTable = () => {
   const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
   const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
   const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
+  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
+  const { spotWallets } = useWalletDataClient()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -65,8 +68,20 @@ const AllTradesTable = () => {
       return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
     }
 
-    return tableData.map((trade) => ({ ...trade, maxValue: maxUSDValue }))
-  }, [isLoading, maxUSDValue, tableData])
+    return tableData
+      .filter((trade) => {
+        if (filter === "dev") {
+          return trade.wallet === tokenInfo?.metadata.dev_address
+        }
+
+        if (filter === "you") {
+          return spotWallets?.some((wallet) => wallet.address === trade.wallet)
+        }
+
+        return true
+      })
+      .map((trade) => ({ ...trade, maxValue: maxUSDValue }))
+  }, [filter, isLoading, maxUSDValue, spotWallets, tableData, tokenInfo?.metadata.dev_address])
 
   const columnsData = useMemo(
     () =>

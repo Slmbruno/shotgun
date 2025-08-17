@@ -46,6 +46,7 @@ function SpotTradingPageInner() {
   )
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
+
   const realTimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
   const { initializeStore, resetStore } = useSpotTradingStore((s) => s.actions)
 
@@ -184,7 +185,7 @@ function SpotTradingPageInner() {
             </div>
 
             <div className="h-[700px]">
-              <Tables showTradesPanel={showTradesPanel} />
+              <Tables />
             </div>
           </div>
 
@@ -247,7 +248,7 @@ function SpotTradingPageInner() {
         </div>
       ) : (
         <div className="flex h-full min-h-0 flex-1 flex-col">
-          {tokenInfo ? <Tables showTradesPanel /> : <Loading />}
+          {tokenInfo ? <Tables /> : <Loading />}
         </div>
       )}
 

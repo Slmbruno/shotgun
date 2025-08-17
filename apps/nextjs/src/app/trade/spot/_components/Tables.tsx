@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react"
-import { Eye, EyeOff } from "lucide-react"
+import { ChefHat, Eye, EyeOff, UserCircle } from "lucide-react"
 
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
@@ -7,6 +7,7 @@ import { TableWrapper } from "~/components/ui/Table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TokenInfo } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
 
@@ -17,6 +18,7 @@ import AllTradesTable from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
 import HoldersTable from "./HoldersTable"
 import TopTradersTable from "./TopTradersTable"
+import TradesPanelToggle from "./TradesPanelToggle"
 import WebsocketStatusButton from "./WebsocketStatusButton"
 import YourHoldingsTable from "./YourHoldingsTable"
 
@@ -25,17 +27,18 @@ type TableTab = (typeof tableTabs)[number]
 
 type Props = {
   token?: TokenInfo
-  showTradesPanel: boolean
 }
 
-const Tables = ({ token, showTradesPanel }: Props) => {
+const Tables = ({ token }: Props) => {
   const isDesktop = useIsDesktop()
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
+  const [filter, setFilter] = useState<"dev" | "you" | null>(null)
 
   const { pause, resume, isPaused } = useWebsocketClient()
   const hideLowHoldings = useSettingsStore((s) => s.hideLowHoldings)
   const { toggleLowHoldings } = useSettingsStore((s) => s.actions)
   const { holders: holdersData, devInfo } = useSpotTradingStore()
+  const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
 
   const filteredTableTabs = useMemo(() => {
     return showTradesPanel ? tableTabs.filter((tab) => tab !== "Pool Trades") : tableTabs
@@ -48,7 +51,7 @@ const Tables = ({ token, showTradesPanel }: Props) => {
   const renderTable = () => {
     switch (activeTableTab) {
       case "Pool Trades":
-        return <AllTradesTable />
+        return <AllTradesTable filter={filter} />
       case "Your Holdings":
         return <YourHoldingsTable hideLowHoldings={hideLowHoldings} />
       case "Holders":
@@ -66,13 +69,11 @@ const Tables = ({ token, showTradesPanel }: Props) => {
     }
   }
 
-  useEffect(() => {}, [showTradesPanel])
-
   const Wrapper = isDesktop ? TableWrapper : "div"
 
   return (
     <Wrapper className="flex size-full flex-col">
-      <div className="flex items-center justify-between border-b">
+      <div className="flex items-center justify-between border-b pr-2">
         <MainTab
           role="perps-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"
@@ -101,26 +102,53 @@ const Tables = ({ token, showTradesPanel }: Props) => {
           }))}
         />
 
-        {activeTableTab === "Your Holdings" && (
-          <div className="flex items-center gap-2">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={toggleLowHoldings}
-                  className="text-foreground-secondary!"
-                >
-                  {hideLowHoldings ? <EyeOff size={12} /> : <Eye size={12} />}
-                  {hideLowHoldings ? "Show Hidden" : "Hide <$0.1"}
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                {hideLowHoldings ? "Show holdings below $0.1" : "Hide holdings below $0.1"}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-        )}
+        <div className="flex items-center gap-1">
+          {activeTableTab === "Pool Trades" && (
+            <>
+              <button
+                onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
+                className={cn(
+                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
+                  { "text-primary!": filter === "dev" }
+                )}
+              >
+                <ChefHat className="size-3" /> Dev
+              </button>
+              <button
+                onClick={() => setFilter((prev) => (prev === "you" ? null : "you"))}
+                className={cn(
+                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
+                  { "text-primary!": filter === "you" }
+                )}
+              >
+                <UserCircle className="size-3" /> You
+              </button>
+            </>
+          )}
+
+          {activeTableTab === "Your Holdings" && (
+            <>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={toggleLowHoldings}
+                    className="text-foreground-secondary!"
+                  >
+                    {hideLowHoldings ? <EyeOff size={12} /> : <Eye size={12} />}
+                    {hideLowHoldings ? "Show Hidden" : "Hide <$0.1"}
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  {hideLowHoldings ? "Show holdings below $0.1" : "Hide holdings below $0.1"}
+                </TooltipContent>
+              </Tooltip>
+            </>
+          )}
+
+          <TradesPanelToggle />
+        </div>
       </div>
 
       <div

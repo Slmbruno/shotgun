@@ -30,6 +30,7 @@ import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import useWebsocketClient from "../../WebsocketClient"
+import TradesPanelToggle from "../TradesPanelToggle"
 import useWalletDataClient from "../useWalletData"
 import WebsocketStatusButton from "../WebsocketStatusButton"
 import { columns } from "./columns"
@@ -58,7 +59,6 @@ const TradesPanel = () => {
   const isDesktop = useIsDesktop()
   const { pause, resume } = useWebsocketClient()
   const [filter, setFilter] = useState<"dev" | "you" | null>(null)
-
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
@@ -157,6 +157,8 @@ const TradesPanel = () => {
         </span>
 
         <div className="flex items-center gap-1">
+          <Switch checked={compactMode} onCheckedChange={setCompactMode}></Switch>
+
           <button
             onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
             className={cn(
@@ -176,7 +178,7 @@ const TradesPanel = () => {
             <UserCircle className="size-3" /> You
           </button>
 
-          <Switch checked={compactMode} onCheckedChange={setCompactMode}></Switch>
+          <TradesPanelToggle />
         </div>
       </div>
 
