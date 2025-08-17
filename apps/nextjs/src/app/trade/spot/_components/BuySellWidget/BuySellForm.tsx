@@ -384,7 +384,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       }
 
       if (Number(buyAmount) < MIN_SOL_BUY_AMOUNT) {
-        toast.info(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
+        setIsInputValid(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
 

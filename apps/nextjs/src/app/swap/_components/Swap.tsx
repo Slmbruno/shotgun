@@ -177,13 +177,6 @@ const Swap = () => {
       return
     }
 
-    // TODO : convert to SOL first
-    // if (Number(inAmount) < MIN_SOL_BUY_AMOUNT) {
-    //   setMessage(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
-    //   setArgs(null)
-    //   return
-    // }
-
     if (!inToken.decimals) {
       toast.error("No token decimals found for this token")
       setArgs(null)

@@ -5,7 +5,10 @@ import { toast } from "sonner"
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
-import { useBatchSwapMutation } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
+import {
+  MIN_SOL_BUY_AMOUNT,
+  useBatchSwapMutation,
+} from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { useWalletDataClient } from "~/app/trade/spot/_components/useWalletData"
 import { Button } from "~/components/ui"
@@ -49,8 +52,8 @@ const BuyCell = React.memo(
     // const simulateSwapMutation = useSimulateSwapMutation(executionApiBaseUrl)
 
     const validateSwap = useCallback(() => {
-      if (Number(amount) < 0.00001) {
-        toast.info("Minimum buy amount is 0.00001 SOL")
+      if (Number(amount) < MIN_SOL_BUY_AMOUNT) {
+        toast.info(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
         return null
       }
 
