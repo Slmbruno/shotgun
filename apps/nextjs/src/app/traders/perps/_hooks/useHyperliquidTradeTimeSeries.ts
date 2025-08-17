@@ -2,7 +2,7 @@ import * as hl from "@nktkas/hyperliquid"
 
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
 
-import { Trade } from "@shotgun/types"
+import { Trade, TradeStatus } from "@shotgun/types"
 import { TradeTimeseries } from "@shotgun/types/timeSeries"
 
 import { perpsApiBaseUrl } from "~/constants"
@@ -17,6 +17,9 @@ const useHyperliquidTradeTimeSeries = (
   )
 
   const fills = hyperliquidData?.fillsByTrade[trade.id] ?? []
+
+  const isOpenTrade = trade.status === TradeStatus.OPEN
+  const isLong = trade.is_long
 
   if (isLoading || !fills.length) {
     return { data: { timeseries: {}, events: {} }, isLoading }
@@ -35,7 +38,9 @@ const useHyperliquidTradeTimeSeries = (
   })
 
   let pnl = 0
-  let size = 0
+  let totalValue = 0
+  let totalSize = 0
+  let totalCost = 0
 
   const timeseries: Record<string, { pnl: number; roi: number }> = {}
 
@@ -47,10 +52,26 @@ const useHyperliquidTradeTimeSeries = (
     const isFirstBucket = timestamp === Object.keys(buckets)[0]
 
     for (const fill of bucket) {
+      const side = fill.side
+      const size = Number(fill.sz)
+      const value = size * Number(fill.px)
+
       pnl += Number(fill.closedPnl) - Number(fill.fee)
 
-      if ((trade.is_long && fill.side === "B") || (!trade.is_long && fill.side === "A")) {
-        size += Number(fill.sz) * Number(fill.px)
+      if ((isLong && side === "B") || (!isLong && side === "A")) {
+        totalValue += value
+
+        if (isOpenTrade) {
+          totalCost += value
+          totalSize += size
+        }
+      } else if (isOpenTrade) {
+        if (totalSize > 0) {
+          const proportion = size / totalSize
+
+          totalCost -= totalCost * proportion
+          totalSize -= size
+        }
       }
     }
 
@@ -59,10 +80,29 @@ const useHyperliquidTradeTimeSeries = (
       continue
     }
 
-    timeseries[timestamp] = {
-      pnl,
-      roi: (pnl / size) * 100,
+    if (!isOpenTrade) {
+      timeseries[timestamp] = { pnl, roi: (pnl / totalValue) * 100 }
+      continue
     }
+
+    let finalPnl = pnl
+    let roiBase = totalValue || 1
+
+    if (totalSize > 0 && trade.index_token.price) {
+      const currentValue = totalSize * trade.index_token.price
+
+      if (isLong) {
+        finalPnl += currentValue - totalCost
+      } else {
+        finalPnl += totalCost - currentValue
+      }
+    }
+
+    if (trade.hyperliquid_info?.position?.marginUsed) {
+      roiBase = Number(trade.hyperliquid_info.position.marginUsed)
+    }
+
+    timeseries[timestamp] = { pnl: finalPnl, roi: (finalPnl / roiBase) * 100 }
   }
 
   return { data: { timeseries, events: {} }, isLoading }
