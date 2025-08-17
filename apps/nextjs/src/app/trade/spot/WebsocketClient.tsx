@@ -241,7 +241,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
     queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
       if (!old) return
 
-      return [...tempTransactions, ...old].slice(0, 50)
+      return [...tempTransactions, ...old]
     })
     setTempTransactions([])
     setIsPaused(false)

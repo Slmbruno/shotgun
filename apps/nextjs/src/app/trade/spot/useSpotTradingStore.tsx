@@ -342,7 +342,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
         },
         addTransaction: (transaction) => {
           set((state) => {
-            state.transactions = [transaction, ...state.transactions].slice(0, 50)
+            state.transactions = [transaction, ...state.transactions]
           })
           const topHolders = get().topHolders || []
 

@@ -21,6 +21,7 @@ import {
   HeaderTableRow,
   TableBody,
   TableCell,
+  TableFallback,
   TableHead,
   TableHeader,
   TableRow,
@@ -186,30 +187,34 @@ function RecentFillsTable({ data }: { data?: hl.Fill[] | null }) {
               height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
             }}
           >
-            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
-              const row = rows[virtualRow.index] as Row<hl.Fill>
-              return (
-                <TableRow
-                  key={row.id}
-                  data-index={virtualRow.index} //needed for dynamic row height measurement
-                  ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                  className={cn("group absolute flex cursor-pointer border-none!", {
-                    "bg-border-subtle/20": virtualRow.index % 2 !== 0,
-                  })}
-                  style={{
-                    transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
-                  }}
-                  onClick={(e) => handleClick(e, row.original.coin)}
-                  onMouseUp={(e) => onMouseUp(e, row.original.coin)}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className={cn("flex-1")}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              )
-            })}
+            {rowVirtualizer.getVirtualItems().length ? (
+              rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const row = rows[virtualRow.index] as Row<hl.Fill>
+                return (
+                  <TableRow
+                    key={row.id}
+                    data-index={virtualRow.index} //needed for dynamic row height measurement
+                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                    className={cn("group absolute flex cursor-pointer border-none!", {
+                      "bg-border-subtle/20": virtualRow.index % 2 !== 0,
+                    })}
+                    style={{
+                      transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+                    }}
+                    onClick={(e) => handleClick(e, row.original.coin)}
+                    onMouseUp={(e) => onMouseUp(e, row.original.coin)}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={cn("flex-1")}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                )
+              })
+            ) : (
+              <TableFallback text="No Fills Found" colSpan={columns.length} />
+            )}
           </TableBody>
         </table>
       </div>

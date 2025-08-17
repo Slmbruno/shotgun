@@ -1,8 +1,9 @@
 "use client"
 
-import React, { useCallback, useMemo, useState } from "react"
+import React, { useCallback, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChefHat, UserCircle } from "lucide-react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
@@ -11,7 +12,6 @@ import { useColumnVisibility } from "~/hooks"
 import { Skeleton, Switch } from "~/components/ui"
 import {
   HeaderTableRow,
-  Table,
   TableBody,
   TableCell,
   TableFallback,
@@ -53,12 +53,29 @@ function getClassname(id: string, compactMode: boolean) {
 }
 
 const TradesPanel = () => {
+  const [filter, setFilter] = useState<"dev" | "you" | null>(null)
+
+  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
+  const tableData = useSpotTradingStore((s) => s.transactions)
+  const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
+  const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
+  const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
+  const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
+
   const compactMode = useSettingsStore((s) => s.trading.compactMode)
   const setCompactMode = useSettingsStore((s) => s.actions.setCompactMode)
+
+  const containerRef = useRef(null)
+
   const router = useRouter()
   const isDesktop = useIsDesktop()
-  const { pause, resume } = useWebsocketClient()
-  const [filter, setFilter] = useState<"dev" | "you" | null>(null)
+  const { spotWallets } = useWalletDataClient()
+  const { pause, resume, isPaused } = useWebsocketClient()
+
+  const { isLoading: isFavoritesLoading } = useGetAllFavoritesQuery(apiBaseUrl, {
+    type: TraderType.SPOT,
+  })
+
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
@@ -71,19 +88,6 @@ const TradesPanel = () => {
       [isDesktop]
     )
   )
-  const { isPaused } = useWebsocketClient()
-
-  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
-  const tableData = useSpotTradingStore((s) => s.transactions)
-  const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
-  const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
-  const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
-  const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
-
-  const { spotWallets } = useWalletDataClient()
-  const { isLoading: isFavoritesLoading } = useGetAllFavoritesQuery(apiBaseUrl, {
-    type: TraderType.SPOT,
-  })
 
   const isLoading =
     isTokenInfoLoading ||
@@ -132,6 +136,20 @@ const TradesPanel = () => {
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
     manualPagination: true,
+  })
+
+  const { rows } = table.getRowModel()
+
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    estimateSize: () => (compactMode ? 24 : 28), //estimate row height for accurate scrollbar dragging
+    getScrollElement: () => containerRef.current,
+    //measure dynamic row height, except in firefox because it measures table border height incorrectl´´
+    measureElement:
+      typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
+        ? (element) => element.getBoundingClientRect().height
+        : undefined,
+    overscan: 15,
   })
 
   const onMouseUp = (event: React.MouseEvent, wallet: string) => {
@@ -200,53 +218,75 @@ const TradesPanel = () => {
           </TableHeader>
         </table>
 
-        <Table onMouseEnter={pause} onMouseLeave={resume}>
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  className="group even:bg-border-subtle/20 relative border-none!"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleClick(e, row.original.wallet)
-                  }}
-                  onMouseUp={(e) => {
-                    e.stopPropagation()
-                    onMouseUp(e, row.original.wallet)
-                  }}
-                >
-                  {row.getVisibleCells().map((cell, index) => {
-                    return (
-                      <TableCell
-                        key={cell.id}
-                        className={getClassname(cell.column.id, compactMode)}
-                      >
-                        {index === 0 && (
-                          <span
-                            style={{
-                              width: `${(row.original.volume_usd / row.original.maxValue) * 100}%`,
-                            }}
-                            className={cn(
-                              "pointer-events-none absolute top-0 left-0 h-full bg-gradient-to-r",
-                              row.original.kind === "buy"
-                                ? "from-positive/[0.01] to-positive/10"
-                                : "from-destructive/[0.01] to-destructive/10"
-                            )}
-                          />
-                        )}
+        <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
+          <table
+            className={cn("size-full caption-bottom border-collapse")}
+            onMouseEnter={pause}
+            onMouseLeave={resume}
+          >
+            <TableBody
+              className="grid"
+              style={{
+                height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
+              }}
+            >
+              {rowVirtualizer.getVirtualItems().length ? (
+                rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                  const row = rows[virtualRow.index]!
 
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </TableCell>
-                    )
-                  })}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback text="No Trades Found" colSpan={columnsData.length} />
-            )}
-          </TableBody>
-        </Table>
+                  return (
+                    <TableRow
+                      key={row.id}
+                      data-index={virtualRow.index} //needed for dynamic row height measurement
+                      ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                      style={{
+                        transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+                      }}
+                      className={cn("group absolute border-none!", {
+                        "bg-border-subtle/20": virtualRow.index % 2 !== 0,
+                      })}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleClick(e, row.original.wallet)
+                      }}
+                      onMouseUp={(e) => {
+                        e.stopPropagation()
+                        onMouseUp(e, row.original.wallet)
+                      }}
+                    >
+                      {row.getVisibleCells().map((cell, index) => {
+                        return (
+                          <TableCell
+                            key={cell.id}
+                            className={getClassname(cell.column.id, compactMode)}
+                          >
+                            {index === 0 && (
+                              <span
+                                style={{
+                                  width: `${(row.original.volume_usd / row.original.maxValue) * 100}%`,
+                                }}
+                                className={cn(
+                                  "pointer-events-none absolute top-0 left-0 h-full bg-gradient-to-r",
+                                  row.original.kind === "buy"
+                                    ? "from-positive/[0.01] to-positive/10"
+                                    : "from-destructive/[0.01] to-destructive/10"
+                                )}
+                              />
+                            )}
+
+                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                          </TableCell>
+                        )
+                      })}
+                    </TableRow>
+                  )
+                })
+              ) : (
+                <TableFallback text="No Trades Found" colSpan={columnsData.length} />
+              )}
+            </TableBody>
+          </table>
+        </div>
       </div>
     </div>
   )

@@ -1,15 +1,15 @@
 "use client"
 
-import React, { useCallback, useMemo } from "react"
+import React, { useCallback, useMemo, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
+import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
-  Table,
   TableBody,
   TableCell,
   TableFallback,
@@ -32,15 +32,17 @@ export type SpotTradingTradeWithMaxValue = SpotTransaction & {
 }
 
 const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
-  const isDesktop = useIsDesktop()
-  const router = useRouter()
   const tableData = useSpotTradingStore((s) => s.transactions)
   const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
   const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
   const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
   const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
+
+  const router = useRouter()
+  const isDesktop = useIsDesktop()
   const { spotWallets } = useWalletDataClient()
+  const containerRef = useRef(null)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -100,6 +102,20 @@ const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
     manualPagination: true,
   })
 
+  const { rows } = table.getRowModel()
+
+  const rowVirtualizer = useVirtualizer({
+    count: rows.length,
+    estimateSize: () => 40, //estimate row height for accurate scrollbar dragging
+    getScrollElement: () => containerRef.current,
+    //measure dynamic row height, except in firefox because it measures table border height incorrectl´´
+    measureElement:
+      typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
+        ? (element) => element.getBoundingClientRect().height
+        : undefined,
+    overscan: 15,
+  })
+
   const onMouseUp = (event: React.MouseEvent, wallet: string) => {
     if (event.button === 1) {
       window.open(`/traders/spot?wallet=${wallet}`, "_blank")
@@ -133,34 +149,58 @@ const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
         </TableHeader>
       </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                className="group even:bg-border-subtle/20 border-none!"
-                onClick={(e) => handleClick(e, row.original.wallet)}
-                onMouseUp={(e) => onMouseUp(e, row.original.wallet)}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      "group relative py-2!",
-                      cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1"
-                    )}
+      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
+        <table className={cn("size-full caption-bottom border-collapse")}>
+          <TableBody
+            className="grid"
+            style={{
+              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
+            }}
+          >
+            {rowVirtualizer.getVirtualItems().length ? (
+              rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                const row = rows[virtualRow.index]!
+
+                return (
+                  <TableRow
+                    key={row.id}
+                    data-index={virtualRow.index} //needed for dynamic row height measurement
+                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                    style={{
+                      transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
+                    }}
+                    className={cn("group absolute border-none!", {
+                      "bg-border-subtle/20": virtualRow.index % 2 !== 0,
+                    })}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      handleClick(e, row.original.wallet)
+                    }}
+                    onMouseUp={(e) => {
+                      e.stopPropagation()
+                      onMouseUp(e, row.original.wallet)
+                    }}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Trades Found" colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn(
+                          "group relative py-2!",
+                          cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1"
+                        )}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                )
+              })
+            ) : (
+              <TableFallback text="No Trades Found" colSpan={columnsData.length} />
+            )}
+          </TableBody>
+        </table>
+      </div>
     </>
   )
 }
