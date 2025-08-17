@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
@@ -57,6 +57,15 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
     () => Number(walletBalances?.[walletAddress]?.[token.address]?.balance ?? 0),
     [walletBalances, walletAddress, token.address]
   )
+
+  useEffect(() => {
+    // Set default values to full amount when dialog opens
+    if (showDialog && tokenBalance > 0) {
+      const fullAmount = tokenBalance.toFixed(token.decimals ?? 0)
+      setAmount(fullAmount)
+      setPercentage("100")
+    }
+  }, [showDialog, tokenBalance, token.decimals])
 
   const validateSwap = useCallback(() => {
     let error = ""
