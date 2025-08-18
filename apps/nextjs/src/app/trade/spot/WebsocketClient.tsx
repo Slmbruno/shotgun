@@ -147,6 +147,16 @@ class SpotSubscriptionClient {
     }
   }
 
+  subscribeToPool(tokenAddress: string) {
+    const poolRoom: PoolRoom = `pool:${tokenAddress}`
+    this.subscribePoolRoom(poolRoom)
+  }
+
+  unsubscribeFromPool(tokenAddress: string) {
+    const poolRoom: PoolRoom = `pool:${tokenAddress}`
+    this.unsubscribePoolRoom(poolRoom)
+  }
+
   candle(
     tokenAddress: string,
     intervalString: string,
@@ -154,17 +164,15 @@ class SpotSubscriptionClient {
     callback: (data: Candle) => void
   ): SpotSubscription {
     const roomKey = this.getCandleRoomKey(tokenAddress, intervalString)
-    const { intervalSec, poolRoom } = this.getCandleParams(tokenAddress, intervalString)
+    const { intervalSec } = this.getCandleParams(tokenAddress, intervalString)
 
     if (this.setupCandleBuilder) this.setupCandleBuilder(intervalSec, lastCandle)
 
     this.subscriptions.set(roomKey, callback)
-    this.subscribePoolRoom(poolRoom)
 
     return {
       unsubscribe: () => {
         this.subscriptions.delete(roomKey)
-        this.unsubscribePoolRoom(poolRoom)
       },
     }
   }

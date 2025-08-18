@@ -509,6 +509,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     const tvWidget = new window.TradingView.widget(initialOptions)
     tvWidgetRef.current = tvWidget
 
+    subscriptionClient.subscribeToPool(tokenInfo.metadata.address)
+
     tvWidgetRef.current.subscribe("onAutoSaveNeeded", () => {
       localStorage.setItem(
         "spot-tradingview-chart-resolution",
@@ -588,13 +590,22 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       marksRef.current = []
       processedEventsRef.current = new Set<string>()
 
+      subscriptionClient.unsubscribeFromPool(tokenInfo.metadata.address)
+
       setIsChartReady(false)
       if (tvWidgetRef.current) {
         tvWidget.remove()
         // tvWidgetRef.current = null
       }
     }
-  }, [datafeed, isMarketCap, setTimeZone, theme, tokenInfo.metadata.symbol])
+  }, [
+    datafeed,
+    isMarketCap,
+    setTimeZone,
+    theme,
+    tokenInfo.metadata.symbol,
+    tokenInfo.metadata.address,
+  ])
 
   useEffect(() => {
     if (!isChartReady || !tvWidgetRef.current) return
