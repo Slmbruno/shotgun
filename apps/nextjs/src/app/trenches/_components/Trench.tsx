@@ -35,6 +35,9 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
   const { pause, resume, isPaused } = useTrenchesWebSocketClient()
   const parentRef = useRef<HTMLDivElement>(null)
 
+  // Log potential infinite loop causes in Trench component
+  console.log(`🏛️ Trench ${title} render`, { trenchType, isPaused })
+
   const filters = useTrenchesStore((s) => s.filters)
   const trenches = useTrenchesStore((s) => s.trenches)
   const isLoading = useTrenchesStore(
@@ -45,10 +48,15 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
   )
 
   const data = useMemo(() => {
+    console.log(`📊 ${title} data recalculation`, {
+      trenchesCount: Object.keys(trenches).length,
+      trenchType,
+      filters,
+    })
     return Object.values(trenches)
       .filter((trench) => trench.curve_status === trenchType && isFilterValid(trench, filters))
       .sort((a, b) => Number(b[sortBy[trenchType]]) - Number(a[sortBy[trenchType]]))
-  }, [filters, trenchType, trenches])
+  }, [filters, trenchType, trenches, title])
 
   const isLarge = useMediaQuery("(min-width: 1536px)")
 
@@ -60,8 +68,9 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
   })
 
   useEffect(() => {
+    console.log(`📏 ${title} virtualizer measure`, { isLarge, dataLength: data.length })
     virtualizer.measure()
-  }, [isLarge, virtualizer])
+  }, [isLarge, virtualizer, title, data.length])
 
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">

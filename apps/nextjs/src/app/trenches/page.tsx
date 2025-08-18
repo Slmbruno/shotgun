@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 
 import Trench from "./_components/Trench"
 import WalletsDropdown from "~/components/WalletsDropdown"
@@ -16,6 +16,14 @@ const TrenchesPage = () => {
   const [mobileView, setMobileView] = useState<"new" | "graduating" | "graduated">("new")
 
   const isDesktop = useIsDesktop()
+
+  useEffect(() => {
+    console.log("📱 mobileView changed:", mobileView)
+  }, [mobileView])
+
+  useEffect(() => {
+    console.log("🖥️ isDesktop changed:", isDesktop)
+  }, [isDesktop])
 
   return (
     <TrenchesWebSocketClientProvider>
