@@ -25,6 +25,7 @@ export const env = createEnv({
     NEXT_PUBLIC_PERPS_API_PATH: z.string(),
     NEXT_PUBLIC_SOLANA_API_PATH: z.string(),
     NEXT_PUBLIC_EXECUTION_API_PATH: z.string(),
+    NEXT_PUBLIC_TRENCHES_API_PATH: z.string(),
 
     // Websocket
     NEXT_PUBLIC_WS_URL: z.string().url(),
@@ -61,6 +62,7 @@ export const env = createEnv({
     NEXT_PUBLIC_PERPS_API_PATH: process.env.NEXT_PUBLIC_PERPS_API_PATH,
     NEXT_PUBLIC_SOLANA_API_PATH: process.env.NEXT_PUBLIC_SOLANA_API_PATH,
     NEXT_PUBLIC_EXECUTION_API_PATH: process.env.NEXT_PUBLIC_EXECUTION_API_PATH,
+    NEXT_PUBLIC_TRENCHES_API_PATH: process.env.NEXT_PUBLIC_TRENCHES_API_PATH,
 
     NEXT_PUBLIC_WS_URL: process.env.NEXT_PUBLIC_WS_URL,
 

@@ -6,7 +6,7 @@ import { Market, TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { createOrUpdateUserStorage } from "@shotgun/zustand"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { trenchesApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 
 const mapFiltersToApi = (filters: TrenchFilters) => {
@@ -246,7 +246,7 @@ const useTrenchesStore = create<TrenchesStoreState>()(
 
           try {
             const url = new URL(
-              `${solanaApiBaseUrl}/tokens/trenches/latest`,
+              `${trenchesApiBaseUrl}/tokens/trenches/latest`,
               window.location.origin
             )
 
@@ -284,7 +284,7 @@ const useTrenchesStore = create<TrenchesStoreState>()(
 
           try {
             const url = new URL(
-              `${solanaApiBaseUrl}/tokens/trenches/graduating`,
+              `${trenchesApiBaseUrl}/tokens/trenches/graduating`,
               window.location.origin
             )
 
@@ -322,7 +322,7 @@ const useTrenchesStore = create<TrenchesStoreState>()(
 
           try {
             const url = new URL(
-              `${solanaApiBaseUrl}/tokens/trenches/graduated`,
+              `${trenchesApiBaseUrl}/tokens/trenches/graduated`,
               window.location.origin
             )
 
