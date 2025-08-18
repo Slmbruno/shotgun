@@ -21,13 +21,7 @@ import { executionApiBaseUrl } from "~/constants"
 import CurrentPresetListing from "../CurrentPresetListing"
 import { parseInputValue } from "./utils"
 
-const PresetSettings = ({
-  tradeType,
-  onClick,
-}: {
-  tradeType: "buy" | "sell"
-  onClick?: (value: boolean | ((prevState: boolean) => boolean)) => void
-}) => {
+const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
   const [presetType, setPresetType] = useState<"buy" | "sell">(tradeType)
 
   const presets = useSettingsStore((s) => s.trading.presets)
@@ -97,7 +91,8 @@ const PresetSettings = ({
           onChange={(value) => {
             setTPreset(value)
             setSelectedPreset(value)
-            onClick?.((prev) => {
+
+            setShowPresetSettings((prev) => {
               if (!prev) return true
 
               if (activePreset === value) return false
