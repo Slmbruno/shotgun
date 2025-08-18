@@ -43,8 +43,9 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
   useEffect(() => {
     if (!spotWallets || spotWallets.length === 0) return
 
-    if (primaryWallet && !spotWallets.every((w) => w.address !== primaryWallet)) {
+    if (primaryWallet && !spotWallets.some((w) => w.address !== primaryWallet)) {
       setActiveWallet(spotWallets[0]?.address ?? "")
+
       return
     }
 
