@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react"
 import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
 import { useMutation } from "@tanstack/react-query"
 import _ from "lodash"
-import { ChevronsRight, Wallet } from "lucide-react"
+import { Wallet } from "lucide-react"
 import { toast } from "sonner"
 
 import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
@@ -11,7 +11,7 @@ import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
 import { useSolPrice } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
-import CurveIndicator from "~/app/trenches/_components/CurveIndicator"
+import Migrating from "~/app/trenches/_components/Migrating"
 import MainTab from "~/components/MainTab"
 import { Button, Image, Input, Separator } from "~/components/ui"
 
@@ -657,48 +657,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
       <div className="">
         <div className="relative px-3 pt-2">
-          {isMigrating && tokenInfo && (
+          {isMigrating && (
             <div className="bg-background/20 absolute inset-0 z-10 flex items-center justify-center gap-2 rounded-md backdrop-blur-sm">
               <div className="flex min-h-0 flex-1 flex-col items-center gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="relative">
-                    <Image
-                      alt=""
-                      src={marketData.image}
-                      className="absolute-center size-4 shrink-0 rounded-full border-2"
-                    />
-                    <CurveIndicator
-                      colors={marketData.color}
-                      percent={100}
-                      size={16}
-                      borderSize={1}
-                      opacity={0.6}
-                    />
-                  </div>
-
-                  <div>
-                    <ChevronsRight className="size-3 stroke-[url(#grad)]" />
-
-                    <svg width="0" height="0" className="absolute-center">
-                      <defs>
-                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#E2AC4B" />
-                          <stop offset="50%" stopColor="#E1BA86" />
-                          <stop offset="100%" stopColor="#B27520" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </div>
-
-                  <Image
-                    alt=""
-                    src={marketData.image}
-                    className="absolute-center size-4 shrink-0 rounded-full border-2"
-                  />
-                </div>
-                <p className="text-foreground-tertiary text-center text-balance">
-                  This pair is currently migrating. This may take up to 30 minutes. In the meantime,
-                  you can still place limit orders, and buy or sell on migration!
+                <Migrating marketData={marketData} />
+                <p className="text-foreground-secondary text-center text-balance">
+                  This pair is currently migrating. This may take up to 30 minutes.
                 </p>
               </div>
             </div>
