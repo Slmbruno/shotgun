@@ -101,6 +101,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
               <TooltipTrigger>
                 <Ghost className="stroke-chartprimary-2 size-3" />
               </TooltipTrigger>
+              <TooltipContent>Insider</TooltipContent>
             </Tooltip>
           )}
 
