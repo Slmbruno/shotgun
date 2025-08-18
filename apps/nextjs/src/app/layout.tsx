@@ -19,6 +19,7 @@ import { TooltipProvider } from "~/components/ui/Tooltip"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
 
+import { WalletBalancesWebsocketProvider } from "~/app/traders/favorites/WalletBalancesWebsocketProvider"
 import { WalletTradesWebsocketProvider } from "~/app/traders/favorites/WalletTradesWebsocketProvider"
 import { AblyClientProvider } from "~/context/AblyClientProvider"
 import { AuthProvider } from "~/context/AuthContext"
@@ -133,31 +134,33 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           <TanstackQueryClientProvider>
             <TxClientProvider>
-              <WalletDataProvider>
-                <AblyClientProvider>
-                  <HyperliquidSubscriptions />
-                  <WalletTradesWebsocketProvider>
-                    <SettingsInitializer>
-                      <Suspense //TODO: CHECK
-                        fallback={
-                          <div className="grid h-screen w-screen place-content-center">
-                            <Loader contained />
-                          </div>
-                        }
-                      >
-                        <ScreenWidthProvider>
-                          <AuthProvider>
-                            <TooltipProvider delayDuration={0}>
-                              <Layout>{children}</Layout>
-                            </TooltipProvider>
-                            <ToasterProvider />
-                          </AuthProvider>
-                        </ScreenWidthProvider>
-                      </Suspense>
-                    </SettingsInitializer>
-                  </WalletTradesWebsocketProvider>
-                </AblyClientProvider>
-              </WalletDataProvider>
+              <AblyClientProvider>
+                <WalletBalancesWebsocketProvider>
+                  <WalletDataProvider>
+                    <HyperliquidSubscriptions />
+                    <WalletTradesWebsocketProvider>
+                      <SettingsInitializer>
+                        <Suspense //TODO: CHECK
+                          fallback={
+                            <div className="grid h-screen w-screen place-content-center">
+                              <Loader contained />
+                            </div>
+                          }
+                        >
+                          <ScreenWidthProvider>
+                            <AuthProvider>
+                              <TooltipProvider delayDuration={0}>
+                                <Layout>{children}</Layout>
+                              </TooltipProvider>
+                              <ToasterProvider />
+                            </AuthProvider>
+                          </ScreenWidthProvider>
+                        </Suspense>
+                      </SettingsInitializer>
+                    </WalletTradesWebsocketProvider>
+                  </WalletDataProvider>
+                </WalletBalancesWebsocketProvider>
+              </AblyClientProvider>
             </TxClientProvider>
           </TanstackQueryClientProvider>
         </ThemeProvider>

@@ -1,6 +1,15 @@
 "use client"
 
-import { createContext, ReactNode, useContext, useMemo } from "react"
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
@@ -8,10 +17,18 @@ import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalle
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
+import { TokenInfo } from "@shotgun/types/trending"
 import { useAccountStore } from "@shotgun/zustand"
 
+import {
+  useWalletBalancesWebsocketClient,
+  WalletBalance,
+  WalletBalancesWebsocketContext,
+} from "~/app/traders/favorites/WalletBalancesWebsocketProvider"
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "~/constants/solana"
+
+type WebsocketBalances = Record<string, Record<string, WalletBalance>>
 
 const WalletDataContext = createContext<{
   wallets: Wallet[] | undefined
@@ -23,6 +40,109 @@ const WalletDataContext = createContext<{
   totalWalletBalances: { totalSolAmount: number; totalSolValue: number }
   balancesByWallet: Record<string, { solValue: number; solAmount: number }>
 } | null>(null)
+
+type UseWalletBalancesManagerProps = {
+  walletAddresses: string[]
+  tokenBalancesByWallet: WalletBalances
+  websocketProvider: typeof WalletBalancesWebsocketContext extends React.Context<infer T>
+    ? T
+    : never
+}
+
+function useWalletBalancesManager({
+  walletAddresses,
+  tokenBalancesByWallet,
+  websocketProvider,
+}: UseWalletBalancesManagerProps) {
+  const [mergedTokenBalancesByWallet, setMergedTokenBalancesByWallet] = useState<WalletBalances>({})
+  const [websocketBalances, setWebsocketBalances] = useState<WebsocketBalances>({})
+
+  const prevWalletAddressesRef = useRef<string[]>([])
+
+  const handleBalanceUpdate = useCallback(
+    (address: string) => (balance: WalletBalance) => {
+      setWebsocketBalances((prev) => ({
+        ...prev,
+        [address]: {
+          ...prev[address],
+          [balance.token]: balance,
+        },
+      }))
+    },
+    []
+  )
+
+  useEffect(() => {
+    void (async () => {
+      const merged = await mergeWebsocketBalances(tokenBalancesByWallet, websocketBalances)
+      setMergedTokenBalancesByWallet(merged)
+    })()
+  }, [tokenBalancesByWallet, websocketBalances])
+
+  useEffect(() => {
+    if (!websocketProvider) return
+
+    const prevWalletAddresses = prevWalletAddressesRef.current
+    const removedWallets = prevWalletAddresses.filter((addr) => !walletAddresses.includes(addr))
+    const addedWallets = walletAddresses.filter((addr) => !prevWalletAddresses.includes(addr))
+
+    removedWallets.forEach((address) => {
+      const room = `balances:${address}` as const
+      websocketProvider.unsubscribe(room)
+    })
+
+    addedWallets.forEach((address) => {
+      const room = `balances:${address}` as const
+      websocketProvider.subscribe(room)
+      websocketProvider.registerBalanceListener(room, handleBalanceUpdate(address))
+    })
+
+    prevWalletAddressesRef.current = walletAddresses
+  }, [websocketProvider, walletAddresses, handleBalanceUpdate])
+
+  const mergeWebsocketBalances = async (
+    apiBalances: WalletBalances,
+    wsBalances: WebsocketBalances
+  ): Promise<WalletBalances> => {
+    const merged: WalletBalances = { ...apiBalances }
+    for (const address in wsBalances) {
+      if (!merged[address]) merged[address] = {}
+      const mergedTokens = merged[address]
+      const wsTokens = wsBalances[address]
+      for (const token in wsTokens) {
+        const wsData = wsTokens[token]
+        if (!wsData) continue
+        if (mergedTokens[token]) {
+          mergedTokens[token] = {
+            ...mergedTokens[token],
+            balance: String(wsData.amount),
+            price: mergedTokens[token].price,
+          }
+          continue
+        }
+        const url = new URL(`${solanaApiBaseUrl}/tokens/${token}/info`)
+        const res = await fetch(url.toString())
+        if (!res.ok) continue
+        const tokenInfo = (await res.json()) as TokenInfo
+        const decimals = tokenInfo.metadata.decimals ?? 0
+        mergedTokens[token] = {
+          raw_balance: String(wsData.amount * Math.pow(10, decimals)),
+          balance: String(wsData.amount),
+          decimals,
+          price: tokenInfo.pool.price,
+          metadata: {
+            name: tokenInfo.metadata.name ?? "",
+            "name:": tokenInfo.metadata.name ?? "",
+            symbol: tokenInfo.metadata.symbol ?? "",
+            image: tokenInfo.metadata.image ?? "",
+          },
+        }
+      }
+    }
+    return merged
+  }
+  return mergedTokenBalancesByWallet
+}
 
 export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
   const { data: walletsApi, isLoading: isLoadingWallets } =
@@ -58,10 +178,18 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
     { addresses: walletAddresses }
   )
 
+  const websocketProvider = useWalletBalancesWebsocketClient()
+
+  const mergedTokenBalancesByWallet = useWalletBalancesManager({
+    walletAddresses,
+    tokenBalancesByWallet,
+    websocketProvider,
+  })
+
   const { totalWalletBalances, balancesByWallet } = useMemo(() => {
     const balancesByWallet: Record<string, { solValue: number; solAmount: number }> = {}
 
-    const totalWalletBalances = Object.entries(tokenBalancesByWallet).reduce(
+    const totalWalletBalances = Object.entries(mergedTokenBalancesByWallet).reduce(
       (acc, [address, tokenBalances]) => {
         if (!address) return acc
 
@@ -82,14 +210,14 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
     )
 
     return { totalWalletBalances, balancesByWallet }
-  }, [tokenBalancesByWallet])
+  }, [mergedTokenBalancesByWallet])
 
   const value = useMemo(
     () => ({
       wallets,
       spotWallets,
       perpsWallet,
-      walletBalances: tokenBalancesByWallet,
+      walletBalances: mergedTokenBalancesByWallet,
       isLoadingWallets,
       totalWalletBalances,
       balancesByWallet,
@@ -99,7 +227,7 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
       wallets,
       spotWallets,
       perpsWallet,
-      tokenBalancesByWallet,
+      mergedTokenBalancesByWallet,
       isLoadingWallets,
       totalWalletBalances,
       balancesByWallet,
