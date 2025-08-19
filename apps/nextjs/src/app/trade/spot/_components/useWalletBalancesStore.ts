@@ -213,25 +213,33 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
         updateTokenMetadata: (tokenAddress, metadata) => {
           const currentBalances = get().balances
 
+          // Create a new balances object with updates
+          const updatedBalances = { ...currentBalances }
+
           Object.keys(currentBalances).forEach((wallet) => {
             const walletBalances = currentBalances[wallet]
             const tokenBalance = walletBalances?.[tokenAddress]
 
             if (!tokenBalance || !currentBalances[wallet]) return
 
-            currentBalances[wallet][tokenAddress] = {
-              ...tokenBalance,
-              decimals: metadata.decimals,
-              metadata: {
-                name: metadata.name,
-                symbol: metadata.symbol,
-                image: metadata.image,
+            // Create new wallet object with updated token
+            updatedBalances[wallet] = {
+              ...walletBalances,
+              [tokenAddress]: {
+                ...tokenBalance,
+                decimals: metadata.decimals,
+                metadata: {
+                  name: metadata.name,
+                  symbol: metadata.symbol,
+                  image: metadata.image,
+                },
               },
             }
           })
+
           set((state) => {
             state.tokensWithoutMetadata.delete(tokenAddress)
-            state.balances = currentBalances
+            state.balances = updatedBalances
           })
         },
       },
