@@ -22,7 +22,7 @@ const Cell = ({
   colorCoded = true,
   percentage = false,
   className = "",
-  decimals = 0,
+  decimals,
   precision = 2,
   signed = false,
 }: Props) => {
