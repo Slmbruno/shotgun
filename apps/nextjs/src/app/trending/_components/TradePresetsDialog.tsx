@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
@@ -43,6 +43,11 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
   const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
 
   const currentPreset = presetStates[selectedPreset][presetType]
+
+  // update tab without re-rendering the component
+  useEffect(() => {
+    setSelectedPreset(activePreset)
+  }, [activePreset])
 
   const handleValueChange = (key: keyof TradingPresetSettings, value: string | boolean) => {
     let newPreset = presetStates[selectedPreset]
@@ -104,7 +109,7 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
 
         <DialogBody className="flex flex-col gap-6">
           <TabSwitch
-            role="preset-tab"
+            role="preset-dialog-tab"
             activeTab={selectedPreset}
             onChange={setSelectedPreset}
             tabs={[
