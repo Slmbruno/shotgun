@@ -23,6 +23,7 @@ import { cn } from "@shotgun/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import {
+  BUILDER_FEES,
   formatHyperliquidPrice,
   formatHyperliquidSize,
   getAssetLogoHyperliquid,
@@ -236,6 +237,7 @@ const ActionsContainer = ({
 
     const orderResponse = exchangeClientQuery.data.order({
       grouping: "na",
+      builder: BUILDER_FEES,
       orders: [
         {
           a: assetId,

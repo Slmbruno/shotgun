@@ -20,7 +20,7 @@ import {
 import { cn } from "@shotgun/utils"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { formatHyperliquidPrice, formatHyperliquidSize } from "../utils"
+import { BUILDER_FEES, formatHyperliquidPrice, formatHyperliquidSize } from "../utils"
 
 const MarketCloseDialog = ({
   position,
@@ -171,6 +171,7 @@ const MarketCloseDialog = ({
 
                 const orderResponse = exchangeClientQuery.data.order({
                   grouping: "na",
+                  builder: BUILDER_FEES,
                   orders: [
                     {
                       a: assetIndex,

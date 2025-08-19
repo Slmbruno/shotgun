@@ -17,6 +17,12 @@ export const getAssetLogoHyperliquid = (name: string) => {
 const MAX_DECIMALS = 6
 const MAX_PRECISION = 5
 
+export const BUILDER_ADDRESS = "0x620359A55371b8DD6a34362FE717150b9796E759" as `0x${string}`
+export const BUILDER_FEES = {
+  b: BUILDER_ADDRESS,
+  f: 100, // 0.1% (Builder fee in 0.1bps (1 = 0.001%) => seems like docs are wrong)
+}
+
 export const formatHyperliquidPrice = (value: number, szDecimals: number) => {
   const maxDecimalPlaces = value >= 10_000 ? 0 : MAX_DECIMALS - szDecimals
 

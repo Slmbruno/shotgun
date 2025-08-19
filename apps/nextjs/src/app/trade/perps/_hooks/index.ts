@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useEffect, useMemo } from "react"
 import * as hl from "@nktkas/hyperliquid"
 import { skipToken, useQuery, UseQueryOptions } from "@tanstack/react-query"
 import useLocalStorageState from "use-local-storage-state"
@@ -11,7 +11,7 @@ import useWalletDataClient from "../../spot/_components/useWalletData"
 import { apiBaseUrl } from "~/constants"
 import { decodeData } from "~/lib/decoder"
 import { useHyperliquidStore } from "../hyperliquid-store"
-import { httpTransport } from "../utils"
+import { BUILDER_ADDRESS, httpTransport } from "../utils"
 
 const OX_ADDRESS = "0x0000000000000000000000000000000000000000"
 
@@ -50,7 +50,7 @@ export const useHyperliquidAddressWithFallback = () => {
 export const useExchangeClient = () => {
   const hyperliquidPrivateKey = useHyperliquidPrivateKey()
 
-  return useQuery({
+  const exchangeClientQuery = useQuery({
     queryKey: ["exchangeClient", hyperliquidPrivateKey],
     queryFn: hyperliquidPrivateKey.data
       ? () => {
@@ -60,6 +60,29 @@ export const useExchangeClient = () => {
       : skipToken,
     staleTime: Infinity,
   })
+
+  useEffect(() => {
+    const approveBuilderFeeIfNeeded = async () => {
+      if (!exchangeClientQuery.data || localStorage.getItem("hyperliquid-user") === "true") {
+        return
+      }
+
+      try {
+        await exchangeClientQuery.data.approveBuilderFee({
+          maxFeeRate: "0.1%",
+          builder: BUILDER_ADDRESS,
+        })
+
+        localStorage.setItem("hyperliquid-user", "true")
+      } catch (error) {
+        console.warn("Failed to approve builder fee:", error)
+      }
+    }
+
+    void approveBuilderFeeIfNeeded()
+  }, [exchangeClientQuery.data])
+
+  return exchangeClientQuery
 }
 
 export const usePerpsFavoriteAssets = () => {

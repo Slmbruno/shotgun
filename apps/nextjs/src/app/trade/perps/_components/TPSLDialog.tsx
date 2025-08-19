@@ -23,7 +23,7 @@ import { Label } from "~/components/ui/Label"
 import { cn } from "@shotgun/utils"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { formatHyperliquidPrice } from "../utils"
+import { BUILDER_FEES, formatHyperliquidPrice } from "../utils"
 
 type TPSLDialogProps = {
   position: hl.AssetPosition["position"]
@@ -398,6 +398,7 @@ const TPSLDialogContent = ({
 
               createTpslOrderMutation.mutate({
                 grouping: "positionTpsl",
+                builder: BUILDER_FEES,
                 orders: [
                   tpPrice
                     ? {
