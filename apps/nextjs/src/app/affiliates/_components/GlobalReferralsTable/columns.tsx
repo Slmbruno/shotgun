@@ -18,11 +18,11 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Users Registered",
-    cell: ({ row }) => <p>{row.original.users_registered}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.users_registered, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
     header: "Total Trades",
-    cell: ({ row }) => <p>{row.original.total_orders}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_orders, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
     header: "Volume",
@@ -30,8 +30,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Earnings",
-    cell: ({ row }) => (
-      <p>{formatAmount(row.original.total_fees, { decimals: 0, abbreviate: true })}</p>
-    ),
+    cell: ({ row }) => <Cell value={row.original.total_fees} />,
   }),
 ]

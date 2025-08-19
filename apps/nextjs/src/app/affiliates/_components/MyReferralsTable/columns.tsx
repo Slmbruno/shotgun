@@ -1,5 +1,6 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import { Cell } from "~/components/tableCells"
 import VolumeCell from "~/components/tableCells/VolumeCell"
 
 import { UserReferralStats } from "@shotgun/types/affiliates"
@@ -22,12 +23,12 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Users",
-    cell: ({ row }) => <p>{row.original.user_registered}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.user_registered, { decimals: 0 })}</p>,
   }),
 
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p>{row.original.total_orders}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_orders, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
     header: "Volume",
@@ -35,8 +36,6 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Points",
-    cell: ({ row }) => (
-      <p>{formatAmount(row.original.total_fees, { decimals: 0, abbreviate: true })}</p>
-    ),
+    cell: ({ row }) => <Cell value={row.original.total_fees} />,
   }),
 ]
