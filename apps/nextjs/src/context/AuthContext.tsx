@@ -31,11 +31,20 @@ async function fetchUser(authToken: string): Promise<UserProfile | undefined | n
   }
 
   // SERVER DOWN
-  if (res.status === 500) {
+  if (res.status >= 500) {
+    console.log("🔴 Server down (500)")
     alert("Server down")
     return undefined
   }
 
+  // AUTH FAILED
+  if (res.status === 401 || res.status === 403) {
+    console.log("🔐 Auth failed:", res.status, "- token may be expired")
+    alert("Unknown Server Error")
+    return null
+  }
+
+  console.log("❌ Unknown server error:", res.status)
   alert("Unknown Server Error")
   return null
 }
@@ -80,13 +89,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const user = await fetchUser(authToken)
 
       if (user === undefined) {
-        alert("User undefined")
+        alert("Do not move or touch the screen.1 Call Renato")
         router.push(env.NEXT_PUBLIC_LANDING_URL)
         return
       }
 
       if (user === null) {
-        alert("User null")
+        alert("Do not move or touch the screen.2 Call Renato")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticated(false)
@@ -122,8 +131,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setIsAuthenticated(true)
         setIsAuthenticating(false)
       } catch (e) {
-        console.log(e)
-        alert("Call ShotgunTrain")
+        console.log("❌ Error in auth initialization:", e)
+        alert("Do not move or touch the screen.3 Call Renato")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticating(false)
@@ -132,7 +141,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     void initialize()
-  }, [accessToken, setAuthToken, getUser, setProfile, authToken])
+  }, [accessToken, authToken, getUser, setProfile, setAuthToken])
 
   const login = (connection?: string) => {
     const width = 500
@@ -146,7 +155,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
     setIsAuthenticating(true)
 
-    window.addEventListener("storage", (e) => {
+    const handleStorageEvent = (e: StorageEvent) => {
       if (e.key === "access_token") {
         const newAccessToken = e.newValue
 
@@ -163,8 +172,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           console.log(e)
           setIsAuthenticating(false)
         }
+
+        window.removeEventListener("storage", handleStorageEvent)
       }
-    })
+    }
+
+    window.addEventListener("storage", handleStorageEvent)
   }
 
   const logout = () => {
