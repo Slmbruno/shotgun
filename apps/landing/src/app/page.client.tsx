@@ -106,17 +106,24 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
             <div className="flex items-center gap-5">
               <Link
                 target="_blank"
-                href={SOCIAL_LINKS.TWITTER}
+                href={SOCIAL_LINKS.DISCORD}
                 className={buttonVariants({ variant: "ghost", size: "icon" })}
               >
-                <Image src="/X.svg" alt="logo" width={20} height={20} />
+                <Image src="/Discord.png" alt="discord-logo" width={20} height={20} />
               </Link>
               <Link
                 target="_blank"
                 href={SOCIAL_LINKS.TWITTER}
                 className={buttonVariants({ variant: "ghost", size: "icon" })}
               >
-                <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />{" "}
+                <Image src="/X.svg" alt="x-logo" width={20} height={20} />
+              </Link>
+              <Link
+                target="_blank"
+                href={SOCIAL_LINKS.TWITTER}
+                className={buttonVariants({ variant: "ghost", size: "icon" })}
+              >
+                <Image src="/Telegram.svg" alt="telegram-logo" width={20} height={20} />{" "}
               </Link>
 
               {isLoading ? (

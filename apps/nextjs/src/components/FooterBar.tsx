@@ -10,6 +10,7 @@ import { useDateFormatter } from "@shotgun/hooks"
 
 import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
 
+import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { useSettingsStore } from "@shotgun/zustand"
 
 import { Button, Separator } from "./ui"
@@ -187,14 +188,25 @@ const FooterBar = () => {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <a
-          className="flex items-center gap-1"
-          href="https://x.com/shotgundotfun"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image src="/X.svg" alt="X" width={12} height={12} />
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            className="flex items-center gap-1"
+            href={SOCIAL_LINKS.DISCORD}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image src="/Discord.png" alt="Discord" width={12} height={12} />
+          </a>
+
+          <a
+            className="flex items-center gap-1"
+            href={SOCIAL_LINKS.TWITTER}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image src="/X.svg" alt="X" width={12} height={12} />
+          </a>
+        </div>
       </div>
     </div>
   )

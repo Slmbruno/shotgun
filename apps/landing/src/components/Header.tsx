@@ -32,14 +32,26 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
 
       <div className="flex items-center gap-5">
         <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
+          <Link target="_blank" href={SOCIAL_LINKS.DISCORD}>
+            <Image
+              src="/Discord.png"
+              className="fill-primary"
+              alt="discord-logo"
+              width={20}
+              height={20}
+            />
+          </Link>
+        </Button>
+
+        <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
           <Link target="_blank" href={SOCIAL_LINKS.TWITTER}>
-            <Image src="/X.svg" className="fill-primary" alt="logo" width={20} height={20} />
+            <Image src="/X.svg" className="fill-primary" alt="x-logo" width={20} height={20} />
           </Link>
         </Button>
 
         <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
           <Link target="_blank" href={SOCIAL_LINKS.TELEGRAM}>
-            <Image src="/Telegram.svg" alt="Telegram" width={20} height={20} />
+            <Image src="/Telegram.svg" alt="telegram-logo" width={20} height={20} />
           </Link>
         </Button>
 
