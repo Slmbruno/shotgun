@@ -124,14 +124,23 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       try {
         await getUser(auth_token)
 
-        const newUrl = new URL(window.location.href)
-        newUrl.searchParams.delete("access_token")
-        window.history.replaceState({}, document.title, newUrl.toString())
+        // Only clean URL if access_token exists in URL to avoid unnecessary navigation
+        console.log("BUG: 1", accessToken)
+        if (accessToken) {
+          console.log("BUG: 2")
+          const newUrl = new URL(window.location.href)
+          console.log("BUG: 3")
+          newUrl.searchParams.delete("access_token")
+          console.log("BUG: 4")
+          window.history.replaceState({}, document.title, newUrl.toString())
+          console.log("BUG: 5")
+        }
 
         setIsAuthenticated(true)
         setIsAuthenticating(false)
       } catch (e) {
-        console.log("❌ Error in auth initialization:", e)
+        console.error("❌ Error in auth initialization:", e)
+
         alert("Do not move or touch the screen.3 Call Renato")
         setProfile(null)
         setAuthToken(null)
@@ -141,7 +150,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     void initialize()
-  }, [accessToken, authToken, getUser, setProfile, setAuthToken])
+  }, [accessToken, authToken])
 
   const login = (connection?: string) => {
     const width = 500
@@ -168,6 +177,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
           setIsAuthenticated(true)
           setIsAuthenticating(false)
+          startTimer() // Start countdown timer on popup login success
         } catch (e) {
           console.log(e)
           setIsAuthenticating(false)
