@@ -89,6 +89,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const [isSimulationValid, setIsSimulationValid] = useState<string | null>("Enter an amount")
 
   const [debouncedBuyAmount, isDebouncing] = useDebounce(buyAmount, 500)
+  const [debouncedSellAmount, isDebouncingSell] = useDebounce(sellAmount, 500)
 
   const inputRef = useRef<HTMLInputElement>(null)
   usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
@@ -448,26 +449,50 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   }, [activeWallets, buyAmount, currentPreset, tokenInfo, tradeType, walletBalances])
 
   useEffect(() => {
-    if (!tokenInfo || !primaryWallet || isInputValid !== "" || isDebouncing) return
+    if (!tokenInfo || !primaryWallet || isInputValid !== "") return
+    const isBuy = tradeType === "buy"
 
-    if (!debouncedBuyAmount) {
+    if ((isBuy && !debouncedBuyAmount) || (!isBuy && !debouncedSellAmount)) {
       setOutAmount("0")
       return
     }
 
     const runSimulation = async () => {
-      if (!debouncedBuyAmount) return
-
-      const buy = tradeType === "buy"
-
       if (!tokenInfo.metadata.decimals) {
         toast.error("No token decimals found for this token")
         return
       }
 
-      if (Number(debouncedBuyAmount) === 0) {
-        setOutAmount("0")
-        return
+      let restArgs = null
+
+      if (isBuy) {
+        if (!debouncedBuyAmount || isDebouncing) return
+
+        if (Number(debouncedBuyAmount) === 0) {
+          setOutAmount("0")
+          return
+        }
+
+        restArgs = {
+          from_token: WSOL_ADDRESS,
+          to_token: tokenInfo.metadata.address,
+          amountWithDecimals: BigInt(Math.floor(Number(debouncedBuyAmount) * 10 ** 9)),
+        }
+      } else {
+        if (!debouncedSellAmount || isDebouncingSell) return
+
+        if (Number(debouncedSellAmount) === 0) {
+          setOutAmount("0")
+          return
+        }
+
+        restArgs = {
+          from_token: tokenInfo.metadata.address,
+          to_token: WSOL_ADDRESS,
+          amountWithDecimals: BigInt(
+            Math.floor(Number(debouncedSellAmount) * 10 ** tokenInfo.metadata.decimals)
+          ),
+        }
       }
 
       // //TODO : percentage
@@ -475,20 +500,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       //   setIsSimulationValid(`Minimum buy amount is ${MIN_SOL_BUY_AMOUNT} SOL`)
       //   return
       // }
-
-      const restArgs = buy
-        ? {
-            from_token: WSOL_ADDRESS,
-            to_token: tokenInfo.metadata.address,
-            amountWithDecimals: BigInt(Math.floor(Number(debouncedBuyAmount) * 10 ** 9)),
-          }
-        : {
-            from_token: tokenInfo.metadata.address,
-            to_token: WSOL_ADDRESS,
-            amountWithDecimals: BigInt(
-              Math.floor(Number(debouncedBuyAmount) * 10 ** tokenInfo.metadata.decimals)
-            ),
-          }
 
       try {
         const res = await simulateSwapMutation({
@@ -511,7 +522,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           return
         }
 
-        const decimals = buy ? tokenInfo.metadata.decimals : 9
+        const decimals = isBuy ? tokenInfo.metadata.decimals : 9
         const newAmount = res.amount_out / 10 ** decimals
 
         setOutAmount(newAmount.toString())
@@ -540,7 +551,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     currentPreset,
     simulateSwapMutation,
     isInputValid,
+    debouncedSellAmount,
     isDebouncing,
+    isDebouncingSell,
   ])
 
   useEffect(() => {

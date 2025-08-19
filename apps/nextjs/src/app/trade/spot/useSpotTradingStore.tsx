@@ -136,6 +136,7 @@ const initialState: Omit<SpotTradingState, "actions"> = {
     top_10_percent: 0,
     snipers_percent: 0,
   },
+
   initialHoldersCount: 0,
   topHolders: null,
   devInfo: null,
@@ -445,10 +446,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
           try {
             const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/trades`)
             const res = await fetch(url.toString())
-            const data = await handleApiResponse<SpotTransaction[] | null>(res)
+            const data = await handleApiResponse<{
+              trades: SpotTransaction[]
+              cursor: number | null
+            } | null>(res)
 
             set((state) => {
-              state.transactions = data ?? []
+              state.transactions = data?.trades ?? []
               state.isTransactionsLoading = false
             })
           } catch {

@@ -1,10 +1,18 @@
 "use client"
 
-import React, { createContext, useCallback, useContext, useMemo, useRef } from "react"
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react"
 import * as Ably from "ably"
 import { useAbly } from "ably/react"
 
-export type WalletBalance = {
+import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
+
+import { useWalletBalancesStore } from "~/app/trade/spot/_components/useWalletBalancesStore"
+
+import { ChainKeys } from "@shotgun/types/chains"
+
+import { executionApiBaseUrl } from "~/constants"
+
+export type WSBalance = {
   wallet: string
   token: string
   amount: number
@@ -15,54 +23,48 @@ type WalletBalanceRoom = `balances:${string}`
 type WalletBalancesWebsocketContextType = {
   subscribe: (room: WalletBalanceRoom) => void
   unsubscribe: (room: WalletBalanceRoom) => void
-  registerBalanceListener: (
-    room: WalletBalanceRoom,
-    callback: (balance: WalletBalance) => void
-  ) => () => void
 }
 
 export const WalletBalancesWebsocketContext =
   createContext<WalletBalancesWebsocketContextType | null>(null)
 
-export const useWalletBalancesWebsocketClient = () => {
-  const context = useContext(WalletBalancesWebsocketContext)
-  if (!context) {
-    throw new Error(
-      "useWalletBalancesWebsocketClient must be used within a WalletBalancesWebsocketProvider"
-    )
-  }
-  return context
-}
-
 export const WalletBalancesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
   const client = useAbly()
   const channelHandlersRef = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
-  const balanceListenersRef = useRef(new Map<WalletBalanceRoom, (balance: WalletBalance) => void>())
+
+  const { data: wallets } = useGetUserWalletsQuery(executionApiBaseUrl)
+
+  const isInitialized = useWalletBalancesStore((s) => s.isInitialized)
+  const { updateWalletBalance } = useWalletBalancesStore((s) => s.actions)
 
   const subscribe = useCallback(
     (room: WalletBalanceRoom) => {
-      if (channelHandlersRef.current.has(room)) {
-        return
-      }
+      if (channelHandlersRef.current.has(room)) return
+
       const messageHandler = (ablyMessage: Ably.Message) => {
-        const balance = ablyMessage.data as WalletBalance
+        const balance = ablyMessage.data as WSBalance
+
         if (!ablyMessage.data) return
-        const callback = balanceListenersRef.current.get(room)
-        if (callback) callback(balance)
+
+        console.log("NEW UPDATE MESSAGE")
+        updateWalletBalance(balance.wallet, balance)
       }
+
       void client.channels.get(room).subscribe(messageHandler)
       channelHandlersRef.current.set(room, messageHandler)
     },
-    [client.channels]
+    [updateWalletBalance, client.channels]
   )
 
   const unsubscribe = useCallback(
     (room: WalletBalanceRoom) => {
       const handler = channelHandlersRef.current.get(room)
+
       if (handler) {
         const channel = client.channels.get(room)
         channelHandlersRef.current.delete(room)
         channel.unsubscribe(handler)
+
         setTimeout(() => {
           if (channel.state === "attached" && !channelHandlersRef.current.has(room)) {
             void channel.detach()
@@ -73,23 +75,30 @@ export const WalletBalancesWebsocketProvider = ({ children }: { children: React.
     [client.channels]
   )
 
-  const registerBalanceListener = useCallback(
-    (room: WalletBalanceRoom, callback: (balance: WalletBalance) => void) => {
-      balanceListenersRef.current.set(room, callback)
-      return () => {
-        balanceListenersRef.current.delete(room)
+  useEffect(() => {
+    if (!wallets || client.connection.state !== "connected" || !isInitialized) return
+
+    const spotWallets = wallets.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
+
+    spotWallets.forEach((wallet) => {
+      if (!channelHandlersRef.current.has(`balances:${wallet.address}`)) {
+        subscribe(`balances:${wallet.address}`)
       }
-    },
-    []
-  )
+    })
+
+    return () => {
+      spotWallets.forEach((wallet) => {
+        unsubscribe(`balances:${wallet.address}`)
+      })
+    }
+  }, [wallets, subscribe, client.connection.state, unsubscribe, isInitialized])
 
   const contextValue = useMemo(
     () => ({
       subscribe,
       unsubscribe,
-      registerBalanceListener,
     }),
-    [subscribe, unsubscribe, registerBalanceListener]
+    [subscribe, unsubscribe]
   )
 
   return (
@@ -97,4 +106,15 @@ export const WalletBalancesWebsocketProvider = ({ children }: { children: React.
       {children}
     </WalletBalancesWebsocketContext.Provider>
   )
+}
+
+export const useWalletBalancesWebsocketClient = () => {
+  const context = useContext(WalletBalancesWebsocketContext)
+
+  if (!context) {
+    throw new Error(
+      "useWalletBalancesWebsocketClient must be used within a WalletBalancesWebsocketProvider"
+    )
+  }
+  return context
 }
