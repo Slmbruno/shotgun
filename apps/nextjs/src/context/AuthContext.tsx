@@ -123,6 +123,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         setIsAuthenticating(false)
       } catch (e) {
         console.log(e)
+        alert("Call ShotgunTrain")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticating(false)
