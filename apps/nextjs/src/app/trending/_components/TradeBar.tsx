@@ -96,11 +96,11 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                 </div>
                 <div className="flex items-center gap-1">
                   <Fuel className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].buy.prioFee}%</p>
+                  <p>{tabs[key as TPresetKey].buy.prioFee}</p>
                 </div>
                 <div className="flex items-center gap-1">
                   <HandCoins className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].buy.bribe}%</p>
+                  <p>{tabs[key as TPresetKey].buy.bribe}</p>
                 </div>
                 <div className="flex items-center gap-1">
                   {tabs[key as TPresetKey].buy.antiMEV ? (
