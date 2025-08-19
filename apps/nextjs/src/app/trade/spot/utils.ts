@@ -111,6 +111,7 @@ export function updateHolderWithTransaction(trader: TopTrader, tx: SpotTransacti
 
     return {
       ...trader,
+      price: tx.price_usd,
       bought: formatTokenAmount(trader.bought + tx.amount, decimals),
       bought_usd: trader.bought_usd + tx.volume_usd,
       txns: trader.txns + 1,
@@ -130,6 +131,7 @@ export function updateHolderWithTransaction(trader: TopTrader, tx: SpotTransacti
 
   return {
     ...trader,
+    price: tx.price_usd,
     sold: formatTokenAmount(trader.sold + tx.amount, decimals),
     sold_usd: trader.sold_usd + tx.volume_usd,
     txns: trader.txns + 1,
