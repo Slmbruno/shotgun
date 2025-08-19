@@ -1,6 +1,7 @@
 import React from "react"
+import Image from "next/image"
 
-import { formatAmount } from "@shotgun/utils/format"
+import { formatSolAmount } from "@shotgun/utils/format"
 
 type Props = {
   data: {
@@ -11,7 +12,10 @@ type Props = {
 const VolumeCell = ({ data }: Props) => {
   return (
     <div className="text-end">
-      <p>{formatAmount(data.total_volume, { abbreviate: true })}</p>
+      <div className="flex items-center gap-2">
+        <span>{formatSolAmount(data.total_volume)}</span>
+        <Image src="/Solana.svg" alt="SOL" width={16} height={16} />
+      </div>
       <p className="text-foreground-tertiary block lg:hidden">{data.total_orders} Orders</p>
     </div>
   )

@@ -1,11 +1,12 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { cn } from "@shotgun/utils"
-import { formatPercentage } from "@shotgun/utils/format"
+import { formatPercentage, formatSolAmount } from "@shotgun/utils/format"
 
 interface Props {
   value?: string | number | null
@@ -15,6 +16,7 @@ interface Props {
   decimals?: number
   precision?: number
   signed?: boolean
+  currency?: "usd" | "sol"
 }
 
 const Cell = ({
@@ -25,6 +27,7 @@ const Cell = ({
   decimals,
   precision = 2,
   signed = false,
+  currency = "usd",
 }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
@@ -36,7 +39,19 @@ const Cell = ({
 
   const formattedVal = percentage
     ? formatPercentage(numberValue, { decimals, abbreviate: true, signed })
-    : formatCurrency(numberValue, { decimals, abbreviate: true, precision, signed })
+    : currency === "sol"
+      ? formatSolAmount(numberValue)
+      : formatCurrency(numberValue, { decimals, abbreviate: true, precision, signed })
+
+  const content =
+    currency === "sol" ? (
+      <div className="flex items-center gap-1">
+        <span>{formattedVal}</span>
+        <Image src="/Solana.svg" alt="SOL" width={16} height={16} />
+      </div>
+    ) : (
+      formattedVal
+    )
 
   if (colorCoded)
     return (
@@ -50,11 +65,11 @@ const Cell = ({
           className
         )}
       >
-        {formattedVal}
+        {content}
       </span>
     )
 
-  return <span className={className}>{formattedVal}</span>
+  return <span className={className}>{content}</span>
 }
 
 export default Cell

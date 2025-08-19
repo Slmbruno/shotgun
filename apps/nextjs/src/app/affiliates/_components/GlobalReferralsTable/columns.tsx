@@ -26,10 +26,10 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Volume",
-    cell: ({ row }) => <Cell value={row.original.total_volume} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.total_volume} colorCoded={false} currency="sol" />,
   }),
   columnHelper.display({
     header: "Earnings",
-    cell: ({ row }) => <Cell value={row.original.total_fees} />,
+    cell: ({ row }) => <Cell value={row.original.total_fees} currency="sol" />,
   }),
 ]
