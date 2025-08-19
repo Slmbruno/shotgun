@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
@@ -20,7 +20,6 @@ import { useSettingsStore } from "@shotgun/zustand"
 import {
   DEFAULT_PRESET,
   TPresetKey,
-  TradingPreset,
   TradingPresetSettings,
 } from "@shotgun/zustand/useSettingsStore"
 
@@ -36,22 +35,15 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
 
   const { updateTPreset, setTPreset } = useSettingsStore((s) => s.actions)
 
-  const [selectedPreset, setSelectedPreset] = useState<TPresetKey>(activePreset)
-  const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>(presets)
-
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
   const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
 
-  const currentPreset = presetStates[selectedPreset][presetType]
-
-  // update tab without re-rendering the component
-  useEffect(() => {
-    setSelectedPreset(activePreset)
-  }, [activePreset])
+  const currentPreset = presets[activePreset][presetType]
 
   const handleValueChange = (key: keyof TradingPresetSettings, value: string | boolean) => {
-    let newPreset = presetStates[selectedPreset]
+    const currentStorePreset = presets[activePreset]
 
+    let newPreset = currentStorePreset
     if (typeof value === "boolean") {
       newPreset = {
         ...newPreset,
@@ -66,27 +58,25 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
       }
     }
 
-    setPresetStates((prev) => ({ ...prev, [selectedPreset]: newPreset }))
-    updateTPreset(selectedPreset, newPreset)
+    updateTPreset(activePreset, newPreset)
   }
 
   const handleMultipleValueChange = (updates: Partial<TradingPresetSettings>) => {
-    let newPreset = presetStates[selectedPreset]
+    const currentStorePreset = presets[activePreset]
 
-    newPreset = {
-      ...newPreset,
-      [presetType]: { ...newPreset[presetType], ...updates },
+    const newPreset = {
+      ...currentStorePreset,
+      [presetType]: { ...currentStorePreset[presetType], ...updates },
     }
 
-    setPresetStates((prev) => ({ ...prev, [selectedPreset]: newPreset }))
-    updateTPreset(selectedPreset, newPreset)
+    updateTPreset(activePreset, newPreset)
+  }
+
+  const handlePresetChange = (preset: TPresetKey) => {
+    setTPreset(preset)
   }
 
   const handleSave = () => {
-    Object.entries(presetStates).forEach(([key, presetValue]) => {
-      updateTPreset(key as TPresetKey, presetValue)
-    })
-    setTPreset(selectedPreset)
     setOpen(false)
   }
 
@@ -110,8 +100,8 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
         <DialogBody className="flex flex-col gap-6">
           <TabSwitch
             role="preset-dialog-tab"
-            activeTab={selectedPreset}
-            onChange={setSelectedPreset}
+            activeTab={activePreset}
+            onChange={handlePresetChange}
             tabs={[
               { label: "Preset 1", value: TPresetKey.P1 },
               { label: "Preset 2", value: TPresetKey.P2 },
