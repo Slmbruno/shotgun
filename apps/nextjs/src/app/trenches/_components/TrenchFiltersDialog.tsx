@@ -18,7 +18,7 @@ import { marketGroups } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
-import useTrenchesStore, { TrenchFilters } from "../useTrenchesStore"
+import useTrenchesStore, { TRENCHES_FILTERS_DEFAULT, TrenchFilters } from "../useTrenchesStore"
 
 interface MinMaxInputProps {
   label: string
@@ -98,34 +98,6 @@ type Props = {
   trenchType: CurveStatus
 }
 
-const TRENCHES_FILTERS_DEFAULT: TrenchFilters = {
-  markets: [],
-  include: [],
-  exclude: [],
-  caEndsInPump: false,
-  dexPaid: false,
-  curvePercent: { min: null, max: null },
-  age: { min: null, max: null },
-  top10Percent: { min: null, max: null },
-  devPercent: { min: null, max: null },
-  snipersPercent: { min: null, max: null },
-  insidersPercent: { min: null, max: null },
-  holders: { min: null, max: null },
-  devMigrations: { min: null, max: null },
-  liquidityUsd: { min: null, max: null },
-  volumeUsd: { min: null, max: null },
-  marketCapUsd: { min: null, max: null },
-  globalFeesSol: { min: null, max: null },
-  txns: { min: null, max: null },
-  buys: { min: null, max: null },
-  sells: { min: null, max: null },
-  discord: false,
-  twitter: false,
-  website: false,
-  telegram: false,
-  anySocial: false,
-}
-
 const countChangedFilters = (filters: TrenchFilters, type: FilterType | "all"): number => {
   let count = 0
 
@@ -198,32 +170,17 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   const filters = useTrenchesStore((s) => s.filters)
   const setFiltersForType = useTrenchesStore((s) => s.actions.setFiltersForType)
 
-  const [selectedFilters, setSelectedFilters] = useState<Record<CurveStatus, TrenchFilters>>({
-    [CurveStatus.LATEST]: TRENCHES_FILTERS_DEFAULT,
-    [CurveStatus.GRADUATING]: TRENCHES_FILTERS_DEFAULT,
-    [CurveStatus.GRADUATED]: TRENCHES_FILTERS_DEFAULT,
-  })
-  const [changedFilters, setChangedFilters] = useState<Set<CurveStatus>>(new Set())
+  console.log("filters", filters)
 
-  const resetDialogState = () => {
-    setSelectedFilters({
-      [CurveStatus.LATEST]: filters[CurveStatus.LATEST] ?? TRENCHES_FILTERS_DEFAULT,
-      [CurveStatus.GRADUATING]: filters[CurveStatus.GRADUATING] ?? TRENCHES_FILTERS_DEFAULT,
-      [CurveStatus.GRADUATED]: filters[CurveStatus.GRADUATED] ?? TRENCHES_FILTERS_DEFAULT,
-    })
-    setChangedFilters(new Set())
-    setSelectedCurveStatus(trenchType)
-    setFiltersType(FilterType.AUDIT)
-  }
+  const [selectedFilters, setSelectedFilters] =
+    useState<Record<CurveStatus, TrenchFilters>>(filters)
 
+  // Sync selectedFilters with store when filters change
   useEffect(() => {
-    setSelectedFilters({
-      [CurveStatus.LATEST]: filters[CurveStatus.LATEST] ?? TRENCHES_FILTERS_DEFAULT,
-      [CurveStatus.GRADUATING]: filters[CurveStatus.GRADUATING] ?? TRENCHES_FILTERS_DEFAULT,
-      [CurveStatus.GRADUATED]: filters[CurveStatus.GRADUATED] ?? TRENCHES_FILTERS_DEFAULT,
-    })
-    setChangedFilters(new Set())
+    setSelectedFilters(filters)
   }, [filters])
+
+  const [changedFilters, setChangedFilters] = useState<Set<CurveStatus>>(new Set())
 
   const currentSelectedFilter = useMemo(
     () => selectedFilters[selectedCurveStatus],
@@ -277,13 +234,21 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
     }
   }, [selectedFilters])
 
+  const onClose = () => {
+    setSelectedFilters(filters)
+    setChangedFilters(new Set())
+    setFiltersType(FilterType.AUDIT)
+    setIsOpen(false)
+  }
+
   return (
     <Dialog
       open={isOpen}
       onOpenChange={(open) => {
-        setIsOpen(open)
         if (!open) {
-          resetDialogState()
+          onClose()
+        } else {
+          setIsOpen(true)
         }
       }}
     >
@@ -414,17 +379,26 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
               <Input
                 inputSize="large"
                 placeholder="Keyword 1,Keyword 2,..."
-                value={currentSelectedFilter.include}
+                value={
+                  Array.isArray(currentSelectedFilter.include)
+                    ? currentSelectedFilter.include.join(",")
+                    : ""
+                }
                 className={cn(
-                  currentSelectedFilter.include.some((k) => k.trim().length > 0) && "border-primary"
+                  Array.isArray(currentSelectedFilter.include) &&
+                    currentSelectedFilter.include.some((k) => k.trim().length > 0) &&
+                    "border-primary"
                 )}
                 inputClassname={cn(
-                  currentSelectedFilter.include.some((k) => k.trim().length > 0) ? "text-white" : ""
+                  Array.isArray(currentSelectedFilter.include) &&
+                    currentSelectedFilter.include.some((k) => k.trim().length > 0)
+                    ? "text-white"
+                    : ""
                 )}
                 onChange={(e) =>
                   setCurrentSelectedFilter({
                     ...currentSelectedFilter,
-                    include: e.target.value.split(","),
+                    include: e.target.value ? e.target.value.split(",").map((k) => k.trim()) : [],
                   })
                 }
               />
@@ -435,17 +409,26 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
               <Input
                 inputSize="large"
                 placeholder="Keyword 1,Keyword 2,..."
-                value={currentSelectedFilter.exclude}
+                value={
+                  Array.isArray(currentSelectedFilter.exclude)
+                    ? currentSelectedFilter.exclude.join(",")
+                    : ""
+                }
                 className={cn(
-                  currentSelectedFilter.exclude.some((k) => k.trim().length > 0) && "border-primary"
+                  Array.isArray(currentSelectedFilter.exclude) &&
+                    currentSelectedFilter.exclude.some((k) => k.trim().length > 0) &&
+                    "border-primary"
                 )}
                 inputClassname={cn(
-                  currentSelectedFilter.exclude.some((k) => k.trim().length > 0) ? "text-white" : ""
+                  Array.isArray(currentSelectedFilter.exclude) &&
+                    currentSelectedFilter.exclude.some((k) => k.trim().length > 0)
+                    ? "text-white"
+                    : ""
                 )}
                 onChange={(e) =>
                   setCurrentSelectedFilter({
                     ...currentSelectedFilter,
-                    exclude: e.target.value.split(","),
+                    exclude: e.target.value ? e.target.value.split(",").map((k) => k.trim()) : [],
                   })
                 }
               />
@@ -454,6 +437,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
 
           <MinMaxInput
             label="Bonding Curve %"
+            value={currentSelectedFilter.curvePercent}
             filterKey="curvePercent"
             currentFilter={currentSelectedFilter}
             onChange={setCurrentSelectedFilter}

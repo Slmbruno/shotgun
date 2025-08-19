@@ -9,6 +9,34 @@ import { createOrUpdateUserStorage } from "@shotgun/zustand"
 import { trenchesApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 
+export const TRENCHES_FILTERS_DEFAULT: TrenchFilters = {
+  markets: [],
+  include: [],
+  exclude: [],
+  caEndsInPump: false,
+  dexPaid: false,
+  curvePercent: { min: null, max: null },
+  age: { min: null, max: null },
+  top10Percent: { min: null, max: null },
+  devPercent: { min: null, max: null },
+  snipersPercent: { min: null, max: null },
+  insidersPercent: { min: null, max: null },
+  holders: { min: null, max: null },
+  devMigrations: { min: null, max: null },
+  liquidityUsd: { min: null, max: null },
+  volumeUsd: { min: null, max: null },
+  marketCapUsd: { min: null, max: null },
+  globalFeesSol: { min: null, max: null },
+  txns: { min: null, max: null },
+  buys: { min: null, max: null },
+  sells: { min: null, max: null },
+  discord: false,
+  twitter: false,
+  website: false,
+  telegram: false,
+  anySocial: false,
+}
+
 const mapFiltersToApi = (filters: TrenchFilters) => {
   return {
     include: filters.include,
@@ -61,8 +89,8 @@ interface Actions {
   fetchGraduatedTrenches: () => Promise<Record<string, TrenchData> | null>
   updateTrenches: (trenches: Record<string, TrenchData>) => void
   clearTrenches: () => void
-  setFilters: (allFilters: Record<CurveStatus, TrenchFilters | null>) => void
-  setFiltersForType: (trenchType: CurveStatus, filters: TrenchFilters | null) => Promise<void>
+  setFilters: (allFilters: Record<CurveStatus, TrenchFilters>) => void
+  setFiltersForType: (trenchType: CurveStatus, filters: TrenchFilters) => Promise<void>
   saveFilters: () => Promise<void>
 }
 
@@ -101,7 +129,7 @@ export type TrenchFilters = {
 
 export interface TrenchesStoreState {
   trenches: Record<string, TrenchData>
-  filters: Record<CurveStatus, TrenchFilters | null>
+  filters: Record<CurveStatus, TrenchFilters>
   isLoading: boolean
   isSaving: boolean
   error: string | null
@@ -131,9 +159,9 @@ const initialState: Omit<
 > = {
   trenches: {},
   filters: {
-    [CurveStatus.LATEST]: null,
-    [CurveStatus.GRADUATING]: null,
-    [CurveStatus.GRADUATED]: null,
+    [CurveStatus.LATEST]: TRENCHES_FILTERS_DEFAULT,
+    [CurveStatus.GRADUATING]: TRENCHES_FILTERS_DEFAULT,
+    [CurveStatus.GRADUATED]: TRENCHES_FILTERS_DEFAULT,
   },
 }
 
@@ -190,7 +218,7 @@ const useTrenchesStore = create<TrenchesStoreState>()(
                   const filters = (await response.json()) as { data: string }
                   const parsedFilters = JSON.parse(filters.data) as Record<
                     CurveStatus,
-                    TrenchFilters | null
+                    TrenchFilters
                   >
 
                   set((state) => {
@@ -250,16 +278,14 @@ const useTrenchesStore = create<TrenchesStoreState>()(
               window.location.origin
             )
 
-            const reqInit = filters
-              ? {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                  },
-                  body: JSON.stringify(mapFiltersToApi(filters)),
-                }
-              : { method: "GET" }
+            const reqInit = {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(mapFiltersToApi(filters)),
+            }
 
             const res = await fetch(url.toString(), reqInit)
 
@@ -288,16 +314,14 @@ const useTrenchesStore = create<TrenchesStoreState>()(
               window.location.origin
             )
 
-            const reqInit = filters
-              ? {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                  },
-                  body: JSON.stringify(mapFiltersToApi(filters)),
-                }
-              : { method: "GET" }
+            const reqInit = {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(mapFiltersToApi(filters)),
+            }
 
             const res = await fetch(url.toString(), reqInit)
 
@@ -326,16 +350,14 @@ const useTrenchesStore = create<TrenchesStoreState>()(
               window.location.origin
             )
 
-            const reqInit = filters
-              ? {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                  },
-                  body: JSON.stringify(mapFiltersToApi(filters)),
-                }
-              : { method: "GET" }
+            const reqInit = {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(mapFiltersToApi(filters)),
+            }
 
             const res = await fetch(url.toString(), reqInit)
 
