@@ -27,7 +27,7 @@ const useFavoritesQueryState = () => {
     pageSize: parseAsInteger.withDefault(20),
     sortBy: parseAsString.withDefault("pnl"), //TODO
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-    traderType: parseAsStringLiteral(Object.values(TraderType)).withDefault(TraderType.PERPS),
+    traderType: parseAsStringLiteral(Object.values(TraderType)).withDefault(TraderType.SPOT),
   })
 }
 

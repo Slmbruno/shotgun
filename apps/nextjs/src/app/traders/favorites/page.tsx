@@ -21,8 +21,8 @@ const FavoritesPage = () => {
           activeTab={traderType}
           onChange={(val) => setParams({ traderType: val })}
           tabs={[
-            { label: `Perps`, value: TraderType.PERPS },
-            { label: `Spot`, value: TraderType.SPOT },
+            { label: `Favorites Perps Traders`, value: TraderType.PERPS },
+            { label: `Favorites Spot Traders`, value: TraderType.SPOT },
           ]}
         />
 
