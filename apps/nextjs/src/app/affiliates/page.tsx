@@ -85,7 +85,7 @@ const ReferralsPage = () => {
                     Share this link with your friends & get paid.
                   </p>
                   <p className="text-foreground-tertiary">
-                    Invite friends, earn 20% of their fees, and 10% from everyone they invite.
+                    Invite friends, earn 25% of their fees, and 10% from everyone they invite.
                   </p>
                 </div>
               </div>
