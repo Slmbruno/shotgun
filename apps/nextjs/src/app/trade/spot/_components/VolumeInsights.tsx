@@ -37,7 +37,7 @@ const VolumeInsights = () => {
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={volumeInsights.stats24h.price_change["5m"]}
+              value={volumeInsights.stats24h.price_change?.["5m"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -56,7 +56,7 @@ const VolumeInsights = () => {
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={volumeInsights.stats24h.price_change["1h"]}
+              value={volumeInsights.stats24h.price_change?.["1h"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -75,7 +75,7 @@ const VolumeInsights = () => {
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={volumeInsights.stats24h.price_change["6h"]}
+              value={volumeInsights.stats24h.price_change?.["6h"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -94,7 +94,7 @@ const VolumeInsights = () => {
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={volumeInsights.stats24h.price_change["24h"]}
+              value={volumeInsights.stats24h.price_change?.["24h"]}
               percentage
               decimals={1}
               className="font-medium"

@@ -155,7 +155,7 @@ export function updateVolumeInsightsWithTx(stats: TokenStats, tx: SpotTransactio
     volume: stats.volume + (isBuy ? tx.volume_usd : -tx.volume_usd),
     volume_24h: stats.volume_24h + (isBuy ? tx.volume_usd : -tx.volume_usd),
     price: tx.price_usd,
-    price_change: { ...stats.price_change },
+    price_change: stats.price_change,
     net_volume: stats.net_volume + (isBuy ? tx.volume_usd : -tx.volume_usd),
   }
 }

@@ -63,7 +63,7 @@ const TrendingTokensInsights = () => {
             <p className="">{formatCurrency(token.pool.price, { precision: 2 })}</p>
             <p className="text-foreground-tertiary">
               <Cell
-                value={token.stats.price_change["24h"] * 100}
+                value={(token.stats.price_change?.["24h"] ?? 0) * 100}
                 percentage
                 precision={2}
                 decimals={2}

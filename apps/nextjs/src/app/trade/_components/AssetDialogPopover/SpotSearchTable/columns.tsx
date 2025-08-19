@@ -81,7 +81,7 @@ export const columns = [
   columnHelper.display({
     header: "24h Change",
     cell: ({ row }) => {
-      if (row.original.stats.price_change["24h"])
+      if (row.original.stats.price_change?.["24h"])
         return (
           <Cell
             value={row.original.stats.price_change["24h"] * 100}

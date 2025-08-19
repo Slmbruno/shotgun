@@ -46,7 +46,7 @@ export type TokenStats = {
     "1h": number
     "6h": number
     "24h": number
-  }
+  } | null
   net_volume: number
 }
 
