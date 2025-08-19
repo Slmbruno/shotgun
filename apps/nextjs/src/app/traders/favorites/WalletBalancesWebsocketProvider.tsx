@@ -46,7 +46,6 @@ export const WalletBalancesWebsocketProvider = ({ children }: { children: React.
 
         if (!ablyMessage.data) return
 
-        console.log("NEW UPDATE MESSAGE")
         updateWalletBalance(balance.wallet, balance)
       }
 
