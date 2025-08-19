@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useQueryClient } from "@tanstack/react-query"
 import {
   ArrowDown,
   CircleArrowUp,
@@ -75,7 +74,6 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
-  const queryClient = useQueryClient()
   const { totalSolAmount, solValue } = useWalletBalances(fromWallet)
 
   const withdrawSchema = useMemo(
@@ -152,23 +150,6 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
     const amount = form.getValues("amount")
     const receiverAddress = form.getValues("to_address")
 
-    const refetchBalances = async () => {
-      for (let i = 0; i < 10; i++) {
-        await queryClient
-          .invalidateQueries({
-            queryKey: ["wallet-token-balances"],
-            exact: false,
-          })
-          .then(() => {
-            console.log(`[REFETCHING] wallet-token-balances (${i + 1}/10)`)
-          })
-
-        if (i < 9) {
-          await new Promise((resolve) => setTimeout(resolve, 2000))
-        }
-      }
-    }
-
     // TODO: promise toaster
     try {
       solNativeTransferMutation.mutate(
@@ -180,7 +161,6 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
         {
           onSuccess: (data) => {
             successToast(data, receiverAddress, Number(amount))
-            void refetchBalances()
             setIsWithdrawing(false)
             setIsOpen(false)
           },

@@ -119,7 +119,6 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
         name: tokensMetadata[token.token_address]?.name ?? token.token?.name ?? "",
         symbol: tokensMetadata[token.token_address]?.denom ?? token.token?.symbol ?? "",
         image: tokensMetadata[token.token_address]?.image ?? token.token?.image ?? "",
-        "name:": tokensMetadata[token.token_address]?.name ?? token.token?.name ?? "",
       },
     }))
   }, [tableData, tokensMetadata, walletData?.isLoading])

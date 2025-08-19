@@ -72,23 +72,6 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
           void queryClient.invalidateQueries({ queryKey: ["txToaster", hash], exact: true })
         }
 
-        const refetchBalances = async (tx: TxInfo) => {
-          for (let i = 0; i < 10; i++) {
-            await queryClient
-              .invalidateQueries({
-                queryKey: ["wallet-token-balances", tx.wallet_address],
-                exact: true,
-              })
-              .then(() => {
-                console.log(`[REFETCHING] wallet-token-balances (${i + 1}/10)`)
-              })
-
-            if (i < 9) {
-              await new Promise((resolve) => setTimeout(resolve, 2000))
-            }
-          }
-        }
-
         const checkStatus = async () => {
           const res = await checkTransactionStatus(tx.hash, tx.inToken.address)
 
@@ -117,8 +100,6 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
             inTokenSymbol: tx.inToken.symbol,
             outTokenSymbol: tx.outToken.symbol,
           })
-
-          void refetchBalances(tx)
 
           cleanUp(tx.hash)
         }

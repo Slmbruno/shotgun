@@ -302,7 +302,6 @@ interface WalletStats {
 
 export type PulsarTokenMetadata = {
   name?: string
-  "name:": string
   symbol: string
   image: string
 }
