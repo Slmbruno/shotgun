@@ -65,13 +65,15 @@ const SpotFavorites = () => {
       limit: pageSize,
       offset: pageSize * page,
       sortBy,
-      tier: SpotTier.WEEK,
+      tier: SpotTier.ALL_TIME,
       sortDir,
       filters: {},
       traderAddresses,
     },
     { enabled: Boolean(favorites) && traderAddresses?.length !== 0 }
   )
+
+  console.log(spotsQuery.data)
   if (isDesktop) {
     return (
       <div className="flex min-h-0 flex-1 gap-2">
