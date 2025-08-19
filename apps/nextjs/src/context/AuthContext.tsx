@@ -177,7 +177,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
           setIsAuthenticated(true)
           setIsAuthenticating(false)
-          startTimer() // Start countdown timer on popup login success
         } catch (e) {
           console.log(e)
           setIsAuthenticating(false)
