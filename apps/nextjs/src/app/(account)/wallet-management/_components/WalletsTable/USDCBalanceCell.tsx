@@ -14,13 +14,11 @@ type Props = {
   wallet: Wallet
 }
 
-const BalanceCell = ({ wallet }: Props) => {
+const USDCBalanceCell = ({ wallet }: Props) => {
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   const { formatCurrency } = useCurrencyFormatter()
-  const { totalSolAmount, totalSolValue } = useWalletBalances(
-    isHyperliquidWallet ? "" : wallet.address
-  )
+  const { usdcBalance, usdcValue } = useWalletBalances(isHyperliquidWallet ? "" : wallet.address)
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
@@ -28,7 +26,13 @@ const BalanceCell = ({ wallet }: Props) => {
     return (
       <div className="space-y-0.5 text-left">
         <div className="flex items-center gap-1.5">
-          <Image src="/USD.png" alt="solana" width={12} height={12} className="mx-0.5" />
+          <Image
+            src="/usdc-hyperliquid.svg"
+            alt="usdc-hyperliquid"
+            width={16}
+            height={16}
+            className="mx-0.5"
+          />
           <p className="text-base font-medium">
             {formatAmount(webData2?.clearinghouseState.withdrawable ?? 0)}
           </p>
@@ -44,13 +48,13 @@ const BalanceCell = ({ wallet }: Props) => {
   return (
     <div className="space-y-0.5 text-left">
       <div className="flex items-center gap-1.5">
-        <Image src="/Solana.svg" alt="solana" width={12} height={12} className="mx-0.5" />
-        <p className="text-base font-medium">{totalSolAmount}</p>
+        <Image src="/usdc-solana.svg" alt="usdc-solana" width={16} height={16} className="mx-0.5" />
+        <p className="text-base font-medium">{usdcBalance}</p>
       </div>
 
-      <p className="text-foreground-tertiary text-xs">{formatCurrency(totalSolValue)}</p>
+      <p className="text-foreground-tertiary text-xs">{formatCurrency(usdcValue)}</p>
     </div>
   )
 }
 
-export default BalanceCell
+export default USDCBalanceCell

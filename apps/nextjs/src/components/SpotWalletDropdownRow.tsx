@@ -22,7 +22,7 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const setActiveWallet = useAccountStore((s) => s.actions.setActiveWallet)
-  const { totalSolAmount } = useWalletBalances(wallet.address)
+  const { totalSolAmount, usdcBalance } = useWalletBalances(wallet.address)
 
   return (
     <div
@@ -60,11 +60,19 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
-        <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
-        <p className="text-foreground-tertiary text-xs">
-          {formatAmount(totalSolAmount, { precision: 2 })} SOL
-        </p>
+      <div className="flex flex-col items-end">
+        <div className="flex items-center gap-1">
+          <Image src="/Solana.svg" alt="SOL" width={9} height={9} />
+          <p className="text-foreground-tertiary text-xs">
+            {formatAmount(totalSolAmount, { precision: 2 })}
+          </p>
+        </div>
+        <div className="flex items-center gap-1">
+          <Image src="/usdc-solana.svg" alt="usdc-solana" width={12} height={12} />
+          <p className="text-foreground-tertiary text-xs">
+            {formatAmount(usdcBalance, { precision: 2 })}
+          </p>
+        </div>
       </div>
     </div>
   )

@@ -46,7 +46,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
         </div>
 
         <div className="flex items-center gap-1">
-          <Image src="/USD.png" alt="USD" width={12} height={12} className="rounded-full border" />
+          <Image src="/usdc-hyperliquid.svg" alt="usdc-hyperliquid" width={12} height={12} />
           <p className="text-foreground-tertiary text-xs">
             {formatAmount(webData2?.clearinghouseState.withdrawable, {
               precision: 2,
