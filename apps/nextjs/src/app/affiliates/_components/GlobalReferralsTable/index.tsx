@@ -103,7 +103,7 @@ const GlobalReferralsTable = () => {
         </TableHeader>
       </table>
 
-      <Table className="lg:min-h-[756px]">
+      <Table className="lg:min-h-[600px]">
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
@@ -131,8 +131,7 @@ const GlobalReferralsTable = () => {
         page={page}
         pageSize={pageSize}
         isLoading={isLoading}
-        //TODO: get total from api
-        total={0}
+        total={tableData?.total}
         hasData={Boolean(tableData)}
         setParams={setParams}
       />

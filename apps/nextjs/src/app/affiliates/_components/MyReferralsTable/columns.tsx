@@ -5,12 +5,14 @@ import { Cell } from "~/components/tableCells"
 import { UserReferralStats } from "@shotgun/types/affiliates"
 import { formatAmount } from "@shotgun/utils/format"
 
+import IndexCell from "./IndexCell"
+
 const columnHelper = createColumnHelper<UserReferralStats>()
 
 export const columns = [
   columnHelper.display({
     header: "Referrer",
-    cell: ({ row }) => <p>{row.original.affiliate_code}</p>,
+    cell: ({ row }) => <IndexCell index={row.index} />,
   }),
   columnHelper.display({
     header: "Tier",
