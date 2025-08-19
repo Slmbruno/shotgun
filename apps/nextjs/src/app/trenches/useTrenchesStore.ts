@@ -1,3 +1,4 @@
+import { z } from "zod"
 import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
@@ -8,6 +9,60 @@ import { createOrUpdateUserStorage } from "@shotgun/zustand"
 
 import { trenchesApiBaseUrl } from "~/constants"
 import { env } from "~/env"
+
+// Zod schemas for validation
+const MinMaxFilterSchema = z.object({
+  min: z.number().nullable(),
+  max: z.number().nullable(),
+})
+
+const TrenchFiltersSchema = z.object({
+  markets: z.array(z.nativeEnum(Market)),
+  include: z.array(z.string()),
+  exclude: z.array(z.string()),
+  caEndsInPump: z.boolean().nullable(),
+  dexPaid: z.boolean().nullable(),
+  curvePercent: MinMaxFilterSchema,
+  age: MinMaxFilterSchema,
+  top10Percent: MinMaxFilterSchema,
+  devPercent: MinMaxFilterSchema,
+  snipersPercent: MinMaxFilterSchema,
+  insidersPercent: MinMaxFilterSchema,
+  holders: MinMaxFilterSchema,
+  devMigrations: MinMaxFilterSchema,
+  liquidityUsd: MinMaxFilterSchema,
+  volumeUsd: MinMaxFilterSchema,
+  marketCapUsd: MinMaxFilterSchema,
+  globalFeesSol: MinMaxFilterSchema,
+  txns: MinMaxFilterSchema,
+  buys: MinMaxFilterSchema,
+  sells: MinMaxFilterSchema,
+  discord: z.boolean().nullable(),
+  twitter: z.boolean().nullable(),
+  website: z.boolean().nullable(),
+  telegram: z.boolean().nullable(),
+  anySocial: z.boolean().nullable(),
+})
+
+const FiltersRecordSchema = z.object({
+  [CurveStatus.LATEST]: TrenchFiltersSchema,
+  [CurveStatus.GRADUATING]: TrenchFiltersSchema,
+  [CurveStatus.GRADUATED]: TrenchFiltersSchema,
+})
+
+// Helper function to validate and merge with defaults
+const validateFilters = (data: unknown): Record<CurveStatus, TrenchFilters> => {
+  try {
+    return FiltersRecordSchema.parse(data)
+  } catch {
+    // If validation fails completely, return defaults
+    return {
+      [CurveStatus.LATEST]: TRENCHES_FILTERS_DEFAULT,
+      [CurveStatus.GRADUATING]: TRENCHES_FILTERS_DEFAULT,
+      [CurveStatus.GRADUATED]: TRENCHES_FILTERS_DEFAULT,
+    }
+  }
+}
 
 export const TRENCHES_FILTERS_DEFAULT: TrenchFilters = {
   markets: [],
@@ -216,14 +271,18 @@ const useTrenchesStore = create<TrenchesStoreState>()(
 
                 if (response.ok) {
                   const filters = (await response.json()) as { data: string }
-                  const parsedFilters = JSON.parse(filters.data) as Record<
-                    CurveStatus,
-                    TrenchFilters
-                  >
 
-                  set((state) => {
-                    state.filters = parsedFilters
-                  })
+                  try {
+                    const parsedData: unknown = JSON.parse(filters.data)
+                    const validatedFilters = validateFilters(parsedData)
+
+                    set((state) => {
+                      state.filters = validatedFilters
+                    })
+                  } catch (parseError) {
+                    console.warn("Could not parse filter data, using defaults:", parseError)
+                    // Keep the default filters from initialState
+                  }
                 }
               } catch (error) {
                 console.warn("Could not load saved filters:", error)

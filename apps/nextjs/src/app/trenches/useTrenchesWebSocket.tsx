@@ -47,17 +47,14 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const updateTrenchesRef = useRef(updateTrenches)
 
   useEffect(() => {
-    console.log("⏸️ isPaused ref update:", isPaused)
     isPausedRef.current = isPaused
   }, [isPaused])
 
   useEffect(() => {
-    console.log("📊 trenches ref update, count:", Object.keys(trenches).length)
     trenchesRef.current = trenches
   }, [trenches])
 
   useEffect(() => {
-    console.log("🔄 updateTrenches ref update")
     updateTrenchesRef.current = updateTrenches
   }, [updateTrenches])
 
@@ -66,13 +63,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const authToken = useAccountStore((s) => s.authToken)
 
   useEffect(() => {
-    console.log("🏪 Store initialization check:", {
-      isInitialized,
-      isInitializing,
-      hasAuthToken: !!authToken,
-    })
     if (!isInitialized && !isInitializing) {
-      console.log("🚀 Initializing store...")
       void initializeStore(env.NEXT_PUBLIC_API_URL, authToken)
     }
   }, [isInitialized, isInitializing, initializeStore, authToken])
@@ -94,10 +85,6 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }
 
   const onWSMessage = useCallback((data: WebSocketMessage) => {
-    console.log("📨 WebSocket message received", {
-      dataCount: data.data.length,
-      isPaused: isPausedRef.current,
-    })
     const { data: payload } = data
 
     const pausedItems: Record<string, TrenchData> = {}
@@ -148,12 +135,10 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     })
 
     if (Object.keys(pausedItems).length > 0) {
-      console.log("⏸️ Adding paused items:", Object.keys(pausedItems).length)
       setTempTrenches((prev) => ({ ...prev, ...pausedItems }))
     }
 
     if (Object.keys(regularItems).length > 0) {
-      console.log("✅ Updating regular items:", Object.keys(regularItems).length)
       updateTrenchesRef.current(regularItems)
     }
   }, [])
@@ -176,13 +161,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }, [client, onWSMessage])
 
   useEffect(() => {
-    console.log("🔗 WebSocket connection check:", {
-      connectionState: client.connection.state,
-      isInitialized,
-      isJoined: isJoinedRef.current,
-    })
     if (client.connection.state === "connected" && isInitialized) {
-      console.log("📡 Joining channel...")
       joinChannel()
     }
   }, [client.connection.state, isInitialized, joinChannel])
