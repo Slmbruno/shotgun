@@ -165,7 +165,18 @@ export function abbreviate(num: number, options?: FormatOptions) {
     throw new Error("Incompatible abbreviation")
   }
 
-  return (num / val.v).toFixed(options?.decimals ?? 2) + val.s
+  // Handle edge case: if the result would be >= 1000 in current unit, use next higher unit
+  const result = num / val.v
+  const decimals = options?.decimals ?? 2
+  const roundedResult = parseFloat(result.toFixed(decimals))
+  const nextIndex = index + 1
+  const nextVal = si[nextIndex]
+
+  if (roundedResult >= 1000 && nextVal) {
+    return parseFloat((num / nextVal.v).toFixed(decimals)).toString() + nextVal.s
+  }
+
+  return parseFloat(result.toFixed(decimals)).toString() + val.s
 }
 
 export function lamportsToSol(lamports: number): number {
