@@ -26,6 +26,7 @@ export enum Market {
   METEORA_CURVE_DYN_V2 = "meteora-dyn-v2",
   MOONSHOT = "moonshot",
   ORCA = "orca",
+  HEAVEN = "heaven",
   UNKNOWN = "unknown",
 }
 
@@ -85,6 +86,10 @@ export const marketGroups: MarketGroup[] = [
   {
     label: "Orca",
     markets: [Market.ORCA],
+  },
+  {
+    label: "Heaven",
+    markets: [Market.HEAVEN],
   },
 ]
 
@@ -206,9 +211,15 @@ export const marketInfoMap: Record<Market, MarketInfo> = {
   },
   [Market.ORCA]: {
     label: "Orca",
-    color: ["#000000", "#000000", "#000000"],
+    color: ["#FFD15C", "#FFD15C", "#FFD15C"],
     image: "/markets/with-border/orca.svg",
     graduatedImage: "/markets/graduated/with-border/orca.svg",
+  },
+  [Market.HEAVEN]: {
+    label: "Heaven",
+    color: ["#D9DBDC", "#D9DBDC", "#D9DBDC"],
+    image: "/markets/with-border/Heaven.svg",
+    graduatedImage: "/markets/graduated/with-border/Heaven.svg",
   },
   [Market.UNKNOWN]: {
     label: "Unknown",
