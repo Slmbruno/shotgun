@@ -75,18 +75,12 @@ export const columns = [
   columnHelper.accessor("win_rate", {
     header: statsKeysLabelMap.win_rate,
     cell: ({ row }) => (
-      <Cell
-        percentage
-        colorCoded={false}
-        value={row.original.win_rate}
-        decimals={2}
-        className="font-semibold"
-      />
+      <Cell percentage colorCoded={false} value={row.original.win_rate} decimals={2} />
     ),
   }),
   columnHelper.accessor("roi", {
     header: statsKeysLabelMap.roi,
-    cell: ({ row }) => <Cell percentage value={row.original.roi} signed />,
+    cell: ({ row }) => <Cell percentage value={row.original.roi} signed decimals={2} />,
   }),
   columnHelper.accessor("pnl", {
     header: statsKeysLabelMap.pnl,

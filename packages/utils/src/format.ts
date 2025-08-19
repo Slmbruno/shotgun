@@ -122,11 +122,14 @@ function formatValue(value: number, decimals: number) {
   const formattedIntPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
 
   // Recombine parts
-  const formattedValue = decimalPart ? `${formattedIntPart}.${decimalPart}` : formattedIntPart
+  let formattedValue = decimalPart ? `${formattedIntPart}.${decimalPart}` : formattedIntPart
 
   if (decimals === 0) {
     return sign + formattedValue.replace(/\.00$/, "")
   }
+
+  // Remove trailing zeros from decimal part
+  formattedValue = formattedValue.replace(/\.?0+$/, "")
 
   return sign + formattedValue
 }

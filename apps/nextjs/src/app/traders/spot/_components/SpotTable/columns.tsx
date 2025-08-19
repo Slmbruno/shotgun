@@ -37,11 +37,13 @@ export const columns = [
   }),
   columnHelper.accessor("win_rate", {
     header: "Win Rate",
-    cell: ({ row }) => <Cell percentage colorCoded={false} value={row.original.win_rate} />,
+    cell: ({ row }) => (
+      <Cell percentage colorCoded={false} value={row.original.win_rate} decimals={2} />
+    ),
   }),
   columnHelper.accessor("roi", {
     header: "ROI",
-    cell: ({ row }) => <Cell value={row.original.roi} percentage signed />,
+    cell: ({ row }) => <Cell value={row.original.roi} percentage signed decimals={2} />,
   }),
   columnHelper.accessor("pnl", {
     header: "PnL",
