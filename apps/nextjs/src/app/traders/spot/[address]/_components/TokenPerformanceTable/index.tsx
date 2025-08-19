@@ -57,16 +57,15 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
   const [{ page, pageSize, sortDir, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
-    sortBy: parseAsStringLiteral(sortableKeys).withDefault("balanceValue"),
+    sortBy: parseAsStringLiteral(sortableKeys).withDefault("realized"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
   const { address } = useParams()
   const { spotWallets } = useWalletDataClient()
-  const pathname = usePathname()
   const router = useRouter()
+  const pathname = usePathname()
   const isDesktop = useIsDesktop()
-  console.log("pathname", pathname)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => {
