@@ -278,10 +278,6 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             },
           })
         }
-
-        if (tokenAddress === currentTokenAddress) {
-          actions.updatePrice(tokenAddress, payload.price)
-        }
       } else if (isDataMessage(message)) {
         const { data, type } = message
 
@@ -290,27 +286,30 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             case "data": {
               switch (item.type) {
                 case "pool":
-                  if (tokenAddress === currentTokenAddress) {
-                    actions.updateTokenInfo(tokenAddress, { pool: item })
-                  }
+                  actions.updateTokenPool(tokenAddress, {
+                    // TODO: check if all fields are needed
+                    market: item.market,
+                    volume: item.volume,
+                    no_mint: item.no_mint,
+                    blacklist: item.blacklist,
+                    burnt: item.burnt,
+                    curve_percent: item.curve_percent,
+                    global_fees: item.global_fees,
+                  })
                   break
-                case "price":
-                  if (tokenAddress === currentTokenAddress) {
-                    actions.updatePrice(tokenAddress, item.price)
-                  }
-                  break
+                // case "price":
+                // Price updates are being done with transaction WS messages
+                //   if (tokenAddress === currentTokenAddress) {
+                //     actions.updatePrice(tokenAddress, item.price)
+                //   }
+                //   break
                 case "metadata":
-                  if (tokenAddress === currentTokenAddress) {
-                    actions.updateTokenInfo(tokenAddress, { metadata: item })
-                  }
+                  actions.updateTokenInfo(tokenAddress, { metadata: item })
                   break
                 case "holders":
-                  if (tokenAddress === currentTokenAddress) {
-                    actions.updateHolders(tokenAddress, { holders: item.holders })
-                  }
+                  actions.updateHolders(tokenAddress, { holders: item.holders })
                   break
               }
-
               break
             }
             default:

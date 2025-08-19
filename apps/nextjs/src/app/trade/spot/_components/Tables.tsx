@@ -37,7 +37,8 @@ const Tables = ({ token }: Props) => {
   const { pause, resume, isPaused } = useWebsocketClient()
   const hideLowHoldings = useSettingsStore((s) => s.hideLowHoldings)
   const { toggleLowHoldings } = useSettingsStore((s) => s.actions)
-  const { holders: holdersData, devInfo } = useSpotTradingStore()
+  const holders = useSpotTradingStore((s) => s.holders)
+  const devInfo = useSpotTradingStore((s) => s.devInfo)
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
 
   const filteredTableTabs = useMemo(() => {
@@ -89,8 +90,7 @@ const Tables = ({ token }: Props) => {
                 </>
               ) : tab === "Holders" ? (
                 <>
-                  {tab} (
-                  {formatAmount(holdersData?.holders ?? 0, { abbreviate: true, decimals: 0 })})
+                  {tab} ({formatAmount(holders.holders, { abbreviate: true, decimals: 0 })})
                 </>
               ) : tab === "Dev Tokens" ? (
                 <>

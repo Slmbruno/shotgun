@@ -332,7 +332,7 @@ const SpotTradeHeader = () => {
               <DrawerHeader>
                 <DrawerTitle>Volume Insights</DrawerTitle>
               </DrawerHeader>
-              <VolumeInsights tokenAddress={tokenAddress} />
+              <VolumeInsights />
 
               <Separator />
 

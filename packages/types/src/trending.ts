@@ -108,6 +108,13 @@ export type TokenInfo = {
   risk: Risk
   dex_paid: boolean
 }
+
+export type DevInfo = {
+  total: number
+  migrated: number
+  tokens: DevTokenInfo[]
+}
+
 export type DevTokenInfo = TokenInfo & {
   ath: {
     highest_market_cap: number

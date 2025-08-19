@@ -119,11 +119,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
   const { walletBalances } = useWalletDataClient()
 
-  // const { data: tokenStats } = useGetTokenStats(solanaApiBaseUrl, {
-  //   token: tokenInfo?.metadata.address ?? "",
-  //   timeframe: "24h",
-  // })
-
   const isMigrating = useMemo(() => {
     if (!tokenInfo) return false
 

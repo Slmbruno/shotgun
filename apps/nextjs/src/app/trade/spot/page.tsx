@@ -210,7 +210,7 @@ function SpotTradingPageInner() {
                 </Button>
               </div>
 
-              {showVolumeInsights && <VolumeInsights tokenAddress={tokenAddress} />}
+              {showVolumeInsights && <VolumeInsights />}
             </Card>
 
             <Card className="!p-0">

@@ -13,7 +13,7 @@ const RemainingCell = ({ row }: { row: TopTrader }) => {
   return (
     <div className="w-full space-y-2">
       <div className="flex items-center justify-between">
-        <p>{formatCurrency(remaining * (row.price ?? 0), { abbreviate: true })}</p>
+        <p>{formatCurrency(remaining * (row.price ?? 0), { abbreviate: true, precision: 2 })}</p>
         <Badge variant="secondary">{formatPercentage(remaining_percent, { decimals: 2 })}</Badge>
       </div>
 

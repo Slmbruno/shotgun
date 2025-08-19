@@ -10,7 +10,7 @@ import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { marketInfoMap, TrenchData } from "@shotgun/types/trenches"
+import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
@@ -31,7 +31,7 @@ export const Badges = ({
   className?: string
   pageKey: TPageKey
 }) => {
-  const marketData = marketInfoMap[data.market]
+  const marketData = getMarketData(data.market)
 
   return (
     <div className={cn("flex w-full items-center justify-between", className)}>

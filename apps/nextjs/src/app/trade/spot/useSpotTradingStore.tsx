@@ -2,10 +2,12 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { WalletPortfolio } from "@shotgun/types/portfolio"
 import { SpotTransaction } from "@shotgun/types/spot"
 import {
-  DevTokenInfo,
+  DevInfo,
   HoldersInfo,
+  Pool,
   TokenInfo,
   TokenStats,
   TopTrader,
@@ -15,14 +17,15 @@ import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import { createNewTrader, updateHolderWithTransaction } from "./utils"
+import {
+  createNewTrader,
+  updateHolderWithTransaction,
+  updateTokenStatsWithTx,
+  updateVolumeInsightsWithTx,
+} from "./utils"
 import { Event, SpotWatchlist } from "./WebsocketClient"
 
-export type DevInfo = {
-  total: number
-  migrated: number
-  tokens: DevTokenInfo[]
-}
+const TOP_HOLDERS_LIMIT = 20
 
 export type WalletStats = {
   bought: number
@@ -32,21 +35,34 @@ export type WalletStats = {
   roi: number
 }
 
+export type VolumeInsights = {
+  timeframe: TrendingTokenTimeframe
+  statsByTimeframe: TokenStats | null
+  stats24h: TokenStats | null
+  refetchInterval: NodeJS.Timeout | null
+}
+
 interface SpotTradingState {
   currentTokenAddress: string | null
 
   marks: Event[]
 
+  // TODO: consider starting arrays as empty
   tokenInfo: TokenInfo | null
   realTimeTokenInfo: TokenInfo | null
-  tokenStats: TokenStats | null
-  holders: HoldersInfo | null
+  volumeInsights: VolumeInsights
+  holders: HoldersInfo
+  initialHoldersCount: number
   topHolders: TopTrader[] | null
   devInfo: DevInfo | null
   topTraders: TopTrader[] | null
   transactions: SpotTransaction[]
+  portfolioData: Record<string, WalletPortfolio> | null
 
   watchlist: SpotWatchlist
+
+  isInitializing: boolean
+  isInitialized: boolean
 
   isTokenInfoLoading: boolean
   isTokenStatsLoading: boolean
@@ -59,26 +75,43 @@ interface SpotTradingState {
   isWalletBalancesLoading: boolean
 
   actions: {
-    setCurrentToken: (tokenAddress: string) => void
     addMarks: (marks: Event[]) => void
-    initializeStore: (tokenAddress: string) => Promise<void>
+    setCurrentToken: (tokenAddress: string) => void
+
+    initializeStore: (
+      tokenAddress: string,
+      initialTimeframe?: TrendingTokenTimeframe
+    ) => Promise<void>
+    resetStore: () => void
+
+    parseInitialData: () => void
+
+    fetchVolumeInsights: (timeframe: TrendingTokenTimeframe) => Promise<void>
+    setVolumeInsightsTimeframe: (timeframe: TrendingTokenTimeframe) => Promise<void>
+    startVolumeInsightsRefetch: () => void
+    stopVolumeInsightsRefetch: () => void
 
     fetchTokenInfo: () => Promise<void>
-    fetchTokenStats: (timeframe: TrendingTokenTimeframe) => Promise<void>
     fetchHolders: () => Promise<void>
     fetchTopHolders: () => Promise<void>
     fetchDevInfo: () => Promise<void>
     fetchTopTraders: () => Promise<void>
     fetchTransactions: () => Promise<void>
+    fetchPortfolioData: (wallets: string[]) => Promise<void>
 
+    updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
-    updateTokenStats: (tokenAddress: string, data: Partial<TokenStats>) => void
+    updateVolumeInsights: (tokenAddress: string, data: Partial<TokenStats>) => void
     updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
     updatePrice: (tokenAddress: string, price: number) => void
-    addTransaction: (transaction: SpotTransaction) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
 
-    resetStore: () => void
+    addTransaction: (tx: SpotTransaction) => void
+    updateTokenInfoWithTx: (tx: SpotTransaction) => void
+    updateTopHoldersWithTx: (tx: SpotTransaction) => void
+    updateTopTradersWithTx: (tx: SpotTransaction) => void
+    updateVolumeInsightsWithTx: (tx: SpotTransaction) => void
+    updatePortfolioDataWithTx: (tx: SpotTransaction) => void
   }
 }
 
@@ -89,14 +122,31 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   tokenInfo: null,
   realTimeTokenInfo: null,
 
-  tokenStats: null,
-  holders: null,
+  volumeInsights: {
+    timeframe: "24h",
+    statsByTimeframe: null,
+    stats24h: null,
+    refetchInterval: null,
+  },
+
+  holders: {
+    holders: 0,
+    dev_percent: 0,
+    insiders_percent: 0,
+    top_10_percent: 0,
+    snipers_percent: 0,
+  },
+  initialHoldersCount: 0,
   topHolders: null,
   devInfo: null,
   topTraders: null,
   transactions: [],
+  portfolioData: null,
 
   watchlist: {},
+
+  isInitializing: false,
+  isInitialized: false,
 
   isTokenInfoLoading: false,
   isTokenStatsLoading: false,
@@ -114,13 +164,16 @@ const useSpotTradingStore = create<SpotTradingState>()(
     immer((set, get) => ({
       ...initialState,
       actions: {
-        initializeStore: async (tokenAddress) => {
+        initializeStore: async (tokenAddress, initialTimeframe = "24h") => {
           set((state) => {
             state.currentTokenAddress = tokenAddress
+            state.volumeInsights.timeframe = initialTimeframe
+            state.isInitializing = true
           })
 
           const tokenDataPromises = [
             get().actions.fetchTokenInfo(),
+            get().actions.fetchVolumeInsights(initialTimeframe),
             get().actions.fetchHolders(),
             get().actions.fetchTopHolders(),
             get().actions.fetchDevInfo(),
@@ -129,6 +182,61 @@ const useSpotTradingStore = create<SpotTradingState>()(
           ]
 
           await Promise.allSettled([...tokenDataPromises])
+
+          get().actions.parseInitialData()
+          get().actions.startVolumeInsightsRefetch()
+        },
+        parseInitialData: () => {
+          const topHolders = get().topHolders
+          const holders = get().holders
+
+          if (topHolders && topHolders.length < TOP_HOLDERS_LIMIT) {
+            let filteredHolders = 0
+
+            const updatedTopHolders = topHolders
+              .filter((holder) => {
+                // Fix Soltracker bug
+                const hasRemaining = holder.bought !== holder.sold || holder.remaining !== 0
+
+                if (!holder.tag && !hasRemaining) {
+                  filteredHolders++
+                  console.log("[FILTERED HOLDER]: ", holder)
+                  return false
+                }
+
+                return true
+              })
+              .map((holder) => {
+                if (holder.tag) return holder
+
+                const remaining = holder.bought !== holder.sold ? holder.bought - holder.sold : 0
+
+                const remainingPercent = Number(
+                  ((remaining / (holder.supply ?? 0)) * 100).toFixed(2)
+                )
+
+                return { ...holder, remaining, remaining_percent: remainingPercent }
+              })
+
+            // -1 => remove liquidity pool from counter
+            const initialHoldersCount = topHolders.length - filteredHolders - 1
+
+            set((state) => {
+              state.topHolders = updatedTopHolders
+              state.initialHoldersCount = initialHoldersCount
+              state.holders.holders = initialHoldersCount
+            })
+          } else {
+            set((state) => {
+              state.topHolders = topHolders
+              state.initialHoldersCount = holders.holders
+            })
+          }
+
+          set((state) => {
+            state.isInitializing = false
+            state.isInitialized = true
+          })
         },
         fetchTokenInfo: async () => {
           set((state) => {
@@ -158,7 +266,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchTokenStats: async (timeframe) => {
+        fetchVolumeInsights: async (timeframe) => {
           set((state) => {
             state.isTokenStatsLoading = true
           })
@@ -168,10 +276,16 @@ const useSpotTradingStore = create<SpotTradingState>()(
               `${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/stats/${timeframe}`
             )
             const res = await fetch(url.toString())
-            const data = await handleApiResponse(res)
+            const data = await handleApiResponse<TokenStats | null>(res)
 
             set((state) => {
-              state.tokenStats = data as TokenStats
+              state.volumeInsights.statsByTimeframe = data
+              state.volumeInsights.timeframe = timeframe
+
+              if (timeframe === "24h") {
+                state.volumeInsights.stats24h = data
+              }
+
               state.isTokenStatsLoading = false
             })
           } catch {
@@ -179,6 +293,41 @@ const useSpotTradingStore = create<SpotTradingState>()(
               state.isTokenStatsLoading = false
             })
           }
+        },
+        setVolumeInsightsTimeframe: async (timeframe) => {
+          const currentTimeframe = get().volumeInsights.timeframe
+
+          if (currentTimeframe === timeframe) return
+
+          set((state) => {
+            state.volumeInsights.timeframe = timeframe
+          })
+
+          await get().actions.fetchVolumeInsights(timeframe)
+        },
+        startVolumeInsightsRefetch: () => {
+          const currentTimeframe = get().volumeInsights.timeframe
+
+          get().actions.stopVolumeInsightsRefetch()
+
+          const interval = setInterval(() => {
+            void get().actions.fetchVolumeInsights(currentTimeframe)
+          }, 60000) // 1 minute
+
+          set((state) => {
+            state.volumeInsights.refetchInterval = interval
+          })
+        },
+        stopVolumeInsightsRefetch: () => {
+          const interval = get().volumeInsights.refetchInterval
+
+          if (!interval) return
+
+          clearInterval(interval)
+
+          set((state) => {
+            state.volumeInsights.refetchInterval = null
+          })
         },
         fetchHolders: async () => {
           set((state) => {
@@ -188,10 +337,10 @@ const useSpotTradingStore = create<SpotTradingState>()(
           try {
             const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/holders`)
             const res = await fetch(url.toString())
-            const data = await handleApiResponse(res)
+            const data = await handleApiResponse<HoldersInfo | null>(res)
 
             set((state) => {
-              state.holders = data as HoldersInfo
+              state.holders = data ?? state.holders
               state.isHoldersLoading = false
             })
           } catch {
@@ -216,8 +365,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
             const tokenInfo = get().realTimeTokenInfo
 
-            if (tokenInfo) {
-              topHolders = (data as TopTrader[]).map((holder) => ({
+            if (tokenInfo && topHolders) {
+              topHolders = topHolders.map((holder) => ({
                 ...holder,
                 price: tokenInfo.pool.price,
                 supply: tokenInfo.pool.supply,
@@ -270,8 +419,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
             const tokenInfo = get().tokenInfo
 
-            if (tokenInfo) {
-              topTraders = (data as TopTrader[]).map((holder) => ({
+            if (tokenInfo && topTraders) {
+              topTraders = topTraders.map((holder) => ({
                 ...holder,
                 price: tokenInfo.pool.price,
                 supply: tokenInfo.pool.supply,
@@ -296,10 +445,10 @@ const useSpotTradingStore = create<SpotTradingState>()(
           try {
             const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/trades`)
             const res = await fetch(url.toString())
-            const data = await handleApiResponse(res)
+            const data = await handleApiResponse<SpotTransaction[] | null>(res)
 
             set((state) => {
-              state.transactions = data as SpotTransaction[]
+              state.transactions = data ?? []
               state.isTransactionsLoading = false
             })
           } catch {
@@ -308,107 +457,248 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        updateTokenInfo: (tokenAddress, data) => {
+        fetchPortfolioData: async (wallets: string[]) => {
           set((state) => {
-            if (state.currentTokenAddress === tokenAddress && state.realTimeTokenInfo) {
-              state.realTimeTokenInfo = { ...state.realTimeTokenInfo, ...data }
-            }
+            state.isPortfolioLoading = true
+          })
+
+          try {
+            const url = new URL(`${solanaApiBaseUrl}/wallet/batch/pnl`)
+            const res = await fetch(url.toString(), {
+              headers: {
+                "Content-Type": "application/json",
+              },
+              method: "POST",
+              body: JSON.stringify(wallets),
+            })
+
+            const data = await handleApiResponse<{ wallets: Record<string, WalletPortfolio> }>(res)
+
+            set((state) => {
+              state.portfolioData = data.wallets
+              state.isPortfolioLoading = false
+            })
+          } catch {
+            set((state) => {
+              state.isPortfolioLoading = false
+            })
+          }
+        },
+        updateTokenPool: (tokenAddress, pool) => {
+          if (tokenAddress !== get().currentTokenAddress) return
+
+          set((state) => {
+            state.realTimeTokenInfo = state.realTimeTokenInfo
+              ? {
+                  ...state.realTimeTokenInfo,
+                  pool: { ...state.realTimeTokenInfo.pool, ...pool },
+                }
+              : null
           })
         },
-        updateTokenStats: (tokenAddress, data) => {
+        updateTokenInfo: (tokenAddress, data) => {
+          if (tokenAddress !== get().currentTokenAddress) return
+
           set((state) => {
-            if (state.currentTokenAddress === tokenAddress && state.tokenStats) {
-              state.tokenStats = { ...state.tokenStats, ...data }
-            }
+            state.realTimeTokenInfo = state.realTimeTokenInfo
+              ? { ...state.realTimeTokenInfo, ...data }
+              : null
+          })
+        },
+        updateVolumeInsights: (tokenAddress, data) => {
+          if (tokenAddress !== get().currentTokenAddress) return
+
+          set((state) => {
+            state.volumeInsights.statsByTimeframe = state.volumeInsights.statsByTimeframe
+              ? {
+                  ...state.volumeInsights.statsByTimeframe,
+                  ...data,
+                }
+              : null
+          })
+
+          if (get().volumeInsights.timeframe !== "24h") return
+
+          // Update 24h stats if current timeframe is 24h
+          set((state) => {
+            state.volumeInsights.stats24h = state.volumeInsights.stats24h
+              ? { ...state.volumeInsights.stats24h, ...data }
+              : null
           })
         },
         updateHolders: (tokenAddress, data) => {
+          const currentTokenAddress = get().currentTokenAddress
+          const initialHoldersCount = get().initialHoldersCount
+
+          if (initialHoldersCount < TOP_HOLDERS_LIMIT || currentTokenAddress !== tokenAddress)
+            return
+
           set((state) => {
-            if (state.currentTokenAddress === tokenAddress && state.holders) {
-              state.holders = { ...state.holders, ...data }
-            }
+            state.holders = { ...state.holders, ...data }
           })
         },
         updatePrice: (tokenAddress, price) => {
-          set((state) => {
-            if (state.currentTokenAddress === tokenAddress && state.realTimeTokenInfo) {
-              state.realTimeTokenInfo.pool.price = price
-            }
+          if (get().currentTokenAddress !== tokenAddress) return
 
-            if (state.topHolders) {
-              state.topHolders = state.topHolders.map((holder) => ({ ...holder, price }))
-            }
+          set((state) => {
+            state.realTimeTokenInfo = state.realTimeTokenInfo
+              ? { ...state.realTimeTokenInfo, pool: { ...state.realTimeTokenInfo.pool, price } }
+              : null
+            state.topHolders = state.topHolders
+              ? state.topHolders.map((holder) => ({ ...holder, price }))
+              : null
           })
         },
-        addTransaction: (transaction) => {
-          set((state) => {
-            state.transactions = [transaction, ...state.transactions]
-          })
+        updateTopHoldersWithTx: (tx: SpotTransaction) => {
+          const initialHoldersCount = get().initialHoldersCount
+
+          if (initialHoldersCount === 0) {
+            throw new Error("initialHoldersCount is 0")
+          }
+
           const topHolders = get().topHolders || []
+          const topTraders = get().topTraders || []
 
-          const existingTopHolder = topHolders.find(
-            (holder) => holder.address === transaction.wallet
-          )
+          const existingTopHolder = topHolders.find((holder) => holder.address === tx.wallet)
+          const existingTopTrader = topTraders.find((trader) => trader.address === tx.wallet)
 
-          if (existingTopHolder) {
-            const updatedTopHolder = updateHolderWithTransaction(existingTopHolder, transaction)
+          if (existingTopHolder || existingTopTrader) {
+            let updatedTrader: TopTrader | undefined = undefined
 
-            if (updatedTopHolder.remaining === 0) {
+            if (existingTopHolder) {
+              updatedTrader = updateHolderWithTransaction(existingTopHolder, tx)
+            } else if (existingTopTrader) {
+              updatedTrader = updateHolderWithTransaction(existingTopTrader, tx)
+            }
+
+            if (updatedTrader?.remaining === 0) {
               set((state) => {
-                state.topHolders = topHolders.filter(
-                  (holder) => holder.address !== transaction.wallet
-                )
+                state.topHolders = topHolders.filter((holder) => holder.address !== tx.wallet)
+                state.holders.holders = state.holders.holders - 1
               })
               return
             }
 
+            if (!updatedTrader) return
+
             set((state) => {
               state.topHolders = topHolders.map((holder) =>
-                holder.address === transaction.wallet ? updatedTopHolder : holder
+                holder.address === tx.wallet ? updatedTrader : holder
               )
             })
 
             return
           }
 
-          if (topHolders.length < 50) {
-            const newTopHolder = createNewTrader(transaction, get().realTimeTokenInfo, true)
+          if (initialHoldersCount > TOP_HOLDERS_LIMIT) return
 
-            if (newTopHolder) {
-              set((state) => {
-                state.topHolders = [...(state.topHolders ?? []), newTopHolder]
-              })
-            }
-          }
+          const newTopHolder = createNewTrader(tx, get().realTimeTokenInfo, true)
 
+          if (!newTopHolder) return
+
+          console.log("[NEW HOLDER]: ", newTopHolder)
+
+          set((state) => {
+            state.topHolders = [...(state.topHolders ?? []), newTopHolder]
+            state.holders.holders = state.holders.holders + 1
+          })
+        },
+        updateTopTradersWithTx: (tx: SpotTransaction) => {
           if (!get().topTraders) throw new Error("topTraders is null")
 
           const topTraders = get().topTraders || []
 
-          const existingTopTrader = topTraders.find(
-            (trader) => trader.address === transaction.wallet
-          )
+          const existingTopTrader = topTraders.find((trader) => trader.address === tx.wallet)
 
           if (existingTopTrader) {
-            const updatedTopTrader = updateHolderWithTransaction(existingTopTrader, transaction)
+            const updatedTopTrader = updateHolderWithTransaction(existingTopTrader, tx)
 
             set((state) => {
               state.topTraders = topTraders.map((trader) =>
-                trader.address === transaction.wallet ? updatedTopTrader : trader
+                trader.address === tx.wallet ? updatedTopTrader : trader
               )
             })
             return
           }
 
-          if (topTraders.length < 50) {
-            const newTopTrader = createNewTrader(transaction, get().tokenInfo, false)
+          if (topTraders.length < 100) {
+            const newTopTrader = createNewTrader(tx, get().tokenInfo, false)
 
-            if (newTopTrader) {
-              set((state) => {
-                state.topTraders = [...(state.topTraders ?? []), newTopTrader]
-              })
-            }
+            if (!newTopTrader) return
+
+            console.log("[NEW TRADER]: ", newTopTrader)
+
+            set((state) => {
+              state.topTraders = [...(state.topTraders ?? []), newTopTrader]
+            })
           }
+        },
+        updateVolumeInsightsWithTx: (tx: SpotTransaction) => {
+          const volumeInsights = get().volumeInsights
+
+          const { statsByTimeframe, stats24h } = volumeInsights
+
+          if (!statsByTimeframe || !stats24h) return
+
+          const newStatsByTimeframe = updateVolumeInsightsWithTx(statsByTimeframe, tx)
+
+          set((state) => {
+            state.volumeInsights.statsByTimeframe = newStatsByTimeframe
+          })
+        },
+        updatePortfolioDataWithTx: (tx: SpotTransaction) => {
+          const portfolioData = get().portfolioData
+          const currentTokenAddress = get().currentTokenAddress
+
+          if (!portfolioData || !currentTokenAddress) return
+
+          const walletPortfolio = portfolioData[tx.wallet]
+
+          if (!walletPortfolio) return
+
+          const tokenStats = walletPortfolio.tokens[currentTokenAddress]
+
+          const updatedTokenStats = updateTokenStatsWithTx(tx, tokenStats)
+
+          set((state) => {
+            if (state.portfolioData?.[tx.wallet]) {
+              state.portfolioData[tx.wallet]!.tokens[currentTokenAddress] = updatedTokenStats
+            }
+          })
+        },
+        updateTokenInfoWithTx: (tx: SpotTransaction) => {
+          const tokenInfo = get().realTimeTokenInfo
+
+          if (!tokenInfo) return
+
+          set((state) => {
+            state.realTimeTokenInfo = {
+              ...tokenInfo,
+              pool: {
+                ...tokenInfo.pool,
+                price: tx.price_usd,
+                market_cap: tx.market_cap_usd,
+                volume: tx.volume_usd,
+                liquidity:
+                  tokenInfo.pool.liquidity + (tx.kind === "buy" ? tx.volume_usd : -tx.volume_usd),
+                supply: tokenInfo.pool.supply,
+                txns: tokenInfo.pool.txns + 1,
+                buys: tokenInfo.pool.buys + (tx.kind === "buy" ? 1 : 0),
+                sells: tokenInfo.pool.sells + (tx.kind === "sell" ? 1 : 0),
+              },
+            }
+          })
+        },
+        addTransaction: (tx) => {
+          set((state) => {
+            state.transactions = [tx, ...state.transactions]
+          })
+
+          get().actions.updateTokenInfoWithTx(tx)
+          get().actions.updateTopHoldersWithTx(tx)
+          get().actions.updateTopTradersWithTx(tx)
+          get().actions.updateVolumeInsightsWithTx(tx)
+          get().actions.updatePortfolioDataWithTx(tx)
         },
         updateWatchlist: (watchlist) => {
           set((state) => {
@@ -430,6 +720,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           )
         },
         resetStore: () => {
+          get().actions.stopVolumeInsightsRefetch()
           set(initialState)
         },
       },

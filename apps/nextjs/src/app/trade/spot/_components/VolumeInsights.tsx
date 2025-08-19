@@ -1,7 +1,4 @@
-import { useState } from "react"
-
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetTokenStats } from "@shotgun/hooks/trade"
 
 import { Cell } from "~/components/tableCells"
 import { Skeleton } from "~/components/ui"
@@ -10,41 +7,37 @@ import { TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { solanaApiBaseUrl } from "~/constants"
+import useSpotTradingStore from "../useSpotTradingStore"
 
 const VolumeInsightsSkeleton = () => <Skeleton className="flex h-5 w-full" />
 
-const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
-  const [timeframe, setTimeframe] = useState<TrendingTokenTimeframe>("24h")
-
+const VolumeInsights = () => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: stats24h, isLoading: isLoading24h } = useGetTokenStats(solanaApiBaseUrl, {
-    token: tokenAddress,
-    timeframe: "24h",
-  })
+  const volumeInsights = useSpotTradingStore((s) => s.volumeInsights)
+  const isTokenStatsLoading = useSpotTradingStore((s) => s.isTokenStatsLoading)
+  const { setVolumeInsightsTimeframe } = useSpotTradingStore((s) => s.actions)
 
-  const { data: stats, isLoading } = useGetTokenStats(solanaApiBaseUrl, {
-    token: tokenAddress,
-    timeframe: timeframe,
-  })
+  const handleTimeframeChange = async (newTimeframe: TrendingTokenTimeframe) => {
+    await setVolumeInsightsTimeframe(newTimeframe)
+  }
 
   return (
     <div className="flex flex-col gap-4 px-3 py-4">
       <div className="grid grid-cols-4 gap-2">
         <button
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "5m",
+            "border-foreground/60": volumeInsights.timeframe === "5m",
           })}
-          onClick={() => setTimeframe("5m")}
+          onClick={() => handleTimeframeChange("5m")}
         >
           <p className="text-xs">5m</p>
 
-          {isLoading24h ? (
+          {!volumeInsights.stats24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats24h?.price_change["5m"]}
+              value={volumeInsights.stats24h.price_change["5m"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -53,17 +46,17 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
         </button>
 
         <button
-          onClick={() => setTimeframe("1h")}
+          onClick={() => handleTimeframeChange("1h")}
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "1h",
+            "border-foreground/60": volumeInsights.timeframe === "1h",
           })}
         >
           <p className="text-xs">1h</p>
-          {isLoading24h ? (
+          {!volumeInsights.stats24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats24h?.price_change["1h"]}
+              value={volumeInsights.stats24h.price_change["1h"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -72,17 +65,17 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
         </button>
 
         <button
-          onClick={() => setTimeframe("6h")}
+          onClick={() => handleTimeframeChange("6h")}
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "6h",
+            "border-foreground/60": volumeInsights.timeframe === "6h",
           })}
         >
           <p className="text-xs">6h</p>
-          {isLoading24h ? (
+          {!volumeInsights.stats24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats24h?.price_change["6h"]}
+              value={volumeInsights.stats24h.price_change["6h"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -91,17 +84,17 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
         </button>
 
         <button
-          onClick={() => setTimeframe("24h")}
+          onClick={() => handleTimeframeChange("24h")}
           className={cn("hover:bg-accent rounded-md border p-1.5 text-center", {
-            "border-foreground/60": timeframe === "24h",
+            "border-foreground/60": volumeInsights.timeframe === "24h",
           })}
         >
           <p className="text-xs">24h</p>
-          {isLoading24h ? (
+          {!volumeInsights.stats24h ? (
             <VolumeInsightsSkeleton />
           ) : (
             <Cell
-              value={stats24h?.price_change["24h"]}
+              value={volumeInsights.stats24h.price_change["24h"]}
               percentage
               decimals={1}
               className="font-medium"
@@ -114,44 +107,75 @@ const VolumeInsights = ({ tokenAddress }: { tokenAddress: string }) => {
         <div className="grid grid-cols-10 gap-1">
           <div className="col-span-2">
             <p className="text-foreground-tertiary">Vol</p>
-            {isLoading ? (
+            {isTokenStatsLoading ? (
               <VolumeInsightsSkeleton />
             ) : (
-              <Cell value={stats?.volume} colorCoded={false} decimals={1} />
+              <Cell
+                value={volumeInsights.statsByTimeframe?.volume}
+                colorCoded={false}
+                decimals={1}
+              />
             )}
           </div>
           <div className="col-span-3 text-center">
             <p className="text-foreground-tertiary">Buys</p>
-            {isLoading ? (
+            {isTokenStatsLoading ? (
               <VolumeInsightsSkeleton />
             ) : (
               <p className="text-positive">
-                <span>{formatAmount(stats?.buys, { abbreviate: true, decimals: 0 })}</span>/
-                <span>{formatCurrency(stats?.bought, { abbreviate: true, decimals: 1 })}</span>
+                <span>
+                  {formatAmount(volumeInsights.statsByTimeframe?.buys, {
+                    abbreviate: true,
+                    decimals: 0,
+                  })}
+                </span>
+                /
+                <span>
+                  {formatCurrency(volumeInsights.statsByTimeframe?.bought, {
+                    abbreviate: true,
+                    decimals: 1,
+                  })}
+                </span>
               </p>
             )}
           </div>
           <div className="col-span-3 text-center">
             <p className="text-foreground-tertiary">Sells</p>
-            {isLoading ? (
+            {isTokenStatsLoading ? (
               <VolumeInsightsSkeleton />
             ) : (
               <p className="text-destructive">
-                <span> {formatAmount(stats?.sells, { abbreviate: true, decimals: 0 })}</span>/
-                <span>{formatCurrency(stats?.sold, { abbreviate: true, decimals: 1 })}</span>
+                <span>
+                  {" "}
+                  {formatAmount(volumeInsights.statsByTimeframe?.sells, {
+                    abbreviate: true,
+                    decimals: 0,
+                  })}
+                </span>
+                /
+                <span>
+                  {formatCurrency(volumeInsights.statsByTimeframe?.sold, {
+                    abbreviate: true,
+                    decimals: 1,
+                  })}
+                </span>
               </p>
             )}
           </div>
           <div className="col-span-2 text-end">
             <p className="text-foreground-tertiary">Net Vol</p>
-            {isLoading ? <VolumeInsightsSkeleton /> : <Cell value={stats?.net_volume} />}
+            {isTokenStatsLoading ? (
+              <VolumeInsightsSkeleton />
+            ) : (
+              <Cell value={volumeInsights.statsByTimeframe?.net_volume} />
+            )}
           </div>
         </div>
         <div className="bg-positive flex h-1 w-full justify-end rounded-full">
           <span
             className="bg-destructive flex h-full rounded-full"
             style={{
-              width: `${((stats?.sold ?? 0) / ((stats?.bought ?? 0) + (stats?.sold ?? 0))) * 100}%`,
+              width: `${((volumeInsights.statsByTimeframe?.sold ?? 0) / ((volumeInsights.statsByTimeframe?.bought ?? 0) + (volumeInsights.statsByTimeframe?.sold ?? 0))) * 100}%`,
             }}
           />
         </div>

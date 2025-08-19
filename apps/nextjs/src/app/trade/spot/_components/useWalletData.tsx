@@ -28,6 +28,59 @@ import {
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { SOL_ADDRESS } from "~/constants/solana"
 
+const mergeWebsocketBalances = async (
+  apiBalances: WalletBalances,
+  wsBalances: WebsocketBalances
+): Promise<WalletBalances> => {
+  const merged: WalletBalances = { ...apiBalances }
+  for (const address in wsBalances) {
+    if (!merged[address]) merged[address] = {}
+
+    const mergedTokens = merged[address]
+
+    const wsTokens = wsBalances[address]
+
+    for (const token in wsTokens) {
+      const wsData = wsTokens[token]
+
+      if (!wsData) continue
+
+      if (mergedTokens[token]) {
+        mergedTokens[token] = {
+          ...mergedTokens[token],
+          balance: String(wsData.amount),
+          price: mergedTokens[token].price,
+        }
+        continue
+      }
+
+      const url = new URL(`${solanaApiBaseUrl}/tokens/${token}/info`)
+
+      const res = await fetch(url.toString())
+
+      if (!res.ok) continue
+
+      const tokenInfo = (await res.json()) as TokenInfo
+
+      const decimals = tokenInfo.metadata.decimals ?? 0
+
+      mergedTokens[token] = {
+        raw_balance: String(wsData.amount * Math.pow(10, decimals)),
+        balance: String(wsData.amount),
+        decimals,
+        price: tokenInfo.pool.price,
+        metadata: {
+          name: tokenInfo.metadata.name ?? "",
+          "name:": tokenInfo.metadata.name ?? "",
+          symbol: tokenInfo.metadata.symbol ?? "",
+          image: tokenInfo.metadata.image ?? "",
+        },
+      }
+    }
+  }
+  return merged
+}
+
 type WebsocketBalances = Record<string, Record<string, WalletBalance>>
 
 const WalletDataContext = createContext<{
@@ -54,8 +107,8 @@ function useWalletBalancesManager({
   tokenBalancesByWallet,
   websocketProvider,
 }: UseWalletBalancesManagerProps) {
-  const [mergedTokenBalancesByWallet, setMergedTokenBalancesByWallet] = useState<WalletBalances>({})
   const [websocketBalances, setWebsocketBalances] = useState<WebsocketBalances>({})
+  const [mergedTokenBalancesByWallet, setMergedTokenBalancesByWallet] = useState<WalletBalances>({})
 
   const prevWalletAddressesRef = useRef<string[]>([])
 
@@ -63,10 +116,7 @@ function useWalletBalancesManager({
     (address: string) => (balance: WalletBalance) => {
       setWebsocketBalances((prev) => ({
         ...prev,
-        [address]: {
-          ...prev[address],
-          [balance.token]: balance,
-        },
+        [address]: { ...prev[address], [balance.token]: balance },
       }))
     },
     []
@@ -100,47 +150,6 @@ function useWalletBalancesManager({
     prevWalletAddressesRef.current = walletAddresses
   }, [websocketProvider, walletAddresses, handleBalanceUpdate])
 
-  const mergeWebsocketBalances = async (
-    apiBalances: WalletBalances,
-    wsBalances: WebsocketBalances
-  ): Promise<WalletBalances> => {
-    const merged: WalletBalances = { ...apiBalances }
-    for (const address in wsBalances) {
-      if (!merged[address]) merged[address] = {}
-      const mergedTokens = merged[address]
-      const wsTokens = wsBalances[address]
-      for (const token in wsTokens) {
-        const wsData = wsTokens[token]
-        if (!wsData) continue
-        if (mergedTokens[token]) {
-          mergedTokens[token] = {
-            ...mergedTokens[token],
-            balance: String(wsData.amount),
-            price: mergedTokens[token].price,
-          }
-          continue
-        }
-        const url = new URL(`${solanaApiBaseUrl}/tokens/${token}/info`)
-        const res = await fetch(url.toString())
-        if (!res.ok) continue
-        const tokenInfo = (await res.json()) as TokenInfo
-        const decimals = tokenInfo.metadata.decimals ?? 0
-        mergedTokens[token] = {
-          raw_balance: String(wsData.amount * Math.pow(10, decimals)),
-          balance: String(wsData.amount),
-          decimals,
-          price: tokenInfo.pool.price,
-          metadata: {
-            name: tokenInfo.metadata.name ?? "",
-            "name:": tokenInfo.metadata.name ?? "",
-            symbol: tokenInfo.metadata.symbol ?? "",
-            image: tokenInfo.metadata.image ?? "",
-          },
-        }
-      }
-    }
-    return merged
-  }
   return mergedTokenBalancesByWallet
 }
 

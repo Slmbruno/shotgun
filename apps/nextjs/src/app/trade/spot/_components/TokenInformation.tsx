@@ -1,3 +1,4 @@
+import { useMemo } from "react"
 import {
   ChefHat,
   Crosshair,
@@ -21,10 +22,26 @@ import useSpotTradingStore from "../useSpotTradingStore"
 
 const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
   const holders = useSpotTradingStore((s) => s.holders)
+  const topHolders = useSpotTradingStore((s) => s.topHolders)
   const devInfo = useSpotTradingStore((s) => s.devInfo)
   const realTimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
   const isHoldersLoading = useSpotTradingStore((s) => s.isHoldersLoading)
   const isDevInfoLoading = useSpotTradingStore((s) => s.isDevInfoLoading)
+
+  const top10HolderPercent = useMemo(() => {
+    if (!topHolders || topHolders.length === 0) return 0
+
+    const top10 = [...topHolders]
+      .filter((trader) => !trader.tag)
+      .sort((a, b) => b.remaining - a.remaining)
+      .slice(0, 10)
+
+    return (
+      (top10.reduce((acc, curr) => acc + curr.remaining, 0) /
+        (realTimeTokenInfo?.pool.supply ?? 0)) *
+      100
+    )
+  }, [realTimeTokenInfo?.pool.supply, topHolders])
 
   return (
     <>
@@ -34,16 +51,18 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
             <div
               className={cn(
                 "flex items-center gap-1",
-                holders?.top_10_percent && holders.top_10_percent > 15
-                  ? "text-primary-red"
-                  : "text-primary-green"
+                top10HolderPercent > 15 ? "text-primary-red" : "text-primary-green"
               )}
             >
               <UserRoundCheck className="size-3" />
               {isHoldersLoading ? (
                 <Skeleton className="h-5 w-12" />
               ) : (
-                <p className="font-medium">{formatPercentage(holders?.top_10_percent)}</p>
+                <>
+                  <p className="font-medium">
+                    {formatPercentage(top10HolderPercent, { decimals: 2 })}
+                  </p>
+                </>
               )}
             </div>
             <p className="text-foreground-tertiary text-xs">Top 10 H.</p>
@@ -53,7 +72,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
             <div
               className={cn(
                 "flex items-center gap-1",
-                holders?.dev_percent && holders.dev_percent > 25
+                holders.dev_percent && holders.dev_percent > 25
                   ? "text-primary-red"
                   : "text-primary-green"
               )}
@@ -62,7 +81,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
               {isHoldersLoading ? (
                 <Skeleton className="h-5 w-12" />
               ) : (
-                <p className="font-medium">{formatPercentage(holders?.dev_percent)}</p>
+                <p className="font-medium">{formatPercentage(holders.dev_percent)}</p>
               )}
             </div>
             <p className="text-foreground-tertiary text-xs">Dev H.</p>
@@ -71,7 +90,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
           <div
             className={cn(
               "flex flex-col items-center gap-1",
-              holders?.insiders_percent && holders.insiders_percent > 5
+              holders.insiders_percent && holders.insiders_percent > 5
                 ? "text-primary-red"
                 : "text-primary-green"
             )}
@@ -81,7 +100,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
               {isHoldersLoading ? (
                 <Skeleton className="h-5 w-12" />
               ) : (
-                <p className="font-medium">{formatPercentage(holders?.insiders_percent)}</p>
+                <p className="font-medium">{formatPercentage(holders.insiders_percent)}</p>
               )}
             </div>
             <p className="text-foreground-tertiary text-xs">Insiders</p>
@@ -92,7 +111,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
           <div
             className={cn(
               "flex flex-col items-center gap-1",
-              holders?.snipers_percent && holders.snipers_percent > 5
+              holders.snipers_percent && holders.snipers_percent > 5
                 ? "text-primary-red"
                 : "text-primary-green"
             )}
@@ -102,7 +121,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
               {isHoldersLoading ? (
                 <Skeleton className="h-5 w-12" />
               ) : (
-                <p className="font-medium">{formatPercentage(holders?.snipers_percent)}</p>
+                <p className="font-medium">{formatPercentage(holders.snipers_percent)}</p>
               )}
             </div>
             <p className="text-foreground-tertiary text-xs">Snipers</p>
@@ -154,7 +173,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
                 <Skeleton className="h-5 w-12" />
               ) : (
                 <p className="font-medium">
-                  {formatAmount(holders?.holders, { abbreviate: true, decimals: 0 })}
+                  {formatAmount(holders.holders, { abbreviate: true, decimals: 0 })}
                 </p>
               )}
             </div>

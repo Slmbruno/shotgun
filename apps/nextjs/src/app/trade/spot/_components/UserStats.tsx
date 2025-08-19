@@ -1,6 +1,4 @@
-import { useMemo } from "react"
-
-import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
+import { useEffect, useMemo } from "react"
 
 import { Cell } from "~/components/tableCells"
 import { Separator } from "~/components/ui"
@@ -8,25 +6,27 @@ import { Separator } from "~/components/ui"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { solanaApiBaseUrl } from "~/constants"
+import useSpotTradingStore from "../useSpotTradingStore"
 import { useWalletDataClient } from "./useWalletData"
 
 const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
-
   const { walletBalances, isLoadingBalances } = useWalletDataClient()
 
-  const { data: portfolioData, isLoading: isPortfolioLoading } = useBatchPortfolioQuery(
-    solanaApiBaseUrl,
-    activeWallets
-  )
+  const fetchPortfolioData = useSpotTradingStore((s) => s.actions.fetchPortfolioData)
+  const portfolioData = useSpotTradingStore((s) => s.portfolioData)
+  const isPortfolioLoading = useSpotTradingStore((s) => s.isPortfolioLoading)
+
+  useEffect(() => {
+    void fetchPortfolioData(activeWallets)
+  }, [])
 
   const walletStats = useMemo(() => {
     const stats = { bought: 0, sold: 0, holdings: 0, pnl: 0, roi: 0 }
 
-    if (isPortfolioLoading || isLoadingBalances || !portfolioData?.wallets) return stats
+    if (isPortfolioLoading || isLoadingBalances || !portfolioData) return stats
 
-    Object.entries(portfolioData.wallets).forEach(([walletAddress, balances]) => {
+    Object.entries(portfolioData).forEach(([walletAddress, balances]) => {
       const tokenStats = balances.tokens[tokenAddress]
 
       if (tokenStats) {
@@ -34,6 +34,7 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
         stats.sold += tokenStats.sold_usd
         stats.pnl += tokenStats.realized
       }
+
       const pulsarData = walletBalances?.[walletAddress]?.[tokenAddress]
 
       if (pulsarData) {
@@ -44,8 +45,9 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
       stats.roi = (stats.pnl / stats.bought) * 100
     })
 
+    console.log("[STATS]: ", stats)
     return stats
-  }, [isLoadingBalances, isPortfolioLoading, portfolioData?.wallets, tokenAddress, walletBalances])
+  }, [isLoadingBalances, isPortfolioLoading, portfolioData, tokenAddress, walletBalances])
 
   return (
     <div className="bg-card col-span-4 flex h-[75px] shrink-0 rounded-md border py-2">
