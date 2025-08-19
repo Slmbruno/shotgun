@@ -13,6 +13,7 @@ import ClaimRewardsCard from "~/app/affiliates/_components/ClaimRewardsCard"
 import { GraphCard, MissionsAccordion } from "~/app/rewards/_components"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
@@ -198,25 +199,30 @@ const RewardsPage = () => {
             />
           </div>
 
-          <div className="mt-6 flex w-full items-center justify-between">
-            <div className="flex max-w-4xl flex-grow flex-col">
-              <p className="text-foreground mb-2 text-xl font-semibold">Airdrop Quests</p>
-              <p className="text-foreground-tertiary text-base">
-                You will receive 10% of referred users' taker fees, less any fee discount they
-                receive. Referral rewards apply for a user's first $1B in volume and referral
-                discounts apply for a user's first $25M in volume.
-              </p>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <div className="mt-6 flex w-full items-center justify-between">
+              <div className="flex max-w-4xl flex-grow flex-col">
+                <p className="text-foreground mb-2 text-xl font-semibold">Airdrop Quests</p>
+                <p className="text-foreground-tertiary text-base">
+                  You will receive 10% of referred users' taker fees, less any fee discount they
+                  receive. Referral rewards apply for a user's first $1B in volume and referral
+                  discounts apply for a user's first $25M in volume.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="mt-6 flex flex-col gap-5">
-            <MissionsAccordion category={MissionCategory.TRADING} missions={tradingMissions} />
-            <MissionsAccordion category={MissionCategory.COMMUNITY} missions={communityMissions} />
-            <MissionsAccordion
-              category={MissionCategory.GETTING_STARTED}
-              missions={gettingStartedMissions}
-            />
-          </div>
+            <div className="mt-6 flex flex-col gap-5">
+              <MissionsAccordion category={MissionCategory.TRADING} missions={tradingMissions} />
+              <MissionsAccordion
+                category={MissionCategory.COMMUNITY}
+                missions={communityMissions}
+              />
+              <MissionsAccordion
+                category={MissionCategory.GETTING_STARTED}
+                missions={gettingStartedMissions}
+              />
+            </div>
+          </FeatureEnabled>
         </AuthProtectionOverlay>
       </div>
     )
@@ -333,55 +339,57 @@ const RewardsPage = () => {
         </Carousel>
       )}
 
-      {mobileView === "missions" && (
-        <div className="flex h-full flex-col">
-          <div className="flex w-full items-center justify-between p-4">
-            <div className="flex flex-grow flex-col">
-              <p className="text-foreground mb-2 text-base font-semibold lg:text-xl">
-                Airdrop Quests
-              </p>
-              <p className="text-foreground-tertiary lg:text-base">
-                You will receive 10% of referred users' taker fees, less any fee discount they
-                receive. Referral rewards apply for a user's first $1B in volume and referral
-                discounts apply for a user's first $25M in volume.
-              </p>
+      <FeatureEnabled featureFlag="QA_TESTING">
+        {mobileView === "missions" && (
+          <div className="flex h-full flex-col">
+            <div className="flex w-full items-center justify-between p-4">
+              <div className="flex flex-grow flex-col">
+                <p className="text-foreground mb-2 text-base font-semibold lg:text-xl">
+                  Airdrop Quests
+                </p>
+                <p className="text-foreground-tertiary lg:text-base">
+                  You will receive 10% of referred users' taker fees, less any fee discount they
+                  receive. Referral rewards apply for a user's first $1B in volume and referral
+                  discounts apply for a user's first $25M in volume.
+                </p>
+              </div>
+            </div>
+
+            <MainTab
+              activeTab={category}
+              className="mb-4 border-b"
+              tabs={Object.values(MissionCategory).map((category) => ({
+                value: category,
+                label: category
+                  .split("_")
+                  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                  .join(" "),
+              }))}
+              onChange={setCategory}
+            />
+
+            <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-scroll p-4">
+              {category === MissionCategory.TRADING && (
+                <MissionsAccordion category={MissionCategory.TRADING} missions={tradingMissions} />
+              )}
+
+              {category === MissionCategory.COMMUNITY && (
+                <MissionsAccordion
+                  category={MissionCategory.COMMUNITY}
+                  missions={communityMissions}
+                />
+              )}
+
+              {category === MissionCategory.GETTING_STARTED && (
+                <MissionsAccordion
+                  category={MissionCategory.GETTING_STARTED}
+                  missions={gettingStartedMissions}
+                />
+              )}
             </div>
           </div>
-
-          <MainTab
-            activeTab={category}
-            className="mb-4 border-b"
-            tabs={Object.values(MissionCategory).map((category) => ({
-              value: category,
-              label: category
-                .split("_")
-                .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(" "),
-            }))}
-            onChange={setCategory}
-          />
-
-          <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-scroll p-4">
-            {category === MissionCategory.TRADING && (
-              <MissionsAccordion category={MissionCategory.TRADING} missions={tradingMissions} />
-            )}
-
-            {category === MissionCategory.COMMUNITY && (
-              <MissionsAccordion
-                category={MissionCategory.COMMUNITY}
-                missions={communityMissions}
-              />
-            )}
-
-            {category === MissionCategory.GETTING_STARTED && (
-              <MissionsAccordion
-                category={MissionCategory.GETTING_STARTED}
-                missions={gettingStartedMissions}
-              />
-            )}
-          </div>
-        </div>
-      )}
+        )}
+      </FeatureEnabled>
 
       <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
         <button
@@ -404,15 +412,17 @@ const RewardsPage = () => {
           Analytics
         </button>
 
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            mobileView === "missions" && "text-primary"
-          )}
-          onClick={() => setMobileView("missions")}
-        >
-          Missions
-        </button>
+        <FeatureEnabled featureFlag="QA_TESTING">
+          <button
+            className={cn(
+              "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+              mobileView === "missions" && "text-primary"
+            )}
+            onClick={() => setMobileView("missions")}
+          >
+            Missions
+          </button>
+        </FeatureEnabled>
       </div>
     </div>
   )

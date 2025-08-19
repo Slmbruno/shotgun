@@ -43,14 +43,16 @@ const AccountMenu = () => {
             <p className="text-foreground-tertiary">{profile.email}</p>
           </div>
 
-          <DropdownMenuItem asChild>
-            <Link href="/settings">
-              <span>Account Settings</span>
-              <Settings size={16} className="stroke-foreground-tertiary" />
-            </Link>
-          </DropdownMenuItem>
+          <FeatureEnabled featureFlag="QA_TESTING">
+            <DropdownMenuItem asChild>
+              <Link href="/settings">
+                <span>Account Settings</span>
+                <Settings size={16} className="stroke-foreground-tertiary" />
+              </Link>
+            </DropdownMenuItem>
 
-          <DropdownMenuSeparator />
+            <DropdownMenuSeparator />
+          </FeatureEnabled>
 
           <DropdownMenuGroup className="flex flex-col gap-2">
             <DropdownMenuItem asChild>
