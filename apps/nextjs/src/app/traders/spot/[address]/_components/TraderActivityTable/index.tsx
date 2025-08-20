@@ -76,7 +76,7 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
         ...trade,
         maxValue: maxUSDValue,
       }))
-      .filter((trade) => trade.token.denom !== "SOL")
+      .filter((trade) => trade.token.denom !== "SOL" && trade.token.denom !== "USDC")
   }, [data?.pages, isLoading])
 
   const columnsData = useMemo(
