@@ -1,10 +1,10 @@
-import { ArrowDown, ArrowUp, LineChart, Star, X } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { ArrowUpRight, StarIcon, X } from "lucide-react"
 
 import { useFavoriteAssets } from "../hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
-import { FeatureEnabled } from "~/components/FeatureEnabled"
-import { Button, Separator } from "~/components/ui"
+import { buttonVariants } from "~/components/ui/Button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn } from "@shotgun/utils"
@@ -13,79 +13,68 @@ import { formatPercentage } from "@shotgun/utils/format"
 import useSpotTradingStore from "../useSpotTradingStore"
 
 export const WatchlistBar = () => {
-  const { formatCurrency } = useCurrencyFormatter()
-
   const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+
+  const router = useRouter()
+  const { formatCurrency } = useCurrencyFormatter()
 
   const watchlist = useSpotTradingStore((s) => s.watchlist)
 
   return (
-    <div className="hidden w-full items-center gap-1.5 border-y px-6 py-2 lg:flex">
-      <div className="flex items-center gap-1">
-        <button
-          disabled
-          className="rounded-xs p-1"
-          // onClick={() => setIsWatchlistOpen(!isWatchlistOpen)}
-        >
-          <Star className="stroke-foreground size-3" />
-        </button>
+    <div className="hidden h-10 items-center gap-x-3 border-y px-6 py-1 lg:flex">
+      <StarIcon className="stroke-primary-yellow fill-primary-yellow size-3" />
 
-        <FeatureEnabled featureFlag="DEV_ENV">
-          <button className="hover:bg-accent rounded-xs p-1">
-            <LineChart className="stroke-foreground-tertiary size-3" />
-          </button>
-        </FeatureEnabled>
-      </div>
+      {favoriteAssets.map((asset) => {
+        const price = watchlist[asset.address]?.price ?? 0
+        const priceChange = watchlist[asset.address]?.price_change ?? 0
 
-      <>
-        <Separator orientation="vertical" className="h-3" />
-
-        <div className="flex items-center gap-3">
-          {favoriteAssets.map((asset) => {
-            const price = watchlist[asset.address]?.price ?? 0
-            const priceChange = watchlist[asset.address]?.price_change ?? 0
-
-            return (
-              <div key={asset.address} className="group flex items-center gap-1 text-xs">
-                <p className="text-foreground-secondary">{asset.denom}</p>
-                <p className="text-foreground-tertiary opacity-60">
-                  {formatCurrency(price, {
-                    abbreviate: true,
-                    precision: 4,
+        return (
+          <div
+            key={asset.address}
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "group cursor-pointer px-2 text-xs"
+            )}
+            onClick={() => router.push(`/trade/spot?token=${asset.address}`)}
+          >
+            <p className="group-hover:underline">{asset.denom}</p>
+            <div className="text-foreground-tertiary ml-1 flex gap-2 font-medium">
+              {formatCurrency(price, {
+                abbreviate: true,
+                precision: 4,
+              })}
+              <div
+                className={cn("flex items-center gap-1", {
+                  "text-destructive": priceChange < 0,
+                  "text-positive": priceChange > 0,
+                })}
+              >
+                <ArrowUpRight
+                  className={cn("size-3", {
+                    "rotate-90": priceChange < 0,
                   })}
-                </p>
-
-                {priceChange > 0 ? (
-                  <ArrowUp className="stroke-positive size-3" />
-                ) : (
-                  <ArrowDown className="stroke-destructive size-3" />
-                )}
-                <p
-                  className={cn("text-xs", priceChange > 0 ? "text-positive" : "text-destructive")}
-                >
-                  {formatPercentage(priceChange)}
-                </p>
-
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      className="opacity-0 group-hover:opacity-100 hover:bg-transparent"
-                      onClick={() =>
-                        setFavoriteAssets(favoriteAssets.filter((a) => a.address !== asset.address))
-                      }
-                    >
-                      <X className="stroke-foreground-tertiary size-3" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>Remove {asset.denom} from watchlist</TooltipContent>
-                </Tooltip>
+                />
+                {formatPercentage(Math.abs(priceChange) * 100)}
               </div>
-            )
-          })}
-        </div>
-      </>
+
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    className="opacity-0 group-hover:opacity-100"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setFavoriteAssets(favoriteAssets.filter((a) => a.address !== asset.address))
+                    }}
+                  >
+                    <X className="stroke-foreground-secondary hover:stroke-foreground size-3" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>Remove {asset.denom} from watchlist</TooltipContent>
+              </Tooltip>
+            </div>
+          </div>
+        )
+      })}
     </div>
   )
 }

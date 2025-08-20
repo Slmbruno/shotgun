@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { ArrowLeft, ArrowUpRight, BarChartBig, BookOpen, StarIcon } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, BarChartBig, BookOpen, StarIcon, X } from "lucide-react"
 import { parseAsString, useQueryState } from "nuqs"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
@@ -18,7 +18,7 @@ import AccountTable from "~/app/trade/perps/_components/account-table"
 import { Card } from "~/components/Card"
 import ResizableDiv from "~/components/ResizeableDiv"
 import TVChartContainer from "~/components/TVChartContainer"
-import Button from "~/components/ui/Button"
+import { buttonVariants } from "~/components/ui/Button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn } from "@shotgun/utils"
@@ -34,7 +34,7 @@ export default function TradeClient() {
 
   const [mobileView, setMobileView] = useState<"markets" | "order-book">("markets")
   const [showOrderBookListing, setShowOrderBookListing] = useState(false)
-  const [favoriteAssets] = usePerpsFavoriteAssets()
+  const [favoriteAssets, setFavoriteAssets] = usePerpsFavoriteAssets()
 
   const userAddress = useHyperliquidAddressWithFallback()
 
@@ -93,7 +93,8 @@ export default function TradeClient() {
   return (
     <div className="flex size-full flex-col">
       <div className="hidden h-10 items-center gap-x-3 border-y px-6 py-1 lg:flex">
-        <StarIcon className="stroke-primary size-3" />
+        <StarIcon className="stroke-primary-yellow fill-primary-yellow size-3" />
+
         {favoriteAssetsWithCtx.map((asset) => {
           if (!asset.ctx) return null
 
@@ -101,20 +102,21 @@ export default function TradeClient() {
             (Number(asset.ctx.midPx) - Number(asset.ctx.prevDayPx)) / Number(asset.ctx.midPx)
 
           return (
-            <Button
+            <div
               key={asset.name}
-              className="px-1 text-xs"
-              variant="ghost"
-              size="sm"
+              className={cn(
+                buttonVariants({ variant: "ghost", size: "sm" }),
+                "group cursor-pointer px-2 text-xs"
+              )}
               onClick={() => setSelectedAsset(asset.name)}
             >
-              {asset.name}
+              <p className="group-hover:underline">{asset.name}</p>
               <div className="text-foreground-tertiary ml-1 flex gap-2 font-medium">
                 {formatCurrency(asset.ctx.midPx)}
                 <div
                   className={cn("flex items-center gap-1", {
                     "text-destructive": Number(priceChange) < 0,
-                    "text-primary": Number(priceChange) > 0,
+                    "text-positive": Number(priceChange) > 0,
                   })}
                 >
                   <ArrowUpRight
@@ -124,8 +126,22 @@ export default function TradeClient() {
                   />
                   {formatPercentage(Math.abs(priceChange) * 100)}
                 </div>
+
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      className="opacity-0 group-hover:opacity-100"
+                      onClick={() => {
+                        setFavoriteAssets(favoriteAssets.filter((a) => a !== asset.name))
+                      }}
+                    >
+                      <X className="stroke-foreground-secondary hover:stroke-foreground size-3" />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent>Remove {asset.name} from watchlist</TooltipContent>
+                </Tooltip>
               </div>
-            </Button>
+            </div>
           )
         })}
       </div>
