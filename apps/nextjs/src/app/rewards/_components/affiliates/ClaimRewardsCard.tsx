@@ -57,7 +57,7 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
 
   let buttonText = "Claim Rewards"
   if (isClaimDisabled && claimableLamports < MIN_LAMPORTS) {
-    buttonText = `Claimable amount below ${formatSolAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
+    buttonText = `Claimable above ${formatSolAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
   } else if (claimLoading) {
     buttonText = "Claiming..."
   }

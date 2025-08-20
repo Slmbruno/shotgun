@@ -1,7 +1,6 @@
 import React from "react"
 import { UseQueryResult } from "@tanstack/react-query"
 
-import { TimeseriesChart } from "~/app/rewards/_components"
 import { Card, CardContent } from "~/components/Card"
 import Loader from "~/components/Loader"
 import {
@@ -14,6 +13,8 @@ import {
 
 import { ReferralTier, referralTierLabelMap } from "@shotgun/types/affiliates"
 import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
+
+import TimeseriesChart from "./TimeseriesChart"
 
 type Props = {
   title: string

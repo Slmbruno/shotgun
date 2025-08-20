@@ -5,7 +5,7 @@ import Loader from "~/components/Loader"
 
 import { ReferralTimeSeries } from "@shotgun/types/affiliates"
 
-import { ReferralsChart } from "."
+import ReferralsChart from "./ReferralsChart"
 
 type Props = {
   title: string

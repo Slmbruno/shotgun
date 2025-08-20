@@ -78,16 +78,16 @@ const AccountMenu = () => {
             </FeatureEnabled>
 
             <DropdownMenuItem asChild>
-              <Link href="/affiliates">
-                <span>Referrals</span>
-                <Megaphone size={16} className="stroke-foreground-tertiary" />
+              <Link href="/rewards?tab=cashback">
+                <span>Rewards</span>
+                <Gift size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
-              <Link href="/rewards">
-                <span>Rewards</span>
-                <Gift size={16} className="stroke-foreground-tertiary" />
+              <Link href="/rewards?tab=affiliates">
+                <span>Affiliates</span>
+                <Megaphone size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
           </DropdownMenuGroup>

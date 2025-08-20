@@ -10,8 +10,8 @@ import {
   useAffiliateVolumeTimeseriesQuery,
 } from "@shotgun/hooks/affiliates"
 
-import GraphCard from "~/app/affiliates/_components/GraphCard"
-import StatsCard from "~/app/affiliates/_components/StatsCard"
+import GraphCard from "~/app/rewards/_components/affiliates/GraphCard"
+import StatsCard from "~/app/rewards/_components/affiliates/StatsCard"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import {
   Select,

@@ -9,7 +9,7 @@ import { ReferralTimeSeries } from "@shotgun/types/affiliates"
 import { TimeSeriesPoint } from "@shotgun/types/timeSeries"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { defaultChartOptions } from "../../../constants/charts"
+import { defaultChartOptions } from "~/constants/charts"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

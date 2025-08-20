@@ -15,13 +15,9 @@ import {
   useAffiliateVolumeTimeseriesQuery,
 } from "@shotgun/hooks/affiliates"
 
-import { Button, TabButton } from "../../components/ui"
-import { GlobalReferralsTable, MyReferralsTable } from "./_components"
-import ClaimRewardsCard from "./_components/ClaimRewardsCard"
-import EditAffiliateCodeDialog from "./_components/EditAffiliateCodeDialog"
-import GraphCard from "./_components/GraphCard"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
+import { Button, TabButton } from "~/components/ui"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 import {
   Select,
@@ -39,11 +35,16 @@ import { useAccountStore } from "@shotgun/zustand"
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
+import ClaimRewardsCard from "./ClaimRewardsCard"
+import EditAffiliateCodeDialog from "./EditAffiliateCodeDialog"
+import GlobalReferralsTable from "./GlobalReferralsTable"
+import GraphCard from "./GraphCard"
+import MyReferralsTable from "./MyReferralsTable"
 
 const tabs = ["Global Leaderboard", "My Referrals"] as const
 type Tab = (typeof tabs)[number]
 
-const ReferralsPage = () => {
+const Affiliates = () => {
   const [activeTab, setActiveTab] = useState<Tab>("Global Leaderboard")
   const [mobileView, setMobileView] = useState<"overview" | "leaderboard" | "stats">("overview")
   const [tier, setTier] = useQueryState(
@@ -70,9 +71,7 @@ const ReferralsPage = () => {
 
   if (isDesktop) {
     return (
-      <div className="mx-auto flex w-full max-w-6xl flex-col lg:py-10">
-        <h1 className="mb-8 text-2xl font-medium">Call your friends and get paid!</h1>
-
+      <div className="mx-auto flex w-full max-w-6xl flex-col">
         <div className="flex flex-col gap-5">
           <Card>
             <CardContent className="flex-row justify-between">
@@ -392,4 +391,4 @@ const ReferralsPage = () => {
   )
 }
 
-export default ReferralsPage
+export default Affiliates

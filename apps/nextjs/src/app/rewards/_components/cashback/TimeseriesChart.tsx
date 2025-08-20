@@ -8,7 +8,7 @@ import noData from "highcharts/modules/no-data-to-display"
 import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
 import { formatAmount, lamportsToSol } from "@shotgun/utils/format"
 
-import { defaultChartOptions } from "../../../constants/charts"
+import { defaultChartOptions } from "../../../../constants/charts"
 
 if (typeof Highcharts === "object") {
   noData(Highcharts)

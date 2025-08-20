@@ -227,10 +227,10 @@ const Header = () => {
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
-                    "text-primary!": startPath === "affiliates",
+                    "text-primary!": startPath === "rewards",
                   })}
                 >
-                  <Link href="/affiliates">Affiliates</Link>
+                  <Link href="/rewards">Rewards</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 
@@ -350,11 +350,11 @@ const Header = () => {
               Portfolio
             </Link>
             <Link
-              href="/affiliates"
+              href="/rewards"
               onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "affiliates" })}
+              className={cn("px-3 py-2", { "text-primary!": startPath === "rewards" })}
             >
-              Affiliates
+              Rewards
             </Link>
             <Link
               href="/swap"
