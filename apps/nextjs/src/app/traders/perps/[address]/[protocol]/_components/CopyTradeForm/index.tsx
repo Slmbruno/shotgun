@@ -6,8 +6,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import * as z from "zod"
 
-import { useWalletBalances } from "~/hooks"
-
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Button, Input, Switch, TabSwitch } from "~/components/ui"
 import { Form, FormControl, FormField, FormItem, FormMessage } from "~/components/ui/Form"
 
@@ -47,7 +46,9 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
 
   // const copyTradeMutation = useCreateCopyTradeMutation(executionApiBaseUrl)
 
-  const { totalSolAmount, totalSolValue } = useWalletBalances(primaryWallet ?? "")
+  const { balancesByWallet } = useWalletDataClient()
+  const totalSolAmount = balancesByWallet[primaryWallet ?? ""]?.solAmount ?? 0
+  const totalSolValue = balancesByWallet[primaryWallet ?? ""]?.solValue ?? 0
 
   const ctActivePreset = useSettingsStore((s) => s.copyTrading.ctActivePreset)
   const { setCTActivePreset } = useSettingsStore((s) => s.actions)

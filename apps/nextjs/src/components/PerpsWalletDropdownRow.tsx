@@ -23,7 +23,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
 
   if (wallet.chain !== ChainKeys.SOLANA)
     return (
-      <div className="flex w-full items-center justify-between px-4 py-3">
+      <div className="flex w-full items-center justify-between gap-5 px-4 py-3">
         <div className="flex items-center">
           <Checkbox checked={true} disabled />
 
@@ -37,7 +37,7 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
             <p className="font-medium">Perps Wallet</p>
 
             <div className="flex items-center gap-1">
-              <p className="text-foreground-tertiary text-xs">
+              <p className="text-foreground-secondary text-xs">
                 {formatAddress(perpsWallet?.address ?? "")}
               </p>
               <CopyButton text={perpsWallet?.address ?? ""} size={12} />
@@ -46,12 +46,11 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
         </div>
 
         <div className="flex items-center gap-1">
-          <Image src="/usdc-hyperliquid.svg" alt="usdc-hyperliquid" width={12} height={12} />
-          <p className="text-foreground-tertiary text-xs">
+          <Image src="/usdc-hyperliquid.svg" alt="usdc-hyperliquid" width={16} height={16} />
+          <p className="text-foreground-secondary">
             {formatAmount(webData2?.clearinghouseState.withdrawable, {
               precision: 2,
             })}{" "}
-            USDC
           </p>
         </div>
       </div>

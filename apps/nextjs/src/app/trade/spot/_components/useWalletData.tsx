@@ -10,7 +10,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS } from "~/constants/solana"
+import { SOL_ADDRESS, USDC_SOL_ADDRESS } from "~/constants/solana"
 import { useWalletBalancesStore } from "./useWalletBalancesStore"
 
 const WalletDataContext = createContext<{
@@ -21,7 +21,10 @@ const WalletDataContext = createContext<{
   isLoadingWallets: boolean
   isLoadingBalances: boolean
   totalWalletBalances: { totalSolAmount: number; totalSolValue: number }
-  balancesByWallet: Record<string, { solValue: number; solAmount: number }>
+  balancesByWallet: Record<
+    string,
+    { solValue: number; solAmount: number; usdcValue: number; usdcAmount: number }
+  >
 } | null>(null)
 
 export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
@@ -53,26 +56,33 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
   }, [wallets])
 
   const { totalWalletBalances, balancesByWallet } = useMemo(() => {
-    const balancesByWallet: Record<string, { solValue: number; solAmount: number }> = {}
+    const balancesByWallet: Record<
+      string,
+      { solValue: number; solAmount: number; usdcValue: number; usdcAmount: number }
+    > = {}
 
     const totalWalletBalances = Object.entries(balances).reduce(
       (acc, [address, tokenBalances]) => {
         if (!address) return acc
 
         const solData = tokenBalances[SOL_ADDRESS]
-
+        const usdcData = tokenBalances[USDC_SOL_ADDRESS]
         const solAmount = Number(solData?.balance ?? 0)
-
         const solValue = solAmount * (solData?.price ?? 0)
 
-        balancesByWallet[address] = { solValue, solAmount }
+        const usdcAmount = Number(usdcData?.balance ?? 0)
+        const usdcValue = usdcAmount * (usdcData?.price ?? 0)
+
+        balancesByWallet[address] = { solValue, solAmount, usdcValue, usdcAmount }
 
         return {
           totalSolAmount: acc.totalSolAmount + solAmount,
           totalSolValue: acc.totalSolValue + solValue,
+          totalUsdcAmount: acc.totalUsdcAmount + usdcAmount,
+          totalUsdcValue: acc.totalUsdcValue + usdcValue,
         }
       },
-      { totalSolAmount: 0, totalSolValue: 0 }
+      { totalSolAmount: 0, totalSolValue: 0, totalUsdcAmount: 0, totalUsdcValue: 0 }
     )
 
     return { totalWalletBalances, balancesByWallet }

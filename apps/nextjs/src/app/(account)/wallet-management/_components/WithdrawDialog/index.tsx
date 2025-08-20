@@ -14,10 +14,10 @@ import { z } from "zod"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useSolNativeTransferMutation } from "@shotgun/hooks/execution"
-import { useWalletBalances } from "~/hooks"
 
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Loader from "~/components/Loader"
 import { Button, Image, Input, Separator } from "~/components/ui"
 import { buttonVariants } from "~/components/ui/Button"
@@ -74,7 +74,9 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
-  const { totalSolAmount, solValue } = useWalletBalances(fromWallet)
+  const { balancesByWallet } = useWalletDataClient()
+  const totalSolAmount = balancesByWallet[fromWallet]?.solAmount ?? 0
+  const solValue = balancesByWallet[fromWallet]?.solValue ?? 0
 
   const withdrawSchema = useMemo(
     () =>

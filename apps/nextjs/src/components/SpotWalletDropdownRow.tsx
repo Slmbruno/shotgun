@@ -2,7 +2,7 @@ import React from "react"
 import Image from "next/image"
 import { Star } from "lucide-react"
 
-import { useWalletBalances } from "~/hooks"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { Wallet } from "@shotgun/types/account"
 import { cn } from "@shotgun/utils"
@@ -22,11 +22,12 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const setActiveWallet = useAccountStore((s) => s.actions.setActiveWallet)
-  const { totalSolAmount, usdcBalance } = useWalletBalances(wallet.address)
+
+  const { balancesByWallet } = useWalletDataClient()
 
   return (
     <div
-      className={cn("flex w-full items-center justify-between gap-2 px-4 py-3", {
+      className={cn("flex w-full items-center justify-between gap-5 px-4 py-3", {
         // "from-primary/10 to-background/0 bg-gradient-to-r": activeWallets.includes(wallet.address),
       })}
     >
@@ -62,15 +63,15 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
 
       <div className="flex flex-col items-end">
         <div className="flex items-center gap-1">
-          <Image src="/Solana.svg" alt="SOL" width={9} height={9} />
-          <p className="text-foreground-tertiary text-xs">
-            {formatAmount(totalSolAmount, { precision: 2 })}
+          <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
+          <p className="text-foreground-secondary">
+            {formatAmount(balancesByWallet[wallet.address]?.solAmount ?? 0, { precision: 2 })}
           </p>
         </div>
         <div className="flex items-center gap-1">
-          <Image src="/usdc-solana.svg" alt="usdc-solana" width={12} height={12} />
-          <p className="text-foreground-tertiary text-xs">
-            {formatAmount(usdcBalance, { precision: 2 })}
+          <Image src="/usdc-solana.svg" alt="usdc-solana" width={16} height={16} />
+          <p className="text-foreground-secondary">
+            {formatAmount(balancesByWallet[wallet.address]?.usdcAmount ?? 0, { precision: 2 })}
           </p>
         </div>
       </div>

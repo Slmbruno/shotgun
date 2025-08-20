@@ -2,7 +2,8 @@ import React from "react"
 import Image from "next/image"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useWalletBalances } from "~/hooks"
+
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
@@ -18,7 +19,10 @@ const USDCBalanceCell = ({ wallet }: Props) => {
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   const { formatCurrency } = useCurrencyFormatter()
-  const { usdcBalance, usdcValue } = useWalletBalances(isHyperliquidWallet ? "" : wallet.address)
+  const { balancesByWallet } = useWalletDataClient()
+
+  const usdcBalance = balancesByWallet[wallet.address]?.usdcAmount ?? 0
+  const usdcValue = balancesByWallet[wallet.address]?.usdcValue ?? 0
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 

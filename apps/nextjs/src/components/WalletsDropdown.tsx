@@ -106,10 +106,10 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
 
               <div className="flex items-center gap-1">
                 <Image
-                  src="/USD.png"
+                  src="/usdc-hyperliquid.svg"
                   alt="USD"
-                  width={12}
-                  height={12}
+                  width={16}
+                  height={16}
                   className="rounded-full border"
                 />
                 <p className="text-xs font-medium">
