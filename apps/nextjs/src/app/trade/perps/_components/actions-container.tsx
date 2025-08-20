@@ -561,7 +561,7 @@ const ActionsContainer = ({
 
         <div className="text-foreground-secondary flex flex-col gap-2 border-t p-3">
           <div className="flex justify-between">
-            <p>Available Balance</p>
+            <p>Available to Trade</p>
             <p>{formatCurrency(availableToTrade)}</p>
           </div>
           <div className="flex justify-between">
@@ -850,7 +850,7 @@ const ActionsContainer = ({
 
         <div className="text-foreground-secondary flex flex-col gap-2 border-t p-3">
           <div className="flex justify-between">
-            <p>Available Balance</p>
+            <p>Available to Trade</p>
             <p>{formatCurrency(availableToTrade)}</p>
           </div>
 
