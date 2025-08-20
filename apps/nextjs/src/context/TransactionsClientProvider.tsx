@@ -6,6 +6,8 @@ import { useQueryClient } from "@tanstack/react-query"
 import { txToaster, TxToasterData } from "~/app/swap/_components/SwapToaster"
 import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 
+import { useCountdownTimerContext } from "./CountdownTimerContext"
+
 const TimeoutError = (tx: TxInfo) =>
   new Error(
     JSON.stringify({
@@ -37,6 +39,8 @@ const TxClientContext = createContext<{
 
 export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const [txs, setTxs] = useState<TxInfo[]>([])
+
+  const { completeFirstTrade, isActive } = useCountdownTimerContext()
 
   const queryClient = useQueryClient()
 
@@ -100,6 +104,8 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
             inTokenSymbol: tx.inToken.symbol,
             outTokenSymbol: tx.outToken.symbol,
           })
+
+          if (isActive) completeFirstTrade()
 
           cleanUp(tx.hash)
         }

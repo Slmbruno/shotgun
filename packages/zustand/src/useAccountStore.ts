@@ -38,6 +38,7 @@ interface Actions {
 
   toggleFRFavorite: (denom: string) => void
   toggleOIFavorite: (denom: string) => void
+  setFirstTradeCompleted: (completed: boolean) => void
 }
 
 export interface AccountStoreState {
@@ -52,6 +53,7 @@ export interface AccountStoreState {
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
+  firstTradeCompleted: boolean
   actions: Actions
 }
 
@@ -74,6 +76,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
     oi: [],
   },
   flashBuy: false,
+  firstTradeCompleted: false,
 }
 
 const useAccountStore = create<AccountStoreState>()(
@@ -157,6 +160,9 @@ const useAccountStore = create<AccountStoreState>()(
               false,
               `toggleOIFavorite: ${denom}`
             )
+          },
+          setFirstTradeCompleted: (completed: boolean) => {
+            set({ firstTradeCompleted: completed }, false, `setFirstTradeCompleted: ${completed}`)
           },
         },
       })),

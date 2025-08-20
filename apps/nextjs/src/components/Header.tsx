@@ -22,6 +22,7 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import AccountMenu from "./AccountMenu"
+import CountdownTimer from "./CountdownTimer"
 import { FeatureEnabled } from "./FeatureEnabled"
 import SearchBar from "./SearchBar"
 import {
@@ -278,7 +279,10 @@ const Header = () => {
             </NavigationMenuList>
           </NavigationMenu>
         </nav>
+
         <div className="ml-auto flex items-center gap-2">
+          <CountdownTimer />
+
           <SearchBar />
 
           {primaryWallet && <DepositDialog address={primaryWallet} />}
@@ -375,6 +379,8 @@ const Header = () => {
 
       <div className="flex items-center gap-3">
         <SearchBar />
+
+        <CountdownTimer />
 
         <AccountMenu />
       </div>

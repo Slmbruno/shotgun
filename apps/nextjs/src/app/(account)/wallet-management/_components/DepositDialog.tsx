@@ -18,8 +18,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { formatAmount } from "@shotgun/utils/format"
+
+import { useCountdownTimerContext } from "~/context/CountdownTimerContext"
 
 type Props = {
   title?: string
@@ -28,6 +31,8 @@ type Props = {
 
 const DepositDialog = ({ address, title }: Props) => {
   const [open, setOpen] = useState(false)
+
+  const { timeLeft, isActive, formatTime } = useCountdownTimerContext()
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -44,20 +49,37 @@ const DepositDialog = ({ address, title }: Props) => {
 
         <DialogDescription></DialogDescription>
 
-        <div className="from-primary/[0.02] to-primary/10 flex items-center gap-4 bg-gradient-to-r p-4">
-          <div className="flex flex-col items-center gap-2">
-            <Image src={undefined} alt="solana" width={36} height={36} className="rounded-sm" />
-            <Badge variant="outline" size="sm">
-              <Timer size={12} />
-              <p>15:33</p>
-            </Badge>
-          </div>
+        {isActive && (
+          <div className="from-primary/[0.02] to-primary/10 flex items-center gap-4 bg-gradient-to-r p-4">
+            <div className="flex flex-col items-center gap-2">
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="cursor-help">
+                      <Timer size={40} className="text-primary" />
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>
+                      Deposit and make first trade before time runs out to unlock additional
+                      cashback
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
 
-          <div className="space-y-1 text-base">
-            <p className="text-primary font-medium">Deposit now & unlock 30% cashback!</p>
-            <p>Deposit in the next 30 mins to get access to 30% cashback on all your trades.</p>
+              <p className="text-base font-bold">{formatTime(timeLeft)}</p>
+            </div>
+
+            <div className="space-y-1 text-base">
+              <p className="text-primary font-medium">Deposit & make first trade!</p>
+              <p>
+                Deposit and make your first trade in the next {formatTime(timeLeft)} to unlock 5%
+                cashback on all your trades.
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         <DialogBody>
           <div className="flex flex-col items-center gap-1">
