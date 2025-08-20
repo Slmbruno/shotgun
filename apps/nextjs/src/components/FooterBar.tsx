@@ -136,6 +136,15 @@ const FooterBar = () => {
 
   const { timeZone, setTimeZone } = useDateFormatter()
 
+  const currentTimezone = (() => {
+    const tz = timezoneMapping[timeZone as TimezoneId]
+
+    // can fail if timeZone not in timezoneMapping
+    if (!tz) return timezoneMapping["Etc/UTC"]
+
+    return tz
+  })()
+
   const ably = useAbly()
 
   const [connectionState, setConnectionState] = useState(ably.connection.state)
@@ -165,11 +174,11 @@ const FooterBar = () => {
         </Badge>
 
         <Separator orientation="vertical" className="h-3" />
-
+        
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm">
-              {timezoneMapping[timeZone as TimezoneId].offset}
+              {currentTimezone.offset}
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="h-[400px] w-56 overflow-y-auto">
@@ -188,7 +197,7 @@ const FooterBar = () => {
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-
+        
         <div className="flex items-center gap-4">
           <a
             className="flex items-center gap-1"
