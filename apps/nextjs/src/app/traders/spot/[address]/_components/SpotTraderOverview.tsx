@@ -7,6 +7,7 @@ import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
 import PnlChart from "~/app/portfolio/_components/Spot/PnlChart"
 import SpotPortfolioStats from "~/app/portfolio/_components/Spot/SpotPortfolioStats"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
@@ -19,8 +20,13 @@ const SpotTraderOverview = () => {
   const { address } = useParams<{ address: string }>()
 
   const isDesktop = useIsDesktop()
+  const { spotWallets } = useWalletDataClient()
 
-  const statsQuery = useSpotPortfolioQuery(solanaApiBaseUrl, address)
+  const statsQuery = useSpotPortfolioQuery(
+    solanaApiBaseUrl,
+    address,
+    spotWallets?.some((w) => w.address === address) ?? false
+  )
 
   if (isDesktop) {
     return (

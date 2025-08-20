@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useMemo } from "react"
 import { useParams, usePathname, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
@@ -28,18 +28,22 @@ const SpotTraderHeader = () => {
   const { address } = useParams<{ address: string }>()
 
   const router = useRouter()
+  const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
-  const statsQuery = useSpotPortfolioQuery(solanaApiBaseUrl, address)
-
   const { spotWallets } = useWalletDataClient()
+
+  const statsQuery = useSpotPortfolioQuery(
+    solanaApiBaseUrl,
+    address,
+    spotWallets?.some((w) => w.address === address) ?? false
+  )
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
-  const favoriteUser = React.useMemo(
+
+  const favoriteUser = useMemo(
     () => favoritesQuery.data?.find((t) => t.wallet === address),
     [address, favoritesQuery.data]
   )
-
-  const pathname = usePathname()
 
   const showTradeBar =
     !pathname.includes("portfolio") && spotWallets?.every((wallet) => wallet.address !== address)

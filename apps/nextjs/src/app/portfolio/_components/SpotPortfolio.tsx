@@ -31,7 +31,7 @@ export type PortfolioTokenConverted = {
 } & PortfolioToken
 
 const SpotPortfolio = ({ selectedWallet }: { selectedWallet: string }) => {
-  const portfolioQuery = useSpotPortfolioQuery(solanaApiBaseUrl, selectedWallet)
+  const portfolioQuery = useSpotPortfolioQuery(solanaApiBaseUrl, selectedWallet, true)
   const isDesktop = useIsDesktop()
 
   if (isDesktop) {

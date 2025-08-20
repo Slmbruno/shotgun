@@ -4,6 +4,7 @@ import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 
 import { solanaApiBaseUrl } from "~/constants"
@@ -20,9 +21,12 @@ export type SpotWalletData = {
 }
 
 const useSpotWalletData = (address: string): SpotWalletData | null => {
+  const { spotWallets } = useWalletDataClient()
+
   const { data: portfolioData, isLoading: isLoadingPortfolio } = useSpotPortfolioQuery(
     solanaApiBaseUrl,
-    address
+    address,
+    spotWallets?.some((w) => w.address === address) ?? false
   )
 
   const { data: walletBalances, pending: isLoadingWalletBalances } = useGetWalletBalancesQuery(

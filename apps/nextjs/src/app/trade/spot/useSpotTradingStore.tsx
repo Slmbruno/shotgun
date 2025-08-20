@@ -467,7 +467,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           })
 
           try {
-            const url = new URL(`${solanaApiBaseUrl}/wallet/batch/pnl`)
+            const url = new URL(`${solanaApiBaseUrl}/wallet/batch/pnl?skip_cache=true`)
             const res = await fetch(url.toString(), {
               headers: {
                 "Content-Type": "application/json",

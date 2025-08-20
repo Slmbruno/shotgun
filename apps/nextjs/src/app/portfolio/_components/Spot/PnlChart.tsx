@@ -4,6 +4,7 @@ import { Calendar } from "lucide-react"
 
 import usePnlMetrics from "../../_hooks/usePnlMetrics"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Card, CardContent } from "~/components/Card"
 import GreenRedChart from "~/components/GreenRedChart"
 import Loader from "~/components/Loader"
@@ -16,11 +17,13 @@ import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
 import { solanaApiBaseUrl } from "~/constants"
 import { CustomCalendar } from "../PerpsPortfolio"
 
-const useSpotPortfolioTimeseriesQuery = (selectedWallet: string) => {
+const useSpotPortfolioTimeseriesQuery = (selectedWallet: string, skipCache: boolean) => {
   return useQuery({
     queryKey: ["spot-portfolio-timeseries", selectedWallet],
     queryFn: async () => {
       const url = new URL(`${solanaApiBaseUrl}/wallet/${selectedWallet}/pnl_timeseries`)
+
+      url.searchParams.append("skip_cache", skipCache ? "true" : "false")
 
       const res = await fetch(url.toString())
 
@@ -32,7 +35,11 @@ const useSpotPortfolioTimeseriesQuery = (selectedWallet: string) => {
 }
 
 const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
-  const { data, isLoading } = useSpotPortfolioTimeseriesQuery(selectedWallet)
+  const { spotWallets } = useWalletDataClient()
+  const { data, isLoading } = useSpotPortfolioTimeseriesQuery(
+    selectedWallet,
+    spotWallets?.some((w) => w.address === selectedWallet) ?? false
+  )
 
   const timeseriesData = useMemo(() => {
     return mapTimeSeriesData(Object.entries(data?.timeseries ?? {}))
