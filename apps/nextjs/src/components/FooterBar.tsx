@@ -174,7 +174,7 @@ const FooterBar = () => {
         </Badge>
 
         <Separator orientation="vertical" className="h-3" />
-        
+
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm">
@@ -190,14 +190,18 @@ const FooterBar = () => {
               className="overflow-y-auto"
             >
               {COMMON_TIMEZONES.map((tz) => (
-                <DropdownMenuRadioItem key={tz.value} value={tz.value} className="hover:bg-accent">
+                <DropdownMenuRadioItem
+                  key={tz.value}
+                  value={tz.value}
+                  className="cursor-pointer hover:!bg-gray-100 dark:hover:!bg-gray-800"
+                >
                   {tz.label}
                 </DropdownMenuRadioItem>
               ))}
             </DropdownMenuRadioGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        
+
         <div className="flex items-center gap-4">
           <a
             className="flex items-center gap-1"
