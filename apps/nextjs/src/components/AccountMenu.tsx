@@ -79,14 +79,14 @@ const AccountMenu = () => {
 
             <DropdownMenuItem asChild>
               <Link href="/rewards?tab=cashback">
-                <span>Rewards</span>
+                <span>Cashback</span>
                 <Gift size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>
 
             <DropdownMenuItem asChild>
-              <Link href="/rewards?tab=affiliates">
-                <span>Affiliates</span>
+              <Link href="/rewards?tab=referrals">
+                <span>Referrals</span>
                 <Megaphone size={16} className="stroke-foreground-tertiary" />
               </Link>
             </DropdownMenuItem>

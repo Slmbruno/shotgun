@@ -17,6 +17,7 @@ import {
 
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
+import MainTab from "~/components/MainTab"
 import { Button, TabButton } from "~/components/ui"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 import {
@@ -28,7 +29,6 @@ import {
 } from "~/components/ui/Select"
 
 import { ReferralTier, referralTierLabelMap } from "@shotgun/types/affiliates"
-import { cn } from "@shotgun/utils"
 import { formatSolAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -207,10 +207,18 @@ const Affiliates = () => {
 
   return (
     <div className="mx-auto flex size-full flex-col">
+      <MainTab
+        activeTab={mobileView}
+        className="mb-4 w-fit p-4"
+        tabs={[
+          { value: "overview", label: "Referrals" },
+          { value: "leaderboard", label: "Leaderboard" },
+          { value: "stats", label: "Your Stats" },
+        ]}
+        onChange={setMobileView}
+      />
       {mobileView === "overview" && (
         <div className="flex h-full flex-col gap-5 p-2">
-          <h1 className="p-4 text-lg font-medium">Call your friends and get paid!</h1>
-
           <Card>
             <CardContent className="flex h-full flex-col justify-between lg:flex-row">
               <div className="flex items-center gap-5">
@@ -355,38 +363,6 @@ const Affiliates = () => {
           </Carousel>
         </AuthProtectionOverlay>
       )}
-
-      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            mobileView === "overview" && "text-primary"
-          )}
-          onClick={() => setMobileView("overview")}
-        >
-          Overview
-        </button>
-
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            mobileView === "leaderboard" && "text-primary"
-          )}
-          onClick={() => setMobileView("leaderboard")}
-        >
-          Leaderboard
-        </button>
-
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            mobileView === "stats" && "text-primary"
-          )}
-          onClick={() => setMobileView("stats")}
-        >
-          Stats
-        </button>
-      </div>
     </div>
   )
 }
