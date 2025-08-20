@@ -151,6 +151,9 @@ export default function TVChartContainer({ symbolName, createdTime }: Props) {
 
   useEffect(() => {
     return () => {
+      if (datafeed.cleanupMarksSubscriptions) {
+        datafeed.cleanupMarksSubscriptions()
+      }
       widgetState?.remove()
     }
   }, [widgetState])

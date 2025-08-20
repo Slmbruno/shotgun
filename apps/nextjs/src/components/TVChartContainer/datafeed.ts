@@ -4,6 +4,7 @@ import { z } from "zod"
 import type {
   IBasicDataFeed,
   LibrarySymbolInfo,
+  Mark,
   ResolutionString,
   Timezone,
 } from "../../../public/static/charting_library/charting_library"
@@ -14,6 +15,10 @@ type HyperliquidResolutions = hl.CandleSnapshotParameters["interval"]
 
 // track subscriptions with a Map to handle multiple symbols/resolutions
 const subscriptions = new Map<string, hl.Subscription>()
+// track marks subscriptions separately
+const marksSubscriptions = new Map<string, hl.Subscription>()
+// store marks callback for real-time updates
+let marksCallback: ((marks: Mark[]) => void) | null = null
 
 const RESOLUTIONS_MAP = {
   "1": "1m",
@@ -61,7 +66,7 @@ const SymbolNameSchema = z
     }
   })
 
-export const datafeed: IBasicDataFeed = {
+export const datafeed: IBasicDataFeed & { cleanupMarksSubscriptions?: () => void } = {
   onReady: (callback) => {
     callback({
       supported_resolutions: Object.keys(RESOLUTIONS_MAP) as ResolutionString[],
@@ -111,30 +116,76 @@ export const datafeed: IBasicDataFeed = {
   getMarks(symbolInfo, _from, _to, onDataCallback) {
     const parsedSymbol = SymbolNameSchema.parse(symbolInfo.name)
 
+    // Store callback for real-time updates
+    marksCallback = onDataCallback
+
+    const subscribeToRealTimeFills = async () => {
+      try {
+        const existingMarksSub = marksSubscriptions.get(symbolInfo.name)
+        if (existingMarksSub) {
+          await existingMarksSub.unsubscribe()
+        }
+
+        const marksSub = await subscriptionClient.userFills(
+          {
+            user: parsedSymbol.userAddress,
+          },
+          (fillData) => {
+            // Process each fill in the fills array
+            if (marksCallback) {
+              const newMarks = fillData.fills
+                .filter((fill) => fill.coin === symbolInfo.ticker)
+                .map(
+                  (fill): Mark => ({
+                    id: fill.oid,
+                    time: fill.time / 1000,
+                    text: `${fill.dir} at ${new Intl.NumberFormat("en-US", {
+                      style: "currency",
+                      currency: "USD",
+                    }).format(Number(fill.px))} with ${fill.sz} ${fill.coin}`,
+                    color: fill.side === "B" ? "green" : "red",
+                    label: fill.side === "B" ? "B" : "S",
+                    labelFontColor: "white",
+                    minSize: 20,
+                  })
+                )
+
+              if (newMarks.length > 0) {
+                marksCallback(newMarks)
+              }
+            }
+          }
+        )
+
+        marksSubscriptions.set(symbolInfo.name, marksSub)
+      } catch (error) {
+        console.error("Failed to subscribe to real-time fills:", error)
+      }
+    }
+
     infoClient
       .userFills({
         user: parsedSymbol.userAddress,
       })
       .then((data) => {
-        onDataCallback(
-          data
-            .filter((entry) => entry.coin === symbolInfo.ticker)
-            .map((entry) => {
-              console.log(entry)
-              return {
-                id: entry.oid,
-                time: entry.time / 1000,
-                text: `${entry.dir} at ${new Intl.NumberFormat("en-US", {
-                  style: "currency",
-                  currency: "USD",
-                }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`,
-                color: entry.side === "B" ? "green" : "red",
-                label: entry.side === "B" ? "B" : "S",
-                labelFontColor: "white",
-                minSize: 20,
-              }
-            })
-        )
+        const marks: Mark[] = data
+          .filter((entry) => entry.coin === symbolInfo.ticker)
+          .map((entry) => ({
+            id: entry.oid,
+            time: entry.time / 1000,
+            text: `${entry.dir} at ${new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: "USD",
+            }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`,
+            color: entry.side === "B" ? "green" : "red",
+            label: entry.side === "B" ? "B" : "S",
+            labelFontColor: "white",
+            minSize: 20,
+          }))
+
+        onDataCallback(marks)
+
+        void subscribeToRealTimeFills()
       })
       .catch(() => {
         // do nothing
@@ -169,6 +220,15 @@ export const datafeed: IBasicDataFeed = {
   },
   unsubscribeBars(listenerGuid) {
     void subscriptions.get(listenerGuid)?.unsubscribe()
+    subscriptions.delete(listenerGuid)
+  },
+  // Custom cleanup method for marks
+  cleanupMarksSubscriptions() {
+    marksSubscriptions.forEach((sub) => {
+      void sub.unsubscribe()
+    })
+    marksSubscriptions.clear()
+    marksCallback = null
   },
   searchSymbols: () => {
     return
