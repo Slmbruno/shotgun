@@ -108,6 +108,9 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
   const isMarketCap = useSettingsStore((s) => s.isMarketCap)
   const { setIsMarketCap } = useSettingsStore((s) => s.actions)
+  const marks = useSpotTradingStore((s) => s.marks)
+  const { addMarks } = useSpotTradingStore((s) => s.actions)
+
   //   const [selectedCurrency, setSelectedCurrency] = useState<"USD" | "SOL">("USD")
 
   const { theme } = useTheme()
@@ -122,9 +125,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const lastFetchedResolution = useRef("")
   const chartContainerRef = useRef<HTMLDivElement>(null)
   const tvWidgetRef = useRef<IChartingLibraryWidget | null>(null)
-
-  const marks = useSpotTradingStore((s) => s.marks)
-  const { addMarks } = useSpotTradingStore((s) => s.actions)
 
   const marksRef = useRef<Event[]>([])
 
@@ -605,6 +605,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     theme,
     tokenInfo.metadata.symbol,
     tokenInfo.metadata.address,
+    isDesktop,
+    setIsMarketCap,
   ])
 
   useEffect(() => {
