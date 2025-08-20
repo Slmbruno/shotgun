@@ -28,7 +28,7 @@ import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import { columns } from "../TokenPerformanceTable/columns"
+import { columns } from "./columns"
 
 const getClassName = (id: string) =>
   cn("min-w-36 flex-1", {
@@ -62,7 +62,7 @@ const TokenHoldingsTable = ({
     useCallback(
       () => ({
         "sell-actions": userHoldings ?? false,
-        "buy-actions": env.NEXT_PUBLIC_QA_TESTING === "true" && !userHoldings,
+        "buy-actions": !userHoldings,
       }),
       [userHoldings]
     )
