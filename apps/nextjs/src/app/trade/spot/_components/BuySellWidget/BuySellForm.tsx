@@ -514,11 +514,13 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             res.error_type === "LowSolAmountForSwapException"
           ) {
             setIsSimulationValid("Low SOL amount for Swap")
-            clearInterval(interval)
-            return
+          } else if (res.error.includes("not tradable")) {
+            setIsSimulationValid(`${tokenInfo.metadata.symbol} is not tradable`)
+          } else {
+            setIsSimulationValid(res.error)
           }
+
           clearInterval(interval)
-          setIsSimulationValid(res.error)
           return
         }
 
