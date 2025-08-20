@@ -18,13 +18,13 @@ type Props = {
 const USDCBalanceCell = ({ wallet }: Props) => {
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
+  const webData2 = useHyperliquidStore((s) => s.webData2)
+
   const { formatCurrency } = useCurrencyFormatter()
   const { balancesByWallet } = useWalletDataClient()
 
   const usdcBalance = balancesByWallet[wallet.address]?.usdcAmount ?? 0
   const usdcValue = balancesByWallet[wallet.address]?.usdcValue ?? 0
-
-  const webData2 = useHyperliquidStore((state) => state.webData2)
 
   if (isHyperliquidWallet) {
     return (
@@ -43,7 +43,7 @@ const USDCBalanceCell = ({ wallet }: Props) => {
         </div>
 
         <p className="text-foreground-tertiary text-xs">
-          {formatAmount(webData2?.clearinghouseState.withdrawable ?? 0)}
+          {formatCurrency(webData2?.clearinghouseState.withdrawable ?? 0)}
         </p>
       </div>
     )

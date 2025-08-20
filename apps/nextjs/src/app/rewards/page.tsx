@@ -19,7 +19,7 @@ const RewardsPage = () => {
     <div className="mx-auto flex size-full flex-col lg:h-auto lg:max-w-6xl lg:py-10">
       <MainTab
         activeTab={tab}
-        className="mb-5 hidden w-fit lg:visible"
+        className="mb-5 hidden w-fit lg:flex"
         tabs={tabs.map((tab) => ({
           value: tab,
           label: tab.charAt(0).toUpperCase() + tab.slice(1),

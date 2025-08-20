@@ -1,11 +1,13 @@
 import React from "react"
 import Image from "next/image"
 
+import { useCurrencyFormatter } from "@shotgun/hooks"
+
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAddress } from "@shotgun/utils/format"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import Identicon from "./Identicon"
@@ -17,9 +19,10 @@ type Props = {
 }
 
 const PerpsWalletDropdownRow = ({ wallet }: Props) => {
-  const webData2 = useHyperliquidStore((state) => state.webData2)
+  const webData2 = useHyperliquidStore((s) => s.webData2)
 
   const { perpsWallet } = useWalletDataClient()
+  const { formatCurrency } = useCurrencyFormatter()
 
   if (wallet.chain !== ChainKeys.SOLANA)
     return (
@@ -48,9 +51,10 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
         <div className="flex items-center gap-1">
           <Image src="/usdc-hyperliquid.svg" alt="usdc-hyperliquid" width={16} height={16} />
           <p className="text-foreground-secondary">
-            {formatAmount(webData2?.clearinghouseState.withdrawable, {
+            {formatCurrency(webData2?.clearinghouseState.withdrawable, {
               precision: 2,
             })}{" "}
+            sadfa
           </p>
         </div>
       </div>
