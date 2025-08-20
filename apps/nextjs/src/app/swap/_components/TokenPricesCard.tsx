@@ -35,6 +35,8 @@ const TokenPricesCard = ({
 
   useEffect(() => {
     const getSolPrice = async (address: string) => {
+      console.log("inToken", inToken)
+      console.log("outToken", outToken)
       try {
         const res = await fetch(
           `${solanaApiBaseUrl}/tokens/${parseTokenAddress(address)}/price?price_change=true`
@@ -48,7 +50,7 @@ const TokenPricesCard = ({
 
     void getSolPrice(inToken.address).then((data) => setInTokenData(data))
     void getSolPrice(outToken.address).then((data) => setOutTokenData(data))
-  }, [inToken.address, outToken.address])
+  }, [inToken, outToken])
 
   return (
     <div
