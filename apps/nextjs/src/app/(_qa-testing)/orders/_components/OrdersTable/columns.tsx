@@ -97,6 +97,10 @@ export const columns = [
             leverage: row.original.leverage,
             sold: row.original.size,
             type: row.original.is_long ? "long" : "short",
+            token: {
+              image: row.original.index_token.image ?? "",
+              symbol: row.original.index_token.denom,
+            },
           }}
         />
 

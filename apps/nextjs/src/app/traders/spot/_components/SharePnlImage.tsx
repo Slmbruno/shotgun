@@ -17,6 +17,7 @@ interface Props {
 }
 
 const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
+  console.log(data)
   return (
     <div className="relative flex h-[480px] w-[720px] flex-col overflow-hidden bg-[url('/sharePnL.png')] bg-cover bg-center bg-no-repeat">
       <div className="p-14">
@@ -24,11 +25,17 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
           <div className="rounded-sm bg-gradient-to-b from-[rgba(194,207,177,0.15)] to-[rgba(72,80,60,0.15)] p-4 backdrop-blur-xs">
             <div className="flex items-center gap-2.5">
               <div className="grid size-12 place-content-center rounded border bg-black">
-                <Image src="/Solana.svg" alt={data.token?.symbol} className="size-8" />
+                <Image
+                  src={data.token?.image ?? "/Solana.svg"}
+                  alt={data.token?.symbol ?? "SOL"}
+                  className="size-8"
+                />
               </div>
 
               <div className="flex flex-col gap-1">
-                <p className="text-base font-semibold">SOL</p>
+                <p className="text-base font-semibold">
+                  {data.token?.denom ?? data.token?.symbol ?? "SOL"}
+                </p>
                 {data.leverage ? (
                   <div
                     className={cn(
