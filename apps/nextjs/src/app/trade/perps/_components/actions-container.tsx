@@ -543,7 +543,7 @@ const ActionsContainer = ({
         </div>
 
         <div className="flex flex-col gap-3 px-4 py-3">
-          {Number(webData2?.clearinghouseState.withdrawable) === 0 ? (
+          {availableToTrade === 0 ? (
             <DepositUSDCDialog />
           ) : (
             <Button
@@ -832,7 +832,7 @@ const ActionsContainer = ({
         </div>
 
         <div className="flex flex-col gap-3 px-4 py-3">
-          {Number(webData2?.clearinghouseState.withdrawable) === 0 ? (
+          {availableToTrade === 0 ? (
             <DepositUSDCDialog />
           ) : (
             <Button

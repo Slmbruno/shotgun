@@ -256,26 +256,39 @@ const SpotTradeHeader = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => {
-              void navigator.clipboard.writeText(window.location.href)
-              toast.success("Copied to clipboard")
-            }}
-          >
-            <Share2Icon className="stroke-foreground-secondary size-6" />
-          </Button>
-          <Button variant="ghost" size="icon" onClick={handleClick}>
-            <Star
-              className={cn(
-                "size-6",
-                isFavorite
-                  ? "stroke-primary"
-                  : "stroke-foreground-secondary hover:stroke-foreground"
-              )}
-            />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => {
+                  void navigator.clipboard.writeText(window.location.href)
+                  toast.success("Copied to clipboard")
+                }}
+              >
+                <Share2Icon className="stroke-foreground-secondary size-6" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Share</TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon" onClick={handleClick}>
+                <Star
+                  className={cn(
+                    "size-6",
+                    isFavorite
+                      ? "stroke-primary-yellow fill-primary-yellow"
+                      : "stroke-foreground-secondary hover:stroke-primary-yellow"
+                  )}
+                />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{isFavorite ? "Remove from watchlist" : "Add to watchlist"}</p>
+            </TooltipContent>
+          </Tooltip>
 
           <FeatureEnabled featureFlag="DEV_ENV">
             <Button variant="ghost" size="icon">
