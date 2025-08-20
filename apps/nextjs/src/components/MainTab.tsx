@@ -34,7 +34,7 @@ const MainTab = <T extends string | null>({
             if (disabled) return
 
             onChange(tab.value)
-            onClick && onClick()
+            onClick?.()
           }}
           className={cn(
             "relative flex w-full cursor-pointer place-content-center items-center justify-center gap-2 px-3 py-2 whitespace-nowrap",

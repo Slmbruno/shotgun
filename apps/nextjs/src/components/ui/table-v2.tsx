@@ -236,7 +236,7 @@ const TableFooter = React.forwardRef<
                 disabled={pageNumberIs0}
                 defaultValue={String(pageSize)}
                 onValueChange={async (val) => {
-                  resetPagination && resetPagination()
+                  resetPagination?.()
                   await setParams({ page: 0, pageSize: Number(val) })
                 }}
               >

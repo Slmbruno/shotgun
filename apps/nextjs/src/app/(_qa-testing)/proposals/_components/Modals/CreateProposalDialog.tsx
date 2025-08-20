@@ -128,7 +128,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
           if (category !== ProposalCategory.BUG_FIX) {
             setShareProposalDialog(true)
           } else {
-            onSuccess && onSuccess()
+            onSuccess?.()
           }
 
           setIsOpen(false)
@@ -144,7 +144,7 @@ const CreateProposalDialog = ({ onSuccess }: Props) => {
         id={createdProposalId}
         open={shareProposalDialog}
         onClose={() => {
-          onSuccess && onSuccess()
+          onSuccess?.()
           setShareProposalDialog(false)
         }}
       />
