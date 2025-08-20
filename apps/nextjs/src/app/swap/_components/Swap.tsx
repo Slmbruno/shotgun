@@ -196,19 +196,11 @@ const Swap = () => {
     setMessage("valid")
   }, [inToken, outToken, inAmount, inTokenBalance, swapWallet, swapPreset])
 
-  useEffect(() => {
-    if (!swapWallet || message !== "valid") return
-
-    if (!Number(debouncedInAmount)) {
-      setOutAmount(0)
-      setIsSimulating(false)
-      return
-    }
-
-    const runSimulation = async () => {
+  const runSimulationCore = useCallback(
+    async (amount: string, onError?: () => void): Promise<boolean> => {
       if (!inToken.decimals || !outToken.decimals) {
         toast.error("No token decimals found for this token")
-        return
+        return false
       }
 
       setIsSimulating(true)
@@ -216,9 +208,7 @@ const Swap = () => {
       try {
         const res = await simulateSwapMutation({
           wallet_address: swapWallet,
-          amountWithDecimals: BigInt(
-            Math.floor(Number(debouncedInAmount) * 10 ** inToken.decimals)
-          ),
+          amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** inToken.decimals)),
           from_token: inToken.address === SOL_ADDRESS ? WSOL_ADDRESS : inToken.address,
           to_token: outToken.address === SOL_ADDRESS ? WSOL_ADDRESS : outToken.address,
           slippage: Number(swapPreset.slippage),
@@ -232,110 +222,73 @@ const Swap = () => {
             setMessage("Low SOL amount for swap")
           } else if (res.error.includes("not tradable")) {
             const errorAddress = res.error.split(" ")[2]
-
             const errorDenom = inToken.address === errorAddress ? inToken.denom : outToken.denom
-
             setMessage(`${errorDenom} is not tradable`)
           } else {
             setMessage(res.error)
           }
 
-          clearInterval(interval)
+          onError?.()
           setIsSimulating(false)
-          return
+          return false
         }
 
         const newOutAmount = res.amount_out / 10 ** outToken.decimals
         setOutAmount(newOutAmount)
         setIsSimulating(false)
+        return true
       } catch (error) {
         console.log("Error:", error)
         setMessage("Route not available")
-        clearInterval(interval)
+        onError?.()
         setIsSimulating(false)
+        return false
       }
+    },
+    [
+      inToken.decimals,
+      inToken.address,
+      inToken.denom,
+      outToken.decimals,
+      outToken.address,
+      outToken.denom,
+      simulateSwapMutation,
+      swapWallet,
+      swapPreset.slippage,
+    ]
+  )
+
+  useEffect(() => {
+    if (!swapWallet || message !== "valid") return
+
+    if (!Number(debouncedInAmount)) {
+      setOutAmount(0)
+      setIsSimulating(false)
+      return
     }
 
-    void runSimulation()
+    const runAutoSimulation = () =>
+      runSimulationCore(debouncedInAmount, () => clearInterval(interval))
+
+    void runAutoSimulation()
 
     const interval = setInterval(() => {
       if (debouncedInAmount) {
-        void runSimulation()
+        void runAutoSimulation()
       }
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [
-    debouncedInAmount,
-    swapWallet,
-    message,
-    inToken.address,
-    inToken.decimals,
-    outToken.address,
-    outToken.decimals,
-    simulateSwapMutation,
-    swapPreset.slippage,
-    inToken.denom,
-    outToken.denom,
-  ])
+  }, [debouncedInAmount, swapWallet, message, runSimulationCore])
 
   const manualSimulation = useCallback(async () => {
-    if (!inToken.decimals || !outToken.decimals) {
-      toast.error("No token decimals found for this token")
-      return
-    }
+    const success = await runSimulationCore(inAmount)
 
-    setIsSimulating(true)
-
-    try {
-      const res = await simulateSwapMutation({
-        wallet_address: swapWallet,
-        amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
-        from_token: inToken.address === SOL_ADDRESS ? WSOL_ADDRESS : inToken.address,
-        to_token: outToken.address === SOL_ADDRESS ? WSOL_ADDRESS : outToken.address,
-        slippage: Number(swapPreset.slippage),
-      })
-
-      if ("error" in res) {
-        if (
-          res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP" ||
-          res.error_type === "LowSolAmountForSwapException"
-        ) {
-          setMessage("Low SOL amount for swap")
-        } else if (res.error.includes("not tradable")) {
-          const errorAddress = res.error.split(" ")[2]
-
-          const errorDenom = inToken.address === errorAddress ? inToken.denom : outToken.denom
-
-          setMessage(`${errorDenom} is not tradable`)
-        } else {
-          setMessage(res.error)
-        }
-        setIsSimulating(false)
-        return
-      }
-
-      const newOutAmount = res.amount_out / 10 ** outToken.decimals
-      setOutAmount(newOutAmount)
+    // On successful manual simulation, set message to valid
+    if (success) {
       setMessage("valid")
-      setIsSimulating(false)
-    } catch (error) {
-      console.log("Error:", error)
-      setMessage("Route not available")
-      setIsSimulating(false)
     }
-  }, [
-    inAmount,
-    inToken.address,
-    inToken.decimals,
-    inToken.denom,
-    outToken.address,
-    outToken.decimals,
-    outToken.denom,
-    simulateSwapMutation,
-    swapPreset.slippage,
-    swapWallet,
-  ])
+  }, [inAmount, runSimulationCore])
 
   const onSwap = async () => {
     if (!args) {
