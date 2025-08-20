@@ -22,15 +22,15 @@ export function isFilterValid(
   if (
     filters.include.length > 0 &&
     !(
-      filters.include.some((i) => filterName.includes(i)) ||
-      filters.include.some((i) => filterSymbol.includes(i))
+      filters.include.some((filter) => filterName.includes(filter.toLowerCase())) ||
+      filters.include.some((filter) => filterSymbol.includes(filter.toLowerCase()))
     )
   )
     return false
   if (
     filters.exclude.length > 0 &&
-    (filters.exclude.some((i) => filterName.includes(i)) ||
-      filters.exclude.some((i) => filterSymbol.includes(i)))
+    (filters.exclude.some((filter) => filterName.includes(filter.toLowerCase())) ||
+      filters.exclude.some((filter) => filterSymbol.includes(filter.toLowerCase())))
   )
     return false
   if (filters.curvePercent.min !== null && (item.curve_percent ?? 0) < filters.curvePercent.min)

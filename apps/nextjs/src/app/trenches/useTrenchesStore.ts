@@ -437,10 +437,6 @@ const useTrenchesStore = create<TrenchesStoreState>()(
           }
         },
         updateTrenches: (trenches) => {
-          console.log("🔄 Store updateTrenches called", {
-            newTrenchesCount: Object.keys(trenches).length,
-            currentTrenchesCount: Object.keys(get().trenches).length,
-          })
           set((state) => {
             state.trenches = { ...state.trenches, ...trenches }
           })
