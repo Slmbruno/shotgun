@@ -51,10 +51,7 @@ const SearchBar = () => {
     [history, query]
   )
 
-  const shouldSearch = useMemo(
-    () => debouncedInput !== "" && !filteredHistory.some((h) => filterItem(h, debouncedInput)),
-    [debouncedInput, filteredHistory]
-  )
+  const shouldSearch = useMemo(() => debouncedInput !== "", [debouncedInput])
 
   const { data: searchData, isLoading } = useSearchQuery(
     apiBaseUrl,
