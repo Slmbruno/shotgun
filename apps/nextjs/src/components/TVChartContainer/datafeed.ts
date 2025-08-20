@@ -120,19 +120,14 @@ export const datafeed: IBasicDataFeed = {
           data
             .filter((entry) => entry.coin === symbolInfo.ticker)
             .map((entry) => {
+              console.log(entry)
               return {
                 id: entry.oid,
                 time: entry.time / 1000,
-                text:
-                  entry.side === "B"
-                    ? `Open Long at ${new Intl.NumberFormat("en-US", {
-                        style: "currency",
-                        currency: "USD",
-                      }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`
-                    : `Open Short at ${new Intl.NumberFormat("en-US", {
-                        style: "currency",
-                        currency: "USD",
-                      }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`,
+                text: `${entry.dir} at ${new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                }).format(Number(entry.px))} with ${entry.sz} ${entry.coin}`,
                 color: entry.side === "B" ? "green" : "red",
                 label: entry.side === "B" ? "B" : "S",
                 labelFontColor: "white",
