@@ -24,7 +24,10 @@ const CountdownTimer = () => {
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Deposit and make first trade before time runs out to unlock additional cashback</p>
+          <p>
+            Deposit and make first trade on Solana before time runs out to unlock additional
+            cashback
+          </p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

@@ -61,8 +61,8 @@ const DepositDialog = ({ address, title }: Props) => {
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
-                      Deposit and make first trade before time runs out to unlock additional
-                      cashback
+                      Deposit and make first trade on Solana before time runs out to unlock
+                      additional cashback
                     </p>
                   </TooltipContent>
                 </Tooltip>
@@ -74,8 +74,8 @@ const DepositDialog = ({ address, title }: Props) => {
             <div className="space-y-1 text-base">
               <p className="text-primary font-medium">Deposit & make first trade!</p>
               <p>
-                Deposit and make your first trade in the next {formatTime(timeLeft)} to unlock 5%
-                cashback on all your trades.
+                Deposit and make your first trade on Solana in the next {formatTime(timeLeft)} to
+                unlock 5% cashback on all your trades.
               </p>
             </div>
           </div>
