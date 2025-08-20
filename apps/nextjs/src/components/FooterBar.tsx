@@ -1,9 +1,10 @@
 "use client"
 
 import React, { useState } from "react"
-import Image from "next/image"
 import { useAbly, useConnectionStateListener } from "ably/react"
 import { Settings2 } from "lucide-react"
+import DiscordIcon from "public/socials/DiscordIcon"
+import XIcon from "public/socials/XIcon"
 import { TimezoneId } from "public/static/charting_library/charting_library"
 
 import { useDateFormatter } from "@shotgun/hooks"
@@ -195,7 +196,7 @@ const FooterBar = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src="/Discord.png" alt="Discord" width={12} height={12} />
+            <DiscordIcon className="fill-foreground-secondary hover:fill-foreground size-4" />
           </a>
 
           <a
@@ -204,7 +205,7 @@ const FooterBar = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src="/X.svg" alt="X" width={12} height={12} />
+            <XIcon className="fill-foreground-secondary hover:fill-foreground size-4" />
           </a>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React from "react"
 import Image from "next/image"
+import DiscordIcon from "public/socials/DiscordIcon"
 
 import { useAuth } from "~/context/AuthContext"
 import Button from "./ui/Button"
@@ -48,7 +49,8 @@ const LoginDialog = () => {
           </Button>
 
           <Button variant="outline" onClick={() => login("discord")} className="w-full">
-            <Image width={16} height={16} alt="google" src="/Discord.png" /> Continue with Discord
+            <DiscordIcon className="fill-foreground-secondary size-4" />
+            Continue with Discord
           </Button>
         </DialogBody>
 

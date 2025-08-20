@@ -9,6 +9,10 @@ import Section3 from "../components/Section3"
 
 import "../components/Section3/FeatureCard"
 
+import DiscordIcon from "public/socials/DiscordIcon"
+import TelegramIcon from "public/socials/TelegramIcon"
+import XIcon from "public/socials/XIcon"
+
 import Button, { buttonVariants } from "../components/ui/Button"
 import AuthDialog from "~/components/AuthDialog"
 import Section1 from "~/components/Section1"
@@ -109,21 +113,21 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
                 href={SOCIAL_LINKS.DISCORD}
                 className={buttonVariants({ variant: "ghost", size: "icon" })}
               >
-                <Image src="/Discord.png" alt="discord-logo" width={20} height={20} />
+                <DiscordIcon className="fill-foreground-secondary size-5" />
               </Link>
               <Link
                 target="_blank"
                 href={SOCIAL_LINKS.TWITTER}
                 className={buttonVariants({ variant: "ghost", size: "icon" })}
               >
-                <Image src="/X.svg" alt="x-logo" width={20} height={20} />
+                <XIcon className="fill-secondary-foreground size-5" />
               </Link>
               <Link
                 target="_blank"
                 href={SOCIAL_LINKS.TWITTER}
                 className={buttonVariants({ variant: "ghost", size: "icon" })}
               >
-                <Image src="/Telegram.svg" alt="telegram-logo" width={20} height={20} />{" "}
+                <TelegramIcon className="fill-secondary-foreground size-5" />
               </Link>
 
               {isLoading ? (
