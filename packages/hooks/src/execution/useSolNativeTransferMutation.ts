@@ -23,7 +23,10 @@ const useSolNativeTransferMutation = (baseUrl: string) => {
       const url = new URL(`${baseUrl}/users/me/protocols/solana/execute/native_transfer`)
 
       url.searchParams.set("to_address", to_address)
-      url.searchParams.set("sol_amount_in", (Number(sol_amount_in) * 10 ** 9).toString())
+      url.searchParams.set(
+        "sol_amount_in",
+        BigInt(Math.floor(Number(sol_amount_in) * 10 ** 9)).toString()
+      )
       url.searchParams.set("wallet_address", wallet_address)
 
       const res = await fetch(url.toString(), {

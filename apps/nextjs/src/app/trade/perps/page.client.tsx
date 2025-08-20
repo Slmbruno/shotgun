@@ -92,7 +92,7 @@ export default function TradeClient() {
 
   return (
     <div className="flex size-full flex-col">
-      <div className="hidden h-10 items-center gap-x-3 border-y px-6 py-1 lg:flex">
+      <div className="hidden items-center gap-x-3 border-y px-6 py-1 lg:flex">
         <StarIcon className="stroke-primary-yellow fill-primary-yellow size-3" />
 
         {favoriteAssetsWithCtx.map((asset) => {

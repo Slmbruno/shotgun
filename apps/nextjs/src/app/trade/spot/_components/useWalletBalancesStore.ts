@@ -19,7 +19,7 @@ interface Actions {
   init: (wallets: string[]) => Promise<void>
   updateWalletBalance: (wallet: string, balance: WSBalance) => void
   fetchMissingMetadata: () => Promise<void>
-  updateTokenMetadata: (tokenAddress: string, metadata: TokenMetadata) => void
+  updateTokenMetadata: (tokenAddress: string, metadata: TokenMetadata, price: number) => void
 }
 
 type TokenMetadata = {
@@ -194,14 +194,25 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
               >
             }>(res)
 
-            Object.values(data.tokens).forEach((tokenData) => {
-              get().actions.updateTokenMetadata(tokenData.token_address, {
-                name: tokenData.name,
-                symbol: tokenData.denom,
-                image: tokenData.image,
-                decimals: tokenData.decimals,
+            await Promise.all(
+              Object.values(data.tokens).map(async (tokenData) => {
+                const priceRes = await fetch(
+                  `${solanaApiBaseUrl}/tokens/${tokenData.token_address}/price?price_change=false`
+                )
+                const priceData = (await priceRes.json()) as { price: number }
+
+                get().actions.updateTokenMetadata(
+                  tokenData.token_address,
+                  {
+                    name: tokenData.name,
+                    symbol: tokenData.denom,
+                    image: tokenData.image,
+                    decimals: tokenData.decimals,
+                  },
+                  priceData.price
+                )
               })
-            })
+            )
           } catch (error) {
             console.error("Failed to fetch missing metadata:", error)
           } finally {
@@ -210,7 +221,7 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
             })
           }
         },
-        updateTokenMetadata: (tokenAddress, metadata) => {
+        updateTokenMetadata: (tokenAddress, metadata, price) => {
           const currentBalances = get().balances
 
           // Create a new balances object with updates
@@ -228,6 +239,7 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
               [tokenAddress]: {
                 ...tokenBalance,
                 decimals: metadata.decimals,
+                price,
                 metadata: {
                   name: metadata.name,
                   symbol: metadata.symbol,
