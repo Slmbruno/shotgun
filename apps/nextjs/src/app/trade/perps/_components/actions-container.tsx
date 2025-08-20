@@ -219,8 +219,8 @@ const ActionsContainer = ({
 
     // Not sure if validating this makes sense because the validation logic on the api side is not as trivial
     // and sometimes conditions might mismatch
-    if (Number(amount) < 10) {
-      toast.error("Order must have minimum value of $10")
+    if (Number(amount) < 12) {
+      toast.error("Order must have minimum value of $12")
       return
     }
 
