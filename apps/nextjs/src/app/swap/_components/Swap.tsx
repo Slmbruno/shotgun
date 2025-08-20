@@ -126,14 +126,13 @@ const Swap = () => {
   const inputRef = useRef<HTMLInputElement>(null)
   usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
 
+  const isDesktop = useIsDesktop()
+  const { walletBalances } = useWalletDataClient()
   const { formatCurrency } = useCurrencyFormatter()
 
+  const { data: solPrice } = useSolPrice()
   const swapMutation = useSwapMutation()
   const { mutateAsync: simulateSwapMutation } = useSimulateSwapMutation(executionApiBaseUrl)
-
-  const { walletBalances } = useWalletDataClient()
-
-  const { data: solPrice } = useSolPrice()
 
   // Update SOL price of initial outToken
   useEffect(() => {
@@ -268,7 +267,7 @@ const Swap = () => {
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [debouncedInAmount])
+  }, [debouncedInAmount, runSimulation])
 
   const onSwap = async () => {
     if (!args) {
@@ -326,7 +325,7 @@ const Swap = () => {
     setOutToken(inToken)
     setInToken(outToken)
   }
-  const isDesktop = useIsDesktop()
+
   return (
     <WebSocketClientProvider>
       <div className="relative mx-auto">
@@ -426,13 +425,7 @@ const Swap = () => {
                   inputClassname="text-3xl px-0 text-right"
                   value={inAmount}
                   onChange={(e) => {
-                    let newValue = e.target.value
-
-                    if (Number(newValue) > inTokenBalance) {
-                      newValue = inTokenBalance.toString()
-                    }
-
-                    const parsedInAmount = parseInputValue(newValue, inToken.decimals)
+                    const parsedInAmount = parseInputValue(e.target.value, inToken.decimals)
 
                     if (Number(inAmount) !== Number(parsedInAmount)) {
                       setIsSimulating(true)
