@@ -14,7 +14,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 import { TraderType } from "@shotgun/types"
 import { TrendingTokenInfo } from "@shotgun/types/trending"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { solanaApiBaseUrl, trenchesApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PerpsSearchTable from "./PerpsSearchTable"
 import SpotSearchTable from "./SpotSearchTable"
@@ -31,7 +31,7 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
   const [searchTerm, setSearchTerm] = useState("")
 
   const hyperliquidAssets = useHyperliquidAssets()
-  const trendingTokensQuery = useTrendingTokensQuery(solanaApiBaseUrl, {
+  const trendingTokensQuery = useTrendingTokensQuery(trenchesApiBaseUrl, {
     timeframe: "5m",
     sortBy: "market_cap",
   })

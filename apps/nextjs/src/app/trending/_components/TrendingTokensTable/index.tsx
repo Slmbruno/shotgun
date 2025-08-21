@@ -22,11 +22,11 @@ import {
 import { TokenInfo, TrendingTokenInfo, TrendingTokenTimeframe } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { trenchesApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
-  const { data: tableData, isLoading } = useTrendingTokensQuery(solanaApiBaseUrl, {
+  const { data: tableData, isLoading } = useTrendingTokensQuery(trenchesApiBaseUrl, {
     timeframe: tier,
     sortBy: "market_cap",
   })

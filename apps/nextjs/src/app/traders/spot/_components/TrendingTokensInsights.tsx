@@ -10,10 +10,10 @@ import { Cell } from "~/components/tableCells"
 import { CurveStatus } from "@shotgun/types/trending"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { trenchesApiBaseUrl } from "~/constants"
 
 const TrendingTokensInsights = () => {
-  const { data } = useTrendingTokensQuery(solanaApiBaseUrl, {
+  const { data } = useTrendingTokensQuery(trenchesApiBaseUrl, {
     timeframe: "24h",
     sortBy: "market_cap",
   })
