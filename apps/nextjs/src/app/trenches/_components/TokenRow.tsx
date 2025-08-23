@@ -1,6 +1,6 @@
 import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { ChefHat, Crosshair, Ghost, UserRoundCheck } from "lucide-react"
+import { AlertTriangle, ChefHat, Crosshair, Ghost, UserRoundCheck } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
@@ -130,6 +130,13 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
 
   const marketData = useMemo(() => getMarketData(data.market), [data.market])
 
+  const riskOpacity = useMemo(() => {
+    const riskScore = data.risk.score
+    if (riskScore < 3) return 0.03
+    if (riskScore < 6) return 0.06
+    return 0.1
+  }, [data.risk.score])
+
   const onMouseUp = (event: React.MouseEvent) => {
     if (event.button === 1) {
       window.open(redirectUrl, "_blank")
@@ -199,6 +206,12 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
               //   data.curve_percent === 100 && data.trench === CurveStatus.GRADUATING,
             }
           )}
+          style={{
+            backgroundColor:
+              riskOpacity > 0 && data.curve_status == CurveStatus.LATEST
+                ? `rgba(220, 38, 127, ${riskOpacity})`
+                : undefined,
+          }}
         >
           {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING && (
             <div className="via-primary/20 animate-wave pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
@@ -217,6 +230,38 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
 
               <SpotMetadata data={data} pageKey={pageKey} />
             </div>
+
+            {data.risk.score > 0 && data.curve_status == CurveStatus.LATEST && (
+              <Tooltip>
+                <TooltipTrigger>
+                  <div className="absolute top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 transform cursor-help">
+                    <AlertTriangle
+                      className="text-red-500"
+                      size={12 + data.risk.score * 4} // Size scales from 16px (score 1) to 52px (score 10)
+                    />
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" className="max-w-sm">
+                  <div className="space-y-2">
+                    <p className="font-semibold">
+                      Risk Score: {data.risk.rugged ? 10 : data.risk.score}/10
+                    </p>
+                    {!data.risk.rugged && (
+                      <div className="space-y-1">
+                        {data.risk.risks.map((risk, index) => (
+                          <p key={index} className="text-muted-foreground text-xs">
+                            {risk.description}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                    {data.risk.rugged && (
+                      <p className="text-xs font-semibold text-red-400">⚠️ RUGGED TOKEN</p>
+                    )}
+                  </div>
+                </TooltipContent>
+              </Tooltip>
+            )}
 
             <Stats />
           </div>
