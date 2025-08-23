@@ -132,6 +132,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
 
   const riskOpacity = useMemo(() => {
     const riskScore = data.risk.score
+    if (riskScore == 0) return 0
     if (riskScore < 3) return 0.03
     if (riskScore < 6) return 0.06
     return 0.1
@@ -208,7 +209,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           )}
           style={{
             backgroundColor:
-              riskOpacity > 0 && data.curve_status == CurveStatus.LATEST
+              data.risk.score > 0 && data.curve_status == CurveStatus.LATEST
                 ? `rgba(220, 38, 127, ${riskOpacity})`
                 : undefined,
           }}
