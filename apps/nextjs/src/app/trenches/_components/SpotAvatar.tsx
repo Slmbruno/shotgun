@@ -25,18 +25,19 @@ export const SpotAvatar = ({
   market,
   percent,
   image,
-  size = 58,
+  size = 65,
   address,
   graduated,
 }: Props) => {
   const marketData = useMemo(() => getMarketData(market), [market])
+  const borderSize = 6
 
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <CurveIndicator
         colors={graduated ? GRADUATED_COLORS : marketData.color}
         percent={graduated ? 100 : percent}
-        borderSize={1}
+        borderSize={borderSize / 2}
         size={size}
         opacity={0.6}
       />
@@ -68,11 +69,11 @@ export const SpotAvatar = ({
           alt=""
           src={image}
           className="absolute-center border-background size-[56px] shrink-0 rounded-full border"
-          style={{ width: size - 2, height: size - 2 }}
+          style={{ width: size - borderSize, height: size - borderSize }}
         />
       ) : token.length > 0 ? (
         <div
-          style={{ width: size - 2, height: size - 2 }}
+          style={{ width: size - borderSize, height: size - borderSize }}
           className="absolute-center border-background rounded-full border-2"
         >
           <p className="absolute-center text-foreground-tertiary text-4xl capitalize">
@@ -82,8 +83,8 @@ export const SpotAvatar = ({
       ) : (
         <div
           style={{
-            width: size - 2,
-            height: size - 2,
+            width: size - borderSize,
+            height: size - borderSize,
             backgroundColor: generateColorFromText(address ?? ""),
           }}
           className="absolute-center border-background rounded-full border-2"

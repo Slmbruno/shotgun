@@ -53,6 +53,9 @@ const CurveIndicator = ({ size = 16, borderSize = 1, colors, percent, opacity = 
         strokeWidth={borderSize}
         strokeDasharray={`${progress} ${circumference}`}
         strokeLinecap="inherit"
+        style={{
+          transition: "stroke-dasharray 1s cubic-bezier(0.25, 0.1, 0.25, 1)",
+        }}
       />
     </svg>
   )
