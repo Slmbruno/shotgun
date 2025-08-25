@@ -3,8 +3,6 @@
 import React from "react"
 import { useRouter } from "next/navigation"
 
-import { useAccountStore } from "@shotgun/zustand"
-
 import { useAuth } from "~/context/AuthContext"
 import { env } from "~/env"
 import Loader from "./Loader"
@@ -21,7 +19,6 @@ const LoadingOverlay = () => {
 }
 
 const AuthenticationOverlay = () => {
-  const profile = useAccountStore((s) => s.profile)
   const router = useRouter()
 
   const { isAuthenticating, isAuthenticated } = useAuth()
@@ -31,7 +28,7 @@ const AuthenticationOverlay = () => {
   }
 
   if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
-    if (!isAuthenticated || (profile && !profile.tags.includes("alpha"))) {
+    if (!isAuthenticated) {
       router.replace(env.NEXT_PUBLIC_LANDING_URL)
 
       return (

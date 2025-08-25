@@ -33,7 +33,7 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [isAlpha, setIsAlpha] = useState(false)
+  const [isAlpha, setIsAlpha] = useState(true)
   const [isLoading, setIsLoading] = useState(true)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [authToken, setAuthToken] = useState<string | null>(null)
@@ -70,7 +70,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     if (user) {
       setAuthToken(authToken)
       localStorage.setItem("authToken", authToken)
-      setIsAlpha(user.tags.includes("alpha"))
+      //setIsAlpha(user.tags.includes("alpha"))
+      setIsAlpha(true)
       return user
     }
   }, [])
@@ -103,11 +104,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
             localStorage.removeItem("access_token")
 
+            router.push(`${env.NEXT_PUBLIC_APP_URL}?access_token=${newAccessToken}`)
+
+            /** 
             if (user?.tags.includes("alpha")) {
               router.push(`${env.NEXT_PUBLIC_APP_URL}?access_token=${newAccessToken}`)
             } else {
               router.push(`${env.NEXT_PUBLIC_LANDING_URL}/waitlist`)
-            }
+            }*/
 
             setIsAuthenticated(true)
           } catch (e) {
