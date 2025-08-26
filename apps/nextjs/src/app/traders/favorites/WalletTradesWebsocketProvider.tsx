@@ -7,6 +7,7 @@ import { toast } from "sonner"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
 import { TraderType } from "@shotgun/types"
@@ -62,10 +63,13 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   const { data: favorites } = useGetAllFavoritesQuery("/api", { type: TraderType.SPOT })
   const client = useAbly()
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
-  const prevFavoritesRef = useRef<string[]>([])
+  const prevWalletsRef = useRef<string[]>([])
+  const { addUserTransactions } = useAccountStore((s) => s.actions)
+
+  const { spotWallets } = useWalletDataClient()
 
   const subscribe = useCallback(
-    (room: WalletRoom) => {
+    (room: WalletRoom, isUserWallet = false) => {
       if (channelHandlers.current.has(room)) return
       const messageHandler = (ablyMessage: Ably.Message) => {
         const wsMessage = {
@@ -74,6 +78,10 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
           data: ablyMessage.data as WalletTradeFull,
         }
         const data = wsMessage.data
+        if (isUserWallet) {
+          addUserTransactions([data])
+          return
+        }
         // Find the favorite account for display name
         const account = favorites?.find((w) => w.wallet === data.wallet)
         const displayName = account?.name || formatAddress(data.wallet, 1)
@@ -97,7 +105,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
       void client.channels.get(room).subscribe(messageHandler)
       channelHandlers.current.set(room, messageHandler)
     },
-    [client.channels, favorites]
+    [client.channels, favorites, addUserTransactions]
   )
 
   const unsubscribe = useCallback(
@@ -114,23 +122,26 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   useEffect(() => {
     if (!favorites || !profile || client.connection.state !== "connected") return
 
-    const currentWallets = favorites.map((account) => account.wallet)
-    const prevWallets = prevFavoritesRef.current
+    const favoriteWallets = favorites.map((account) => account.wallet)
+    const spotWalletAddresses = spotWallets?.map((wallet) => wallet.address) ?? []
+    const allWallets = Array.from(new Set([...favoriteWallets, ...spotWalletAddresses]))
+    const prevWallets = prevWalletsRef.current
 
-    currentWallets
+    allWallets
       .filter((wallet) => !prevWallets.includes(wallet))
       .forEach((wallet) => {
-        subscribe(`txs:${wallet}`)
+        const isUserWallet = spotWalletAddresses.includes(wallet)
+        subscribe(`txs:${wallet}`, isUserWallet)
       })
 
     prevWallets
-      .filter((wallet) => !currentWallets.includes(wallet))
+      .filter((wallet) => !allWallets.includes(wallet))
       .forEach((wallet) => {
         unsubscribe(`txs:${wallet}`)
       })
 
-    prevFavoritesRef.current = currentWallets
-  }, [client, favorites, profile, subscribe, unsubscribe])
+    prevWalletsRef.current = allWallets
+  }, [client, favorites, profile, spotWallets, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({

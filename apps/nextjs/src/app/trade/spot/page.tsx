@@ -22,9 +22,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { cn } from "@shotgun/utils"
 import { formatValueWithPrecision } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import Loading from "~/app/loading"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "./useSpotTradingStore"
 import useWebsocketClient, { WebSocketClientProvider } from "./WebsocketClient"
@@ -47,8 +49,10 @@ function SpotTradingPageInner() {
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
 
+  const activeWallets = useAccountStore((s) => s.activeWallets)
   const realTimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
   const { initializeStore, resetStore } = useSpotTradingStore((s) => s.actions)
+  const { initializeStore: initializeAccountStore } = useAccountStore((s) => s.actions)
 
   const [showRuggedWarning, setShowRuggedWarning] = useState(tokenInfo?.risk.rugged === true)
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
@@ -105,6 +109,12 @@ function SpotTradingPageInner() {
   useEffect(() => {
     setShowTradesPanel(isDesktop)
   }, [isDesktop])
+
+  useEffect(() => {
+    if (activeWallets.length) {
+      void initializeAccountStore(solanaApiBaseUrl)
+    }
+  }, [activeWallets, initializeAccountStore])
 
   return (
     <div className="flex size-full flex-col">

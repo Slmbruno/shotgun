@@ -125,7 +125,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
     return (
       tokenInfo.metadata.curve_status === CurveStatus.GRADUATING &&
-      tokenInfo.pool.curve_percent === 100 && !tokenInfo.metadata.migrated_time
+      tokenInfo.pool.curve_percent === 100 &&
+      !tokenInfo.metadata.migrated_time
     )
   }, [tokenInfo])
 

@@ -6,6 +6,7 @@ import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFor
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatValueWithPrecision } from "@shotgun/utils/format"
+import { useAccountStore } from "@shotgun/zustand"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import type {
@@ -108,6 +109,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
   const isMarketCap = useSettingsStore((s) => s.isMarketCap)
   const { setIsMarketCap } = useSettingsStore((s) => s.actions)
+  const userTransactions = useAccountStore((s) => s.userTransactions)
   const marks = useSpotTradingStore((s) => s.marks)
   const { addMarks } = useSpotTradingStore((s) => s.actions)
 
@@ -125,6 +127,20 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const lastFetchedResolution = useRef("")
   const chartContainerRef = useRef<HTMLDivElement>(null)
   const tvWidgetRef = useRef<IChartingLibraryWidget | null>(null)
+
+  useEffect(() => {
+    const tokenTransactions = userTransactions[tokenInfo.metadata.address] || []
+    const txMarks: Event[] = tokenTransactions.map(
+      (tx) =>
+        ({
+          kind: tx.type === "buy" ? "USER_BOUGHT" : "USER_SOLD",
+          price: tx.price.usd,
+          time: tx.time,
+          volume: tx.volume.usd,
+        }) as Event
+    )
+    addMarks(txMarks)
+  }, [userTransactions, tokenInfo.metadata.address, isMarketCap, addMarks])
 
   const marksRef = useRef<Event[]>([])
 
@@ -341,6 +357,26 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   color: "red",
                   label: "DS",
                   labelFontColor: "white",
+                  minSize: 24,
+                }
+              case "USER_BOUGHT":
+                return {
+                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+                  time: entry.time,
+                  text: `You Bought ${volume} at ${price}`,
+                  color: { border: "#0B99A9", background: "#0B99A9" },
+                  label: "UB",
+                  labelFontColor: "black",
+                  minSize: 24,
+                }
+              case "USER_SOLD":
+                return {
+                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+                  time: entry.time,
+                  text: `You Sold ${volume} at ${price}`,
+                  color: { border: "#F23546", background: "#F23546" },
+                  label: "US",
+                  labelFontColor: "black",
                   minSize: 24,
                 }
               case "MIGRATED":

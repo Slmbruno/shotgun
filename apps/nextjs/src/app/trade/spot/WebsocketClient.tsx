@@ -43,7 +43,7 @@ type PriceUpdate = {
 }
 
 export type Event = {
-  kind: "DEV_BOUGHT" | "DEV_SOLD" | "MIGRATED"
+  kind: "DEV_BOUGHT" | "DEV_SOLD" | "MIGRATED" | "USER_BOUGHT" | "USER_SOLD"
   price: number | null
   time: number
   volume: number | null
