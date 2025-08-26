@@ -21,7 +21,7 @@ type ClaimRewardsCardProps = {
   type: ClaimableType
 }
 
-const MIN_LAMPORTS = 0.1 * 1e9 // 0.1 SOL in lamports
+const MIN_LAMPORTS = 0.01 * 1e9 // 0.01 SOL in lamports
 
 const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
   const claimableQuery = useClaimableQuery(apiBaseUrl, type)
