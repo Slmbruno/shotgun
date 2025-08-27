@@ -77,6 +77,7 @@ export type Pool = {
   buys: number
   sells: number
   volume: number
+  volume_24h: number
   no_mint: boolean
   blacklist: boolean
   burnt: number

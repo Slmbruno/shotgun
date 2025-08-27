@@ -84,7 +84,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Volume 24h",
-    cell: ({ row }) => <Cell value={row.original.pool.volume} colorCoded={false} />,
+    cell: ({ row }) => <Cell value={row.original.pool.volume_24h} colorCoded={false} />,
   }),
   columnHelper.display({
     header: "B. Curve",
