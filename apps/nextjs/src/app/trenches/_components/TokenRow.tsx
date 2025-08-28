@@ -189,7 +189,22 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
           <span className="text-foreground"> {formatAmount(data.txns, { decimals: 0 })}</span>
         </p>
 
-        <div className="bg-positive h-0.5 w-6 rounded-full" />
+        <div className="flex h-0.5 w-6 overflow-hidden rounded-full">
+          {(() => {
+            const total = data.buys + data.sells
+            const buysPercent = total === 0 ? 1 : data.buys / total
+            const sellsPercent = total === 0 ? 0 : data.sells / total
+            return (
+              <>
+                <div className="bg-positive h-full" style={{ width: `${buysPercent * 100}%` }} />
+                <div
+                  className="bg-destructive h-full"
+                  style={{ width: `${sellsPercent * 100}%` }}
+                />
+              </>
+            )
+          })()}
+        </div>
       </div>
     </div>
   )
