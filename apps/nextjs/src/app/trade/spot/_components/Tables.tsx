@@ -17,12 +17,20 @@ import useWebsocketClient from "../WebsocketClient"
 import AllTradesTable from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
 import HoldersTable from "./HoldersTable"
+import SpotLimitOrdersTable from "./SpotLimitOrdersTable"
 import TopTradersTable from "./TopTradersTable"
 import TradesPanelToggle from "./TradesPanelToggle"
 import WebsocketStatusButton from "./WebsocketStatusButton"
 import YourHoldingsTable from "./YourHoldingsTable"
 
-const tableTabs = ["Pool Trades", "Your Holdings", "Holders", "Top Traders", "Dev Tokens"] as const
+const tableTabs = [
+  "Pool Trades",
+  "Your Holdings",
+  "Holders",
+  "Top Traders",
+  "Dev Tokens",
+  "Limit Orders",
+] as const
 type TableTab = (typeof tableTabs)[number]
 
 type Props = {
@@ -61,6 +69,8 @@ const Tables = ({ token }: Props) => {
         return <TopTradersTable tokenData={token} />
       case "Dev Tokens":
         return <DevTokensTable />
+      case "Limit Orders":
+        return <SpotLimitOrdersTable />
       default:
         return (
           <div className="text-foreground-tertiary grid size-full place-content-center">

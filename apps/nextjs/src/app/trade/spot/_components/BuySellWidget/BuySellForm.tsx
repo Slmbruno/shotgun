@@ -22,17 +22,19 @@ import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
+import { SOL_ADDRESS, SOLANA_DECIMALS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import useSpotTradingStore from "../../useSpotTradingStore"
 import { useWalletDataClient } from "../useWalletData"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
+import LimitOrderForm from "./LimitOrderForm"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
 
 export const MIN_SOL_BUY_AMOUNT = 0.0001
 
-const filterTabs = ["Market", "Limit", "Adv."] as const
+// TODO: add Advanced tab as "Adv."
+const filterTabs = ["Market", "Limit"] as const
 type FilterTab = (typeof filterTabs)[number]
 
 const SOL_BUY_AMOUNTS = ["0.25", "0.5", "1", "2", "5", "10"]
@@ -434,7 +436,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       }
 
       const validatedArgs = valid.map((wallet) => ({
-        amountWithDecimals: BigInt(Math.floor(Number(buyAmount) * 10 ** 9)),
+        amountWithDecimals: BigInt(Math.floor(Number(buyAmount) * 10 ** SOLANA_DECIMALS)),
         from_token: WSOL_ADDRESS,
         to_token: tokenInfo.metadata.address,
         preset: currentPreset,
@@ -477,7 +479,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         restArgs = {
           from_token: WSOL_ADDRESS,
           to_token: tokenInfo.metadata.address,
-          amountWithDecimals: BigInt(Math.floor(Number(debouncedBuyAmount) * 10 ** 9)),
+          amountWithDecimals: BigInt(
+            Math.floor(Number(debouncedBuyAmount) * 10 ** SOLANA_DECIMALS)
+          ),
         }
       } else {
         if (!debouncedSellAmount || isDebouncingSell) return
@@ -525,7 +529,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           return
         }
 
-        const decimals = isBuy ? tokenInfo.metadata.decimals : 9
+        const decimals = isBuy ? tokenInfo.metadata.decimals : SOLANA_DECIMALS
         const newAmount = res.amount_out / 10 ** decimals
 
         setOutAmount(newAmount.toString())
@@ -580,18 +584,19 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       return
     }
 
-    const buy = tradeType === "buy"
+    const isBuy = tradeType === "buy"
     const tokenDecimals = tokenInfo.metadata.decimals
 
     const { valid, invalid } = validateWallets({
       swapArgs: validArgs.current,
       walletBalances: walletBalances ?? {},
-      amount: buy ? buyAmount : sellAmount,
-      inDecimals: buy ? 9 : tokenDecimals,
-      outDecimals: buy ? tokenDecimals : 9,
+      amount: isBuy ? buyAmount : sellAmount,
+      inDecimals: isBuy ? SOLANA_DECIMALS : tokenDecimals,
+      outDecimals: isBuy ? tokenDecimals : SOLANA_DECIMALS,
       currentPreset,
-      isBuy: tradeType === "buy",
+      isBuy: isBuy,
     })
+    const validWallets = valid;
 
     const allInvalidWallets = [...invalidWallets.current, ...invalid]
 
@@ -599,12 +604,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       txSendFailedToaster(allInvalidWallets)
     }
     console.log("allInvalidWallets", allInvalidWallets)
-    console.log("valid", valid)
+    console.log("valid", validWallets)
     console.log("invalid", invalid)
-    if (!valid.length) return
+    if (!validWallets.length) return
 
     try {
-      const res = await batchSwapMutation.mutateAsync(valid)
+      const res = await batchSwapMutation.mutateAsync(validWallets)
 
       for (const entry of res) {
         if (entry.hash === null) continue
@@ -614,13 +619,13 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           hash: entry.hash,
           wallet_address: entry.wallet_address,
           inToken: {
-            address: buy ? WSOL_ADDRESS : tokenInfo.metadata.address,
-            decimals: buy ? 9 : (tokenDecimals ?? 0),
-            symbol: buy ? "SOL" : (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address),
+            address: isBuy ? WSOL_ADDRESS : tokenInfo.metadata.address,
+            decimals: isBuy ? SOLANA_DECIMALS : (tokenDecimals ?? 0),
+            symbol: isBuy ? "SOL" : (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address),
           },
           outToken: {
-            decimals: buy ? (tokenDecimals ?? 0) : 9,
-            symbol: buy ? (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address) : "SOL",
+            decimals: isBuy ? (tokenDecimals ?? 0) : SOLANA_DECIMALS,
+            symbol: isBuy ? (tokenInfo.metadata.symbol ?? tokenInfo.metadata.address) : "SOL",
           },
         })
       }
@@ -630,23 +635,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   }
 
   const submitButton = useMemo(() => {
-    if (isMigrating) {
-      return { label: "Migrating", disabled: true }
-    }
-
-    if (isInputValid !== "") {
-      return { label: isInputValid, disabled: true }
-    }
-
-    if (tradeType === "sell") {
-      return { label: "Sell " + tokenInfo?.metadata.symbol, disabled: false }
-    }
-
-    if (isSimulationValid !== "") {
-      return { label: isSimulationValid, disabled: true }
-    }
-
-    return { label: "Buy " + tokenInfo?.metadata.symbol, disabled: false }
+    if (isMigrating) return { label: "Migrating", disabled: true }
+    if (isInputValid !== "") return { label: isInputValid, disabled: true }
+    if (tradeType === "sell")
+      return { label: "Sell " + (tokenInfo?.metadata.symbol ?? ""), disabled: false }
+    if (isSimulationValid !== "") return { label: isSimulationValid, disabled: true }
+    return { label: "Buy " + (tokenInfo?.metadata.symbol ?? ""), disabled: false }
   }, [isMigrating, isInputValid, isSimulationValid, tradeType, tokenInfo?.metadata.symbol])
 
   return (
@@ -655,7 +649,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
       <div className="flex items-center justify-between border-b">
         <MainTab
-          disabled
           className="gap-1"
           role="buy-sell-form-type-tab"
           activeTab={filterTab}
@@ -713,7 +706,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                     //   newValue = aggregatedInTokenBalance.toString()
                     // }
 
-                    setBuyAmount(parseInputValue(newValue, 9))
+                    setBuyAmount(parseInputValue(newValue, SOLANA_DECIMALS))
                   } else {
                     if (sellPercentage) {
                       setSellPercentage("")
@@ -814,16 +807,32 @@ const BuySellForm = ({ initialTradeType }: Props) => {
                 ))}
           </div>
         </div>
-        <div className="px-3">
-          <Button
-            className={cn("w-full text-black transition-colors")}
-            variant={tradeType === "sell" ? "destructive" : "positive"}
-            onClick={onSwap}
-            disabled={submitButton.disabled}
-          >
-            {submitButton.label}
-          </Button>
-        </div>
+
+        {filterTab === "Limit" && (
+          <LimitOrderForm
+            tokenInfo={tokenInfo!}
+            tradeType={tradeType}
+            swapArgs={validArgs}
+            isMigrating={isMigrating}
+            isInputValid={isInputValid!}
+            buyAmount={buyAmount}
+            sellAmount={sellAmount}
+            currentPreset={currentPreset}
+            walletBalances={walletBalances}
+          ></LimitOrderForm>
+        )}
+        {filterTab == "Market" && (
+          <div className="px-3">
+            <Button
+              className={cn("w-full text-black transition-colors")}
+              variant={tradeType === "sell" ? "destructive" : "positive"}
+              onClick={onSwap}
+              disabled={submitButton.disabled}
+            >
+              {submitButton.label}
+            </Button>
+          </div>
+        )}
       </div>
     </>
   )
