@@ -14,6 +14,7 @@ import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import CloseTokenAccounts from "./Spot/CloseTokenAccounts/CloseTokenAccount"
 import PnlChart from "./Spot/PnlChart"
 import SpotPortfolioStats from "./Spot/SpotPortfolioStats"
 
@@ -47,6 +48,7 @@ const SpotPortfolio = ({ selectedWallet }: { selectedWallet: string }) => {
 
           <PortfolioStats traderAddress={selectedWallet} chains={[ChainKeys.SOLANA]} />
         </div>
+        <CloseTokenAccounts selectedWallet={selectedWallet} />
 
         <SpotTraderTabs
           walletAddress={selectedWallet}
