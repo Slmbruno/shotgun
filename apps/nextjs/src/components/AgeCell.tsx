@@ -52,6 +52,7 @@ export const AgeCell = ({ timestamp, tableId, txURL }: AgeCellProps) => {
         className="hover:underline"
         onClick={(e) => {
           e.stopPropagation()
+          if (!txURL) return
           window.open(txURL, "_blank")
         }}
       >
@@ -60,7 +61,7 @@ export const AgeCell = ({ timestamp, tableId, txURL }: AgeCellProps) => {
         </p>
       </TooltipTrigger>
       <TooltipContent className="flex flex-col items-center">
-        Open in Solscan
+        {txURL ? "Open in Solscan" : ""}
         <p className="text-foreground-tertiary">
           {formatDate(timestamp, {
             year: "numeric",
