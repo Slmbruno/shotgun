@@ -444,7 +444,9 @@ const useSpotTradingStore = create<SpotTradingState>()(
           })
 
           try {
-            const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/trades`)
+            const url = new URL(
+              `${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/trades/main-pool`
+            )
             const res = await fetch(url.toString())
             const data = await handleApiResponse<{
               trades: SpotTransaction[]
