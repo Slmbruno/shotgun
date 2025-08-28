@@ -7,7 +7,7 @@ const parseDate = (date: Date) => {
 const usePnlMetrics = (data: Record<string, number | null> | undefined) => {
   return useMemo(() => {
     const localDailyPnlHistoryMap = new Map(
-      Object.entries(data?.timeseries ?? {}).map(([date, pnl]) => {
+      Object.entries(data ?? {}).map(([date, pnl]) => {
         const dateKey = parseDate(new Date(Number(date) * 1000))
         return [dateKey, Number(pnl ?? 0)]
       })
@@ -82,7 +82,7 @@ const usePnlMetrics = (data: Record<string, number | null> | undefined) => {
         ) * 1000
       ),
     }
-  }, [data?.timeseries])
+  }, [data])
 }
 
 export default usePnlMetrics
