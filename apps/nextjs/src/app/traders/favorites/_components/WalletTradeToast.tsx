@@ -1,4 +1,5 @@
 import React from "react"
+import { useRouter } from "next/navigation"
 import { Star, XIcon } from "lucide-react"
 import { toast } from "sonner"
 
@@ -11,6 +12,7 @@ type WalletTradeToastProps = {
   displayName: string
   solAmount: number
   symbol: string
+  tokenAddress: string
   tokenImage?: string | null
   type: "buy" | "sell"
   toastId: string | number
@@ -20,12 +22,18 @@ function WalletTradeToast({
   displayName,
   solAmount,
   symbol,
+  tokenAddress,
   tokenImage,
   type,
   toastId,
 }: WalletTradeToastProps) {
+  const router = useRouter()
+
   return (
-    <div className="bg-muted text-foreground relative w-sm space-y-2 rounded-md border p-4 shadow-lg">
+    <div
+      className="bg-muted text-foreground hover:bg-accent relative w-sm cursor-pointer space-y-2 rounded-md border p-4 shadow-lg"
+      onClick={() => router.push(`/trade/spot?token=${tokenAddress}`)}
+    >
       <div className="flex items-center justify-between text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <Star className="stroke-primary-yellow fill-primary-yellow size-4" />
@@ -49,7 +57,10 @@ function WalletTradeToast({
         <Button
           variant="ghost"
           className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"
-          onClick={() => toast.dismiss(toastId)}
+          onClick={(e) => {
+            e.stopPropagation()
+            toast.dismiss(toastId)
+          }}
           aria-label="Close banner"
         >
           <XIcon

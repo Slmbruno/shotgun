@@ -93,6 +93,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
             <WalletTradeToast
               displayName={displayName}
               solAmount={Number(data.volume.sol)}
+              tokenAddress={tokenDetails.address}
               symbol={symbol}
               tokenImage={tokenDetails.token.image}
               type={data.type}
