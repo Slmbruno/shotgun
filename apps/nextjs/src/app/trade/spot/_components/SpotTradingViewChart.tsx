@@ -407,7 +407,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
           if (isMarketCap && tokenInfo.pool.supply) {
             const newCandle: Bar = {
-              time: candle.time * 1000,
+              time: candle.time,
               open: candle.open * mCapMultiplier,
               high: candle.high * mCapMultiplier,
               low: candle.low * mCapMultiplier,
