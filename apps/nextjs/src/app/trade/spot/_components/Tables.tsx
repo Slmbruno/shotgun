@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
-import { useSettingsStore } from "@shotgun/zustand"
+import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
@@ -18,6 +18,7 @@ import AllTradesTable from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
 import HoldersTable from "./HoldersTable"
 import SpotLimitOrdersTable from "./SpotLimitOrdersTable"
+import { useUserPendingLimitOrders } from "./SpotLimitOrdersTable/utils"
 import TopTradersTable from "./TopTradersTable"
 import TradesPanelToggle from "./TradesPanelToggle"
 import WebsocketStatusButton from "./WebsocketStatusButton"
@@ -26,10 +27,10 @@ import YourHoldingsTable from "./YourHoldingsTable"
 const tableTabs = [
   "Pool Trades",
   "Your Holdings",
+  "Limit Orders",
   "Holders",
   "Top Traders",
   "Dev Tokens",
-  "Limit Orders",
 ] as const
 type TableTab = (typeof tableTabs)[number]
 
@@ -42,12 +43,16 @@ const Tables = ({ token }: Props) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
   const [filter, setFilter] = useState<"dev" | "you" | null>(null)
 
+  const authToken = useAccountStore((s) => s.authToken)
   const { pause, resume, isPaused } = useWebsocketClient()
   const hideLowHoldings = useSettingsStore((s) => s.hideLowHoldings)
   const { toggleLowHoldings } = useSettingsStore((s) => s.actions)
   const holders = useSpotTradingStore((s) => s.holders)
   const devInfo = useSpotTradingStore((s) => s.devInfo)
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
+
+  const { data, isLoading } = useUserPendingLimitOrders(authToken)
+  const pendingLimitOrders = useMemo(() => (isLoading ? 0 : (data?.length ?? 0)), [data, isLoading])
 
   const filteredTableTabs = useMemo(() => {
     return showTradesPanel ? tableTabs.filter((tab) => tab !== "Pool Trades") : tableTabs
@@ -61,6 +66,8 @@ const Tables = ({ token }: Props) => {
     switch (activeTableTab) {
       case "Pool Trades":
         return <AllTradesTable filter={filter} />
+      case "Limit Orders":
+        return <SpotLimitOrdersTable />
       case "Your Holdings":
         return <YourHoldingsTable hideLowHoldings={hideLowHoldings} />
       case "Holders":
@@ -69,8 +76,6 @@ const Tables = ({ token }: Props) => {
         return <TopTradersTable tokenData={token} />
       case "Dev Tokens":
         return <DevTokensTable />
-      case "Limit Orders":
-        return <SpotLimitOrdersTable />
       default:
         return (
           <div className="text-foreground-tertiary grid size-full place-content-center">
@@ -97,6 +102,10 @@ const Tables = ({ token }: Props) => {
                 <>
                   {tab}
                   <WebsocketStatusButton isPaused={isPaused} />
+                </>
+              ) : tab === "Limit Orders" ? (
+                <>
+                  {tab} ({pendingLimitOrders})
                 </>
               ) : tab === "Holders" ? (
                 <>

@@ -1,3 +1,5 @@
+import { toast } from "sonner"
+
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
@@ -105,10 +107,13 @@ export async function createLimitOrders(
   ordersArgs: CreateLimitOrdersArgs[]
 ): Promise<LimitOrder[]> {
   const promises = ordersArgs.map(async (orderArgs) => {
-    return execLimitOrder(authToken, orderArgs)
+    const order = await execLimitOrder(authToken, orderArgs)
+    if ("error" in order) return
+    toast.success("Limit order created")
+    return order
   })
-
-  return await Promise.all(promises)
+  const orders = await Promise.all(promises)
+  return orders.filter((order) => order !== undefined)
 }
 
 export const onLimitOrder = async (
