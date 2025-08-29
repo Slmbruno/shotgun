@@ -11,6 +11,7 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
 import { TraderType } from "@shotgun/types"
+import { UserTradeForChart } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -49,6 +50,19 @@ type WalletTradeFull = WalletTrade & {
   pools: string[]
 }
 
+const transformWebSocketDataToChartFormat = (data: WalletTradeFull): UserTradeForChart => {
+  const tokenAddress = data.type === "buy" ? data.to.address : data.from_.address
+  return {
+    type: data.type,
+    price_usd: data.price.usd,
+    volume_usd: data.volume.usd,
+    time: data.time,
+    wallet: data.wallet,
+    tx: data.tx,
+    tokenAddress,
+  }
+}
+
 type WalletRoom = `txs:${string}`
 
 type WalletTradesWebsocketContextType = {
@@ -79,7 +93,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
         }
         const data = wsMessage.data
         if (isUserWallet) {
-          addUserTransactions([data])
+          addUserTransactions([transformWebSocketDataToChartFormat(data)])
           return
         }
         // Find the favorite account for display name

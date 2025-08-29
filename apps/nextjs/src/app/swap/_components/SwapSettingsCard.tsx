@@ -8,12 +8,12 @@ import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/util
 import { Button, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { WSOL_ADDRESS } from "@shotgun/types/solana"
 import { useSettingsStore } from "@shotgun/zustand"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { executionApiBaseUrl } from "~/constants"
-import { WSOL_ADDRESS } from "~/constants/solana"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {

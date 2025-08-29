@@ -2,8 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
 import { useDateFormatter } from "@shotgun/hooks"
+import { usePaginatedUserTokenTransactions } from "@shotgun/hooks/account"
 import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+
+import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
 import { formatValueWithPrecision } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -107,42 +111,66 @@ const STATIC_OPTIONS = {
 export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
   const [isChartReady, setIsChartReady] = useState(false)
 
+  const { spotWallets } = useWalletDataClient()
   const isMarketCap = useSettingsStore((s) => s.isMarketCap)
   const { setIsMarketCap } = useSettingsStore((s) => s.actions)
   const userTransactions = useAccountStore((s) => s.userTransactions)
   const marks = useSpotTradingStore((s) => s.marks)
   const { addMarks } = useSpotTradingStore((s) => s.actions)
-
-  //   const [selectedCurrency, setSelectedCurrency] = useState<"USD" | "SOL">("USD")
-
   const { theme } = useTheme()
   const { timeZone, setTimeZone } = useDateFormatter()
-
   const isDesktop = useIsDesktop()
+
+  const [currentTimeframe, setCurrentTimeframe] = useState<{
+    from: number
+    to: number
+    resolution?: string
+  } | null>(null)
 
   const lastCandles = useRef(new Map<string, Bar>())
   const processedEventsRef = useRef<Set<string>>(new Set())
-
   const hasNoData = useRef(false)
   const lastFetchedResolution = useRef("")
   const chartContainerRef = useRef<HTMLDivElement>(null)
   const tvWidgetRef = useRef<IChartingLibraryWidget | null>(null)
+  const marksRef = useRef<Event[]>([])
+
+  const safeSpotWallets = useMemo(() => spotWallets ?? [], [spotWallets])
+
+  const timeframe = useMemo(() => {
+    if (!currentTimeframe) return null
+    return {
+      from: currentTimeframe.from,
+      to: currentTimeframe.to,
+    }
+  }, [currentTimeframe])
+
+  usePaginatedUserTokenTransactions(
+    solanaApiBaseUrl,
+    safeSpotWallets,
+    tokenInfo.metadata.address,
+    timeframe
+  )
 
   useEffect(() => {
-    const tokenTransactions = userTransactions[tokenInfo.metadata.address] || []
+    const tokenTransactions: UserTradeForChart[] = []
+    safeSpotWallets.forEach((wallet) => {
+      const txs = userTransactions[wallet.address]?.[tokenInfo.metadata.address]
+      if (txs && txs.length > 0) {
+        tokenTransactions.push(...txs)
+      }
+    })
     const txMarks: Event[] = tokenTransactions.map(
       (tx) =>
         ({
           kind: tx.type === "buy" ? "USER_BOUGHT" : "USER_SOLD",
-          price: tx.price.usd,
+          price: tx.price_usd,
           time: tx.time,
-          volume: tx.volume.usd,
+          volume: tx.volume_usd,
         }) as Event
     )
     addMarks(txMarks)
-  }, [userTransactions, tokenInfo.metadata.address, isMarketCap, addMarks])
-
-  const marksRef = useRef<Event[]>([])
+  }, [userTransactions, tokenInfo.metadata.address, isMarketCap, safeSpotWallets, addMarks])
 
   useEffect(() => {
     marksRef.current = marks
@@ -192,6 +220,15 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       // eslint-disable-next-line @typescript-eslint/no-misused-promises
       getBars: async (symbolInfo, resolution, periodParams, onHistoryCallback, onErrorCallback) => {
         const { from, to, firstDataRequest, countBack } = periodParams
+
+        // Update current timeframe
+        setCurrentTimeframe({ from, to, resolution })
+        console.log("Chart timeframe updated:", {
+          from: new Date(from * 1000).toISOString(),
+          to: new Date(to * 1000).toISOString(),
+          resolution,
+          range: `${((to - from) / 3600).toFixed(1)} hours`,
+        })
 
         const interval = RESOLUTIONS_MAP[resolution]
 
@@ -480,6 +517,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       tokenInfo.pool.supply,
       isMarketCap,
       addMarks, // Keep addMarks here because getBars calls it directly
+      setCurrentTimeframe, // Add setCurrentTimeframe for getBars function
     ]
   )
 

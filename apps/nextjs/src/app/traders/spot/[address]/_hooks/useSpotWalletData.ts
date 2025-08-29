@@ -7,8 +7,9 @@ import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfol
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 
+import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
+
 import { solanaApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 
 export type SpotWalletData = {
   data: {

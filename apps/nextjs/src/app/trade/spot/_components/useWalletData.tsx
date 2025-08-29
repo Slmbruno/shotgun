@@ -7,10 +7,10 @@ import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalle
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
+import { SOL_ADDRESS, USDC_SOL_ADDRESS } from "@shotgun/types/solana"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, USDC_SOL_ADDRESS } from "~/constants/solana"
 import { useWalletBalancesStore } from "./useWalletBalancesStore"
 
 const WalletDataContext = createContext<{

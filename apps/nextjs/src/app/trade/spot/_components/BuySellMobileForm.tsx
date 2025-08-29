@@ -11,11 +11,11 @@ import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import { Button, Separator } from "~/components/ui"
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "~/components/ui/Drawer"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
 import PresetSettings from "./BuySellWidget/PresetSettings"

@@ -13,13 +13,13 @@ import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/tran
 import { useWalletDataClient } from "~/app/trade/spot/_components/useWalletData"
 import { Button } from "~/components/ui"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "../../../../context/TransactionsClientProvider"
 
 type Props = {

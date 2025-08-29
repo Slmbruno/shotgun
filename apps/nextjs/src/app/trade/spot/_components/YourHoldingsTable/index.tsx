@@ -20,11 +20,11 @@ import {
 } from "~/components/ui/Table"
 
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
+import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 

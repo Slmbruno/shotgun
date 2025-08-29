@@ -15,6 +15,7 @@ import Migrating from "~/app/trenches/_components/Migrating"
 import MainTab from "~/components/MainTab"
 import { Button, Image, Input, Separator } from "~/components/ui"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
@@ -22,7 +23,6 @@ import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
-import { SOL_ADDRESS, SOLANA_DECIMALS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import useSpotTradingStore from "../../useSpotTradingStore"
 import { useWalletDataClient } from "../useWalletData"
@@ -596,7 +596,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       currentPreset,
       isBuy: isBuy,
     })
-    const validWallets = valid;
+    const validWallets = valid
 
     const allInvalidWallets = [...invalidWallets.current, ...invalid]
 

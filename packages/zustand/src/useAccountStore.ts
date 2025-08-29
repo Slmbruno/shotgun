@@ -3,9 +3,8 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { UserProfile, Wallet } from "@shotgun/types/account"
+import { UserProfile, UserTradeForChart, Wallet } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
-import handleApiResponse from "@shotgun/utils/api"
 
 enableMapSet()
 
@@ -21,9 +20,10 @@ export enum DateFormat {
   EN_ZA = "en-ZA",
 }
 
-interface Actions {
-  initializeStore: (baseUrl: string) => Promise<void>
+type WalletAddress = string
+type TokenAddress = string
 
+interface Actions {
   setProfile: (profile: UserProfile | null) => void
   setAuthToken: (token: string | null) => void
   setActiveWallet: (address: string) => void
@@ -43,54 +43,8 @@ interface Actions {
   toggleOIFavorite: (denom: string) => void
   setFirstTradeCompleted: (completed: boolean) => void
 
-  addUserTransactions: (txs: WalletTradeFull[]) => void
-  clearUserTransactions: () => void
-  fetchUserTransactions: (baseUrl: string) => Promise<void>
+  addUserTransactions: (txs: UserTradeForChart[]) => void
 }
-
-export type WalletTradeTokenInfo = {
-  name?: string | null
-  symbol?: string | null
-  image?: string | null
-  decimals?: number | null
-}
-
-export type WalletTradeTokenDetails = {
-  address: string
-  amount: number
-  price_usd: number
-  token: WalletTradeTokenInfo
-}
-
-export type UsdSol = {
-  usd: number
-  sol?: number | null
-}
-
-export type WalletTrade = {
-  tx: string
-  from_: WalletTradeTokenDetails
-  to: WalletTradeTokenDetails
-  price: UsdSol
-  volume: UsdSol
-  wallet: string
-  program: string
-  time: number
-}
-
-export type WalletTradeFull = WalletTrade & {
-  type: "buy" | "sell"
-  pools: string[]
-}
-
-export type WalletTradesResponse = {
-  trades: (WalletTrade & { from: WalletTradeTokenDetails })[]
-  nextCursor: string | null
-  hasNextPage: boolean
-}
-
-const SOL_ADDRESS = "So11111111111111111111111111111111111111111"
-const WSOL_ADDRESS = "So11111111111111111111111111111111111111112"
 
 export interface AccountStoreState {
   profile: UserProfile | null
@@ -104,7 +58,7 @@ export interface AccountStoreState {
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
-  userTransactions: Record<string, WalletTradeFull[]>
+  userTransactions: Record<WalletAddress, Record<TokenAddress, UserTradeForChart[]>>
   firstTradeCompleted: boolean
   actions: Actions
 }
@@ -138,61 +92,6 @@ const useAccountStore = create<AccountStoreState>()(
       immer((set, get) => ({
         ...initialState,
         actions: {
-          initializeStore: async (baseUrl: string) => {
-            const accountDataPromises = [get().actions.fetchUserTransactions(baseUrl)]
-            await Promise.allSettled(accountDataPromises)
-          },
-          fetchUserTransactions: async (baseUrl: string) => {
-            const { activeWallets } = get()
-            if (!activeWallets.length) return
-
-            try {
-              const allTxs: Record<string, WalletTradeFull[]> = {}
-              for (const wallet of activeWallets) {
-                let cursor: string | null = null
-                let hasNextPage = true
-                allTxs[wallet] = []
-
-                do {
-                  const url = new URL(`${baseUrl}/wallet/${wallet}/trades`)
-                  if (cursor) url.searchParams.set("cursor", cursor)
-                  const res = await fetch(url.toString())
-                  const data = await handleApiResponse<WalletTradesResponse>(res)
-                  allTxs[wallet] = allTxs[wallet].concat(
-                    data.trades.map((trade) => ({
-                      ...trade,
-                      from_: trade.from,
-                      type:
-                        trade.from.address === SOL_ADDRESS || trade.from.address === WSOL_ADDRESS
-                          ? "buy"
-                          : "sell",
-                      pools: [],
-                    }))
-                  )
-                  cursor = data.nextCursor
-                  hasNextPage = data.hasNextPage
-                } while (hasNextPage && cursor)
-              }
-              const tokenTxs: Record<string, Record<string, WalletTradeFull>> = {}
-              Object.values(allTxs).forEach((trades) => {
-                trades.forEach((tx: WalletTradeFull) => {
-                  const tokenAddress = tx.type === "buy" ? tx.to.address : tx.from_.address
-                  if (!tokenTxs[tokenAddress]) tokenTxs[tokenAddress] = {}
-                  tokenTxs[tokenAddress][tx.tx] = tx
-                })
-              })
-              set({
-                userTransactions: Object.fromEntries(
-                  Object.entries(tokenTxs).map(([tokenAddress, txMap]) => [
-                    tokenAddress,
-                    Object.values(txMap),
-                  ])
-                ),
-              })
-            } catch (error) {
-              console.error("Error fetching user transactions:", error)
-            }
-          },
           setCustomCode: () => set({ customCode: true }),
           setProfile: (profile) => set({ profile }),
           setAuthToken: (authToken) => set({ authToken }),
@@ -269,25 +168,22 @@ const useAccountStore = create<AccountStoreState>()(
               `toggleOIFavorite: ${denom}`
             )
           },
-          addUserTransactions: (txs: WalletTradeFull[]) => {
+          addUserTransactions: (txs: UserTradeForChart[]) => {
             set((state) => {
               txs.forEach((tx) => {
-                const tokenAddress = tx.type === "buy" ? tx.to.address : tx.from_.address
-                const existing = state.userTransactions[tokenAddress] ?? []
-                // Deduplicate by tx hash
-                const allTxs = [...existing, tx]
-                const deduped = Object.values(
-                  allTxs.reduce<Record<string, WalletTradeFull>>((acc, t) => {
-                    acc[t.tx] = t
-                    return acc
-                  }, {})
-                )
-                state.userTransactions[tokenAddress] = deduped
+                const wallet = tx.wallet
+                const tokenAddress = tx.tokenAddress
+                if (!state.userTransactions[wallet]) {
+                  state.userTransactions[wallet] = {}
+                }
+                if (!Array.isArray(state.userTransactions[wallet][tokenAddress])) {
+                  state.userTransactions[wallet][tokenAddress] = []
+                }
+                const existingTxs = state.userTransactions[wallet][tokenAddress]
+                const filteredTxs = existingTxs.filter((existingTx) => existingTx.tx !== tx.tx)
+                state.userTransactions[wallet][tokenAddress] = [...filteredTxs, tx]
               })
             })
-          },
-          clearUserTransactions: () => {
-            set({ userTransactions: {} })
           },
           setFirstTradeCompleted: (completed: boolean) => {
             set({ firstTradeCompleted: completed }, false, `setFirstTradeCompleted: ${completed}`)

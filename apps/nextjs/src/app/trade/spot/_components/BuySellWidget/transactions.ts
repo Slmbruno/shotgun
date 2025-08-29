@@ -3,9 +3,9 @@ import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
-import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import { env } from "~/env"
 
 const connection = new Connection(env.NEXT_PUBLIC_SOLANA_RPC_URL, "confirmed")

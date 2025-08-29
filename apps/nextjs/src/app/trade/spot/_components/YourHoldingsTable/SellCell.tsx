@@ -18,10 +18,10 @@ import {
 } from "~/components/ui/Dialog"
 import { Label } from "~/components/ui/Label"
 
+import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
-import { SOL_ADDRESS, WSOL_ADDRESS } from "~/constants/solana"
 import useTxClient from "~/context/TransactionsClientProvider"
 import { parseInputValue } from "../BuySellWidget/utils"
 import CurrentPresetListing from "../CurrentPresetListing"

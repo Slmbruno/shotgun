@@ -27,6 +27,7 @@
     "./currencies": "./src/currencies.ts",
     "./trending": "./src/trending.ts",
     "./hyperliquid": "./src/hyperliquid.ts",
+    "./solana": "./src/solana.ts",
     "./swap": "./src/swap/index.ts"
   },
   "license": "MIT",

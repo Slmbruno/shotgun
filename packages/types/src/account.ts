@@ -16,3 +16,13 @@ export type UserProfile = {
   settings: string
   tags: string[]
 }
+
+export type UserTradeForChart = {
+  type: "buy" | "sell"
+  price_usd: number
+  volume_usd: number
+  time: number
+  wallet: string
+  tx: string
+  tokenAddress: string
+}

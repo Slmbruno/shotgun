@@ -24,8 +24,9 @@ import {
   DialogTrigger,
 } from "~/components/ui/Dialog"
 
+import { USDC_SOL_ADDRESS } from "@shotgun/types/solana"
+
 import { solanaApiBaseUrl } from "~/constants"
-import { USDC_SOL_ADDRESS } from "~/constants/solana"
 import { useHyperliquidStore } from "../hyperliquid-store"
 import { httpTransport } from "../utils"
 
