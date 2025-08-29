@@ -1,9 +1,9 @@
 import React, { useMemo } from "react"
 import { QueryObserverResult } from "@tanstack/react-query"
 
+import { TOKEN_ACCOUNT_SOLANA_SIZE } from "@shotgun/types/solana"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { TOKEN_ACCOUNT_SOLANA_SIZE } from "~/constants/solana"
 import { closeButtonStyle } from "./styles"
 import { handleCloseTokenAccountsButtonClick } from "./utils"
 

@@ -3,13 +3,13 @@ import { toast } from "sonner"
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
+import { SOLANA_DECIMALS } from "@shotgun/types/solana"
 import { TokenInfo } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 import { LimitOrder } from "~/app/orders/types"
 import { executionApiBaseUrl } from "~/constants"
-import { SOLANA_DECIMALS } from "~/constants/solana"
 import { validateWallets } from "./transactions"
 
 export const MIN_BLOXROUTE_AMOUNT = 0.001

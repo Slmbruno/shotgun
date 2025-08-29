@@ -5,10 +5,10 @@ import Identicon from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 
+import { SOLANA_DECIMALS } from "@shotgun/types/solana"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { OrderType } from "~/app/orders/types"
-import { SOLANA_DECIMALS } from "~/constants/solana"
 import CancelSpotOrderButton from "./CancelSpotOrderButton"
 import { LimitOrderRowData } from "./types"
 
