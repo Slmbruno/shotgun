@@ -307,11 +307,10 @@ const useSpotTradingStore = create<SpotTradingState>()(
           await get().actions.fetchVolumeInsights(timeframe)
         },
         startVolumeInsightsRefetch: () => {
-          const currentTimeframe = get().volumeInsights.timeframe
-
           get().actions.stopVolumeInsightsRefetch()
 
           const interval = setInterval(() => {
+            const currentTimeframe = get().volumeInsights.timeframe
             void get().actions.fetchVolumeInsights(currentTimeframe)
           }, 60000) // 1 minute
 
