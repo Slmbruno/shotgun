@@ -54,7 +54,7 @@ export const WatchlistBar = () => {
                     "rotate-90": priceChange < 0,
                   })}
                 />
-                {formatPercentage(Math.abs(priceChange) * 100)}
+                {formatPercentage(Math.abs(priceChange))}
               </div>
 
               <Tooltip>
