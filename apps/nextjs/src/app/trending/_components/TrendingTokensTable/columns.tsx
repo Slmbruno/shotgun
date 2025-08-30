@@ -110,45 +110,25 @@ export const columns = [
   columnHelper.display({
     header: "1m",
     cell: ({ row }) => (
-      <Cell
-        value={(row.original.stats.price_change?.["1m"] ?? 0) * 100}
-        percentage
-        precision={3}
-        signed
-      />
+      <Cell value={row.original.stats.price_change?.["1m"] ?? 0} percentage precision={3} signed />
     ),
   }),
   columnHelper.display({
     header: "5m",
     cell: ({ row }) => (
-      <Cell
-        value={(row.original.stats.price_change?.["5m"] ?? 0) * 100}
-        percentage
-        precision={3}
-        signed
-      />
+      <Cell value={row.original.stats.price_change?.["5m"] ?? 0} percentage precision={3} signed />
     ),
   }),
   columnHelper.display({
     header: "30m",
     cell: ({ row }) => (
-      <Cell
-        value={(row.original.stats.price_change?.["30m"] ?? 0) * 100}
-        percentage
-        precision={3}
-        signed
-      />
+      <Cell value={row.original.stats.price_change?.["30m"] ?? 0} percentage precision={3} signed />
     ),
   }),
   columnHelper.display({
     header: "1h",
     cell: ({ row }) => (
-      <Cell
-        value={(row.original.stats.price_change?.["1h"] ?? 0) * 100}
-        percentage
-        precision={3}
-        signed
-      />
+      <Cell value={row.original.stats.price_change?.["1h"] ?? 0} percentage precision={3} signed />
     ),
   }),
   // columnHelper.display({
