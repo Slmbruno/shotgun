@@ -473,9 +473,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           return
         }
 
-        console.warn("LAST CANDLES", lastCandles)
-        console.warn("LAST CANDLE IS:", lastCandles.current.get(tradingViewKey))
-
         const subscription = subscriptionClient.candle(
           tokenInfo.metadata.address,
           intervalString,
