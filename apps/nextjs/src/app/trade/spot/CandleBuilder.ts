@@ -52,8 +52,7 @@ export class CandleBuilder {
   }
 
   private shouldCandleJumpInterval(time: number): boolean {
-    const isTimeAtOrAfterCurrentEnd = time >= this.current.end
-    return isTimeAtOrAfterCurrentEnd
+    return time >= this.current.end
   }
 
   private initCandle(time: number, price: number) {

@@ -303,7 +303,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             ]
           }
 
-          if (bars.length > 0) {
+          if (bars.length > 0 && firstDataRequest) {
             const lastCandle = bars[bars.length - 1]!
             const lastCandleCopy = { ...lastCandle }
             const key = `${tokenInfo.metadata.address}:${interval}`
@@ -472,6 +472,10 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         if (!intervalString) {
           return
         }
+
+        console.warn("LAST CANDLES", lastCandles)
+        console.warn("LAST CANDLE IS:", lastCandles.current.get(tradingViewKey))
+
         const subscription = subscriptionClient.candle(
           tokenInfo.metadata.address,
           intervalString,
