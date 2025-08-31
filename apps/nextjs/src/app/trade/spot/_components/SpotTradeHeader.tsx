@@ -83,7 +83,7 @@ const SpotTradeHeader = () => {
           <AssetDialogPopover selectedTab={TraderType.SPOT}>
             <div className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
               <SpotAvatar
-                size={36}
+                size={52}
                 address={tokenAddress}
                 token={tokenInfo?.metadata.symbol ?? ""}
                 market={tokenInfo?.pool.market ?? Market.BOOP}

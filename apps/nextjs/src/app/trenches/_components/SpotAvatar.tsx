@@ -1,4 +1,5 @@
-import { useMemo } from "react"
+import { useMemo, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 
 import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { generateColorFromText } from "~/components/Identicon"
@@ -32,8 +33,34 @@ export const SpotAvatar = ({
   const marketData = useMemo(() => getMarketData(market), [market])
   const borderSize = 6
 
+  const [isHovered, setIsHovered] = useState(false)
+  const [hoverPosition, setHoverPosition] = useState<{ left: number; top: number } | null>(null)
+  const avatarRef = useRef<HTMLDivElement>(null)
+
+  const handleMouseEnter = () => {
+    if (avatarRef.current) {
+      const rect = avatarRef.current.getBoundingClientRect()
+      setHoverPosition({
+        left: rect.left + borderSize / 2,
+        top: rect.bottom + 10,
+      })
+    }
+    setIsHovered(true)
+  }
+
+  const handleMouseLeave = () => {
+    setIsHovered(false)
+    setHoverPosition(null)
+  }
+
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }}>
+    <div
+      ref={avatarRef}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className="relative shrink-0"
+      style={{ width: size, height: size }}
+    >
       <CurveIndicator
         colors={graduated ? GRADUATED_COLORS : marketData.color}
         percent={graduated ? 100 : percent}
@@ -65,12 +92,14 @@ export const SpotAvatar = ({
       </Tooltip>
 
       {image ? (
-        <Image
-          alt=""
-          src={image}
-          className="absolute-center border-background size-[56px] shrink-0 rounded-full border"
-          style={{ width: size - borderSize, height: size - borderSize }}
-        />
+        <div>
+          <Image
+            alt=""
+            src={image}
+            className="absolute-center border-background size-[56px] shrink-0 rounded-full border"
+            style={{ width: size - borderSize, height: size - borderSize }}
+          />
+        </div>
       ) : token.length > 0 ? (
         <div
           style={{ width: size - borderSize, height: size - borderSize }}
@@ -99,6 +128,26 @@ export const SpotAvatar = ({
               }}
             /> */}
         </div>
+      )}
+      {createPortal(
+        isHovered && hoverPosition && image ? (
+          <div
+            className="bg-background fixed"
+            style={{
+              left: hoverPosition.left - 5,
+              top: hoverPosition.top - 5,
+              padding: 5,
+            }}
+          >
+            <Image
+              alt=""
+              src={image}
+              className="h-[200px] w-[200px] border"
+              style={{ width: 200, height: 200 }}
+            />
+          </div>
+        ) : null,
+        document.body
       )}
     </div>
   )
