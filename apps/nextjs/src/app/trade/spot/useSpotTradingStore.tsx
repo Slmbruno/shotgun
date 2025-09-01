@@ -718,7 +718,16 @@ const useSpotTradingStore = create<SpotTradingState>()(
         addMarks: (marks) => {
           set(
             (state) => {
-              state.marks = [...marks, ...state.marks]
+              const existingMarkIds = new Set(
+                state.marks.map((mark) => `${mark.time}-${mark.kind}-${mark.price}-${mark.volume}`)
+              )
+              const newMarks = marks.filter((mark) => {
+                const markId = `${mark.time}-${mark.kind}-${mark.price}-${mark.volume}`
+                return !existingMarkIds.has(markId)
+              })
+              if (newMarks.length > 0) {
+                state.marks = [...newMarks, ...state.marks]
+              }
             },
             false,
             "addMarks"

@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react"
 
 type GoogleLensProps = {
   width?: number
@@ -9,7 +9,7 @@ type GoogleLensProps = {
 export const GoogleLens: React.FC<GoogleLensProps> = ({
   width = 48,
   height = 48,
-  className = 'text-white',
+  className = "text-white",
 }) => (
   <svg
     width={width}

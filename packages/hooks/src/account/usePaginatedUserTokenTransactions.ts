@@ -87,25 +87,30 @@ const usePaginatedUserTokenTransactions = (
       return
     }
     const newTransactions: UserTradeForChart[] = []
+    const paginationUpdates = new Map<string, WalletPaginationState>()
+
+    Object.entries(queryResults).forEach(([walletAddress, result]) => {
+      const { transactions, nextCursor, hasNextPage } = result
+      const currentState = paginationState.get(walletAddress)
+      if (!currentState) return
+      newTransactions.push(...transactions)
+      const oldestTransaction = transactions[transactions.length - 1]
+      const reachedTimeframe = oldestTransaction && oldestTransaction.time < timeframe.from
+      const newFetchCount = currentState.fetchCount + 1
+      const reachedFetchLimit = newFetchCount >= FETCH_LIMIT
+      paginationUpdates.set(walletAddress, {
+        cursor: nextCursor || undefined,
+        hasNextPage,
+        reachedTimeframe: !!reachedTimeframe,
+        isComplete: !hasNextPage || !!reachedTimeframe || reachedFetchLimit,
+        fetchCount: newFetchCount,
+      })
+    })
 
     setPaginationState((prevState) => {
       const newPaginationState = new Map(prevState)
-      Object.entries(queryResults).forEach(([walletAddress, result]) => {
-        const { transactions, nextCursor, hasNextPage } = result
-        const walletState = newPaginationState.get(walletAddress)
-        if (!walletState) return
-        newTransactions.push(...transactions)
-        const oldestTransaction = transactions[transactions.length - 1]
-        const reachedTimeframe = oldestTransaction && oldestTransaction.time < timeframe.from
-        const newFetchCount = walletState.fetchCount + 1
-        const reachedFetchLimit = newFetchCount >= FETCH_LIMIT
-        newPaginationState.set(walletAddress, {
-          cursor: nextCursor || undefined,
-          hasNextPage,
-          reachedTimeframe: !!reachedTimeframe,
-          isComplete: !hasNextPage || !!reachedTimeframe || reachedFetchLimit,
-          fetchCount: newFetchCount,
-        })
+      paginationUpdates.forEach((update, walletAddress) => {
+        newPaginationState.set(walletAddress, update)
       })
       return newPaginationState
     })
@@ -116,7 +121,7 @@ const usePaginatedUserTokenTransactions = (
     if (!hasInitialized) {
       setHasInitialized(true)
     }
-  }, [queryResults, timeframe, addUserTransactions, hasInitialized])
+  }, [queryResults, timeframe, addUserTransactions, hasInitialized, paginationState])
 
   const allWalletsComplete = useMemo(
     () =>
