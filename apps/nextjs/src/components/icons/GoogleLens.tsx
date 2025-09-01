@@ -1,0 +1,31 @@
+import React from 'react'
+
+type GoogleLensProps = {
+  width?: number
+  height?: number
+  className?: string
+}
+
+export const GoogleLens: React.FC<GoogleLensProps> = ({
+  width = 48,
+  height = 48,
+  className = 'text-white',
+}) => (
+  <svg
+    width={width}
+    height={height}
+    viewBox="0 0 192 192"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    className={className}
+  >
+    <path
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="12"
+      d="M74 30H62c-17.673 0-32 14.327-32 32v12m88-44h12c17.673 0 32 14.327 32 32v12m-88 88H62c-17.673 0-32-14.327-32-32v-12"
+    />
+    <circle cx="96" cy="96" r="28" stroke="currentColor" strokeWidth="12" />
+    <circle cx="145" cy="145" r="17" fill="currentColor" />
+  </svg>
+)

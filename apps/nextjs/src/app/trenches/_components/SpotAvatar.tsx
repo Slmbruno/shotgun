@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
 import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
+import { GoogleLens } from "~/components/icons"
 import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -36,28 +37,43 @@ export const SpotAvatar = ({
   const [isHovered, setIsHovered] = useState(false)
   const [hoverPosition, setHoverPosition] = useState<{ left: number; top: number } | null>(null)
   const avatarRef = useRef<HTMLDivElement>(null)
+  const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-  const handleMouseEnter = () => {
+  const enterHover = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+    setIsHovered(true)
     if (avatarRef.current) {
       const rect = avatarRef.current.getBoundingClientRect()
       setHoverPosition({
         left: rect.left + borderSize / 2,
-        top: rect.bottom + 10,
+        top: rect.bottom + 5,
       })
     }
-    setIsHovered(true)
   }
 
-  const handleMouseLeave = () => {
-    setIsHovered(false)
-    setHoverPosition(null)
+  const leaveHover = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+    hoverTimeoutRef.current = setTimeout(() => {
+      setIsHovered(false)
+      setHoverPosition(null)
+    }, 50)
+  }
+
+  const handleImageClick = (imageUrl: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    window.open(
+      "https://lens.google.com/uploadbyurl?url=".concat(encodeURIComponent(imageUrl)),
+      "_blank",
+      "noopener,noreferrer"
+    )
   }
 
   return (
     <div
       ref={avatarRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={enterHover}
+      onMouseLeave={leaveHover}
       className="relative shrink-0"
       style={{ width: size, height: size }}
     >
@@ -92,7 +108,7 @@ export const SpotAvatar = ({
       </Tooltip>
 
       {image ? (
-        <div>
+        <div className="cursor-pointer">
           <Image
             alt=""
             src={image}
@@ -132,19 +148,30 @@ export const SpotAvatar = ({
       {createPortal(
         isHovered && hoverPosition && image ? (
           <div
-            className="bg-background fixed"
+            className="bg-background group fixed cursor-pointer"
             style={{
-              left: hoverPosition.left - 5,
-              top: hoverPosition.top - 5,
+              left: hoverPosition.left,
+              top: hoverPosition.top,
               padding: 5,
             }}
+            onClick={handleImageClick(image)}
+            onMouseEnter={() => {
+              if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+              setIsHovered(true)
+            }}
+            onMouseLeave={leaveHover}
           >
-            <Image
-              alt=""
-              src={image}
-              className="h-[200px] w-[200px] border"
-              style={{ width: 200, height: 200 }}
-            />
+            <div className="relative">
+              <Image
+                alt=""
+                src={image}
+                className="h-[200px] w-[200px] border"
+                style={{ width: 200, height: 200 }}
+              />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <GoogleLens />
+              </div>
+            </div>
           </div>
         ) : null,
         document.body
