@@ -7,6 +7,7 @@ import TelegramIcon from "public/socials/TelegramIcon"
 import TiktokIcon from "public/socials/TiktokIcon"
 import XIcon from "public/socials/XIcon"
 import YoutubeIcon from "public/socials/YoutubeIcon"
+import { Tweet } from "react-tweet"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -26,7 +27,13 @@ type Props = {
   >
 }
 
+const getTweetId = (url: string) => {
+  const exec = /\/status\/(\d+)/.exec(url)
+  return exec ? exec[1] : null
+}
+
 const TokenSocials = ({ data }: Props) => {
+  const tweetId = data.twitter ? getTweetId(data.twitter) : null
   return (
     <div className="flex items-center gap-2">
       {data.address.endsWith("pump") && (
@@ -40,22 +47,42 @@ const TokenSocials = ({ data }: Props) => {
         </a>
       )}
 
-      {data.twitter && (
-        <a
-          onClick={(e) => e.stopPropagation()}
-          target="_blank"
-          rel="noopener,noreferer"
-          href={data.twitter}
-        >
-          {data.twitter.includes("/communities/") ? (
+      {data.twitter &&
+        (data.twitter.includes("/communities/") ? (
+          <a
+            onClick={(e) => e.stopPropagation()}
+            target="_blank"
+            rel="noopener,noreferer"
+            href={data.twitter}
+          >
             <Users className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
-          ) : data.twitter.includes("/status/") ? (
-            <Feather className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
-          ) : (
+          </a>
+        ) : data.twitter.includes("/status/") ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                onClick={(e) => e.stopPropagation()}
+                target="_blank"
+                rel="noopener,noreferer"
+                href={data.twitter}
+              >
+                <Feather className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent className="max-h-[700px] overflow-auto">
+              {tweetId && <Tweet id={tweetId} />}
+            </TooltipContent>
+          </Tooltip>
+        ) : (
+          <a
+            onClick={(e) => e.stopPropagation()}
+            target="_blank"
+            rel="noopener,noreferer"
+            href={data.twitter}
+          >
             <XIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
-          )}
-        </a>
-      )}
+          </a>
+        ))}
 
       {data.website && (
         <a

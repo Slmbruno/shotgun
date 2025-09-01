@@ -525,7 +525,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   useEffect(() => {
     if (!chartContainerRef.current) return
 
-    console.log("GENERATING CHART")
     const initialOptions: ChartingLibraryWidgetOptions = {
       symbol: tokenInfo.metadata.symbol ?? "",
       timezone: localStorage.getItem(TIMEZONE_STORAGE_KEY) as Timezone,
