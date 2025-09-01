@@ -118,6 +118,7 @@ const Swap = () => {
   const [debouncedInAmount] = useDebounce(inAmount, 500)
 
   const inputRef = useRef<HTMLInputElement>(null)
+  // eslint-disable-next-line react-compiler/react-compiler
   usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
 
   const isDesktop = useIsDesktop()

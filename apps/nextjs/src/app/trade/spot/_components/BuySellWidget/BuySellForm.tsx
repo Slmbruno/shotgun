@@ -15,7 +15,7 @@ import Migrating from "~/app/trenches/_components/Migrating"
 import MainTab from "~/components/MainTab"
 import { Button, Image, Input, Separator } from "~/components/ui"
 
-import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
+import { SOL_ADDRESS, SOLANA_DECIMALS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"

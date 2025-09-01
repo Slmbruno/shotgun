@@ -17,7 +17,6 @@ interface Props {
 }
 
 const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
-  console.log(data)
   return (
     <div className="relative flex h-[480px] w-[720px] flex-col overflow-hidden bg-[url('/sharePnL.png')] bg-cover bg-center bg-no-repeat">
       <div className="p-14">
@@ -33,9 +32,7 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
               </div>
 
               <div className="flex flex-col gap-1">
-                <p className="text-base font-semibold">
-                  {data.token?.denom ?? data.token?.symbol ?? "SOL"}
-                </p>
+                <p className="text-base font-semibold">{data.token?.symbol ?? "SOL"}</p>
                 {data.leverage ? (
                   <div
                     className={cn(

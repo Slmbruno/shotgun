@@ -1,4 +1,3 @@
-import { QueryObserverResult } from "@tanstack/react-query"
 import { toast } from "sonner"
 
 import handleApiResponse from "@shotgun/utils/api"

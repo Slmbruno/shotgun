@@ -140,6 +140,7 @@ const FooterBar = () => {
     const tz = timezoneMapping[timeZone as TimezoneId]
 
     // can fail if timeZone not in timezoneMapping
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!tz) return timezoneMapping["Etc/UTC"]
 
     return tz
