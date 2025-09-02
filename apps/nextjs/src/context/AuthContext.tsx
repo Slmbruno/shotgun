@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const accessToken = useSearchParams().get("access_token")
 
   const authToken = useAccountStore((s) => s.authToken)
-
+  const { resetAccountStore } = useAccountStore((s) => s.actions)
   const router = useRouter()
 
   const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
@@ -202,6 +202,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const logout = () => {
     setProfile(null)
     setAuthToken(null)
+    resetAccountStore()
     setIsAuthenticated(false)
 
     if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {

@@ -44,6 +44,7 @@ interface Actions {
   setFirstTradeCompleted: (completed: boolean) => void
 
   addUserTransactions: (txs: UserTradeForChart[]) => void
+  resetAccountStore: () => void
 }
 
 export interface AccountStoreState {
@@ -187,6 +188,9 @@ const useAccountStore = create<AccountStoreState>()(
           },
           setFirstTradeCompleted: (completed: boolean) => {
             set({ firstTradeCompleted: completed }, false, `setFirstTradeCompleted: ${completed}`)
+          },
+          resetAccountStore: () => {
+            set(initialState)
           },
         },
       })),
