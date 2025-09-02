@@ -370,61 +370,50 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
         if (!currentMarks.length) return
 
+        const defaultLabel = { labelFontColor: "white", minSize: 24 }
+
+        const createTradeMark = (
+          entry: Event,
+          user: string,
+          action: string,
+          color: string,
+          label: string
+        ) => {
+          const volume = "$" + formatValueWithPrecision(Number(entry.volume || 0), 2)
+          const price = "$" + formatValueWithPrecision(Number(entry.price || 0), 2)
+          return {
+            id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+            time: entry.time,
+            text: `${user} ${action} ${volume} at ${price} USD`,
+            color,
+            label,
+            ...defaultLabel,
+          }
+        }
+
+        const getMigratedText = (entry: Event) => {
+          return `Token migrated at ${new Date(entry.time * 1000).toLocaleString("en-US", { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: false })}`
+        }
+
         const marks = currentMarks
           .map((entry) => {
-            const volume = "$" + formatValueWithPrecision(Number(entry.volume), 2)
-            const price = "$" + formatValueWithPrecision(Number(entry.price), 2)
-
             switch (entry.kind) {
               case "DEV_BOUGHT":
-                return {
-                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`, // More robust ID
-                  time: entry.time,
-                  text: `Dev Bought ${volume} at ${price}`,
-                  color: "green",
-                  label: "DEV",
-                  labelFontColor: "white",
-                  minSize: 24,
-                }
+                return createTradeMark(entry, "Dev", "bought", "green", "Dev")
               case "DEV_SOLD":
-                return {
-                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`, // More robust ID
-                  time: entry.time,
-                  text: `Dev Sold ${volume} at ${price}`,
-                  color: "red",
-                  label: "DEV",
-                  labelFontColor: "white",
-                  minSize: 24,
-                }
+                return createTradeMark(entry, "Dev", "sold", "red", "Dev")
               case "USER_BOUGHT":
-                return {
-                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
-                  time: entry.time,
-                  text: `You Bought ${volume} at ${price}`,
-                  color: { border: "#0B99A9", background: "#0B99A9" },
-                  label: "YOU",
-                  labelFontColor: "black",
-                  minSize: 24,
-                }
+                return createTradeMark(entry, "You", "bought", "green", "You")
               case "USER_SOLD":
-                return {
-                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
-                  time: entry.time,
-                  text: `You Sold ${volume} at ${price}`,
-                  color: { border: "#F23546", background: "#F23546" },
-                  label: "YOU",
-                  labelFontColor: "black",
-                  minSize: 24,
-                }
+                return createTradeMark(entry, "You", "sold", "red", "You")
               case "MIGRATED":
                 return {
-                  id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`, // More robust ID
+                  ...defaultLabel,
+                  id: `${entry.time}-${entry.kind}`,
                   time: entry.time,
-                  text: `Token Migrated`,
+                  text: getMigratedText(entry),
                   color: "blue",
-                  label: "MIG",
-                  labelFontColor: "white",
-                  minSize: 24,
+                  label: "M",
                 }
               default:
                 return null // Handle unknown kinds by returning null
@@ -519,6 +508,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       isMarketCap,
       addMarks, // Keep addMarks here because getBars calls it directly
       setCurrentTimeframe, // Add setCurrentTimeframe for getBars function
+      timeZone,
     ]
   )
 
