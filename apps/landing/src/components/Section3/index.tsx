@@ -84,8 +84,11 @@ const Section3 = ({ referralCode }: { referralCode?: string }) => {
 
             <AuthDialog referralCode={referralCode}>
               <DialogTrigger asChild>
-                <Button variant="outline" className="w-fit bg-black! text-white!">
-                  JOIN NOW
+                <Button
+                  variant="outline"
+                  className="mx-auto w-fit bg-black! px-[30px] text-sm font-bold text-white! md:mx-0"
+                >
+                  Join Now
                 </Button>
               </DialogTrigger>
             </AuthDialog>

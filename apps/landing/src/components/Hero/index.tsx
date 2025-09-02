@@ -74,14 +74,14 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
   const { isAuthenticated } = useAuth()
 
   return (
-    <section className="relative flex h-dvh w-full flex-col bg-[url(/Hero/LP_Mobile.jpg)] bg-cover bg-center bg-repeat-space px-3 py-4 lg:bg-[url(/Hero/LP_Main.jpg)] lg:p-12">
+    <section className="relative flex h-dvh w-full flex-col bg-[url(/Hero/LP_Mobile.jpg)] bg-cover bg-[-100px_center] bg-repeat-space px-3 py-4 lg:bg-[url(/Hero/LP_Main.jpg)] lg:bg-center lg:p-12">
       <Header referralCode={referralCode} />
 
       <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
         {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
 
-        <div className="from-primary/20 animate-border shadow-primary/10 mb-8 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg">
-          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 text-lg font-medium">
+        <div className="from-primary/20 animate-border shadow-primary/10 mx-auto mb-8 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg md:mx-0">
+          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 text-xs font-medium md:text-lg">
             Built for insiders. Unlocked for you. <Sparkles className="stroke-primary size-4" />
           </div>
         </div>
@@ -97,8 +97,8 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
         ) : (
           <AuthDialog referralCode={referralCode}>
             <DialogTrigger asChild>
-              <Button variant="white" className="w-fit">
-                JOIN NOW
+              <Button variant="white" className="mx-auto w-fit px-[30px] text-sm font-bold md:mx-0">
+                Start Trading
               </Button>
             </DialogTrigger>
           </AuthDialog>
@@ -125,7 +125,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
           <p className="text-lg font-medium">Explore our features</p>
         </div>
 
-        <div className="absolute right-0 mb-6 flex flex-col items-end">
+        <div className="absolute right-0 mb-6 hidden flex-col items-end md:flex">
           <MarketLogo name="Moonshot" src="/markets/moonshot.jpg" />
           <MarketLogo name="Meteora" src="/markets/meteora.jpg" />
           <MarketLogo name="dYdX" src="/markets/dydx.jpg" />

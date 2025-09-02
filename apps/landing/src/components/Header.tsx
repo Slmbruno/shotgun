@@ -22,21 +22,25 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
     <header className="flex w-full items-center justify-between gap-[24px]">
       <Link href="/">
         <div className="relative flex h-8 items-center" style={{ width: 204 }}>
-          <Image
-            src="/Shotgun.Fun_Logo.svg"
-            alt="logo"
-            width={204}
-            height={32}
-            className="w-[128px] shrink-0 lg:w-[204px]"
-          />
-          <p className="text-muted-foreground absolute -top-1 right-0 shrink-0 text-[8px]">BETA</p>
+          <div className="relative">
+            <Image
+              src="/Shotgun.Fun_Logo.svg"
+              alt="logo"
+              width={204}
+              height={32}
+              className="w-[128px] shrink-0 lg:w-[204px]"
+            />
+            <p className="text-muted-foreground absolute right-0 -bottom-2 shrink-0 text-[8px]">
+              BETA
+            </p>
+          </div>
         </div>
       </Link>
 
       <div className="flex items-center gap-5">
         <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
           <Link target="_blank" href={SOCIAL_LINKS.DISCORD}>
-            <DiscordIcon className="fill-foreground-secondary size-5" />
+            <DiscordIcon className="fill-secondary-foreground size-5" />
           </Link>
         </Button>
 
@@ -55,7 +59,7 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
         {isAuthenticated ? (
           <>
             <Button variant="outline" className="w-fit" onClick={logout}>
-              LOG OUT
+              Log Out
             </Button>
 
             <WaitlistButton header={true} />
@@ -65,15 +69,15 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
             <AuthDialog referralCode={referralCode}>
               <DialogTrigger asChild>
                 <Button variant="outline" className="w-fit">
-                  LOG IN
+                  Log In
                 </Button>
               </DialogTrigger>
             </AuthDialog>
 
             <AuthDialog referralCode={referralCode} type="register">
               <DialogTrigger asChild>
-                <Button variant="white" className="w-fit">
-                  GET STARTED
+                <Button variant="white" className="hidden w-fit md:block">
+                  Get Started
                 </Button>
               </DialogTrigger>
             </AuthDialog>

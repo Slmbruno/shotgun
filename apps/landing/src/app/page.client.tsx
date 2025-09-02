@@ -1,24 +1,15 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 
-import Hero, { WaitlistButton } from "../components/Hero"
+import Hero from "../components/Hero"
 import Section2 from "../components/Section2"
 import Section3 from "../components/Section3"
 
 import "../components/Section3/FeatureCard"
 
-import DiscordIcon from "public/socials/DiscordIcon"
-import TelegramIcon from "public/socials/TelegramIcon"
-import XIcon from "public/socials/XIcon"
-
-import Button, { buttonVariants } from "../components/ui/Button"
-import AuthDialog from "~/components/AuthDialog"
+import Footer from "~/components/Footer"
 import Section1 from "~/components/Section1"
-import { DialogTrigger } from "~/components/ui/Dialog"
-
-import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
 import { useAuth } from "~/context/AuthContext"
 
@@ -94,75 +85,12 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
             </div>
           </div>
         </div>
-
         <div className="bg-primary mt-8 h-[2px] w-full" />
-
-        <footer className="mx-auto mt-12 flex h-56 w-full max-w-6xl flex-col items-center gap-10 px-3 md:flex-row md:justify-between lg:mt-0 lg:px-0">
-          <div className="flex flex-col items-start gap-10">
-            <h2 className="font-funnel w-[228px] text-center text-2xl font-bold md:max-w-max md:text-left">
-              Call shotgun and start trading.
-            </h2>
-
-            <p>©2025 Shotgun.Fun. All rights reserved.</p>
-          </div>
-
-          <div className="flex flex-col items-end gap-10">
-            <div className="flex items-center gap-5">
-              <Link
-                target="_blank"
-                href={SOCIAL_LINKS.DISCORD}
-                className={buttonVariants({ variant: "ghost", size: "icon" })}
-              >
-                <DiscordIcon className="fill-foreground-secondary size-5" />
-              </Link>
-              <Link
-                target="_blank"
-                href={SOCIAL_LINKS.TWITTER}
-                className={buttonVariants({ variant: "ghost", size: "icon" })}
-              >
-                <XIcon className="fill-secondary-foreground size-5" />
-              </Link>
-              <Link
-                target="_blank"
-                href={SOCIAL_LINKS.TWITTER}
-                className={buttonVariants({ variant: "ghost", size: "icon" })}
-              >
-                <TelegramIcon className="fill-secondary-foreground size-5" />
-              </Link>
-
-              {isLoading ? (
-                <div className="h-10 w-fit animate-pulse rounded bg-gray-300" />
-              ) : isAuthenticated ? (
-                <WaitlistButton />
-              ) : (
-                <AuthDialog referralCode={referralCode}>
-                  <DialogTrigger asChild>
-                    <Button variant="white" className="w-fit">
-                      JOIN NOW
-                    </Button>
-                  </DialogTrigger>
-                </AuthDialog>
-              )}
-            </div>
-
-            <div className="flex flex-col justify-center">
-              <Link
-                className="text-text-muted! hover:text-foreground! text-center underline!"
-                rel="noopener noreferrer"
-                href="/privacy-policy"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms-of-use"
-                rel="noopener noreferrer"
-                className="text-text-muted! hover:text-foreground! text-center underline!"
-              >
-                Terms of Use
-              </Link>
-            </div>
-          </div>
-        </footer>
+        <Footer
+          referralCode={referralCode}
+          isAuthenticated={isAuthenticated}
+          isLoading={isLoading}
+        />
       </section>
 
       <div className="bg-primary/20 absolute -right-0 bottom-0 -z-10 size-[400px] rounded-full blur-[160px]" />
