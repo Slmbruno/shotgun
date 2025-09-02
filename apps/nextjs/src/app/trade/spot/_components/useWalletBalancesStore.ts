@@ -9,17 +9,23 @@ import {
   WalletBalances,
 } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
+import { WalletPortfolio } from "@shotgun/types/portfolio"
+import { SpotTransaction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { WSBalance } from "~/app/traders/favorites/WalletBalancesWebsocketProvider"
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
+import { updateTokenStatsWithTx } from "../utils"
 
 interface Actions {
   init: (wallets: string[]) => Promise<void>
   updateWalletBalance: (wallet: string, balance: WSBalance) => void
   fetchMissingMetadata: () => Promise<void>
+  fetchPortfolioData: (wallets: string[]) => Promise<void>
+
   updateTokenMetadata: (tokenAddress: string, metadata: TokenMetadata, price: number) => void
+  updatePortfolioDataWithTx: (tx: SpotTransaction, tokenAddress: string | null) => void
 }
 
 type TokenMetadata = {
@@ -33,8 +39,10 @@ interface WalletBalancesState {
   isInitialized: boolean
   isInitializing: boolean
   balances: WalletBalances
+  portfolioData: Record<string, WalletPortfolio> | null
   wallets: string[]
   tokensWithoutMetadata: Set<string>
+  isPortfolioLoading: boolean
   isFetchingMetadata: boolean
   actions: Actions
 }
@@ -43,9 +51,11 @@ const initialState: Omit<WalletBalancesState, "actions"> = {
   isInitialized: false,
   isInitializing: false,
   balances: {},
+  portfolioData: null,
   wallets: [],
   tokensWithoutMetadata: new Set(),
   isFetchingMetadata: false,
+  isPortfolioLoading: false,
 }
 
 export const useWalletBalancesStore = create<WalletBalancesState>()(
@@ -94,6 +104,54 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
               state.isInitialized = true
             })
           }
+        },
+        fetchPortfolioData: async (wallets: string[]) => {
+          set((state) => {
+            state.isPortfolioLoading = true
+          })
+
+          try {
+            const url = new URL(`${solanaApiBaseUrl}/wallet/batch/pnl?skip_cache=true`)
+            const res = await fetch(url.toString(), {
+              headers: {
+                "Content-Type": "application/json",
+              },
+              method: "POST",
+              body: JSON.stringify(wallets),
+            })
+
+            const data = await handleApiResponse<{ wallets: Record<string, WalletPortfolio> }>(res)
+
+            set((state) => {
+              state.portfolioData = data.wallets
+              state.isPortfolioLoading = false
+            })
+          } catch {
+            set((state) => {
+              state.isPortfolioLoading = false
+            })
+          }
+        },
+        updatePortfolioDataWithTx: (tx: SpotTransaction, tokenAddress: string | null) => {
+          const portfolioData = get().portfolioData
+          const currentTokenAddress = tokenAddress
+
+          if (!portfolioData || !currentTokenAddress) return
+
+          const walletPortfolio = portfolioData[tx.wallet]
+
+          if (!walletPortfolio) {
+            return
+          }
+
+          const tokenStats = walletPortfolio.tokens[currentTokenAddress]
+          const updatedTokenStats = updateTokenStatsWithTx(tx, tokenStats)
+
+          set((state) => {
+            if (state.portfolioData?.[tx.wallet]) {
+              state.portfolioData[tx.wallet]!.tokens[currentTokenAddress] = updatedTokenStats
+            }
+          })
         },
         updateWalletBalance: (wallet, balance) => {
           const currentBalances = get().balances

@@ -29,12 +29,6 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const isJoinedRef = useRef(false)
   const channelRef = useRef<Ably.RealtimeChannel | null>(null)
 
-  // Log WebSocket provider renders
-  console.log("🌐 TrenchesWebSocketClientProvider render", {
-    isPaused,
-    tempTrenchesCount: Object.keys(tempTrenches).length,
-  })
-
   const trenches = useTrenchesStore((s) => s.trenches)
   const isInitialized = useTrenchesStore((s) => s.isInitialized)
   const isInitializing = useTrenchesStore((s) => s.isInitializing)

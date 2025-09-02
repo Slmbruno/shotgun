@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
         void (async () => {
           try {
-            const user = await getUser(newAccessToken)
+            await getUser(newAccessToken)
 
             localStorage.removeItem("access_token")
 

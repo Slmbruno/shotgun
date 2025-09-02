@@ -2,7 +2,6 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { WalletPortfolio } from "@shotgun/types/portfolio"
 import { SpotTransaction } from "@shotgun/types/spot"
 import {
   DevInfo,
@@ -17,12 +16,7 @@ import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import {
-  createNewTrader,
-  updateHolderWithTransaction,
-  updateTokenStatsWithTx,
-  updateVolumeInsightsWithTx,
-} from "./utils"
+import { createNewTrader, updateHolderWithTransaction, updateVolumeInsightsWithTx } from "./utils"
 import { Event, SpotWatchlist } from "./WebsocketClient"
 
 const TOP_HOLDERS_LIMIT = 20
@@ -57,7 +51,6 @@ interface SpotTradingState {
   devInfo: DevInfo | null
   topTraders: TopTrader[] | null
   transactions: SpotTransaction[]
-  portfolioData: Record<string, WalletPortfolio> | null
 
   watchlist: SpotWatchlist
 
@@ -71,7 +64,6 @@ interface SpotTradingState {
   isDevInfoLoading: boolean
   isTopTradersLoading: boolean
   isTransactionsLoading: boolean
-  isPortfolioLoading: boolean
   isWalletBalancesLoading: boolean
 
   actions: {
@@ -97,7 +89,6 @@ interface SpotTradingState {
     fetchDevInfo: () => Promise<void>
     fetchTopTraders: () => Promise<void>
     fetchTransactions: () => Promise<void>
-    fetchPortfolioData: (wallets: string[]) => Promise<void>
 
     updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
@@ -111,7 +102,6 @@ interface SpotTradingState {
     updateTopHoldersWithTx: (tx: SpotTransaction) => void
     updateTopTradersWithTx: (tx: SpotTransaction) => void
     updateVolumeInsightsWithTx: (tx: SpotTransaction) => void
-    updatePortfolioDataWithTx: (tx: SpotTransaction) => void
   }
 }
 
@@ -142,7 +132,6 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   devInfo: null,
   topTraders: null,
   transactions: [],
-  portfolioData: null,
 
   watchlist: {},
 
@@ -156,7 +145,6 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   isDevInfoLoading: false,
   isTopTradersLoading: false,
   isTransactionsLoading: false,
-  isPortfolioLoading: false,
   isWalletBalancesLoading: false,
 }
 
@@ -462,33 +450,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchPortfolioData: async (wallets: string[]) => {
-          set((state) => {
-            state.isPortfolioLoading = true
-          })
-
-          try {
-            const url = new URL(`${solanaApiBaseUrl}/wallet/batch/pnl?skip_cache=true`)
-            const res = await fetch(url.toString(), {
-              headers: {
-                "Content-Type": "application/json",
-              },
-              method: "POST",
-              body: JSON.stringify(wallets),
-            })
-
-            const data = await handleApiResponse<{ wallets: Record<string, WalletPortfolio> }>(res)
-
-            set((state) => {
-              state.portfolioData = data.wallets
-              state.isPortfolioLoading = false
-            })
-          } catch {
-            set((state) => {
-              state.isPortfolioLoading = false
-            })
-          }
-        },
         updateTokenPool: (tokenAddress, pool) => {
           if (tokenAddress !== get().currentTokenAddress) return
 
@@ -651,26 +612,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
             state.volumeInsights.statsByTimeframe = newStatsByTimeframe
           })
         },
-        updatePortfolioDataWithTx: (tx: SpotTransaction) => {
-          const portfolioData = get().portfolioData
-          const currentTokenAddress = get().currentTokenAddress
 
-          if (!portfolioData || !currentTokenAddress) return
-
-          const walletPortfolio = portfolioData[tx.wallet]
-
-          if (!walletPortfolio) return
-
-          const tokenStats = walletPortfolio.tokens[currentTokenAddress]
-
-          const updatedTokenStats = updateTokenStatsWithTx(tx, tokenStats)
-
-          set((state) => {
-            if (state.portfolioData?.[tx.wallet]) {
-              state.portfolioData[tx.wallet]!.tokens[currentTokenAddress] = updatedTokenStats
-            }
-          })
-        },
         updateTokenInfoWithTx: (tx: SpotTransaction) => {
           const tokenInfo = get().realTimeTokenInfo
 
@@ -703,7 +645,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
           get().actions.updateTopHoldersWithTx(tx)
           get().actions.updateTopTradersWithTx(tx)
           get().actions.updateVolumeInsightsWithTx(tx)
-          get().actions.updatePortfolioDataWithTx(tx)
         },
         updateWatchlist: (watchlist) => {
           set((state) => {

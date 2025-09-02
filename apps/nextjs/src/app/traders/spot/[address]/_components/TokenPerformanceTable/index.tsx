@@ -41,6 +41,7 @@ const getClassName = (id: string) =>
 
 type TokenPerformanceTableProps = {
   walletData: SpotWalletData | null
+  search: string
 }
 
 const sortableKeys = [
@@ -53,7 +54,7 @@ const sortableKeys = [
   "avgSell",
 ] as const satisfies readonly (keyof PortfolioTokenConverted)[]
 
-const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
+const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProps) => {
   const [{ page, pageSize, sortDir, sortBy }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -83,23 +84,35 @@ const TokenPerformanceTable = ({ walletData }: TokenPerformanceTableProps) => {
   const tableData = useMemo(() => {
     if (!walletData?.data?.allTokens) return []
 
-    const sortedTokens = [...walletData.data.allTokens].sort((a, b) => {
-      const aValue = Number(a[sortBy])
-      const bValue = Number(b[sortBy])
+    const sortedTokens = [...walletData.data.allTokens]
+      .sort((a, b) => {
+        const aValue = Number(a[sortBy])
+        const bValue = Number(b[sortBy])
 
-      // Numeric comparison
-      const numericComparison = sortDir === SortDir.ASC ? aValue - bValue : bValue - aValue
+        // Numeric comparison
+        const numericComparison = sortDir === SortDir.ASC ? aValue - bValue : bValue - aValue
 
-      // If values are equal, fallback to token address for consistent ordering
-      if (numericComparison === 0) {
-        return a.token_address.localeCompare(b.token_address)
-      }
+        // If values are equal, fallback to token address for consistent ordering
+        if (numericComparison === 0) {
+          return a.token_address.localeCompare(b.token_address)
+        }
 
-      return numericComparison
-    })
+        return numericComparison
+      })
+      .filter((token) => {
+        const searchLower = search.toLowerCase()
+
+        if (!searchLower) return true
+
+        return (
+          token.token_address.toLowerCase() === searchLower ||
+          (token.token?.name ?? "").toLowerCase().includes(searchLower) ||
+          (token.token?.symbol ?? "").toLowerCase().includes(searchLower)
+        )
+      })
 
     return sortedTokens.slice(page * pageSize, (page + 1) * pageSize)
-  }, [page, pageSize, sortBy, sortDir, walletData?.data?.allTokens])
+  }, [page, pageSize, sortBy, sortDir, walletData?.data?.allTokens, search])
 
   const { data: tokensMetadata } = useGetMultipleTokensMetadata(
     solanaApiBaseUrl,

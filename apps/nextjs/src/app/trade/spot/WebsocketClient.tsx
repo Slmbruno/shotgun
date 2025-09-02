@@ -14,6 +14,8 @@ import { Bar } from "public/static/charting_library/charting_library"
 
 import { useFavoriteAssets } from "./hooks"
 
+import { useWalletBalancesStore } from "./_components/useWalletBalancesStore"
+
 import { SpotTransaction } from "@shotgun/types/spot"
 import { Pool, PoolPrice, TokenMetadata } from "@shotgun/types/trending"
 
@@ -209,6 +211,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const actions = useSpotTradingStore((s) => s.actions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
+  const { updatePortfolioDataWithTx } = useWalletBalancesStore((s) => s.actions)
 
   const queryClient = useQueryClient()
 
@@ -339,11 +342,14 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             case "tx": {
               const tx = item.tx
               updated = builder.updateVolume(tx.time, tx.volume_usd) || updated
+
               if (isPausedRef.current) {
                 pausedTxs.push(tx)
                 break
               }
+
               actions.addTransaction(tx)
+              updatePortfolioDataWithTx(tx, currentTokenAddress)
               break
             }
           }
@@ -363,7 +369,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         }
       }
     },
-    [actions, currentTokenAddress, favoriteAssets, isLoading]
+    [actions, currentTokenAddress, favoriteAssets, isLoading, updatePortfolioDataWithTx]
   )
 
   const sendJsonMessage = useCallback(

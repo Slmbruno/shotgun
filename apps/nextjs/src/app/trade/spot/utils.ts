@@ -159,69 +159,142 @@ export function updateVolumeInsightsWithTx(stats: TokenStats, tx: SpotTransactio
     net_volume: stats.net_volume + (isBuy ? tx.volume_usd : -tx.volume_usd),
   }
 }
-
 export const updateTokenStatsWithTx = (
   tx: SpotTransaction,
   stats?: PortfolioToken
 ): PortfolioToken => {
-  let tokenStats = stats
-
   const isBuy = tx.kind === "buy"
 
-  if (tokenStats === undefined) {
-    return {
-      total_invested: isBuy ? tx.volume_usd : 0,
-      sold_usd: isBuy ? 0 : tx.volume_usd,
-      realized: isBuy ? 0 : tx.amount,
+  if (!stats) {
+    if (isBuy) {
+      return {
+        total_invested: tx.volume_usd,
+        sold_usd: 0,
+        realized: 0,
+        roi: 0,
+        held: tx.amount,
+        holding: tx.amount,
+        sold: 0,
+        total_sold: 0,
+        average_buy_amount: tx.volume_usd,
+        cost_basis: tx.volume_usd / tx.amount,
+        buy_transactions: 1,
+        current_value: tx.amount * tx.price_usd,
+        first_buy_time: tx.time,
+        last_buy_time: tx.time,
+        last_sell_time: 0,
+        last_trade_time: tx.time,
+        sell_transactions: 0,
+        total: 0,
+        total_transactions: 1,
+        unrealized: 0,
+        unrealized_roi: 0,
+        decimals: null,
+      }
+    }
 
-      // not relevant
-      holding: isBuy ? tx.amount : 0,
-      sold: isBuy ? 0 : tx.amount,
-      total_sold: isBuy ? 0 : tx.volume_usd,
-      average_buy_amount: tx.amount,
+    return {
+      total_invested: 0,
+      sold_usd: tx.volume_usd,
+      realized: tx.volume_usd,
+      holding: 0,
+      sold: tx.amount,
+      total_sold: tx.volume_usd,
+      average_buy_amount: 0,
       cost_basis: 0,
-      buy_transactions: isBuy ? 1 : 0,
+      buy_transactions: 0,
       current_value: 0,
-      first_buy_time: isBuy ? tx.time : 0,
-      held: 0,
-      last_buy_time: isBuy ? tx.time : 0,
-      last_sell_time: isBuy ? 0 : tx.time,
+      first_buy_time: 0,
+      held: tx.amount,
+      last_buy_time: 0,
+      last_sell_time: tx.time,
       last_trade_time: tx.time,
       roi: 0,
-      sell_transactions: isBuy ? 0 : 1,
-      total: 0,
+      sell_transactions: 1,
+      total: tx.volume_usd,
       total_transactions: 1,
-      unrealized: isBuy ? tx.volume_usd : -tx.volume_usd,
+      unrealized: 0,
       unrealized_roi: 0,
       decimals: null,
     }
   }
 
-  tokenStats = {
-    ...tokenStats,
-    last_trade_time: tx.time,
-    total_transactions: tokenStats.total_transactions + 1,
-    ...(isBuy
-      ? {
-          total_invested: tokenStats.total_invested + tx.volume_usd,
+  const prevHolding = stats.holding
+  const prevHeld = stats.held
 
-          // not relevant
-          buy_transactions: tokenStats.buy_transactions + 1,
-          last_buy_time: tx.time,
-        }
-      : {
-          sold_usd: tokenStats.sold_usd + tx.volume_usd,
-          realized: tokenStats.realized + tx.amount,
+  // Remaining inventory cost
+  let remaining_cost = prevHolding > 0 ? stats.cost_basis * prevHolding : 0
 
-          // not relevant
-          sell_transactions: tokenStats.sell_transactions + 1,
-          sold: tokenStats.sold + tx.amount,
-          total_sold: tokenStats.total_sold + tx.volume_usd,
-          last_sell_time: tx.time,
-        }),
+  let holding = prevHolding
+  let held = prevHeld
+  let total_invested = stats.total_invested
+  let sold = stats.sold
+  let sold_usd = stats.sold_usd
+  let total_sold = stats.total_sold
+  let buy_transactions = stats.buy_transactions
+  let sell_transactions = stats.sell_transactions
+  let realized = stats.realized
+
+  // Track buy volume for avg
+  let lifetime_invested_for_avg = stats.average_buy_amount * buy_transactions
+
+  if (isBuy) {
+    holding += tx.amount
+    held += tx.amount
+    total_invested += tx.volume_usd
+    buy_transactions += 1
+    lifetime_invested_for_avg += tx.volume_usd
+
+    remaining_cost += tx.volume_usd
+  } else {
+    const amountToSell = Math.min(tx.amount, prevHolding)
+    const avgCostBefore = prevHolding > 0 ? remaining_cost / prevHolding : 0
+    const proceeds = tx.price_usd * amountToSell
+
+    holding -= amountToSell
+    sold += amountToSell
+    sold_usd += proceeds
+    total_sold += proceeds
+    sell_transactions += 1
+
+    realized += proceeds - avgCostBefore * amountToSell
+    remaining_cost -= avgCostBefore * amountToSell
+
+    if (holding <= 0 || remaining_cost < 1e-12) {
+      holding = 0
+      remaining_cost = 0
+    }
   }
 
-  console.log("[UPDATE USER STATS]: ", tokenStats)
+  const cost_basis = holding > 0 ? remaining_cost / holding : 0
+  const current_value = holding * tx.price_usd
+  const unrealized = current_value - remaining_cost
+  const total = realized + unrealized
 
-  return tokenStats
+  const average_buy_amount = buy_transactions > 0 ? lifetime_invested_for_avg / buy_transactions : 0
+
+  const unrealized_roi = remaining_cost > 0 ? (unrealized / remaining_cost) * 100 : 0
+
+  return {
+    ...stats,
+    holding,
+    held,
+    sold,
+    sold_usd,
+    total_invested,
+    total_sold,
+    buy_transactions,
+    sell_transactions,
+    realized,
+    cost_basis,
+    current_value,
+    unrealized,
+    unrealized_roi,
+    total,
+    average_buy_amount,
+    last_trade_time: tx.time,
+    last_buy_time: isBuy ? tx.time : stats.last_buy_time,
+    last_sell_time: !isBuy ? tx.time : stats.last_sell_time,
+    total_transactions: stats.total_transactions + 1,
+  }
 }

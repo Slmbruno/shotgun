@@ -42,12 +42,14 @@ type TokenHoldingsTableProps = {
   walletAddress: string
   walletData: SpotWalletData | null
   userHoldings?: boolean
+  search: string
 }
 
 const TokenHoldingsTable = ({
   walletAddress,
   walletData,
   userHoldings,
+  search,
 }: TokenHoldingsTableProps) => {
   const [{ page, pageSize, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
@@ -73,19 +75,26 @@ const TokenHoldingsTable = ({
 
     if (!walletData?.data?.tokenHoldings) return []
 
-    const sortedHoldings = [...walletData.data.tokenHoldings].sort((a, b) => {
-      const aBalance = a.balanceValue || 0
-      const bBalance = b.balanceValue || 0
+    const sortedHoldings = [...walletData.data.tokenHoldings]
+      .sort((a, b) => {
+        const aBalance = a.balanceValue || 0
+        const bBalance = b.balanceValue || 0
 
-      if (aBalance === bBalance) {
-        return a.token_address.localeCompare(b.token_address)
-      }
+        if (aBalance === bBalance) {
+          return a.token_address.localeCompare(b.token_address)
+        }
 
-      return sortDir === SortDir.ASC ? aBalance - bBalance : bBalance - aBalance
-    })
+        return sortDir === SortDir.ASC ? aBalance - bBalance : bBalance - aBalance
+      })
+      .filter(
+        (holding) =>
+          holding.token_address.toLowerCase().includes(search.toLowerCase()) ||
+          holding.token?.name?.toLowerCase().includes(search.toLowerCase()) ||
+          holding.token?.symbol.toLowerCase().includes(search.toLowerCase())
+      )
 
     return sortedHoldings.slice(page * pageSize, (page + 1) * pageSize)
-  }, [walletData?.data?.tokenHoldings, walletData?.isLoading, sortDir, page, pageSize])
+  }, [walletData?.data?.tokenHoldings, walletData?.isLoading, sortDir, page, pageSize, search])
 
   const columnsData = useMemo(() => {
     if (walletData?.isLoading)

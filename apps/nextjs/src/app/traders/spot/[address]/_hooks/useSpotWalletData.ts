@@ -6,8 +6,9 @@ import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
+import { parsePortfolioData } from "~/app/trade/spot/_components/YourHoldingsTable/utils"
 
-import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
+import { SOL_ADDRESS } from "@shotgun/types/solana"
 
 import { solanaApiBaseUrl } from "~/constants"
 
@@ -57,7 +58,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
             avgBuy: token.total_invested / token.buy_transactions,
             avgSell: token.total_sold / token.sell_transactions,
           }
-        : {
+        : ({
             ...token,
             wallet_address: address,
             token_address: tokenAddress,
@@ -68,51 +69,27 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
             balanceValue: 0,
             avgBuy: token.total_invested / token.buy_transactions,
             avgSell: token.total_sold / token.sell_transactions,
-          }
+          } satisfies PortfolioTokenConverted)
 
       return [...acc, mappedToken]
     }, [] as PortfolioTokenConverted[])
 
-    // const tokensWithHoldings = allTokens.filter((t) => t.balanceValue && t.balanceValue > 0)
-
     const tokenHoldings: PortfolioHoldings[] = []
+    const tokenBalances = walletBalances[address] ?? {}
 
-    Object.entries(walletBalances[address] ?? {}).forEach(([tokenAddress, pulsarData]) => {
-      if (
-        tokenAddress === SOL_ADDRESS ||
-        tokenAddress === USDC_SOL_ADDRESS ||
-        tokenAddress === WSOL_ADDRESS
+    const tokenPortfolioData = portfolioData.tokens
+
+    Object.entries(tokenBalances).forEach(([tokenAddress, pulsarData]) => {
+      const token = parsePortfolioData(
+        address,
+        tokenAddress,
+        tokenPortfolioData[tokenAddress],
+        pulsarData
       )
-        return
 
-      const token = portfolioData.tokens[tokenAddress]
+      if (!token) return
 
-      if (!token) {
-        tokenHoldings.push({
-          wallet_address: address,
-          token_address: tokenAddress,
-          token: pulsarData.metadata!,
-          price: pulsarData.price || 0,
-          decimals: pulsarData.decimals || 0,
-          balance: Number(pulsarData.balance),
-          balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
-        })
-
-        return
-      }
-
-      tokenHoldings.push({
-        ...token,
-        wallet_address: address,
-        token_address: tokenAddress,
-        token: pulsarData.metadata!,
-        price: pulsarData.price,
-        decimals: pulsarData.decimals,
-        balance: Number(pulsarData.balance),
-        balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
-        avgBuy: token.total_invested / token.buy_transactions,
-        avgSell: token.total_sold / token.sell_transactions,
-      })
+      tokenHoldings.push(token)
     })
 
     const userWithoutHoldings =
@@ -127,7 +104,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
         .sort((a, b) => b.balanceValue - a.balanceValue),
       allTokens,
     }
-  }, [address, portfolioData?.tokens, walletBalances])
+  }, [address, portfolioData, walletBalances])
 
   return {
     data: processedData,

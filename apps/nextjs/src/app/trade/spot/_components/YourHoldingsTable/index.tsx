@@ -4,8 +4,6 @@ import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import { useBatchPortfolioQuery } from "@shotgun/hooks/portfolio"
-
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import { Skeleton } from "~/components/ui"
 import {
@@ -20,13 +18,14 @@ import {
 } from "~/components/ui/Table"
 
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
-import { SOL_ADDRESS, USDC_SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
+import { SOL_ADDRESS } from "@shotgun/types/solana"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { useWalletBalancesStore } from "../useWalletBalancesStore"
 import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
+import { parsePortfolioData } from "./utils"
 
 const getClassName = (id: string) =>
   cn(id === "id" ? "w-12" : id !== "Asset" ? "flex-[0.5]" : "min-w-46 flex-1", {
@@ -51,57 +50,32 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
 
   const router = useRouter()
 
-  const { data: portfolioData, isLoading: isLoadingPortfolio } = useBatchPortfolioQuery(
-    solanaApiBaseUrl,
-    activeWallets
-  )
+  const portfolioData = useWalletBalancesStore((s) => s.portfolioData)
+  const isPortfolioLoading = useWalletBalancesStore((s) => s.isPortfolioLoading)
+
   const { walletBalances, isLoadingBalances: isLoading } = useWalletDataClient()
 
   const { tableData, hasHoldings } = useMemo(() => {
-    if (!portfolioData?.wallets) return { tableData: [], hasHoldings: false }
+    if (!portfolioData) return { tableData: [], hasHoldings: false }
 
     const temp: PortfolioHoldings[] = []
 
-    //todo: duplicated  logic
     Object.entries(walletBalances ?? {}).forEach(([walletAddress, tokenBalances]) => {
       if (!activeWallets.includes(walletAddress)) return
 
+      const tokenPortfolioData = portfolioData[walletAddress]?.tokens
+
       Object.entries(tokenBalances).forEach(([tokenAddress, pulsarData]) => {
-        if (
-          tokenAddress === SOL_ADDRESS ||
-          tokenAddress === USDC_SOL_ADDRESS ||
-          tokenAddress === WSOL_ADDRESS
+        const token = parsePortfolioData(
+          walletAddress,
+          tokenAddress,
+          tokenPortfolioData?.[tokenAddress],
+          pulsarData
         )
-          return
 
-        const token = portfolioData.wallets[walletAddress]?.tokens[tokenAddress]
+        if (!token) return
 
-        if (!token) {
-          temp.push({
-            wallet_address: walletAddress,
-            token_address: tokenAddress,
-            token: pulsarData.metadata!,
-            price: pulsarData.price || 0,
-            decimals: pulsarData.decimals || 0,
-            balance: Number(pulsarData.balance),
-            balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
-          })
-
-          return
-        }
-
-        temp.push({
-          ...token,
-          wallet_address: walletAddress,
-          token_address: tokenAddress,
-          token: pulsarData.metadata,
-          price: pulsarData.price,
-          balance: Number(pulsarData.balance),
-          balanceValue: Number(pulsarData.balance) * (pulsarData.price || 0),
-          decimals: pulsarData.decimals,
-          avgBuy: token.total_invested / token.buy_transactions,
-          avgSell: token.total_sold / token.sell_transactions,
-        })
+        temp.push(token)
       })
     })
 
@@ -113,22 +87,22 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
         temp.length === activeWallets.length &&
         temp.every((entry) => entry.token_address === SOL_ADDRESS && entry.balanceValue === 0),
     }
-  }, [activeWallets, portfolioData?.wallets, walletBalances, hideLowHoldings])
+  }, [portfolioData, walletBalances, activeWallets, hideLowHoldings])
 
   const data = useMemo(() => {
-    if (isLoading || isLoadingPortfolio) {
+    if (isLoading || isPortfolioLoading) {
       return Array(10).fill({}) as PortfolioTokenConverted[]
     }
 
     return tableData
-  }, [isLoadingPortfolio, tableData, isLoading])
+  }, [isPortfolioLoading, tableData, isLoading])
 
   const columnsData = useMemo(
     () =>
-      isLoading || isLoadingPortfolio
+      isLoading || isPortfolioLoading
         ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
         : columns,
-    [isLoading, isLoadingPortfolio]
+    [isLoading, isPortfolioLoading]
   )
 
   const table = useReactTable({

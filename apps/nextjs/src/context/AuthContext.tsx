@@ -86,25 +86,35 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const getUser = useCallback(
     async (authToken: string) => {
-      const user = await fetchUser(authToken)
+      try {
+        const user = await fetchUser(authToken)
 
-      if (user === undefined) {
-        alert("Do not move or touch the screen.1 Call Renato")
-        router.push(env.NEXT_PUBLIC_LANDING_URL)
-        return
-      }
+        console.log("user", user)
 
-      if (user === null) {
-        alert("Do not move or touch the screen.2 Call Renato")
+        if (user === undefined) {
+          alert("Do not move or touch the screen.1 Call Renato")
+          router.push(env.NEXT_PUBLIC_LANDING_URL)
+          return
+        }
+
+        if (user === null) {
+          alert("Do not move or touch the screen.2 Call Renato")
+          setProfile(null)
+          setAuthToken(null)
+          setIsAuthenticated(false)
+          return
+        }
+
+        setProfile(user)
+        setAuthToken(authToken)
+        return user
+      } catch (e) {
+        console.error("❌ Error in getUser initialization:", e)
+        alert("Do not move or touch the screen.6 Call Renato")
         setProfile(null)
         setAuthToken(null)
-        setIsAuthenticated(false)
-        return
+        setIsAuthenticating(false)
       }
-
-      setProfile(user)
-      setAuthToken(authToken)
-      return user
     },
     [router, setAuthToken, setProfile]
   )
@@ -122,8 +132,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       }
 
       try {
-        await getUser(auth_token)
-
+        const user = await getUser(auth_token)
+        console.log("user2", user)
         // Only clean URL if access_token exists in URL to avoid unnecessary navigation
         console.log("BUG: 1", accessToken)
         if (accessToken) {

@@ -170,8 +170,6 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   const filters = useTrenchesStore((s) => s.filters)
   const setFiltersForType = useTrenchesStore((s) => s.actions.setFiltersForType)
 
-  console.log("filters", filters)
-
   const [selectedFilters, setSelectedFilters] =
     useState<Record<CurveStatus, TrenchFilters>>(filters)
 

@@ -9,9 +9,79 @@ import CopyButton from "~/components/ui/CopyButton"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { PortfolioHoldings } from "."
+import useSpotTradingStore from "../../useSpotTradingStore"
 import SellCell from "./SellCell"
 
 const columnHelper = createColumnHelper<PortfolioHoldings>()
+
+const Holdings = ({ row }: { row: PortfolioHoldings }) => {
+  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
+  const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
+
+  const balanceValue =
+    currentTokenAddress === row.token_address
+      ? row.balance * (realtimeTokenInfo?.pool.price ?? 0)
+      : row.balanceValue
+
+  return (
+    <div className="text-xs">
+      <Cell colorCoded={false} value={balanceValue} precision={3} />
+      <p className="text-foreground-tertiary text-xs">
+        {formatAmount(row.balance, { abbreviate: true, decimals: 2 })} {row.token?.symbol}
+      </p>
+    </div>
+  )
+}
+
+const PnL = ({ row }: { row: PortfolioHoldings }) => {
+  if ("realized" in row) {
+    if (row.realized === 0 && row.roi === 0) {
+      return <Badge variant="secondary">HODL</Badge>
+    }
+
+    return (
+      <div className="flex flex-col text-xs">
+        <Cell value={row.realized} precision={2} />
+        <Cell value={row.roi} precision={2} percentage />
+      </div>
+    )
+  }
+
+  return null
+}
+const UnrealizedPnL = ({ row }: { row: PortfolioHoldings }) => {
+  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
+  const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
+
+  if ("unrealized" in row) {
+    let currentBalanceValue = row.balanceValue
+    let currentUnrealized = row.unrealized
+    let currentUnrealizedRoi = row.unrealized_roi
+
+    if (currentTokenAddress === row.token_address) {
+      const price = realtimeTokenInfo?.pool.price ?? 0
+      currentBalanceValue = row.balance * price
+
+      const costBasisHeld = row.balance * row.cost_basis
+      currentUnrealized = currentBalanceValue - costBasisHeld
+
+      currentUnrealizedRoi = costBasisHeld > 0 ? (currentUnrealized / costBasisHeld) * 100 : 0
+    }
+
+    if (row.balance === 0) {
+      return <Badge variant="secondary">SOLD ALL</Badge>
+    }
+
+    return (
+      <div className="flex flex-col text-xs">
+        <Cell value={currentUnrealized} precision={2} signed />
+        <Cell value={currentUnrealizedRoi} precision={2} percentage signed />
+      </div>
+    )
+  }
+
+  return null
+}
 
 export const columns = [
   columnHelper.display({
@@ -49,52 +119,20 @@ export const columns = [
   columnHelper.display({
     header: "Unr. PnL",
     cell: ({ row }) => {
-      if ("unrealized" in row.original) {
-        if (row.original.unrealized === 0 && row.original.unrealized_roi === 0) {
-          return <Badge variant="secondary">SOLD ALL</Badge>
-        }
-
-        return (
-          <div className="flex flex-col text-xs">
-            <Cell value={row.original.unrealized} precision={2} signed />
-            <Cell value={row.original.unrealized_roi} precision={2} percentage signed />
-          </div>
-        )
-      }
-
-      return null
+      return <UnrealizedPnL row={row.original} />
     },
   }),
   columnHelper.display({
-    header: "PnL",
+    header: "R. PnL",
     cell: ({ row }) => {
-      if ("realized" in row.original) {
-        if (row.original.realized === 0 && row.original.roi === 0) {
-          return <Badge variant="secondary">HODL</Badge>
-        }
-
-        return (
-          <div className="flex flex-col text-xs">
-            <Cell value={row.original.realized} precision={2} />
-            <Cell value={row.original.roi} precision={2} percentage />
-          </div>
-        )
-      }
-
-      return null
+      return <PnL row={row.original} />
     },
   }),
   columnHelper.display({
     header: "Holdings",
-    cell: ({ row }) => (
-      <div className="text-xs">
-        <Cell colorCoded={false} value={row.original.balanceValue} decimals={2} />
-        <p className="text-foreground-tertiary text-xs">
-          {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
-          {row.original.token?.symbol}
-        </p>
-      </div>
-    ),
+    cell: ({ row }) => {
+      return <Holdings row={row.original} />
+    },
   }),
   columnHelper.display({
     header: "Bought Avg.",

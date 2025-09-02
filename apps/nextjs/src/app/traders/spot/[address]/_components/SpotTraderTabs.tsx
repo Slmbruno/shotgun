@@ -1,7 +1,8 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
+import { Search } from "lucide-react"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import useSpotWalletData from "../_hooks/useSpotWalletData"
@@ -9,6 +10,7 @@ import useSpotWalletData from "../_hooks/useSpotWalletData"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import TradeBar from "~/app/trending/_components/TradeBar"
 import MainTab from "~/components/MainTab"
+import { Input } from "~/components/ui"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
@@ -29,6 +31,7 @@ const SpotTraderTabs = ({
   tabs?: readonly string[]
   userHoldings?: boolean
 }) => {
+  const [search, setSearch] = useState("")
   const [{ tab }, setParams] = useQueryStates({
     tab: parseAsStringLiteral(tabs).withDefault(tabs[0]!),
     page: parseAsInteger.withDefault(0),
@@ -50,12 +53,13 @@ const SpotTraderTabs = ({
           walletData={walletData}
           walletAddress={walletAddress}
           userHoldings={userHoldings}
+          search={search}
         />
       ),
-      "Token Performance": <TokenPerformanceTable walletData={walletData} />,
-      "Trader Activity": <TraderActivityTable traderAddress={walletAddress} />,
+      "Token Performance": <TokenPerformanceTable walletData={walletData} search={search} />,
+      "Trader Activity": <TraderActivityTable traderAddress={walletAddress} search={search} />,
     }),
-    [walletAddress, walletData, userHoldings]
+    [walletAddress, walletData, userHoldings, search]
   )
 
   const showTradeBar =
@@ -74,6 +78,15 @@ const SpotTraderTabs = ({
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}
         />
+        <Input
+          prefix={<Search size={16} className="stroke-foreground-tertiary" />}
+          placeholder="Search by token name or address"
+          type="text"
+          className="w-[300px]"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
         {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
       </div>
 

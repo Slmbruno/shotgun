@@ -33,9 +33,10 @@ const ESTIMATED_ROW_HEIGHT = 40
 type Props = {
   trader?: boolean
   traderAddress?: string
+  search?: string
 }
 
-const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
+const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) => {
   const { address } = useParams<{ address: string }>()
 
   const router = useRouter()
@@ -76,8 +77,14 @@ const TraderActivityTable = ({ trader = false, traderAddress }: Props) => {
         ...trade,
         maxValue: maxUSDValue,
       }))
-      .filter((trade) => trade.token.denom !== "SOL" && trade.token.denom !== "USDC")
-  }, [data?.pages, isLoading])
+      .filter(
+        (trade) =>
+          trade.token.denom !== "SOL" &&
+          trade.token.denom !== "USDC" &&
+          ((search && trade.token.token_address.toLowerCase().includes(search.toLowerCase())) ||
+            (search && trade.token.denom?.toLowerCase().includes(search.toLowerCase())))
+      )
+  }, [data?.pages, isLoading, search])
 
   const columnsData = useMemo(
     () =>
