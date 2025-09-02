@@ -382,7 +382,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   time: entry.time,
                   text: `Dev Bought ${volume} at ${price}`,
                   color: "green",
-                  label: "DB",
+                  label: "DEV",
                   labelFontColor: "white",
                   minSize: 24,
                 }
@@ -392,7 +392,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   time: entry.time,
                   text: `Dev Sold ${volume} at ${price}`,
                   color: "red",
-                  label: "DS",
+                  label: "DEV",
                   labelFontColor: "white",
                   minSize: 24,
                 }
@@ -402,7 +402,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   time: entry.time,
                   text: `You Bought ${volume} at ${price}`,
                   color: { border: "#0B99A9", background: "#0B99A9" },
-                  label: "UB",
+                  label: "YOU",
                   labelFontColor: "black",
                   minSize: 24,
                 }
@@ -412,7 +412,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   time: entry.time,
                   text: `You Sold ${volume} at ${price}`,
                   color: { border: "#F23546", background: "#F23546" },
-                  label: "US",
+                  label: "YOU",
                   labelFontColor: "black",
                   minSize: 24,
                 }
@@ -422,7 +422,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                   time: entry.time,
                   text: `Token Migrated`,
                   color: "blue",
-                  label: "M",
+                  label: "MIG",
                   labelFontColor: "white",
                   minSize: 24,
                 }
