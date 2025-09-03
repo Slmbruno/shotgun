@@ -157,6 +157,10 @@ export const columns = [
                   bought: row.original.avgBuy,
                   sold: row.original.avgSell,
                   leverage: null,
+                  token: {
+                    image: row.original.token?.image ?? "",
+                    symbol: row.original.token?.symbol ?? "",
+                  },
                 }}
               />
             )}

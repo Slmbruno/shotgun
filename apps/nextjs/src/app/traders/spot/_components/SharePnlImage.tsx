@@ -27,7 +27,7 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
                 <Image
                   src={data.token?.image ?? "/Solana.svg"}
                   alt={data.token?.symbol ?? "SOL"}
-                  className="size-8"
+                  className="size-12"
                 />
               </div>
 

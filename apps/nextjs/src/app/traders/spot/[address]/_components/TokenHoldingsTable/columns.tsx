@@ -142,6 +142,7 @@ export const columns = [
   columnHelper.display({
     id: "buy-actions",
     cell: ({ row }) => {
+      console.log(row.original.token)
       return (
         <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
           {"realized" in row.original &&
@@ -155,6 +156,10 @@ export const columns = [
                   bought: row.original.avgBuy,
                   sold: row.original.avgSell,
                   leverage: null,
+                  token: {
+                    image: row.original.token?.image ?? "",
+                    symbol: row.original.token?.symbol ?? "",
+                  },
                 }}
               />
             )}

@@ -23,6 +23,10 @@ const SellActionsCell = ({ row }: Props) => {
             bought: row.avgBuy,
             sold: row.avgSell,
             leverage: null,
+            token: {
+              image: row.token?.image ?? "",
+              symbol: row.token?.symbol ?? "",
+            },
           }}
         />
       )}
