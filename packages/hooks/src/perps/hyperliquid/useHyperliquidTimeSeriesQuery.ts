@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, UseQueryOptions } from "@tanstack/react-query"
 
 import { HyperLiquidTier } from "@shotgun/types/hyperliquid"
 import { TimeSeriesResponse } from "@shotgun/types/timeSeries"
@@ -11,7 +11,10 @@ type TierStats = {
 
 type HyperLiquidTimeSeries = [HyperLiquidTier, TierStats][]
 
-const useHyperliquidTimeSeriesQuery = (address: string) => {
+const useHyperliquidTimeSeriesQuery = (
+  address: string,
+  queryOptions?: Partial<UseQueryOptions<Record<HyperLiquidTier, TimeSeriesResponse>>>
+) => {
   return useQuery({
     queryKey: ["time-series"],
     queryFn: async () => {
@@ -47,6 +50,7 @@ const useHyperliquidTimeSeriesQuery = (address: string) => {
 
       return formattedData
     },
+    ...queryOptions,
   })
 }
 
