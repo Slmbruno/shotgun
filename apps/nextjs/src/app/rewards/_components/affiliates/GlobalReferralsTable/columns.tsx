@@ -12,7 +12,7 @@ const columnHelper = createColumnHelper<ReferralStats>()
 export const columns = [
   columnHelper.display({
     header: "#",
-    cell: ({ row }) => <IndexCell index={row.index} />,
+    cell: ({ row }) => <IndexCell index={row.index + 1} />,
   }),
   columnHelper.display({
     header: "Referrer",
@@ -23,11 +23,11 @@ export const columns = [
     cell: ({ row }) => <p>{formatAmount(row.original.users_registered, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
-    header: "Total Trades",
+    header: "Referral Trades",
     cell: ({ row }) => <p>{formatAmount(row.original.total_orders, { decimals: 0 })}</p>,
   }),
   columnHelper.display({
-    header: "Volume",
+    header: "ReferralVolume",
     cell: ({ row }) => <Cell value={row.original.total_volume} colorCoded={false} currency="sol" />,
   }),
   columnHelper.display({

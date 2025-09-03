@@ -12,7 +12,7 @@ const columnHelper = createColumnHelper<UserReferralStats>()
 export const columns = [
   columnHelper.display({
     header: "Referrer",
-    cell: ({ row }) => <IndexCell index={row.index} />,
+    cell: ({ row }) => <IndexCell index={row.index + 1} />,
   }),
   columnHelper.display({
     header: "Tier",

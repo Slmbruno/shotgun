@@ -24,10 +24,7 @@ const WalletCell = ({ wallet }: Props) => {
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
 
   return (
-    <div
-      className="flex flex-1 items-center gap-3"
-      onClick={() => router.push(`/my-wallet/${wallet.address}`)}
-    >
+    <div className="flex flex-1 items-center gap-3" onClick={() => router.push(`/portfolio`)}>
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <Identicon string={wallet.address} size={32} className="flex-shrink-0" />
 
