@@ -128,6 +128,22 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
             <div className="flex gap-3">
               <div className="flex flex-col gap-2">
                 <p className="text-foreground-secondary flex items-center gap-1 text-xs">
+                  <Banana size={12} className="stroke-foreground-tertiary" />
+                  Slippage
+                </p>
+                <Input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*[.,]?[0-9]*"
+                  placeholder={DEFAULT_PRESET.slippage}
+                  value={currentPreset.slippage}
+                  suffix="%"
+                  onChange={(e) => handleValueChange("slippage", e.target.value)}
+                />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <p className="text-foreground-secondary flex items-center gap-1 text-xs">
                   <Fuel size={12} className="stroke-foreground-tertiary" />
                   Priority Fee
                 </p>
@@ -166,22 +182,6 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
                       : currentPreset.bribe
                   }
                   onChange={(e) => handleValueChange("bribe", e.target.value)}
-                />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <p className="text-foreground-secondary flex items-center gap-1 text-xs">
-                  <Banana size={12} className="stroke-foreground-tertiary" />
-                  Slippage
-                </p>
-                <Input
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]*[.,]?[0-9]*"
-                  placeholder={DEFAULT_PRESET.slippage}
-                  value={currentPreset.slippage}
-                  suffix="%"
-                  onChange={(e) => handleValueChange("slippage", e.target.value)}
                 />
               </div>
             </div>

@@ -4,6 +4,7 @@ import {
   ArrowDown,
   CircleArrowUp,
   CircleCheckIcon,
+  Info,
   Search,
   Wallet as WalletIcon,
   XIcon,
@@ -391,6 +392,10 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                   />
                 </form>
               </Form>
+              <p className="text-foreground-tertiary flex items-center gap-1 text-xs">
+                <Info className="size-4" /> Only paste solana addresses and send through the solana
+                network
+              </p>
             </>
           )}
         </DialogBody>
