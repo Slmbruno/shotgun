@@ -37,7 +37,7 @@ const PrivacyPage = () => {
         </p>
         <p>
           Shotgun does not require you to provide personally identifiable information—such as your
-          name, email address, tax identification number, or telephone number—in order to access the
+          tax identification number, or telephone number, or ip address — in order to access the
           Site or use the Services.
         </p>
         <p>
