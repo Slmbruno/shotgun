@@ -135,20 +135,22 @@ export const columns = [
     },
   }),
   columnHelper.display({
-    header: "Bought Avg.",
+    header: "Bought",
     cell: ({ row }) => {
-      if ("current_value" in row.original && row.original.avgBuy) {
-        return <Cell colorCoded={false} value={row.original.avgBuy} precision={4} decimals={2} />
+      if ("current_value" in row.original && row.original.total_invested) {
+        return (
+          <Cell colorCoded={false} value={row.original.total_invested} precision={4} decimals={2} />
+        )
       }
 
       return null
     },
   }),
   columnHelper.display({
-    header: "Sold Avg.",
+    header: "Sold",
     cell: ({ row }) => {
-      if ("current_value" in row.original && row.original.avgSell) {
-        return <Cell colorCoded={false} value={row.original.avgSell} precision={4} decimals={2} />
+      if ("current_value" in row.original && row.original.sold_usd) {
+        return <Cell colorCoded={false} value={row.original.sold_usd} precision={4} decimals={2} />
       }
 
       return null

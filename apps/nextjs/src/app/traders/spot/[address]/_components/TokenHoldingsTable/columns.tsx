@@ -100,20 +100,22 @@ export const columns = [
     ),
   }),
   columnHelper.accessor("avgBuy", {
-    header: () => <MinMaxPopver title="Bought Avg" />,
+    header: () => <MinMaxPopver title="Bought" />,
     cell: ({ row }) => {
-      if ("avgBuy" in row.original && row.original.avgBuy) {
-        return <Cell colorCoded={false} value={row.original.avgBuy} precision={4} decimals={2} />
+      if ("total_invested" in row.original && row.original.total_invested) {
+        return (
+          <Cell colorCoded={false} value={row.original.total_invested} precision={4} decimals={2} />
+        )
       }
 
       return null
     },
   }),
   columnHelper.accessor("avgSell", {
-    header: () => <MinMaxPopver title="Sold Avg" />,
+    header: () => <MinMaxPopver title="Sold" />,
     cell: ({ row }) => {
-      if ("avgSell" in row.original && row.original.avgSell) {
-        return <Cell colorCoded={false} value={row.original.avgSell} precision={4} decimals={2} />
+      if ("sold_usd" in row.original && row.original.sold_usd) {
+        return <Cell colorCoded={false} value={row.original.sold_usd} precision={4} decimals={2} />
       }
 
       return null
