@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowLeft, BarChartBig, ChevronDown, List, Table } from 
 import { parseAsString, parseAsStringEnum, useQueryState } from "nuqs"
 
 import { useFavoriteAssets } from "./hooks"
+import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import BuySellWidget from "./_components/BuySellWidget"
 import SpotTradeHeader from "./_components/SpotTradeHeader"
@@ -21,7 +22,6 @@ import { Button } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn } from "@shotgun/utils"
-import { formatValueWithPrecision } from "@shotgun/utils/format"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import Loading from "~/app/loading"
@@ -44,6 +44,8 @@ function SpotTradingPageInner() {
     "mobileView",
     parseAsStringEnum(["trade", "transactions", "tables"]).withDefault("trade")
   )
+
+  const { formatCurrency } = useCurrencyFormatter()
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
 
@@ -94,7 +96,9 @@ function SpotTradingPageInner() {
   // this seems to be the best way to set the title dynamically
   useEffect(() => {
     if (realTimeTokenInfo) {
-      document.title = `$${formatValueWithPrecision(Number(realTimeTokenInfo.pool.price), 2)} | ${realTimeTokenInfo.metadata.symbol} | Shotgun.fun`
+      document.title = `${formatCurrency(Number(realTimeTokenInfo.pool.market_cap), { abbreviate: true, precision: 2 })} | ${realTimeTokenInfo.metadata.symbol} | Shotgun.fun`
+    } else {
+      document.title = `Shotgun.fun`
     }
   }, [realTimeTokenInfo])
 
