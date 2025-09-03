@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo, useState } from "react"
+import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { Search } from "lucide-react"
 
@@ -31,6 +32,7 @@ import { columns } from "./columns"
 const WalletsTable = () => {
   const [search, setSearch] = useState("")
 
+  const router = useRouter()
   const isDesktop = useIsDesktop()
 
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
@@ -86,6 +88,14 @@ const WalletsTable = () => {
     manualPagination: true,
   })
 
+  const handleRowClick = (wallet: Wallet) => {
+    return () => {
+      router.push(
+        `/portfolio?wallet=${wallet.address}&traderType=${wallet.chain === ChainKeys.HYPERLIQUID ? "Perps" : "Spot"}`
+      )
+    }
+  }
+
   return (
     <TableWrapper>
       <div className="flex min-h-0 flex-1 flex-col">
@@ -124,7 +134,8 @@ const WalletsTable = () => {
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  className={cn("cursor-auto!", {
+                  onClick={handleRowClick(row.original)}
+                  className={cn("group cursor-pointer", {
                     "from-primary/[0.02] to-primary/10 bg-gradient-to-r":
                       primaryWallet === row.original.address,
                   })}

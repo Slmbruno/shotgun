@@ -1,7 +1,7 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
-import { parseAsStringEnum, useQueryStates } from "nuqs"
+import React, { useEffect, useMemo } from "react"
+import { parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import WalletSelectDropdown from "../swap/_components/WalletSelectDropdown"
 import useWalletDataClient from "../trade/spot/_components/useWalletData"
@@ -17,29 +17,80 @@ import { env } from "~/env"
 const tabs = env.NEXT_PUBLIC_DEV_ENV ? ["Spot", "Perps", "CopyTrading"] : ["Spot", "Perps"]
 
 const PortfolioPage = () => {
-  const [{ traderType }, setTraderType] = useQueryStates({
+  const portfolioWallet = useAccountStore((s) => s.portfolioWallet)
+  const primaryWallet = useAccountStore((s) => s.primaryWallet)
+  const { setPortfolioWallet } = useAccountStore((s) => s.actions)
+
+  const { perpsWallet, spotWallets } = useWalletDataClient()
+
+  const [{ traderType, wallet }, setQueryStates] = useQueryStates({
     traderType: parseAsStringEnum(tabs).withDefault("Spot"),
+    wallet: parseAsString.withDefault(portfolioWallet || primaryWallet || ""),
   })
 
-  const { perpsWallet } = useWalletDataClient()
-  const primaryWallet = useAccountStore((s) => s.primaryWallet)
-
-  const [selectedWallet, setSelectedWallet] = useState<string>(primaryWallet ?? "")
-
-  useEffect(() => {
+  // Determine what the wallet should be for the current trader type
+  const expectedWallet = useMemo(() => {
     if (traderType === "Perps") {
-      setSelectedWallet(perpsWallet?.address ?? "")
-    } else {
-      setSelectedWallet(primaryWallet ?? "")
+      return perpsWallet?.address
     }
-  }, [traderType, perpsWallet?.address, primaryWallet])
 
-  // Don't render until wallet validation is satisfied
-  const isValidWalletSelection =
-    (traderType === "Perps" && selectedWallet === perpsWallet?.address) ||
-    (traderType !== "Perps" && selectedWallet !== perpsWallet?.address)
+    // For Spot trading only
+    const availableSpotWallets = spotWallets ?? []
+    if (availableSpotWallets.length === 0) return undefined
 
-  if (!isValidWalletSelection) {
+    // If current wallet is valid for spot, keep it
+    if (wallet && availableSpotWallets.some((w) => w.address === wallet)) {
+      return wallet
+    }
+
+    // Otherwise use preferred wallet or first available (but only from spot wallets)
+    const preferredWallet = portfolioWallet || primaryWallet
+    return (
+      availableSpotWallets.find((w) => w.address === preferredWallet)?.address ||
+      availableSpotWallets[0]?.address
+    )
+  }, [traderType, perpsWallet?.address, spotWallets, wallet, portfolioWallet, primaryWallet])
+
+  // Ensure we don't pass perps wallet to spot components
+  const safeWallet = useMemo(() => {
+    if (traderType === "Perps") return expectedWallet
+
+    // For spot, make sure we're not using perps wallet
+    if (expectedWallet === perpsWallet?.address) {
+      const availableSpotWallets = spotWallets ?? []
+      const preferredWallet = portfolioWallet || primaryWallet
+      return (
+        availableSpotWallets.find((w) => w.address === preferredWallet)?.address ||
+        availableSpotWallets[0]?.address
+      )
+    }
+
+    return expectedWallet
+  }, [
+    traderType,
+    expectedWallet,
+    perpsWallet?.address,
+    spotWallets,
+    portfolioWallet,
+    primaryWallet,
+  ])
+
+  // Update URL if wallet doesn't match expected
+  useEffect(() => {
+    if (expectedWallet && wallet !== expectedWallet) {
+      void setQueryStates({ wallet: expectedWallet })
+    }
+  }, [expectedWallet, wallet, setQueryStates])
+
+  // Keep portfolioWallet store synced for spot trading
+  useEffect(() => {
+    if (traderType === "Spot" && wallet && wallet !== portfolioWallet) {
+      setPortfolioWallet(wallet)
+    }
+  }, [wallet, traderType, portfolioWallet, setPortfolioWallet])
+
+  // Don't render until we have a valid wallet
+  if (!safeWallet) {
     return null
   }
 
@@ -50,15 +101,18 @@ const PortfolioPage = () => {
           role="portfolio-nav"
           activeTab={traderType}
           tabs={tabs.map((tab) => ({ value: tab, label: tab.replace("-", " ") }))}
-          onChange={async (value) => await setTraderType({ traderType: value })}
+          onChange={async (value) => await setQueryStates({ traderType: value })}
         />
         {traderType === "Spot" && (
-          <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+          <WalletSelectDropdown
+            wallet={safeWallet}
+            setSelectedWallet={(w) => setQueryStates({ wallet: w })}
+          />
         )}
       </div>
 
       {traderType === "Spot" ? (
-        <SpotPortfolio key={selectedWallet} selectedWallet={selectedWallet} />
+        <SpotPortfolio key={safeWallet} selectedWallet={safeWallet} />
       ) : traderType === "Perps" ? (
         <PerpsPortfolio />
       ) : (

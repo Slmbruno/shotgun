@@ -30,6 +30,7 @@ interface Actions {
   setAuthToken: (token: string | null) => void
   setActiveWallet: (address: string) => void
   setPrimaryWallet: (address: string) => void
+  setPortfolioWallet: (address: string) => void
 
   setWallets: (wallets: Record<string, Wallet>) => void
   updateWallet: (wallet: Wallet) => void
@@ -59,9 +60,12 @@ export interface AccountStoreState {
   username: string | null
   onboarded: boolean
   customCode: boolean
+
   activeWallets: string[]
   primaryWallet: string | null
+  portfolioWallet: string | null
   wallets: Record<string, Wallet>
+
   dateFormat: DateFormat
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
@@ -90,6 +94,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   dateFormat: DateFormat.EN_GB,
   primaryWallet: null,
   wallets: {},
+  portfolioWallet: null,
   currency: {
     id: null,
     key: CurrencyKeys.USD,
@@ -119,6 +124,7 @@ const useAccountStore = create<AccountStoreState>()(
         error: null,
         isInitialized: false,
         actions: {
+          setPortfolioWallet: (address) => set({ portfolioWallet: address }),
           setOnboarded: (onboarded: boolean) => {
             set({ onboarded })
             setTimeout(() => void get().actions.saveAccountStore(), 0)

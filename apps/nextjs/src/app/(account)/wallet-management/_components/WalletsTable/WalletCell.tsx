@@ -31,7 +31,7 @@ const WalletCell = ({ wallet }: Props) => {
         <div onClick={(e) => e.stopPropagation()} className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
             {isHyperliquidWallet ? (
-              <p className="text-base font-medium">{wallet.wallet_name}</p>
+              <p className="text-base font-medium group-hover:underline">{wallet.wallet_name}</p>
             ) : (
               <InlineEditableText
                 text={
@@ -39,9 +39,12 @@ const WalletCell = ({ wallet }: Props) => {
                     ? wallet.wallet_name
                     : formatAddress(wallet.address)
                 }
-                className={cn("!pointer-events-none max-w-32 truncate text-base font-medium", {
-                  "text-primary": primaryWallet === wallet.address,
-                })}
+                className={cn(
+                  "!pointer-events-none max-w-32 truncate text-base font-medium group-hover:underline",
+                  {
+                    "text-primary": primaryWallet === wallet.address,
+                  }
+                )}
                 onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
               />
             )}
