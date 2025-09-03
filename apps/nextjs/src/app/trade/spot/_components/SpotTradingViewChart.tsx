@@ -575,17 +575,22 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
     subscriptionClient.subscribeToPool(tokenInfo.metadata.address)
 
-    tvWidgetRef.current.subscribe("onAutoSaveNeeded", () => {
-      localStorage.setItem(
-        "spot-tradingview-chart-resolution",
-        tvWidgetRef.current?.activeChart().resolution() ?? ""
-      )
-    })
-
     tvWidgetRef.current.onChartReady(() => {
       setIsChartReady(true)
       tvWidgetRef.current?.activeChart().executeActionById("timeScaleReset")
       tvWidgetRef.current?.activeChart().zoomOut()
+
+      // Subscribe to resolution changes for instant saving
+      tvWidgetRef.current
+        ?.activeChart()
+        .onIntervalChanged()
+        .subscribe(
+          null,
+          (interval) => {
+            localStorage.setItem("spot-tradingview-chart-resolution", interval)
+          },
+          false
+        )
 
       tvWidgetRef.current
         ?.activeChart()
