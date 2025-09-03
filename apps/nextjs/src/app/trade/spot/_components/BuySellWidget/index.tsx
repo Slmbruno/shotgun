@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import useSpotTradingStore from "../../useSpotTradingStore"
 import BuySellFormMobile from "../BuySellMobileForm"
 import TabSwitchV2 from "../TabSwitchV2"
 import BuySellForm from "./BuySellForm"
@@ -8,6 +9,14 @@ import PresetSettings from "./PresetSettings"
 
 const BuySellWidget = () => {
   const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
+
+  const tokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
+
+  useEffect(() => {
+    if (tokenAddress) {
+      setTradeType("buy")
+    }
+  }, [tokenAddress])
 
   const isDesktop = useIsDesktop()
 
