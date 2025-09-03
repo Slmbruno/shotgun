@@ -23,6 +23,7 @@ const CountdownTimer = () => {
             <span>{formatTime(timeLeft)}</span>
           </div>
         </TooltipTrigger>
+
         <TooltipContent>
           <p>
             Deposit and make first trade on Solana before time runs out to unlock additional

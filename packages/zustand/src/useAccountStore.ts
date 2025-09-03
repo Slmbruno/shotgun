@@ -32,6 +32,7 @@ interface Actions {
   setWallets: (wallets: Record<string, Wallet>) => void
   updateWallet: (wallet: Wallet) => void
   removeWallet: (address: string) => void
+  setOnboarded: (onboarded: boolean) => void
   setCustomCode: () => void
 
   formatDate: (format: DateFormat) => void
@@ -51,6 +52,7 @@ export interface AccountStoreState {
   profile: UserProfile | null
   authToken: string | null
   username: string | null
+  onboarded: boolean
   customCode: boolean
   activeWallets: string[]
   primaryWallet: string | null
@@ -68,6 +70,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   profile: null,
   authToken: null,
   username: null,
+  onboarded: false,
   customCode: false,
   activeWallets: [],
   dateFormat: DateFormat.EN_GB,
@@ -93,6 +96,7 @@ const useAccountStore = create<AccountStoreState>()(
       immer((set, get) => ({
         ...initialState,
         actions: {
+          setOnboarded: (onboarded: boolean) => set({ onboarded }),
           setCustomCode: () => set({ customCode: true }),
           setProfile: (profile) => set({ profile }),
           setAuthToken: (authToken) => set({ authToken }),

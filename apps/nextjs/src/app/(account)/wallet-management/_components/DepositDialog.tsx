@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Copy, Timer } from "lucide-react"
+import { parseAsBoolean, useQueryState } from "nuqs"
 import { QRCode } from "react-qrcode-logo"
 import { toast } from "sonner"
 
@@ -31,8 +32,16 @@ type Props = {
 
 const DepositDialog = ({ address, title }: Props) => {
   const [open, setOpen] = useState(false)
+  const [onboard, setOnboard] = useQueryState("onboard", parseAsBoolean.withDefault(false))
 
   const { timeLeft, isActive, formatTime } = useCountdownTimerContext()
+
+  useEffect(() => {
+    if (onboard && !open) {
+      setOpen(true)
+      void setOnboard(null)
+    }
+  }, [open, onboard, setOnboard])
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -107,7 +116,15 @@ const DepositDialog = ({ address, title }: Props) => {
           </div>
 
           <div className="flex w-full items-center justify-center gap-1">
-            <p className="text-foreground-tertiary text-center text-xs break-all">{address}</p>
+            <p
+              className="text-foreground-tertiary text-center text-xs break-all hover:cursor-pointer hover:underline"
+              onClick={() => {
+                void navigator.clipboard.writeText(address)
+                toast.success("Address copied to clipboard")
+              }}
+            >
+              {address}
+            </p>
             <CopyButton text={address} size={12} />
           </div>
 

@@ -154,6 +154,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
       ...initialState,
       actions: {
         initializeStore: async (tokenAddress, initialTimeframe = "24h") => {
+          if (!tokenAddress) return
+
           set((state) => {
             state.currentTokenAddress = tokenAddress
             state.volumeInsights.timeframe = initialTimeframe
