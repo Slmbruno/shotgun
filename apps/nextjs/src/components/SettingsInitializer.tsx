@@ -12,10 +12,12 @@ const SettingsInitializer = ({ children }: { children: React.ReactNode }) => {
   const isInitialized = useSettingsStore((s) => s.isInitialized)
   const isInitializedSpot = useSpotStore((s) => s.isInitialized)
   const isInitializedPerps = usePerpsStore((s) => s.isInitialized)
+  const isInitializedAccount = useAccountStore((s) => s.isInitialized)
 
   const { initializeSettings: initializeSettings } = useSettingsStore((s) => s.actions)
   const { initializeSettings: initializePerpsSettings } = usePerpsStore((s) => s.actions)
   const { initializeSettings: initializeSpotSettings } = useSpotStore((s) => s.actions)
+  const { initializeAccountStore } = useAccountStore((s) => s.actions)
 
   useEffect(() => {
     if (!isInitialized) {
@@ -34,6 +36,12 @@ const SettingsInitializer = ({ children }: { children: React.ReactNode }) => {
       void initializePerpsSettings(apiBaseUrl, authToken)
     }
   }, [authToken, initializePerpsSettings, isInitializedPerps])
+
+  useEffect(() => {
+    if (!isInitializedAccount) {
+      void initializeAccountStore(apiBaseUrl, authToken)
+    }
+  }, [authToken, initializeAccountStore, isInitializedAccount])
 
   return <>{children}</>
 }

@@ -6,6 +6,8 @@ import { immer } from "zustand/middleware/immer"
 import { UserProfile, UserTradeForChart, Wallet } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
+import { createOrUpdateUserStorage, getUserStorageByKey } from "./userStorageApi"
+
 enableMapSet()
 
 interface CurrencyInfo {
@@ -46,6 +48,9 @@ interface Actions {
 
   addUserTransactions: (txs: UserTradeForChart[]) => void
   resetAccountStore: () => void
+
+  initializeAccountStore: (baseUrl: string, authToken: string | null) => Promise<void>
+  saveAccountStore: () => Promise<void>
 }
 
 export interface AccountStoreState {
@@ -63,8 +68,17 @@ export interface AccountStoreState {
   favorites: { fr: string[]; oi: string[] }
   userTransactions: Record<WalletAddress, Record<TokenAddress, UserTradeForChart[]>>
   firstTradeCompleted: boolean
+
+  baseUrl: string | null
+  isLoading: boolean
+  isSaving: boolean
+  error: string | null
+  isInitialized: boolean
+
   actions: Actions
 }
+
+const ACCOUNT_STORAGE_KEY = "shotgun-account"
 
 const initialState: Omit<AccountStoreState, "actions"> = {
   profile: null,
@@ -88,6 +102,11 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   userTransactions: {},
   flashBuy: false,
   firstTradeCompleted: false,
+  baseUrl: null,
+  isLoading: false,
+  isSaving: false,
+  error: null,
+  isInitialized: false,
 }
 
 const useAccountStore = create<AccountStoreState>()(
@@ -95,8 +114,15 @@ const useAccountStore = create<AccountStoreState>()(
     persist(
       immer((set, get) => ({
         ...initialState,
+        isLoading: false,
+        isSaving: false,
+        error: null,
+        isInitialized: false,
         actions: {
-          setOnboarded: (onboarded: boolean) => set({ onboarded }),
+          setOnboarded: (onboarded: boolean) => {
+            set({ onboarded })
+            setTimeout(() => void get().actions.saveAccountStore(), 0)
+          },
           setCustomCode: () => set({ customCode: true }),
           setProfile: (profile) => set({ profile }),
           setAuthToken: (authToken) => set({ authToken }),
@@ -192,9 +218,115 @@ const useAccountStore = create<AccountStoreState>()(
           },
           setFirstTradeCompleted: (completed: boolean) => {
             set({ firstTradeCompleted: completed }, false, `setFirstTradeCompleted: ${completed}`)
+            setTimeout(() => void get().actions.saveAccountStore(), 0)
           },
           resetAccountStore: () => {
             set(initialState)
+          },
+
+          // New actions for backend integration
+          initializeAccountStore: async (baseUrl: string, authToken: string | null) => {
+            if (!authToken) return
+
+            set((state) => {
+              state.baseUrl = baseUrl
+              state.isLoading = true
+              state.error = null
+            })
+
+            try {
+              const accountData = await getUserStorageByKey(baseUrl, authToken, ACCOUNT_STORAGE_KEY)
+
+              const parsedData = JSON.parse(accountData.data) as {
+                onboarded?: boolean
+                firstTradeCompleted?: boolean
+                customCode?: boolean
+                dateFormat?: DateFormat
+                currency?: CurrencyInfo
+                favorites?: { fr: string[]; oi: string[] }
+              }
+
+              set((state) => {
+                if (typeof parsedData.onboarded === "boolean") {
+                  state.onboarded = parsedData.onboarded
+                }
+                if (typeof parsedData.firstTradeCompleted === "boolean") {
+                  state.firstTradeCompleted = parsedData.firstTradeCompleted
+                }
+                if (typeof parsedData.customCode === "boolean") {
+                  state.customCode = parsedData.customCode
+                }
+                if (parsedData.dateFormat) {
+                  state.dateFormat = parsedData.dateFormat
+                }
+                if (parsedData.currency) {
+                  state.currency = parsedData.currency
+                }
+                if (parsedData.favorites) {
+                  state.favorites = parsedData.favorites
+                }
+                state.isLoading = false
+                state.isInitialized = true
+              })
+            } catch (error) {
+              const errorMessage = error instanceof Error ? error.message : String(error)
+              const is404 =
+                errorMessage.includes("404") ||
+                errorMessage.includes("not found") ||
+                errorMessage.includes("Not Found")
+
+              if (is404) {
+                // Use defaults silently
+                set((state) => {
+                  state.isLoading = false
+                  state.error = null
+                  state.isInitialized = true
+                })
+              } else {
+                set((state) => {
+                  state.isLoading = false
+                  state.error = errorMessage
+                  state.isInitialized = true
+                })
+              }
+            }
+          },
+
+          saveAccountStore: async () => {
+            const state = get()
+            if (!state.authToken || !state.baseUrl) return
+
+            const accountDataToSave = {
+              onboarded: state.onboarded,
+              firstTradeCompleted: state.firstTradeCompleted,
+              customCode: state.customCode,
+              dateFormat: state.dateFormat,
+              currency: state.currency,
+              favorites: state.favorites,
+            }
+
+            set((state) => {
+              state.isSaving = true
+              state.error = null
+            })
+
+            try {
+              await createOrUpdateUserStorage(
+                state.baseUrl,
+                state.authToken,
+                ACCOUNT_STORAGE_KEY,
+                JSON.stringify(accountDataToSave)
+              )
+
+              set((state) => {
+                state.isSaving = false
+              })
+            } catch (error) {
+              set((state) => {
+                state.isSaving = false
+                state.error = error instanceof Error ? error.message : "Failed to save account data"
+              })
+            }
           },
         },
       })),
