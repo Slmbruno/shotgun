@@ -7,8 +7,10 @@ import {
   AlignHorizontalDistributeCenter,
   CircleDollarSign,
   Coins,
+  Gift,
   Layers2,
   Link2,
+  Megaphone,
   Menu,
   PieChart,
 } from "lucide-react"
@@ -224,14 +226,31 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  asChild
-                  className={cn(navigationMenuTriggerStyle(), {
-                    "text-primary!": startPath === "rewards",
-                  })}
-                >
-                  <Link href="/rewards">Rewards</Link>
-                </NavigationMenuLink>
+                <Link href="/rewards">
+                  <NavigationMenuTrigger
+                    className={cn({ "text-primary!": startPath === "rewards" })}
+                  >
+                    Rewards
+                  </NavigationMenuTrigger>
+                </Link>
+                <NavigationMenuContent>
+                  <ul className="grid w-[190px] gap-4">
+                    <li>
+                      <NavigationMenuLink asChild>
+                        <Link href="/rewards?tab=cashback">
+                          Cashback
+                          <Gift size={16} />
+                        </Link>
+                      </NavigationMenuLink>
+                      <NavigationMenuLink asChild>
+                        <Link href="/rewards?tab=referrals">
+                          Referrals
+                          <Megaphone size={16} />
+                        </Link>
+                      </NavigationMenuLink>
+                    </li>
+                  </ul>
+                </NavigationMenuContent>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
