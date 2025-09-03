@@ -15,7 +15,7 @@ export async function middleware(req: NextRequest) {
 
   const currReferralCookie = req.cookies.get("referral_code")
 
-  if (pathname.startsWith("/waitlist") && currReferralCookie?.value === ALPHA_CODE) {
+  if (pathname.startsWith("/waitlist")) {
     const redirectUrl = new URL("/", url)
 
     return NextResponse.redirect(redirectUrl)

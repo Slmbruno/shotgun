@@ -8,7 +8,7 @@ import { DialogTrigger } from "~/components/ui/Dialog"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
-import { WaitlistButton } from "../Hero"
+import { EnterAppButton } from "../Hero"
 import Button, { buttonVariants } from "../ui/Button"
 
 interface FooterProps {
@@ -54,7 +54,7 @@ export default function Footer({ referralCode, isAuthenticated, isLoading }: Foo
         {isLoading ? (
           <div className="h-10 w-fit animate-pulse rounded bg-gray-300" />
         ) : isAuthenticated ? (
-          <WaitlistButton />
+          <EnterAppButton />
         ) : (
           <AuthDialog referralCode={referralCode}>
             <DialogTrigger asChild>
@@ -121,7 +121,7 @@ export default function Footer({ referralCode, isAuthenticated, isLoading }: Foo
           {isLoading ? (
             <div className="h-10 w-fit animate-pulse rounded bg-gray-300" />
           ) : isAuthenticated ? (
-            <WaitlistButton />
+            <EnterAppButton />
           ) : (
             <AuthDialog referralCode={referralCode}>
               <DialogTrigger asChild>

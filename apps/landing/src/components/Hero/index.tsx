@@ -1,8 +1,6 @@
 import React from "react"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Mouse, Sparkles, User2 } from "lucide-react"
-
-import { useWaitingListQuery } from "~/hooks"
+import { ArrowRight, ArrowUpRight, Mouse, Sparkles } from "lucide-react"
 
 import { cn } from "@shotgun/utils"
 
@@ -15,7 +13,7 @@ import { DialogTrigger } from "../ui/Dialog"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 import MarketLogo from "./MarketLogo"
 
-const EnterAppButton = ({ className }: { className?: string }) => {
+export const EnterAppButton = ({ className }: { className?: string }) => {
   const { authToken } = useAuth()
 
   return (
@@ -39,36 +37,36 @@ const EnterAppButton = ({ className }: { className?: string }) => {
   )
 }
 
-export const WaitlistButton = ({
-  header = false,
-  className,
-}: {
-  header?: boolean
-  className?: string
-}) => {
-  const { authToken, isAlpha } = useAuth()
+// export const WaitlistButton = ({
+//   header = false,
+//   className,
+// }: {
+//   header?: boolean
+//   className?: string
+// }) => {
+//   const { authToken, isAlpha } = useAuth()
 
-  const { data: waitingListData } = useWaitingListQuery(authToken)
+//   const { data: waitingListData } = useWaitingListQuery(authToken)
 
-  if (isAlpha) {
-    return <EnterAppButton className={className} />
-  }
+//   if (isAlpha) {
+//     return <EnterAppButton className={className} />
+//   }
 
-  return (
-    <Link href="/waitlist">
-      {header ? (
-        <Button variant="secondary" className={className}>
-          <User2 className="stroke-primary size-4" />
-          <span className="font-semibold">#{waitingListData?.position}</span>
-        </Button>
-      ) : (
-        <Button variant="white" className={className}>
-          JOIN NOW
-        </Button>
-      )}
-    </Link>
-  )
-}
+//   return (
+//     <Link href="/waitlist">
+//       {header ? (
+//         <Button variant="secondary" className={className}>
+//           <User2 className="stroke-primary size-4" />
+//           <span className="font-semibold">#{waitingListData?.position}</span>
+//         </Button>
+//       ) : (
+//         <Button variant="white" className={className}>
+//           JOIN NOW
+//         </Button>
+//       )}
+//     </Link>
+//   )
+// }
 
 const Hero = ({ referralCode }: { referralCode?: string }) => {
   const { isAuthenticated } = useAuth()
@@ -93,7 +91,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
         <p className="text-accent-foreground lg:text-2xl">Find top traders. Copy their profits.</p>
 
         {isAuthenticated ? (
-          <WaitlistButton />
+          <EnterAppButton />
         ) : (
           <AuthDialog referralCode={referralCode}>
             <DialogTrigger asChild>

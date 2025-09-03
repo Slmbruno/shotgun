@@ -11,7 +11,7 @@ import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
 import { useAuth } from "~/context/AuthContext"
 import AuthDialog from "./AuthDialog"
-import { WaitlistButton } from "./Hero"
+import { EnterAppButton } from "./Hero"
 import Button from "./ui/Button"
 import { DialogTrigger } from "./ui/Dialog"
 
@@ -62,7 +62,7 @@ const Header = ({ referralCode }: { referralCode?: string }) => {
               Log Out
             </Button>
 
-            <WaitlistButton header={true} />
+            <EnterAppButton />
           </>
         ) : (
           <>
