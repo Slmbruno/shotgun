@@ -32,6 +32,7 @@ const SpotTraderTabs = ({
   userHoldings?: boolean
 }) => {
   const [search, setSearch] = useState("")
+
   const [{ tab }, setParams] = useQueryStates({
     tab: parseAsStringLiteral(tabs).withDefault(tabs[0]!),
     page: parseAsInteger.withDefault(0),

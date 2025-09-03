@@ -81,8 +81,8 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
         (trade) =>
           trade.token.denom !== "SOL" &&
           trade.token.denom !== "USDC" &&
-          ((search && trade.token.token_address.toLowerCase().includes(search.toLowerCase())) ||
-            (search && trade.token.denom?.toLowerCase().includes(search.toLowerCase())))
+          (trade.token.token_address.toLowerCase().includes(search?.toLowerCase() ?? "") ||
+            trade.token.denom?.toLowerCase().includes(search?.toLowerCase() ?? ""))
       )
   }, [data?.pages, isLoading, search])
 
