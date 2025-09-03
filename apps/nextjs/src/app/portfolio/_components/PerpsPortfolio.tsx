@@ -438,8 +438,8 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
         ])
       ),
       monthStreaks,
-      firstMonth: new Date(Number(timeseries[0]?.[0] ?? 0) * 1000),
-      lastMonth: new Date(Number(timeseries[timeseries.length - 1]?.[0] ?? 0) * 1000),
+      firstMonth: new Date(Number(timeseries[0]?.[0] ?? 0)),
+      lastMonth: new Date(Number(timeseries[timeseries.length - 1]?.[0] ?? 0)),
     }
   }, [perpsPortfolioQuery.data])
 

@@ -75,11 +75,9 @@ const usePnlMetrics = (data: Record<string, number | null> | undefined) => {
         ])
       ),
       monthStreaks,
-      firstMonth: new Date(Number(Object.keys(data?.timeseries ?? {})[0]) * 1000),
+      firstMonth: new Date(Number(Object.keys(data ?? {})[0]) * 1000),
       lastMonth: new Date(
-        Number(
-          Object.keys(data?.timeseries ?? {})[Object.keys(data?.timeseries ?? {}).length - 1]
-        ) * 1000
+        Number(Object.keys(data ?? {})[Object.keys(data ?? {}).length - 1]) * 1000
       ),
     }
   }, [data])
