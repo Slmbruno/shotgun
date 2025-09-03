@@ -819,8 +819,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             sellAmount={sellAmount}
             currentPreset={currentPreset}
             walletBalances={walletBalances}
-          ></LimitOrderForm>
+          />
         )}
+
         {filterTab == "Market" && (
           <div className="px-3">
             <Button
