@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { parseAsStringEnum, useQueryStates } from "nuqs"
 
 import WalletSelectDropdown from "../swap/_components/WalletSelectDropdown"
@@ -22,10 +22,26 @@ const PortfolioPage = () => {
   })
 
   const { perpsWallet } = useWalletDataClient()
-
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
   const [selectedWallet, setSelectedWallet] = useState<string>(primaryWallet ?? "")
+
+  useEffect(() => {
+    if (traderType === "Perps") {
+      setSelectedWallet(perpsWallet?.address ?? "")
+    } else {
+      setSelectedWallet(primaryWallet ?? "")
+    }
+  }, [traderType, perpsWallet?.address, primaryWallet])
+
+  // Don't render until wallet validation is satisfied
+  const isValidWalletSelection =
+    (traderType === "Perps" && selectedWallet === perpsWallet?.address) ||
+    (traderType !== "Perps" && selectedWallet !== perpsWallet?.address)
+
+  if (!isValidWalletSelection) {
+    return null
+  }
 
   return (
     <div className="max-w-container mx-auto flex size-full flex-col gap-5 pt-4 lg:p-5">
@@ -34,14 +50,7 @@ const PortfolioPage = () => {
           role="portfolio-nav"
           activeTab={traderType}
           tabs={tabs.map((tab) => ({ value: tab, label: tab.replace("-", " ") }))}
-          onChange={(value) => {
-            void setTraderType({ traderType: value })
-            if (value === "Perps") {
-              setSelectedWallet(perpsWallet?.address ?? "")
-            } else {
-              setSelectedWallet(primaryWallet ?? "")
-            }
-          }}
+          onChange={async (value) => await setTraderType({ traderType: value })}
         />
         {traderType === "Spot" && (
           <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
