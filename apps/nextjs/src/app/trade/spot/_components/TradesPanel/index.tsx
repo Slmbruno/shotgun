@@ -9,7 +9,7 @@ import { ChefHat, UserCircle } from "lucide-react"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useColumnVisibility } from "~/hooks"
 
-import { Skeleton, Switch } from "~/components/ui"
+import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   TableBody,
@@ -23,7 +23,6 @@ import {
 import { TraderType } from "@shotgun/types"
 import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
-import { useSettingsStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { apiBaseUrl } from "~/constants"
@@ -62,8 +61,7 @@ const TradesPanel = () => {
   const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
   const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
 
-  const compactMode = useSettingsStore((s) => s.trading.compactMode)
-  const setCompactMode = useSettingsStore((s) => s.actions.setCompactMode)
+  const compactMode = /*  useSettingsStore((s) => s.trading.compactMode) */ true
 
   const containerRef = useRef(null)
 
@@ -142,7 +140,7 @@ const TradesPanel = () => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => (compactMode ? 24 : 28), //estimate row height for accurate scrollbar dragging
+    estimateSize: () => 24, //estimate row height for accurate scrollbar dragging
     getScrollElement: () => containerRef.current,
     //measure dynamic row height, except in firefox because it measures table border height incorrectl´´
     measureElement:
@@ -175,7 +173,7 @@ const TradesPanel = () => {
         </span>
 
         <div className="flex items-center gap-1">
-          <Switch checked={compactMode} onCheckedChange={setCompactMode}></Switch>
+          {/* <Switch checked={compactMode} onCheckedChange={setCompactMode}></Switch> */}
 
           <button
             onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
