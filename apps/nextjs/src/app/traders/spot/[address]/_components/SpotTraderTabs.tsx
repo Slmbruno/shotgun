@@ -68,7 +68,7 @@ const SpotTraderTabs = ({
     spotWallets?.every((wallet) => wallet.address !== walletAddress)
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-[400px] flex-1 flex-col">
       <div className="mb-3 hidden items-center justify-between lg:flex">
         <MainTab
           role="spot-trader-tab"
