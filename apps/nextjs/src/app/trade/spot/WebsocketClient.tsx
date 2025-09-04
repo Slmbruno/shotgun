@@ -413,17 +413,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
         // Store the handler reference for proper cleanup
         channelHandlers.current.set(channelName, messageHandler)
-
-        // Check channel state before subscribing
-        if (channel.state === "attached") {
-          void channel.subscribe(messageHandler)
-        } else {
-          // Wait for channel to be attached before subscribing
-          channel.once("attached", () => {
-            void channel.subscribe(messageHandler)
-          })
-          void channel.attach()
-        }
+        void channel.subscribe(messageHandler)
       } else if (message.type === "leave") {
         const channelName = message.room
         const handler = channelHandlers.current.get(channelName)
@@ -435,20 +425,13 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           // Handle unsubscribe and cleanup with proper error handling
           channel.unsubscribe(handler)
 
-          // Only detach if channel is attached and no other handlers exist
-          // Use a longer delay and check channel state more carefully
+          // Only detach if no other handlers are using this channel
+          // and avoid immediate detach to prevent conflicts
           setTimeout(() => {
             if (channel.state === "attached" && !channelHandlers.current.has(channelName)) {
-              // Check if channel is still in use by other parts of the app
-              // Use a safer approach - only detach if we're sure it's not needed
-              try {
-                void channel.detach()
-              } catch (error) {
-                // Ignore detach errors - channel might already be detached
-                console.debug("Channel detach failed:", error)
-              }
+              void channel.detach()
             }
-          }, 200)
+          }, 100)
         }
       }
     },
