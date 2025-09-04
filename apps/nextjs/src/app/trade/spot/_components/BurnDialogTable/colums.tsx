@@ -1,4 +1,4 @@
-import { createColumnHelper, Row, RowData, Table } from "@tanstack/react-table"
+import { createColumnHelper, Row, Table } from "@tanstack/react-table"
 
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import MinMaxPopver from "~/components/MinMaxPopver"
@@ -10,12 +10,6 @@ import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 const columnHelper = createColumnHelper<PortfolioHoldings>()
 
-declare module "@tanstack/table-core" {
-  interface TableMeta<TData extends RowData> {
-    isLoading: boolean
-  }
-}
-
 export const columns = [
   {
     id: "select",
@@ -24,11 +18,10 @@ export const columns = [
     size: 36,
     header: ({ table }: { table: Table<PortfolioHoldings> }) => {
       const all = table.getIsAllPageRowsSelected()
-      const isLoading = table.options.meta?.isLoading ?? false
+
       return (
         <div className="flex items-center gap-2 whitespace-nowrap" aria-label="Selection controls">
           <Checkbox
-            disabled={isLoading}
             aria-label="Select all"
             checked={all}
             onCheckedChange={(val) => table.toggleAllPageRowsSelected(!!val)}
@@ -37,9 +30,8 @@ export const columns = [
         </div>
       )
     },
-    cell: ({ row, table }: { row: Row<PortfolioHoldings>; table: Table<PortfolioHoldings> }) => (
+    cell: ({ row }: { row: Row<PortfolioHoldings> }) => (
       <Checkbox
-        disabled={table.options.meta?.isLoading ?? false}
         aria-label={`Select ${row.original.token?.symbol ?? row.original.token_address}`}
         checked={row.getIsSelected()}
         onCheckedChange={(val) => row.toggleSelected(!!val)}
