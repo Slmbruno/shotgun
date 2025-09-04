@@ -79,16 +79,18 @@ const SpotTraderTabs = ({
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}
         />
-        <Input
-          prefix={<Search size={16} className="stroke-foreground-tertiary" />}
-          placeholder="Search by token name or address"
-          type="text"
-          className="w-[300px]"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className="flex">
+          <Input
+            prefix={<Search size={16} className="stroke-foreground-tertiary" />}
+            placeholder="Search by token name or address"
+            type="text"
+            className={showTradeBar ? "mr-4 w-[300px]" : "w-[300px]"}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
 
-        {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
+          {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
+        </div>
       </div>
 
       <TableWrapper>{tableComponents[tab as keyof typeof tableComponents]}</TableWrapper>
