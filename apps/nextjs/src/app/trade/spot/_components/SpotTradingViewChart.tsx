@@ -3,7 +3,10 @@ import { useTheme } from "next-themes"
 
 import { useDateFormatter } from "@shotgun/hooks"
 import { usePaginatedUserTokenTransactions } from "@shotgun/hooks/account"
-import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
+import {
+  getValidTimezone,
+  TIMEZONE_STORAGE_KEY,
+} from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
@@ -23,7 +26,6 @@ import type {
   Mark,
   ResolutionString,
   Timezone,
-  TimezoneId,
 } from "../../../../../public/static/charting_library/charting_library"
 import type { Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
 import { Candle } from "~/app/trade/spot/CandleBuilder"
@@ -681,10 +683,11 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   useEffect(() => {
     if (!isChartReady || !tvWidgetRef.current) return
 
-    tvWidgetRef.current
-      .activeChart()
-      .getTimezoneApi()
-      .setTimezone(timeZone as TimezoneId)
+    const validatedTimezone = getValidTimezone(timeZone)
+
+    if (validatedTimezone !== timeZone) {
+      tvWidgetRef.current.activeChart().getTimezoneApi().setTimezone(validatedTimezone)
+    }
   }, [timeZone, isChartReady])
 
   useEffect(() => {
