@@ -78,17 +78,17 @@ interface SpotTradingState {
 
     parseInitialData: () => void
 
-    fetchVolumeInsights: (timeframe: TrendingTokenTimeframe) => Promise<void>
     setVolumeInsightsTimeframe: (timeframe: TrendingTokenTimeframe) => Promise<void>
     startVolumeInsightsRefetch: () => void
     stopVolumeInsightsRefetch: () => void
 
-    fetchTokenInfo: () => Promise<void>
-    fetchHolders: () => Promise<void>
-    fetchTopHolders: () => Promise<void>
-    fetchDevInfo: () => Promise<void>
-    fetchTopTraders: () => Promise<void>
-    fetchTransactions: () => Promise<void>
+    fetchTokenInfo: (tokenAddress: string) => Promise<void>
+    fetchHolders: (tokenAddress: string) => Promise<void>
+    fetchTopHolders: (tokenAddress: string) => Promise<void>
+    fetchDevInfo: (tokenAddress: string) => Promise<void>
+    fetchTopTraders: (tokenAddress: string) => Promise<void>
+    fetchTransactions: (tokenAddress: string) => Promise<void>
+    fetchVolumeInsights: (timeframe: TrendingTokenTimeframe, tokenAddress: string) => Promise<void>
 
     updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
@@ -163,13 +163,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
           })
 
           const tokenDataPromises = [
-            get().actions.fetchTokenInfo(),
-            get().actions.fetchVolumeInsights(initialTimeframe),
-            get().actions.fetchHolders(),
-            get().actions.fetchTopHolders(),
-            get().actions.fetchDevInfo(),
-            get().actions.fetchTopTraders(),
-            get().actions.fetchTransactions(),
+            get().actions.fetchTokenInfo(tokenAddress),
+            get().actions.fetchVolumeInsights(initialTimeframe, tokenAddress),
+            get().actions.fetchHolders(tokenAddress),
+            get().actions.fetchTopHolders(tokenAddress),
+            get().actions.fetchDevInfo(tokenAddress),
+            get().actions.fetchTopTraders(tokenAddress),
+            get().actions.fetchTransactions(tokenAddress),
           ]
 
           await Promise.allSettled([...tokenDataPromises])
@@ -229,13 +229,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             state.isInitialized = true
           })
         },
-        fetchTokenInfo: async () => {
+        fetchTokenInfo: async (tokenAddress) => {
           set((state) => {
             state.isTokenInfoLoading = true
           })
 
           try {
-            const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/info`)
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/info`)
             const res = await fetch(url.toString())
 
             const redirectTo = res.headers.get("Redirect-To")
@@ -257,15 +257,15 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchVolumeInsights: async (timeframe) => {
+        fetchVolumeInsights: async (timeframe, tokenAddress) => {
+          if (!tokenAddress) return
+
           set((state) => {
             state.isTokenStatsLoading = true
           })
 
           try {
-            const url = new URL(
-              `${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/stats/${timeframe}`
-            )
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/stats/${timeframe}`)
             const res = await fetch(url.toString())
             const data = await handleApiResponse<TokenStats | null>(res)
 
@@ -294,14 +294,22 @@ const useSpotTradingStore = create<SpotTradingState>()(
             state.volumeInsights.timeframe = timeframe
           })
 
-          await get().actions.fetchVolumeInsights(timeframe)
+          const tokenAddress = get().currentTokenAddress
+
+          if (!tokenAddress) return
+
+          await get().actions.fetchVolumeInsights(timeframe, tokenAddress)
         },
         startVolumeInsightsRefetch: () => {
           get().actions.stopVolumeInsightsRefetch()
 
+          const tokenAddress = get().currentTokenAddress
+
+          if (!tokenAddress) return
+
           const interval = setInterval(() => {
             const currentTimeframe = get().volumeInsights.timeframe
-            void get().actions.fetchVolumeInsights(currentTimeframe)
+            void get().actions.fetchVolumeInsights(currentTimeframe, tokenAddress)
           }, 60000) // 1 minute
 
           set((state) => {
@@ -319,13 +327,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             state.volumeInsights.refetchInterval = null
           })
         },
-        fetchHolders: async () => {
+        fetchHolders: async (tokenAddress) => {
           set((state) => {
             state.isHoldersLoading = true
           })
 
           try {
-            const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/holders`)
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/holders`)
             const res = await fetch(url.toString())
             const data = await handleApiResponse<HoldersInfo | null>(res)
 
@@ -339,15 +347,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchTopHolders: async () => {
+        fetchTopHolders: async (tokenAddress) => {
           set((state) => {
             state.isTopHoldersLoading = true
           })
 
           try {
-            const url = new URL(
-              `${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/top-holders`
-            )
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/top-holders`)
             const res = await fetch(url.toString())
             const data = await handleApiResponse(res)
 
@@ -373,13 +379,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchDevInfo: async () => {
+        fetchDevInfo: async (tokenAddress) => {
           set((state) => {
             state.isDevInfoLoading = true
           })
 
           try {
-            const url = new URL(`${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/dev-info`)
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/dev-info`)
             const res = await fetch(url.toString())
             const data = await handleApiResponse(res)
 
@@ -393,15 +399,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchTopTraders: async () => {
+        fetchTopTraders: async (tokenAddress) => {
           set((state) => {
             state.isTopTradersLoading = true
           })
 
           try {
-            const url = new URL(
-              `${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/top-traders`
-            )
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/top-traders`)
             const res = await fetch(url.toString())
             const data = await handleApiResponse(res)
 
@@ -427,15 +431,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchTransactions: async () => {
+        fetchTransactions: async (tokenAddress) => {
           set((state) => {
             state.isTransactionsLoading = true
           })
 
           try {
-            const url = new URL(
-              `${solanaApiBaseUrl}/tokens/${get().currentTokenAddress}/trades/main-pool`
-            )
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/trades/main-pool`)
             const res = await fetch(url.toString())
             const data = await handleApiResponse<{
               trades: SpotTransaction[]
