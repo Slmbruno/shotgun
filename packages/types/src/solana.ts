@@ -4,4 +4,5 @@ export const USDT_ADDRESS = "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
 export const USDC_SOL_ADDRESS = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 
 export const SOLANA_DECIMALS = 9
+export const MAX_BURN_USD_AMOUNT = 1 // 1 $
 export const TOKEN_ACCOUNT_SOLANA_SIZE = 0.002039

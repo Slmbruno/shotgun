@@ -141,6 +141,7 @@ export const columns = [
       return null
     },
   }),
+
   columnHelper.display({
     id: "buy-actions",
     cell: ({ row }) => {
@@ -165,7 +166,6 @@ export const columns = [
                 }}
               />
             )}
-
           {row.original.balanceValue > 0 && (
             <BuyCell
               pageKey={TPageKey.SPOT_ADDRESS}

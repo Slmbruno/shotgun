@@ -1,7 +1,6 @@
-import { toast } from "sonner"
-
 import handleApiResponse from "@shotgun/utils/api"
 
+import { confirmTransactionsToaster } from "~/app/utils/transactions"
 import { executionApiBaseUrl } from "~/constants"
 
 export async function getClosableTokenAccounts(
@@ -51,9 +50,10 @@ export async function handleCloseTokenAccountsButtonClick(
 ) {
   if (!authToken) return
   const txns = await closeTokenAccounts(authToken, walletAddress)
-  if ("error" in txns) {
-    toast.error("Failed to close token accounts")
-    return
-  }
-  toast.success(`Closed ${nmrClosableAccounts} token accounts`)
+  await confirmTransactionsToaster(txns, {
+    loadingToastText: "Closing token accounts...",
+    failedToastText: "Failed to close token accounts",
+    mixedToastText: "Failed to close some token accounts",
+    successToastText: `Closed ${nmrClosableAccounts} token accounts`,
+  })
 }

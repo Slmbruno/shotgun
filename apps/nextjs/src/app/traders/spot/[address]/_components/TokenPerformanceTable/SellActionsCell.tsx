@@ -1,20 +1,31 @@
-import React from "react"
+import { useState } from "react"
 
+import BurnTokenDialog from "../../../_components/BurnTokenDialog/BurnTokenDialog"
 import SharePnLDialog from "../../../_components/SharePnLDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import SellCell from "~/app/trade/spot/_components/YourHoldingsTable/SellCell"
+
+import { MAX_BURN_USD_AMOUNT } from "@shotgun/types/solana"
 
 type Props = {
   row: PortfolioHoldings
 }
 
 const SellActionsCell = ({ row }: Props) => {
-  // const { spotWallets } = useWalletDataClient()
-
-  const isSellable = row.balanceValue > 0
+  const [isBurnDialogOpen, setIsBurnDialogOpen] = useState<boolean>(false)
+  const hasBallance = row.balanceValue > 0
 
   return (
-    <div onClick={(e) => e.stopPropagation()} className="flex items-center gap-2">
+    <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+      {row.balanceValue > 0 && row.balanceValue < MAX_BURN_USD_AMOUNT && (
+        <BurnTokenDialog
+          tokenAddress={row.token_address}
+          walletAddress={row.wallet_address}
+          isOpen={isBurnDialogOpen}
+          setIsOpen={setIsBurnDialogOpen}
+        />
+      )}
+
       {"realized" in row && "roi" in row && "avgBuy" in row && "avgSell" in row && (
         <SharePnLDialog
           data={{
@@ -31,16 +42,18 @@ const SellActionsCell = ({ row }: Props) => {
         />
       )}
 
-      {isSellable && (
-        <SellCell
-          token={{
-            address: row.token_address,
-            symbol: row.token?.symbol ?? "",
-            decimals: row.decimals,
-            image: row.token?.image ?? "",
-          }}
-          walletAddress={row.wallet_address}
-        />
+      {hasBallance && (
+        <div onClick={(e) => e.stopPropagation()}>
+          <SellCell
+            token={{
+              address: row.token_address,
+              symbol: row.token?.symbol ?? "",
+              decimals: row.decimals,
+              image: row.token?.image ?? "",
+            }}
+            walletAddress={row.wallet_address}
+          />
+        </div>
       )}
     </div>
   )

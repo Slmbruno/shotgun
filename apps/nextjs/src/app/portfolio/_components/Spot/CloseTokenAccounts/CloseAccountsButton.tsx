@@ -22,7 +22,6 @@ const CloseAccountsButton: React.FC<Props> = (props: Props) => {
     setDisabled(true)
     try {
       await handleCloseTokenAccountsButtonClick(authToken, walletAddress, nmrClosableAccounts)
-      await new Promise((r) => setTimeout(r, 5000))
       await refetch()
     } finally {
       setDisabled(false)
