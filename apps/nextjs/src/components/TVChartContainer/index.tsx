@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react"
 import { useTheme } from "next-themes"
 
+import { formatSmartNumber } from "@shotgun/utils/format"
+
 import type {
   ChartingLibraryWidgetOptions,
   IChartingLibraryWidget,
@@ -26,30 +28,9 @@ function createWidgetOptions(
     library_path: "/static/charting_library/",
     locale: "en",
     custom_formatters: {
-      priceFormatterFactory: (symbolInfo) => {
-        if (symbolInfo === null) {
-          return null
-        }
-
+      priceFormatterFactory: () => {
         return {
-          format: (price) => {
-            if (price >= 1_000_000_000_000) {
-              return `${(price / 1_000_000_000_000).toFixed(3)}T`
-            }
-            if (price >= 1_000_000_000) {
-              return `${(price / 1_000_000_000).toFixed(3)}B`
-            }
-
-            if (price >= 1000000) {
-              return `${(price / 1_000_000).toFixed(3)}M`
-            }
-
-            if (price >= 1_000) {
-              return `${(price / 1_000).toFixed(3)}K`
-            }
-
-            return price.toPrecision(3)
-          },
+          format: formatSmartNumber,
         }
       },
     },

@@ -197,8 +197,11 @@ export function formatSmartNumber(number: number, allowedDigits = 4, useSubscrip
     throw new Error("Allowed digits must be >= 4")
   }
 
-  const isNegative = number < 0
-  const sign = isNegative ? "-" : ""
+  if (number >= 1 && number < 10) allowedDigits = 3
+
+  //const isNegative = number < 0
+  //const sign = isNegative ? "-" : ""
+  const sign = ""
   const absValue = Math.abs(number)
 
   // --- Large numbers: use suffixes (K, M, B, T) ---
