@@ -80,7 +80,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
 
                 {activePreset === (key as TPresetKey) && (
                   <motion.span
-                    layoutId={`pill-tab-${key}-${trenchType}`}
+                    layoutId={`pill-tab-${key}-${trenchType ?? "default"}`}
                     transition={{ type: "spring", duration: 0.3 }}
                     className="bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors"
                   />
