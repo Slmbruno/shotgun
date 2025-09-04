@@ -1,9 +1,13 @@
 import { useCallback } from "react"
 
-import { formatAmount } from "@shotgun/utils/format"
+import { formatAmount, formatSmartNumber } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import useCurrenciesApi from "./useCurrenciesApi"
+
+interface SignedOption {
+  signed?: boolean
+}
 
 interface FormatCurrencyOptions {
   abbreviate?: boolean
@@ -11,6 +15,13 @@ interface FormatCurrencyOptions {
   signed?: boolean
   precision?: number
 }
+
+const defaultFormatOptions = {
+  absolute: true,
+  signed: false,
+}
+
+const emptyValue = "-- / --"
 
 const useCurrencyFormatter = () => {
   const { id: currencyId, symbol, key } = useAccountStore((s) => s.currency)
@@ -35,9 +46,29 @@ const useCurrencyFormatter = () => {
     [currencyId, currencyMultiplier]
   )
 
+  const formatDefault = useCallback(
+    (value?: number | string | null | undefined, signed?: SignedOption) => {
+      if (value === null || value === undefined) return emptyValue
+
+      const numberValue = switchCurrencies(value)
+      const sign = numberValue < 0 ? "-" : signed?.signed ? "+" : ""
+
+      const formattedValue = formatSmartNumber(numberValue)
+
+      return sign + prefix + formattedValue + suffix
+    },
+    [prefix, suffix, switchCurrencies]
+  )
+
   const formatCurrency = useCallback(
-    (value?: number | string | null, options?: FormatCurrencyOptions) => {
-      if (value === null || value === undefined) return "-- / --"
+    (value?: number | string | null | undefined, options?: FormatCurrencyOptions) => {
+      try {
+        return formatDefault(value, { signed: options?.signed })
+      } catch {
+        console.log(`Formatting error, value: ${value}`)
+      }
+
+      if (value === null || value === undefined) return emptyValue
 
       const numberValue = switchCurrencies(value)
 
@@ -45,8 +76,7 @@ const useCurrencyFormatter = () => {
 
       const formattedValue = formatAmount(numberValue, {
         ...options,
-        absolute: true,
-        signed: false,
+        ...defaultFormatOptions,
       })
 
       return sign + prefix + formattedValue + suffix
@@ -55,7 +85,7 @@ const useCurrencyFormatter = () => {
   )
 
   return {
-    // formatTokenPrice,
+    formatDefault,
     formatCurrency,
     switchCurrencies,
   }

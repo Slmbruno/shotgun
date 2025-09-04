@@ -9,7 +9,7 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
-import { formatValueWithPrecision } from "@shotgun/utils/format"
+import { formatSmartNumber, formatValueWithPrecision } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
@@ -546,24 +546,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       custom_formatters: {
         priceFormatterFactory: () => {
           return {
-            format: (price: number) => {
-              if (price >= 1_000_000_000_000) {
-                return `$${(price / 1_000_000_000_000).toFixed(3)}T`
-              }
-              if (price >= 1_000_000_000) {
-                return `$${(price / 1_000_000_000).toFixed(3)}B`
-              }
-
-              if (price >= 1000000) {
-                return `$${(price / 1_000_000).toFixed(3)}M`
-              }
-
-              if (price >= 1_000) {
-                return `$${(price / 1_000).toFixed(3)}K`
-              }
-
-              return `$${price.toPrecision(3)}`
-            },
+            format: formatSmartNumber,
           }
         },
       },
