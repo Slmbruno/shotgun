@@ -7,7 +7,6 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { useQueryClient } from "@tanstack/react-query"
 import * as Ably from "ably"
 import { useAbly } from "ably/react"
 import { Bar } from "public/static/charting_library/charting_library"
@@ -213,8 +212,6 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
   const { updatePortfolioDataWithTx } = useWalletBalancesStore((s) => s.actions)
 
-  const queryClient = useQueryClient()
-
   const client = useAbly()
 
   // Track subscribed channels and their handlers
@@ -249,14 +246,14 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   }, [])
 
   const handleResume = useCallback(() => {
-    queryClient.setQueryData<SpotTransaction[]>(["token-trades"], (old) => {
-      if (!old) return
-
-      return [...tempTransactions, ...old]
+    tempTransactions.reverse().forEach((tx) => {
+      actions.addTransaction(tx)
+      updatePortfolioDataWithTx(tx, currentTokenAddress)
     })
+
     setTempTransactions([])
     setIsPaused(false)
-  }, [queryClient, tempTransactions])
+  }, [tempTransactions, actions, updatePortfolioDataWithTx, currentTokenAddress])
 
   const onWSMessage = useCallback(
     (message: WebSocketMessage) => {
@@ -349,6 +346,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
               }
 
               actions.addTransaction(tx)
+
               updatePortfolioDataWithTx(tx, currentTokenAddress)
               break
             }

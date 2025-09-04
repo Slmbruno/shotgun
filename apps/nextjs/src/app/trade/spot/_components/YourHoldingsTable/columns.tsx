@@ -15,8 +15,8 @@ import SellCell from "./SellCell"
 const columnHelper = createColumnHelper<PortfolioHoldings>()
 
 const Holdings = ({ row }: { row: PortfolioHoldings }) => {
-  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
   const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
+  const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
 
   const balanceValue =
     currentTokenAddress === row.token_address
@@ -49,6 +49,7 @@ const PnL = ({ row }: { row: PortfolioHoldings }) => {
 
   return null
 }
+
 const UnrealizedPnL = ({ row }: { row: PortfolioHoldings }) => {
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
   const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)

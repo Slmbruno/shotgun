@@ -14,11 +14,10 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const { walletBalances, isLoadingBalances } = useWalletDataClient()
 
-  const fetchPortfolioData = useWalletBalancesStore((s) => s.actions.fetchPortfolioData)
   const portfolioData = useWalletBalancesStore((s) => s.portfolioData)
   const isPortfolioLoading = useWalletBalancesStore((s) => s.isPortfolioLoading)
-
   const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
+  const { fetchPortfolioData } = useWalletBalancesStore((s) => s.actions)
 
   useEffect(() => {
     void fetchPortfolioData(activeWallets)
@@ -37,7 +36,13 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
 
     if (isPortfolioLoading || isLoadingBalances || !portfolioData) return stats
 
-    Object.entries(portfolioData).forEach(([walletAddress, balances]) => {
+    const relevantData = Object.entries(portfolioData).filter(([walletAddress]) =>
+      activeWallets.includes(walletAddress)
+    )
+
+    for (const walletEntry of relevantData) {
+      const [walletAddress, balances] = walletEntry
+
       const tokenStats = balances.tokens[tokenAddress]
 
       if (tokenStats) {
@@ -52,7 +57,7 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
         const currentPrice = realtimeTokenInfo?.pool.price || 0
         stats.holdings += Number(walletBalance.balance) * currentPrice
       }
-    })
+    }
 
     stats.pnl = stats.holdings + stats.sold - stats.bought
 
@@ -67,29 +72,27 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
     isPortfolioLoading,
     isLoadingBalances,
     portfolioData,
+    activeWallets,
+    tokenAddress,
     walletBalances,
     realtimeTokenInfo?.pool.price,
-    tokenAddress,
   ])
 
   return (
     <div className="bg-card col-span-4 flex h-[75px] shrink-0 rounded-md border py-2">
       <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Bought</p>
-        <Cell value={walletStats.bought} precision={2} />
+        <Cell value={walletStats.bought} precision={3} />
       </div>
       <Separator orientation="vertical" />
-
       <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Sold</p>
         <Cell value={walletStats.sold} precision={2} className="text-destructive" />
       </div>
-
       <Separator orientation="vertical" />
-
       <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Holding</p>
-        <Cell value={walletStats.holdings} colorCoded={false} precision={2} />
+        <Cell value={walletStats.holdings} colorCoded={false} precision={3} />
       </div>
 
       <Separator orientation="vertical" />
@@ -97,7 +100,7 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
       <div className="flex flex-1 flex-col justify-center px-2 text-center whitespace-nowrap">
         <p className="text-foreground-tertiary">Total PnL</p>
         <div className="flex items-center justify-center gap-1">
-          <Cell value={walletStats.pnl} precision={2} />
+          <Cell value={walletStats.pnl} precision={3} />
           <span
             className={cn("text-foreground-tertiary text-xs", {
               "text-primary-green": walletStats.pnl > 0,

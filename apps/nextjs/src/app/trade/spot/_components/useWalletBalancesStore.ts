@@ -140,10 +140,9 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
 
           const walletPortfolio = portfolioData[tx.wallet]
 
-          if (!walletPortfolio) {
-            return
-          }
+          if (!walletPortfolio) return
 
+          console.log("[UPDATE PORTFOLIO DATA WITH TX]: ", tx)
           const tokenStats = walletPortfolio.tokens[currentTokenAddress]
           const updatedTokenStats = updateTokenStatsWithTx(tx, tokenStats)
 
