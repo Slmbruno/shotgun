@@ -23,6 +23,7 @@ type Props = {
   perps?: boolean
   selectedWallet?: string
   size?: "sm" | "md"
+  instant?: boolean
 }
 
 const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {

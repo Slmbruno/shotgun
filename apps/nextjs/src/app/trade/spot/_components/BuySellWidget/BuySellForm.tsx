@@ -603,9 +603,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     if (allInvalidWallets.length) {
       txSendFailedToaster(allInvalidWallets)
     }
+
     console.log("allInvalidWallets", allInvalidWallets)
     console.log("valid", validWallets)
     console.log("invalid", invalid)
+
     if (!validWallets.length) return
 
     try {

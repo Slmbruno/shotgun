@@ -41,14 +41,21 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
     <div className="border-input flex h-7 items-center rounded-md border lg:h-9">
       <div className="flex items-center gap-1 pl-2.5">
         <Zap size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
-        <Input
-          type="text"
-          className={cn("h-7 w-12 border-none bg-transparent lg:h-8")}
-          value={amount}
-          placeholder="0.001"
-          inputClassname="px-0! text-end"
-          onChange={(e) => setTradingAmount(parseInputValue(e.target.value), amountPresetKey)}
-        />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Input
+              type="text"
+              className={cn("h-7 w-12 border-none bg-transparent lg:h-8")}
+              value={amount}
+              placeholder="0.001"
+              inputClassname="px-0! text-end"
+              onChange={(e) => setTradingAmount(parseInputValue(e.target.value), amountPresetKey)}
+            />
+          </TooltipTrigger>
+          <TooltipContent side="bottom" align="center">
+            <p>Select quick buy amount</p>
+          </TooltipContent>
+        </Tooltip>
       </div>
 
       <div className="mx-2 grid size-2 place-content-center lg:size-3">
@@ -89,6 +96,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
             </TooltipTrigger>
 
             <TooltipContent side="bottom" align="center">
+              <p className="mb-2">Trading Preset {index + 1}</p>
               <div className="text-foreground-tertiary flex flex-col gap-1 text-xs">
                 <div className="flex items-center gap-1">
                   <Banana className="size-2.5 opacity-60" />

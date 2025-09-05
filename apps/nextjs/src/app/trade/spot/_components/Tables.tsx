@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react"
-import { ChefHat, Eye, EyeOff, UserCircle } from "lucide-react"
+import { ChefHat, Eye, EyeOff, UserCircle, Zap } from "lucide-react"
 
+import InstantTradingPanel from "~/app/trade/spot/_components/InstantTradingPanel"
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
 import { TableWrapper } from "~/components/ui/Table"
@@ -46,10 +47,12 @@ const Tables = ({ token }: Props) => {
   const authToken = useAccountStore((s) => s.authToken)
   const { pause, resume, isPaused } = useWebsocketClient()
   const hideLowHoldings = useSettingsStore((s) => s.hideLowHoldings)
-  const { toggleLowHoldings } = useSettingsStore((s) => s.actions)
+  const toggleLowHoldings = useSettingsStore((s) => s.actions.toggleLowHoldings)
   const holders = useSpotTradingStore((s) => s.holders)
   const devInfo = useSpotTradingStore((s) => s.devInfo)
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
+  const showInstantTradingPanel = useSettingsStore((s) => s.showInstantTradingPanel)
+  const setShowInstantTradingPanel = useSettingsStore((s) => s.actions.setShowInstantTradingPanel)
 
   const { data, isLoading } = useUserPendingLimitOrders(authToken)
   const pendingLimitOrders = useMemo(() => (isLoading ? 0 : (data?.length ?? 0)), [data, isLoading])
@@ -89,6 +92,10 @@ const Tables = ({ token }: Props) => {
 
   return (
     <Wrapper className="flex size-full flex-col">
+      {showInstantTradingPanel && (
+        <InstantTradingPanel onClose={() => setShowInstantTradingPanel(false)} />
+      )}
+
       <div className="flex items-center justify-between border-b pr-2">
         <MainTab
           role="perps-trader-tab"
@@ -144,6 +151,16 @@ const Tables = ({ token }: Props) => {
               </button>
             </>
           )}
+
+          <Button
+            variant="outline"
+            size="sm"
+            className={cn("border-primary text-primary hover:bg-primary/10")}
+            onClick={() => setShowInstantTradingPanel(!showInstantTradingPanel)}
+          >
+            <Zap className="fill-primary size-4" />
+            Instant Trade
+          </Button>
 
           {activeTableTab === "Your Holdings" && (
             <>

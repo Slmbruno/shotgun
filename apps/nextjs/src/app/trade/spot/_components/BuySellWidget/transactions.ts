@@ -45,21 +45,109 @@ type TxError = {
 }
 
 const txErrorMap = {
+  6000: {
+    name: "EmptyRoute",
+    msg: "Empty route",
+  },
   6001: {
-    name: "Slippage Tolerance Exceeded",
-    msg: "Try higher fixed slippage or Auto Fees",
+    name: "SlippageToleranceExceeded",
+    msg: "Slippage tolerance exceeded",
+  },
+  6002: {
+    name: "InvalidCalculation",
+    msg: "Invalid calculation",
+  },
+  6003: {
+    name: "MissingPlatformFeeAccount",
+    msg: "Missing platform fee account",
+  },
+  6004: {
+    name: "InvalidSlippage",
+    msg: "Invalid slippage",
+  },
+  6005: {
+    name: "NotEnoughPercent",
+    msg: "Not enough percent to 100",
+  },
+  6006: {
+    name: "InvalidInputIndex",
+    msg: "Token input index is invalid",
+  },
+  6007: {
+    name: "InvalidOutputIndex",
+    msg: "Token output index is invalid",
   },
   6008: {
-    name: "Not Enough Account Keys",
-    msg: "Likely modified swap transaction causing missing account keys",
+    name: "NotEnoughAccountKeys",
+    msg: "Not Enough Account keys",
+  },
+  6009: {
+    name: "NonZeroMinimumOutAmountNotSupported",
+    msg: "Non zero minimum out amount not supported",
+  },
+  6010: {
+    name: "InvalidRoutePlan",
+    msg: "Invalid route plan",
+  },
+  6011: {
+    name: "InvalidReferralAuthority",
+    msg: "Invalid referral authority",
+  },
+  6012: {
+    name: "LedgerTokenAccountDoesNotMatch",
+    msg: "Token account doesn't match the ledger",
+  },
+  6013: {
+    name: "InvalidTokenLedger",
+    msg: "Invalid token ledger",
   },
   6014: {
-    name: "Incorrect Token Program ID",
-    msg: "Likely attempted to take platform fees on a Token2022 token (This is also 0x177e)",
+    name: "IncorrectTokenProgramID",
+    msg: "Token program ID is invalid",
+  },
+  6015: {
+    name: "TokenProgramNotProvided",
+    msg: "Token program not provided",
+  },
+  6016: {
+    name: "SwapNotSupported",
+    msg: "Swap not supported",
   },
   6017: {
-    name: "Exact Out Amount Not Matched",
-    msg: "Similar to slippage",
+    name: "ExactOutAmountNotMatched",
+    msg: "Exact out amount doesn't match",
+  },
+  6018: {
+    name: "SourceAndDestinationMintCannotBeTheSame",
+    msg: "Source mint and destination mint cannot the same",
+  },
+  6019: {
+    name: "InvalidMint",
+    msg: "Invalid mint",
+  },
+  6020: {
+    name: "InvalidProgramAuthority",
+    msg: "Invalid program authority",
+  },
+  6021: {
+    name: "InvalidOutputTokenAccount",
+    msg: "Invalid output token account",
+  },
+  6022: {
+    name: "InvalidFeeWallet",
+    msg: "Invalid fee wallet",
+  },
+  6023: {
+    name: "InvalidAuthority",
+    msg: "Invalid authority",
+  },
+  6024: {
+    name: "InsufficientFunds",
+    msg: "Insufficient funds",
+  },
+  6025: {
+    name: "InvalidTokenAccount",
+    msg: "Invalid token account",
   },
 }
 
@@ -126,7 +214,7 @@ export const checkTransactionStatus = async (
 
     return { status: "success", inAmount, outAmount }
   } catch (error) {
-    return { status: "failed", error: "GetParsedTransactionError", message: JSON.stringify(error) }
+    return { status: "failed", error: "Transaction Failed", message: JSON.stringify(error) }
   }
 }
 
@@ -256,6 +344,7 @@ export const validateWallets = ({
   const decimals = getDecimals(isBuy, inDecimals, outDecimals)
 
   if (!decimals) {
+    toast.error("No token decimals found for the input or output token")
     return { valid: [], invalid: [] }
   }
 

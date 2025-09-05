@@ -10,7 +10,7 @@ import useSpotTradingStore from "../useSpotTradingStore"
 import { useWalletBalancesStore } from "./useWalletBalancesStore"
 import { useWalletDataClient } from "./useWalletData"
 
-const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
+const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: boolean }) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const { walletBalances, isLoadingBalances } = useWalletDataClient()
 
@@ -78,6 +78,42 @@ const UserStats = ({ tokenAddress }: { tokenAddress: string }) => {
     realtimeTokenInfo?.pool.price,
   ])
 
+  if (instant)
+    return (
+      <div className="flex w-full flex-shrink-0 gap-1 px-3 py-2">
+        <div className="flex flex-1 flex-col justify-center px-2 text-center">
+          <Cell value={walletStats.bought} precision={3} />
+        </div>
+
+        <Separator orientation="vertical" className="h-4" />
+
+        <div className="flex flex-1 flex-col justify-center px-2 text-center">
+          <Cell value={walletStats.sold} precision={2} className="text-destructive" />
+        </div>
+
+        <Separator orientation="vertical" className="h-4" />
+
+        <div className="flex flex-1 flex-col justify-center px-2 text-center">
+          <Cell value={walletStats.holdings} colorCoded={false} precision={3} />
+        </div>
+
+        <Separator orientation="vertical" className="h-4" />
+
+        <div className="flex flex-1 flex-col justify-center px-2 text-center whitespace-nowrap">
+          <div className="flex items-center justify-center gap-1">
+            <Cell value={walletStats.pnl} precision={3} />
+            <span
+              className={cn("text-foreground-tertiary text-xs", {
+                "text-primary-green": walletStats.pnl > 0,
+                "text-primary-red": walletStats.pnl < 0,
+              })}
+            >
+              (<Cell value={walletStats.roi} percentage />)
+            </span>
+          </div>
+        </div>
+      </div>
+    )
   return (
     <div className="bg-card col-span-4 flex h-[75px] shrink-0 rounded-md border py-2">
       <div className="flex flex-1 flex-col justify-center px-2 text-center">

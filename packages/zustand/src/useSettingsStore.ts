@@ -17,10 +17,12 @@ interface Actions {
   setCTActivePreset: (key: CTPresetKey) => void
   updateCTPreset: (key: CTPresetKey, preset: TradingPreset) => void
   updateSwapPreset: (preset: TradingPresetSettings) => void
+  updateInstantTradingAmounts: (amounts: InstantTradingAmounts) => void
   initializeSettings: (baseUrl: string, authToken: string | null) => Promise<void>
   saveSettings: () => Promise<void>
   toggleLowHoldings: () => void
   setShowTradesPanel: (value: boolean) => void
+  setShowInstantTradingPanel: (value: boolean) => void
   setIsMarketCap: (value: boolean) => void
 }
 
@@ -36,6 +38,12 @@ export type TradingPresetSettings = {
   bribe: string
   autoFee: boolean
   maxFee: string
+}
+
+export type InstantTradingAmounts = {
+  buyAmounts: string[]
+  sellAmounts: string[]
+  sellPercentages: string[]
 }
 
 export enum CTPresetKey {
@@ -61,6 +69,7 @@ export enum TPageKey {
 export interface SettingsStoreState {
   hideLowHoldings: boolean
   tradesPanel: boolean
+  showInstantTradingPanel: boolean
   isMarketCap: boolean
   trading: {
     selectedPreset: TPresetKey
@@ -69,6 +78,7 @@ export interface SettingsStoreState {
     amount: Record<TPageKey, string>
     compactMode: boolean
   }
+  instantTrading: InstantTradingAmounts
   swap: TradingPresetSettings
   copyTrading: {
     ctActivePreset: CTPresetKey
@@ -106,12 +116,19 @@ const initialCopyTradingState: Record<CTPresetKey, TradingPreset> = {
   CT3: { buy: DEFAULT_PRESET, sell: DEFAULT_PRESET },
 }
 
+const DEFAULT_INSTANT_TRADING_AMOUNTS: InstantTradingAmounts = {
+  buyAmounts: ["0.001", "0.1", "0.2", "0.5", "1", "2", "5", "10"],
+  sellAmounts: ["0.001", "0.1", "0.2", "0.5", "1", "2", "5", "10"],
+  sellPercentages: ["1", "2", "5", "10", "25", "50", "75", "100"],
+}
+
 const initialState: Omit<
   SettingsStoreState,
   "actions" | "isLoading" | "isSaving" | "error" | "isInitialized"
 > = {
   hideLowHoldings: false,
   tradesPanel: true,
+  showInstantTradingPanel: false,
   isMarketCap: true,
   trading: {
     selectedPreset: TPresetKey.P1,
@@ -127,6 +144,7 @@ const initialState: Omit<
     >,
     compactMode: true,
   },
+  instantTrading: DEFAULT_INSTANT_TRADING_AMOUNTS,
   copyTrading: {
     ctActivePreset: CTPresetKey.CT1,
     ctPresets: initialCopyTradingState,
@@ -166,15 +184,20 @@ const useSettingsStore = create<SettingsStoreState>()(
 
             const parsedSettings = JSON.parse(settings.data) as {
               trading?: Partial<typeof initialState.trading>
+              instantTrading?: Partial<InstantTradingAmounts>
               swap?: Partial<TradingPresetSettings>
               copyTrading?: Partial<typeof initialState.copyTrading>
               favorites?: Partial<typeof initialState.favorites>
               isMarketCap?: boolean
+              showInstantTradingPanel?: boolean
             }
 
             set((state) => {
               if (parsedSettings.trading) {
                 state.trading = { ...state.trading, ...parsedSettings.trading }
+              }
+              if (parsedSettings.instantTrading) {
+                state.instantTrading = { ...state.instantTrading, ...parsedSettings.instantTrading }
               }
               if (parsedSettings.swap) {
                 state.swap = { ...state.swap, ...parsedSettings.swap }
@@ -187,6 +210,9 @@ const useSettingsStore = create<SettingsStoreState>()(
               }
               if (typeof parsedSettings.isMarketCap === "boolean") {
                 state.isMarketCap = parsedSettings.isMarketCap
+              }
+              if (typeof parsedSettings.showInstantTradingPanel === "boolean") {
+                state.showInstantTradingPanel = parsedSettings.showInstantTradingPanel
               }
               state.isLoading = false
               state.isInitialized = true
@@ -221,10 +247,12 @@ const useSettingsStore = create<SettingsStoreState>()(
 
           const settingsToSave = {
             trading: state.trading,
+            instantTrading: state.instantTrading,
             swap: state.swap,
             copyTrading: state.copyTrading,
             favorites: state.favorites,
             isMarketCap: state.isMarketCap,
+            showInstantTradingPanel: state.showInstantTradingPanel,
           }
 
           set((state) => {
@@ -358,9 +386,21 @@ const useSettingsStore = create<SettingsStoreState>()(
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
+        setShowInstantTradingPanel: (value: boolean) => {
+          set((state) => {
+            state.showInstantTradingPanel = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
         setIsMarketCap: (value: boolean) => {
           set((state) => {
             state.isMarketCap = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        updateInstantTradingAmounts: (amounts: InstantTradingAmounts) => {
+          set((state) => {
+            state.instantTrading = amounts
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },

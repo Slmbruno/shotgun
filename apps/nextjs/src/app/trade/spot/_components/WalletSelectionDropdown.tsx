@@ -14,7 +14,7 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import useWalletDataClient from "./useWalletData"
 
-const WalletSelectionDropdown = () => {
+const WalletSelectionDropdown = ({ instant }: { instant?: boolean }) => {
   const [isOpen, setIsOpen] = useState(false)
 
   const profile = useAccountStore((s) => s.profile)
@@ -42,18 +42,28 @@ const WalletSelectionDropdown = () => {
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
         aria-label="Options"
-        className="hover:bg-accent flex items-center gap-2 rounded-md px-3 py-2"
+        className={cn(
+          "hover:bg-accent flex items-center gap-2 rounded-md",
+          instant ? "text-foreground-secondary h-7 p-2 text-xs" : "h-9 px-3 py-2",
+          {
+            border: instant,
+          }
+        )}
       >
         <Wallet size={12} />
         <p className="font-medium">{activeWallets.length}</p>
 
-        <div className="hidden items-center whitespace-nowrap lg:flex">
-          <p className="text-foreground-tertiary mx-2">·</p>
-          <p className="font-medium">
-            {formatAmount(selectedWalletsBalances, { precision: 3 })} SOL
-          </p>
-        </div>
-        <ChevronDown className="stroke-foreground-tertiary size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
+        {!instant && (
+          <>
+            <div className="hidden items-center whitespace-nowrap lg:flex">
+              <p className="text-foreground-tertiary mx-2">·</p>
+              <p className="font-medium">
+                {formatAmount(selectedWalletsBalances, { precision: 3 })} SOL
+              </p>
+            </div>
+            <ChevronDown className="stroke-foreground-tertiary size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
+          </>
+        )}
       </PopoverTrigger>
 
       <PopoverContent
