@@ -9,7 +9,7 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
-import { formatSmartNumber, formatValueWithPrecision } from "@shotgun/utils/format"
+import { formartSmartNumberWithPrecisionCallback, formatSmartNumber } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
@@ -378,8 +378,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           color: string,
           label: string
         ) => {
-          const volume = "$" + formatValueWithPrecision(Number(entry.volume || 0), 2)
-          const price = "$" + formatValueWithPrecision(Number(entry.price || 0), 2)
+          const volume = "$" + formatSmartNumber(entry.volume || 0)
+          const price = "$" + formatSmartNumber(entry.price || 0)
           return {
             id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
             time: entry.time,
@@ -546,7 +546,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       custom_formatters: {
         priceFormatterFactory: () => {
           return {
-            format: formatSmartNumber,
+            format: formartSmartNumberWithPrecisionCallback(6),
           }
         },
       },

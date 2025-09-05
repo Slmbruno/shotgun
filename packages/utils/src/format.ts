@@ -191,13 +191,22 @@ export function formatSolAmount(value?: number | string | null): string {
 
 // NEW VERSION
 
+export function formartSmartNumberWithPrecisionCallback(
+  allowedDigits: number,
+  useSubscript = true
+) {
+  return (number: number) => {
+    return formatSmartNumber(number, allowedDigits, useSubscript)
+  }
+}
+
 export function formatSmartNumber(number: number, allowedDigits = 4, useSubscript = true): string {
-  // --- Guard clauses ---
   if (allowedDigits < 4) {
     throw new Error("Allowed digits must be >= 4")
   }
 
   if (number >= 1 && number < 10) allowedDigits = 3
+  if (number >= 100_000 && number < 1_000_000 && allowedDigits == 4) allowedDigits = 5
 
   //const isNegative = number < 0
   //const sign = isNegative ? "-" : ""
@@ -206,20 +215,18 @@ export function formatSmartNumber(number: number, allowedDigits = 4, useSubscrip
 
   // --- Large numbers: use suffixes (K, M, B, T) ---
   if (absValue >= 1e3) {
-    const parts = absValue.toPrecision(3).split("e")
-
-    const exponent =
-      parts.length === 1 ? 0 : Math.floor(Math.min(parseInt(parts[1]?.slice(1) ?? "0", 10), 14) / 3)
-
-    const scaled = Number((absValue / Math.pow(10, 3 * exponent)).toPrecision(3))
-
     const suffixes = ["", "K", "M", "B", "T"]
-    const suffix = suffixes[exponent]
-
-    if (scaled === 1000) {
-      return "1" + suffixes[exponent + 1]
+    let expIndex = Math.min(Math.floor(Math.log10(absValue) / 3), suffixes.length - 1)
+    let suffix = suffixes[expIndex]
+    const sig = Math.max(1, allowedDigits - 1)
+    let base = absValue / Math.pow(10, 3 * expIndex)
+    let scaled = Number(base.toPrecision(sig))
+    if (scaled >= 1000 && expIndex < suffixes.length - 1) {
+      expIndex += 1
+      suffix = suffixes[expIndex]
+      base = absValue / Math.pow(10, 3 * expIndex)
+      scaled = Number(base.toPrecision(sig))
     }
-
     return sign + scaled + suffix
   }
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react"
 import { useTheme } from "next-themes"
 
-import { formatSmartNumber } from "@shotgun/utils/format"
+import { formartSmartNumberWithPrecisionCallback } from "@shotgun/utils/format"
 
 import type {
   ChartingLibraryWidgetOptions,
@@ -30,7 +30,7 @@ function createWidgetOptions(
     custom_formatters: {
       priceFormatterFactory: () => {
         return {
-          format: formatSmartNumber,
+          format: formartSmartNumberWithPrecisionCallback(6),
         }
       },
     },
