@@ -81,7 +81,7 @@ const PresetTabButton = ({
         </button>
       </TooltipTrigger>
 
-      <TooltipContent>Trading Preset 1</TooltipContent>
+      <TooltipContent>Trading Preset {preset.split("P")[1]}</TooltipContent>
     </Tooltip>
   )
 }
@@ -97,7 +97,7 @@ const Panel = ({
   onClose: () => void
 }) => {
   const [showPresetModal, setShowPresetModal] = useState(false)
-  const [tradeMode, setTradeMode] = useState<"fixed" | "percent">("fixed")
+  const [tradeMode, setTradeMode] = useState<"fixed" | "percent">("percent")
   const [isEditing, setIsEditing] = useState(false)
   const [editingBuyValues, setEditingBuyValues] = useState<string[]>([])
   const [editingSellValues, setEditingSellValues] = useState<string[]>([])
@@ -711,6 +711,7 @@ const Panel = ({
                 className={`h-8 text-xs font-bold ${
                   isEditing ? "border-blue-400" : "border-destructive hover:bg-destructive/10"
                 }`}
+                {...(tradeMode === "percent" && { suffix: "%" })}
                 autoFocus={isEditing && editingSellIndex === key}
               />
             </div>
