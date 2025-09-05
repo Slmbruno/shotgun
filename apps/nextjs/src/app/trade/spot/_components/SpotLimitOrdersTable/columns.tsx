@@ -75,10 +75,13 @@ export const columns = [
     id: "size",
     header: "Size",
     cell: ({ row }) => {
-      if (row.original.asset?.decimals == null) return emptyCell
+      if (!row.original.asset?.decimals) return emptyCell
+
       const decimals =
         row.original.type === OrderType.BUY ? SOLANA_DECIMALS : row.original.asset.decimals
+
       const parsed = Number(row.original.amount) / 10 ** decimals
+
       return (
         <div>
           {formatAmount(parsed, { precision: 2 })}{" "}

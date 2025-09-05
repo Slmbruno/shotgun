@@ -114,7 +114,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
         return addToPausedItems(updatedToken)
       }
 
-      // curve is paused and current curve == updated curve
+      // curve is paused and current curve === updated curve
       if (isPausedRef.current !== CurveStatus.GRADUATING) {
         return addToRegularItems(updatedToken)
       }

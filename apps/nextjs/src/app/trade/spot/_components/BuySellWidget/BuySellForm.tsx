@@ -635,11 +635,22 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   }
 
   const submitButton = useMemo(() => {
-    if (isMigrating) return { label: "Migrating", disabled: true }
-    if (isInputValid !== "") return { label: isInputValid, disabled: true }
-    if (tradeType === "sell")
+    if (isMigrating) {
+      return { label: "Migrating", disabled: true }
+    }
+
+    if (isInputValid !== "") {
+      return { label: isInputValid, disabled: true }
+    }
+
+    if (tradeType === "sell") {
       return { label: "Sell " + (tokenInfo?.metadata.symbol ?? ""), disabled: false }
-    if (isSimulationValid !== "") return { label: isSimulationValid, disabled: true }
+    }
+
+    if (isSimulationValid !== "") {
+      return { label: isSimulationValid, disabled: true }
+    }
+
     return { label: "Buy " + (tokenInfo?.metadata.symbol ?? ""), disabled: false }
   }, [isMigrating, isInputValid, isSimulationValid, tradeType, tokenInfo?.metadata.symbol])
 
@@ -822,7 +833,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           />
         )}
 
-        {filterTab == "Market" && (
+        {filterTab === "Market" && (
           <div className="px-3">
             <Button
               className={cn("w-full text-black transition-colors")}
