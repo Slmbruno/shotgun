@@ -97,7 +97,8 @@ const Panel = ({
   onClose: () => void
 }) => {
   const [showPresetModal, setShowPresetModal] = useState(false)
-  const [tradeMode, setTradeMode] = useState<"fixed" | "percent">("percent")
+  const tradeMode = useSettingsStore((s) => s.tradeMode)
+  const { setTradeMode } = useSettingsStore((s) => s.actions)
   const [isEditing, setIsEditing] = useState(false)
   const [editingBuyValues, setEditingBuyValues] = useState<string[]>([])
   const [editingSellValues, setEditingSellValues] = useState<string[]>([])
@@ -481,7 +482,7 @@ const Panel = ({
       }
 
       if (!validArgs.current) {
-        toast.error("No valid wallets with the given amount")
+        // toast.error("No valid wallets with the given amount")
         return
       }
 
@@ -658,7 +659,7 @@ const Panel = ({
           <div className="flex items-center gap-2">
             <p>Sell</p>
             <button
-              onClick={() => setTradeMode((prev) => (prev === "fixed" ? "percent" : "fixed"))}
+              onClick={() => setTradeMode(tradeMode === "fixed" ? "percent" : "fixed")}
               className="hover:bg-accent flex items-center gap-1 rounded-md p-1"
             >
               <p className="w-6 text-xs">{tradeMode === "fixed" ? "SOL" : "%"}</p>

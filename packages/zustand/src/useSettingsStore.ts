@@ -24,6 +24,7 @@ interface Actions {
   setShowTradesPanel: (value: boolean) => void
   setShowInstantTradingPanel: (value: boolean) => void
   setIsMarketCap: (value: boolean) => void
+  setTradeMode: (mode: "fixed" | "percent") => void
 }
 
 export type TradingPreset = {
@@ -71,6 +72,7 @@ export interface SettingsStoreState {
   tradesPanel: boolean
   showInstantTradingPanel: boolean
   isMarketCap: boolean
+  tradeMode: "fixed" | "percent"
   trading: {
     selectedPreset: TPresetKey
     trenchPreset: Record<CurveStatus, TPresetKey>
@@ -130,6 +132,7 @@ const initialState: Omit<
   tradesPanel: true,
   showInstantTradingPanel: false,
   isMarketCap: true,
+  tradeMode: "percent",
   trading: {
     selectedPreset: TPresetKey.P1,
     trenchPreset: {
@@ -190,6 +193,7 @@ const useSettingsStore = create<SettingsStoreState>()(
               favorites?: Partial<typeof initialState.favorites>
               isMarketCap?: boolean
               showInstantTradingPanel?: boolean
+              tradeMode?: "fixed" | "percent"
             }
 
             set((state) => {
@@ -213,6 +217,9 @@ const useSettingsStore = create<SettingsStoreState>()(
               }
               if (typeof parsedSettings.showInstantTradingPanel === "boolean") {
                 state.showInstantTradingPanel = parsedSettings.showInstantTradingPanel
+              }
+              if (parsedSettings.tradeMode) {
+                state.tradeMode = parsedSettings.tradeMode
               }
               state.isLoading = false
               state.isInitialized = true
@@ -253,6 +260,7 @@ const useSettingsStore = create<SettingsStoreState>()(
             favorites: state.favorites,
             isMarketCap: state.isMarketCap,
             showInstantTradingPanel: state.showInstantTradingPanel,
+            tradeMode: state.tradeMode,
           }
 
           set((state) => {
@@ -395,6 +403,12 @@ const useSettingsStore = create<SettingsStoreState>()(
         setIsMarketCap: (value: boolean) => {
           set((state) => {
             state.isMarketCap = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setTradeMode: (mode: "fixed" | "percent") => {
+          set((state) => {
+            state.tradeMode = mode
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
