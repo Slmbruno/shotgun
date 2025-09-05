@@ -819,7 +819,18 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           </div>
         </div>
 
-        {filterTab === "Limit" && (
+        {filterTab === "Market" ? (
+          <div className="px-3">
+            <Button
+              className={cn("w-full text-black transition-colors")}
+              variant={tradeType === "sell" ? "destructive" : "positive"}
+              onClick={onSwap}
+              disabled={submitButton.disabled}
+            >
+              {submitButton.label}
+            </Button>
+          </div>
+        ) : (
           <LimitOrderForm
             tokenInfo={tokenInfo!}
             tradeType={tradeType}
@@ -831,19 +842,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             currentPreset={currentPreset}
             walletBalances={walletBalances}
           />
-        )}
-
-        {filterTab === "Market" && (
-          <div className="px-3">
-            <Button
-              className={cn("w-full text-black transition-colors")}
-              variant={tradeType === "sell" ? "destructive" : "positive"}
-              onClick={onSwap}
-              disabled={submitButton.disabled}
-            >
-              {submitButton.label}
-            </Button>
-          </div>
         )}
       </div>
     </>
