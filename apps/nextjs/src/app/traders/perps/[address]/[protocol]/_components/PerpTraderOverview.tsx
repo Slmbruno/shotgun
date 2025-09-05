@@ -45,7 +45,7 @@ const PerpTraderOverview = () => {
           <PerpTraderStats address={address} protocol={protocol} />
         </CarouselItem>
 
-        {protocol == PerpsProtocolKeys.HYPERLIQUID ? (
+        {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
           <CarouselItem>
             <PositionBias address={address} />
           </CarouselItem>

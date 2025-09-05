@@ -16,22 +16,42 @@ export const columns = [
   columnHelper.display({
     header: "",
     id: "Checkbox",
-    cell: ({ row }) => <CheckboxCell wallet={row.original} />,
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <CheckboxCell wallet={row.original} />
+      </div>
+    ),
   }),
   columnHelper.display({
     header: "Wallet",
-    cell: ({ row }) => <WalletCell wallet={row.original} />,
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <WalletCell wallet={row.original} />
+      </div>
+    ),
   }),
   columnHelper.display({
     header: "SOL Balance",
-    cell: ({ row }) => <SolBalanceCell wallet={row.original} />,
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <SolBalanceCell wallet={row.original} />
+      </div>
+    ),
   }),
   columnHelper.display({
     header: "USDC Balance",
-    cell: ({ row }) => <USDCBalanceCell wallet={row.original} />,
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <USDCBalanceCell wallet={row.original} />
+      </div>
+    ),
   }),
   columnHelper.display({
     id: "Actions",
-    cell: ({ row }) => <ActionCell wallet={row.original} />,
+    cell: ({ row }) => (
+      <div onClick={(e) => e.stopPropagation()}>
+        <ActionCell wallet={row.original} />
+      </div>
+    ),
   }),
 ]

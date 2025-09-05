@@ -6,6 +6,7 @@ import { parseAsBoolean, useQueryState } from "nuqs"
 import { QRCode } from "react-qrcode-logo"
 import { toast } from "sonner"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Button, Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
@@ -35,6 +36,8 @@ const DepositDialog = ({ address, title }: Props) => {
   const [onboard, setOnboard] = useQueryState("onboard", parseAsBoolean.withDefault(false))
 
   const { timeLeft, isActive, formatTime } = useCountdownTimerContext()
+
+  const { balancesByWallet } = useWalletDataClient()
 
   useEffect(() => {
     if (onboard && !open) {
@@ -96,7 +99,9 @@ const DepositDialog = ({ address, title }: Props) => {
             <div className="flex items-center gap-1">
               <Image alt="" src="/Solana.svg" width={12} height={12} className="my-0.5" />
 
-              <p className="text-base font-medium">{formatAmount(0)}</p>
+              <p className="text-base font-medium">
+                {formatAmount(balancesByWallet[address]?.solAmount)}
+              </p>
             </div>
           </div>
 
