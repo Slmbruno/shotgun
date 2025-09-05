@@ -6,12 +6,16 @@ import handleApiResponse from "@shotgun/utils/api"
 import { queryKeys } from "./queryKeys"
 
 type APIWalletTrade = {
-  tx: string
+  hash: string
   amount: number
   price_usd: number
-  volume: number
+  price_sol: number
+  volume_usd: number
   volume_sol: number
-  type: "buy" | "sell"
+  fees_paid: number
+  market_cap_usd: number
+  market_cap_sol: number
+  kind: "buy" | "sell"
   wallet: string
   time: number
   program: string
@@ -46,12 +50,12 @@ const transformApiTradeToUserTradeForChart = (
   trade: APIWalletTrade,
   tokenAddress: string
 ): UserTradeForChart => ({
-  type: trade.type,
+  type: trade.kind,
   price_usd: trade.price_usd,
-  volume_usd: trade.volume,
+  volume_usd: trade.volume_usd,
   time: trade.time,
   wallet: trade.wallet,
-  tx: trade.tx,
+  tx: trade.hash,
   tokenAddress,
 })
 

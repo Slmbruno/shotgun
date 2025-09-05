@@ -210,12 +210,14 @@ const useAccountStore = create<AccountStoreState>()(
               txs.forEach((tx) => {
                 const wallet = tx.wallet
                 const tokenAddress = tx.tokenAddress
+
                 if (!state.userTransactions[wallet]) {
                   state.userTransactions[wallet] = {}
                 }
                 if (!Array.isArray(state.userTransactions[wallet][tokenAddress])) {
                   state.userTransactions[wallet][tokenAddress] = []
                 }
+
                 const existingTxs = state.userTransactions[wallet][tokenAddress]
                 const filteredTxs = existingTxs.filter((existingTx) => existingTx.tx !== tx.tx)
                 state.userTransactions[wallet][tokenAddress] = [...filteredTxs, tx]
