@@ -341,7 +341,9 @@ const useAccountStore = create<AccountStoreState>()(
       {
         name: "persist: shotgun-account",
         partialize: (state) =>
-          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
+          Object.fromEntries(
+            Object.entries(state).filter(([key]) => !["actions", "userTransactions"].includes(key))
+          ),
       }
     ),
     {
