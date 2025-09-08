@@ -7,5 +7,5 @@ export function getMigratedTxHash(
   if (!migratedEventTime) return undefined
   const txs = transactions.filter((t) => t.time < migratedEventTime)
   if (!txs.length) return undefined
-  return txs.at(-1)?.hash
+  return txs.at(-1)?.tx
 }

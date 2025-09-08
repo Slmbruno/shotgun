@@ -232,6 +232,7 @@ export function formatSmartNumber(number: number, allowedDigits = 4, useSubscrip
 
   // --- Small numbers ---
   const normalized = normalizeNumber(absValue.toString())
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   let totalLength = normalized.length + (sign ? 1 : 0)
 
   const parts = normalized.split(".")
@@ -243,6 +244,7 @@ export function formatSmartNumber(number: number, allowedDigits = 4, useSubscrip
 
   const intPart = parts[0] ?? ""
   const fracPart = parts[1] ?? ""
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   let precision = allowedDigits - intPart.length - (sign ? 1 : 0)
 
   // --- Numbers >= 1 but < 1000 ---

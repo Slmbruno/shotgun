@@ -72,10 +72,10 @@ export const columns = [
           className="hover:underline"
           onClick={(e) => {
             e.stopPropagation()
-            window.open(`https://solscan.io/tx/${row.original.hash}`, "_blank")
+            window.open(`https://solscan.io/tx/${row.original.tx}`, "_blank")
           }}
         >
-          <TimeAgo timestamp={row.original.time} hash={row.original.hash} />
+          <TimeAgo timestamp={row.original.time} hash={row.original.tx} />
         </TooltipTrigger>
         <TooltipContent>Open in Solscan</TooltipContent>
       </Tooltip>
@@ -103,7 +103,7 @@ export const columns = [
       <div className={cn("flex size-full items-center bg-gradient-to-r")}>
         <span
           style={{
-            width: `${(row.original.volume_usd / row.original.maxValue) * 100}%`,
+            width: `${(row.original.volume.usd / row.original.maxValue) * 100}%`,
           }}
           className={cn(
             "absolute top-0 left-0 h-full bg-gradient-to-r",
@@ -116,8 +116,8 @@ export const columns = [
           isSol
           tableId="all-trades-table-amount"
           type={row.original.kind}
-          amount={row.original.volume_sol}
-          value={row.original.volume_usd}
+          amount={row.original.volume.sol ?? 0}
+          value={row.original.volume.usd}
         />
       </div>
     ),
@@ -126,11 +126,7 @@ export const columns = [
     id: "Price",
     header: () => <PriceHeader tableId="all-trades-table-price" />,
     cell: ({ row }) => (
-      <PriceCell
-        tableId="all-trades-table-price"
-        market_cap={row.original.market_cap_usd}
-        value={row.original.price_usd}
-      />
+      <PriceCell tableId="all-trades-table-price" value={row.original.price.usd} />
     ),
   }),
   columnHelper.display({

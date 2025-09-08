@@ -342,7 +342,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             }
             case "tx": {
               const tx = item.tx
-              updated = builder.updateVolume(tx.time, tx.volume_usd) || updated
+              updated = builder.updateVolume(tx.time, tx.volume.usd) || updated
 
               if (isPausedRef.current) {
                 pausedTxs.push(tx)

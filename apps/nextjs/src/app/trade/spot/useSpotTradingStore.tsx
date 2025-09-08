@@ -533,7 +533,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           return
         },
 
-        updateTokenInfoWithTx: (tx: SpotTransaction) => {
+        updateTokenInfoWithTx: (tx) => {
           const tokenInfo = get().realTimeTokenInfo
 
           if (!tokenInfo) return
@@ -543,11 +543,11 @@ const useSpotTradingStore = create<SpotTradingState>()(
               ...tokenInfo,
               pool: {
                 ...tokenInfo.pool,
-                price: tx.price_usd,
-                market_cap: tx.market_cap_usd,
-                volume: tx.volume_usd,
+                price: tx.price.usd,
+                market_cap: tx.price.usd * tokenInfo.pool.supply,
+                volume: tx.volume.usd,
                 liquidity:
-                  tokenInfo.pool.liquidity + (tx.kind === "buy" ? tx.volume_usd : -tx.volume_usd),
+                  tokenInfo.pool.liquidity + (tx.kind === "buy" ? tx.volume.usd : -tx.volume.usd),
                 supply: tokenInfo.pool.supply,
                 txns: tokenInfo.pool.txns + 1,
                 buys: tokenInfo.pool.buys + (tx.kind === "buy" ? 1 : 0),

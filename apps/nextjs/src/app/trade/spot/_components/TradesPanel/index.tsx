@@ -95,7 +95,7 @@ const TradesPanel = () => {
     isTransactionsLoading
 
   const maxUSDValue = useMemo(() => {
-    return Math.max(...tableData.map((trade) => trade.volume_usd))
+    return Math.max(...tableData.map((trade) => trade.volume.usd))
   }, [tableData])
 
   const data = useMemo(() => {
@@ -261,7 +261,7 @@ const TradesPanel = () => {
                             {index === 0 && (
                               <span
                                 style={{
-                                  width: `${(row.original.volume_usd / row.original.maxValue) * 100}%`,
+                                  width: `${(row.original.volume.usd / row.original.maxValue) * 100}%`,
                                 }}
                                 className={cn(
                                   "pointer-events-none absolute top-0 left-0 h-full bg-gradient-to-r",

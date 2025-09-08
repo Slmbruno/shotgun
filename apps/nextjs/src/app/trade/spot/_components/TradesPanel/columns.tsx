@@ -28,8 +28,8 @@ export const columns = [
           isSol
           tableId="trades-panel-amount"
           type={row.original.kind}
-          amount={row.original.volume_sol}
-          value={row.original.volume_usd}
+          amount={row.original.volume.sol ?? 0}
+          value={row.original.volume.usd}
         />
       </CompactModeSetter>
     ),
@@ -39,11 +39,7 @@ export const columns = [
     header: () => <PriceHeader tableId="trades-panel-price" />,
     cell: ({ row }) => (
       <CompactModeSetter>
-        <PriceCell
-          tableId="trades-panel-price"
-          market_cap={row.original.market_cap_usd}
-          value={row.original.price_usd}
-        />
+        <PriceCell tableId="trades-panel-price" value={row.original.price.usd} />
       </CompactModeSetter>
     ),
   }),
@@ -61,7 +57,7 @@ export const columns = [
     cell: ({ row }) => (
       <CompactModeSetter>
         <span className="flex items-center gap-1">
-          <TimeAgo timestamp={row.original.time} hash={row.original.hash} />
+          <TimeAgo timestamp={row.original.time} hash={row.original.tx} />
         </span>
       </CompactModeSetter>
     ),

@@ -62,7 +62,7 @@ const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
     isTokenInfoLoading || isTopTradersLoading || isTopHoldersLoading || isTransactionsLoading
 
   const maxUSDValue = useMemo(() => {
-    return Math.max(...tableData.map((trade) => trade.volume_usd))
+    return Math.max(...tableData.map((trade) => trade.volume.usd))
   }, [tableData])
 
   const data = useMemo(() => {

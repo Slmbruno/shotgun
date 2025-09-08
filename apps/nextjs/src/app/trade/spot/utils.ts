@@ -60,7 +60,7 @@ export function createNewTrader(
 
   const isBuy = tx.kind === "buy"
   const pool = realTimeTokenInfo.pool
-  const pnl = isBuy ? tx.amount * tx.price_usd : -tx.amount * tx.price_usd
+  const pnl = isBuy ? tx.amount * tx.price.usd : -tx.amount * tx.price.usd
 
   return {
     address: tx.wallet,
@@ -68,10 +68,10 @@ export function createNewTrader(
     remaining_percent: isBuy ? (tx.amount / pool.supply) * 100 : 0,
     bought: isBuy ? tx.amount : 0,
     sold: isBuy ? 0 : tx.amount,
-    bought_usd: isBuy ? tx.volume_usd : 0,
-    sold_usd: isBuy ? 0 : tx.volume_usd,
+    bought_usd: isBuy ? tx.volume.usd : 0,
+    sold_usd: isBuy ? 0 : tx.volume.usd,
     pnl,
-    roi: pnl / tx.volume_usd,
+    roi: pnl / tx.volume.usd,
     buys: isBuy ? 1 : 0,
     sells: isBuy ? 0 : 1,
     txns: 1,
@@ -81,17 +81,16 @@ export function createNewTrader(
       ...realTimeTokenInfo,
       pool: {
         ...realTimeTokenInfo.pool,
-        price: tx.price_usd,
-        market_cap: tx.market_cap_usd,
-        volume: tx.volume_usd,
-        liquidity: tx.market_cap_usd,
+        price: tx.price.usd,
+        market_cap: tx.price.usd * pool.supply,
+        volume: tx.volume.usd,
         supply: pool.supply,
         txns: pool.txns + 1,
         buys: pool.buys + (isBuy ? 1 : 0),
         sells: pool.sells + (isBuy ? 0 : 1),
       },
     },
-    price: tx.price_usd,
+    price: tx.price.usd,
     supply: realTimeTokenInfo.pool.supply,
   }
 }
@@ -104,16 +103,16 @@ export function updateHolderWithTransaction(trader: TopTrader, tx: SpotTransacti
   const decimals = trader.tokenInfo?.metadata.decimals ?? 0
 
   if (tx.kind === "buy") {
-    const newPnl = trader.pnl + tx.volume_usd
+    const newPnl = trader.pnl + tx.volume.usd
     const newRoi = (newPnl / trader.bought_usd) * 100
     const newRemaining = formatTokenAmount(trader.remaining + tx.amount, decimals)
     const newRemainingPercent = (newRemaining / (trader.supply ?? 0)) * 100
 
     return {
       ...trader,
-      price: tx.price_usd,
+      price: tx.price.usd,
       bought: formatTokenAmount(trader.bought + tx.amount, decimals),
-      bought_usd: trader.bought_usd + tx.volume_usd,
+      bought_usd: trader.bought_usd + tx.volume.usd,
       txns: trader.txns + 1,
       buys: trader.buys + 1,
       pnl: newPnl,
@@ -126,14 +125,14 @@ export function updateHolderWithTransaction(trader: TopTrader, tx: SpotTransacti
   const newRemaining = formatTokenAmount(trader.remaining - tx.amount, decimals)
   const newRemainingPercent = (newRemaining / (trader.supply ?? 0)) * 100
 
-  const newPnl = trader.pnl - tx.volume_usd
+  const newPnl = trader.pnl - tx.volume.usd
   const newRoi = (newPnl / trader.bought_usd) * 100
 
   return {
     ...trader,
-    price: tx.price_usd,
+    price: tx.price.usd,
     sold: formatTokenAmount(trader.sold + tx.amount, decimals),
-    sold_usd: trader.sold_usd + tx.volume_usd,
+    sold_usd: trader.sold_usd + tx.volume.usd,
     txns: trader.txns + 1,
     sells: trader.sells + 1,
     pnl: newPnl,
@@ -152,11 +151,11 @@ export function updateVolumeInsightsWithTx(stats: TokenStats, tx: SpotTransactio
     sells: stats.sells + (!isBuy ? 1 : 0),
     bought: stats.bought + (isBuy ? tx.amount : 0),
     sold: stats.sold + (!isBuy ? tx.amount : 0),
-    volume: stats.volume + (isBuy ? tx.volume_usd : -tx.volume_usd),
-    volume_24h: stats.volume_24h + (isBuy ? tx.volume_usd : -tx.volume_usd),
-    price: tx.price_usd,
+    volume: stats.volume + (isBuy ? tx.volume.usd : -tx.volume.usd),
+    volume_24h: stats.volume_24h + (isBuy ? tx.volume.usd : -tx.volume.usd),
+    price: tx.price.usd,
     price_change: stats.price_change,
-    net_volume: stats.net_volume + (isBuy ? tx.volume_usd : -tx.volume_usd),
+    net_volume: stats.net_volume + (isBuy ? tx.volume.usd : -tx.volume.usd),
   }
 }
 export const updateTokenStatsWithTx = (
@@ -168,7 +167,7 @@ export const updateTokenStatsWithTx = (
   if (!stats) {
     if (isBuy) {
       return {
-        total_invested: tx.volume_usd,
+        total_invested: tx.volume.usd,
         sold_usd: 0,
         realized: 0,
         roi: 0,
@@ -176,10 +175,10 @@ export const updateTokenStatsWithTx = (
         holding: tx.amount,
         sold: 0,
         total_sold: 0,
-        average_buy_amount: tx.volume_usd,
-        cost_basis: tx.volume_usd / tx.amount,
+        average_buy_amount: tx.volume.usd,
+        cost_basis: tx.volume.usd / tx.amount,
         buy_transactions: 1,
-        current_value: tx.amount * tx.price_usd,
+        current_value: tx.amount * tx.price.usd,
         first_buy_time: tx.time,
         last_buy_time: tx.time,
         last_sell_time: 0,
@@ -195,11 +194,11 @@ export const updateTokenStatsWithTx = (
 
     return {
       total_invested: 0,
-      sold_usd: tx.volume_usd,
-      realized: tx.volume_usd,
+      sold_usd: tx.volume.usd,
+      realized: tx.volume.usd,
       holding: 0,
       sold: tx.amount,
-      total_sold: tx.volume_usd,
+      total_sold: tx.volume.usd,
       average_buy_amount: 0,
       cost_basis: 0,
       buy_transactions: 0,
@@ -211,7 +210,7 @@ export const updateTokenStatsWithTx = (
       last_trade_time: tx.time,
       roi: 0,
       sell_transactions: 1,
-      total: tx.volume_usd,
+      total: tx.volume.usd,
       total_transactions: 1,
       unrealized: 0,
       unrealized_roi: 0,
@@ -241,15 +240,15 @@ export const updateTokenStatsWithTx = (
   if (isBuy) {
     holding += tx.amount
     held += tx.amount
-    total_invested += tx.volume_usd
+    total_invested += tx.volume.usd
     buy_transactions += 1
-    lifetime_invested_for_avg += tx.volume_usd
+    lifetime_invested_for_avg += tx.volume.usd
 
-    remaining_cost += tx.volume_usd
+    remaining_cost += tx.volume.usd
   } else {
     const amountToSell = Math.min(tx.amount, prevHolding)
     const avgCostBefore = prevHolding > 0 ? remaining_cost / prevHolding : 0
-    const proceeds = tx.price_usd * amountToSell
+    const proceeds = tx.price.usd * amountToSell
 
     holding -= amountToSell
     sold += amountToSell
@@ -267,7 +266,7 @@ export const updateTokenStatsWithTx = (
   }
 
   const cost_basis = holding > 0 ? remaining_cost / holding : 0
-  const current_value = holding * tx.price_usd
+  const current_value = holding * tx.price.usd
   const unrealized = current_value - remaining_cost
   const total = realized + unrealized
 
