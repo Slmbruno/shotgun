@@ -92,3 +92,20 @@ export type SpotTransaction = {
   time: number
   program: string
 }
+
+type IntervalStats = {
+  vb: number // volume buy
+  vs: number // volume sell
+  tb: number // txs buy count
+  ts: number // txs sell count
+  pc: number // price change %
+}
+
+export type PoolStatsTimeframe = "5m" | "1h" | "6h" | "24h"
+
+export type PoolStats = {
+  "5m": IntervalStats
+  "1h": IntervalStats
+  "6h": IntervalStats
+  "24h": IntervalStats
+}

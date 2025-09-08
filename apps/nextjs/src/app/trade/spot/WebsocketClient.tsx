@@ -15,7 +15,7 @@ import { useFavoriteAssets } from "./hooks"
 
 import { useWalletBalancesStore } from "./_components/useWalletBalancesStore"
 
-import { SpotTransaction } from "@shotgun/types/spot"
+import { PoolStats, SpotTransaction } from "@shotgun/types/spot"
 import { Pool, PoolPrice, TokenMetadata } from "@shotgun/types/trending"
 
 import { Candle, CandleBuilder } from "~/app/trade/spot/CandleBuilder"
@@ -63,7 +63,7 @@ type DataRecord =
 
 type PoolItem =
   | { type: "pool"; pool: Pool }
-  | { type: "event"; event: Event }
+  | { type: "stats"; stats: PoolStats }
   | { type: "event"; event: Event }
   | { type: "tx"; tx: SpotTransaction }
   | { type: "price"; price: PoolPrice }
@@ -327,6 +327,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         const pausedTxs: SpotTransaction[] = []
         for (const item of data) {
           switch (item.type) {
+            case "stats": {
+              actions.updateVolumeInsights(tokenAddress, item.stats)
+              break
+            }
             case "event": {
               actions.addMarks([item.event])
               break

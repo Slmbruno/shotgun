@@ -2,21 +2,14 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { SpotTransaction } from "@shotgun/types/spot"
-import {
-  DevInfo,
-  HoldersInfo,
-  Pool,
-  TokenInfo,
-  TokenStats,
-  TopTrader,
-  TrendingTokenTimeframe,
-} from "@shotgun/types/trending"
+import { PoolStats, PoolStatsTimeframe, SpotTransaction } from "@shotgun/types/spot"
+import { DevInfo, HoldersInfo, Pool, TokenInfo, TopTrader } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
-import { createNewTrader, updateHolderWithTransaction, updateVolumeInsightsWithTx } from "./utils"
+import { createNewTrader, updateHolderWithTransaction } from "./utils"
+//import { createNewTrader, updateHolderWithTransaction, updateVolumeInsightsWithTx } from "./utils"
 import { Event, SpotWatchlist } from "./WebsocketClient"
 
 const TOP_HOLDERS_LIMIT = 20
@@ -29,11 +22,9 @@ export type WalletStats = {
   roi: number
 }
 
-export type VolumeInsights = {
-  timeframe: TrendingTokenTimeframe
-  statsByTimeframe: TokenStats | null
-  stats24h: TokenStats | null
-  refetchInterval: NodeJS.Timeout | null
+type PoolVolumeStats = {
+  timeframe: PoolStatsTimeframe
+  statsByTimeframe: PoolStats | null
 }
 
 interface SpotTradingState {
@@ -44,7 +35,7 @@ interface SpotTradingState {
   // TODO: consider starting arrays as empty
   tokenInfo: TokenInfo | null
   realTimeTokenInfo: TokenInfo | null
-  volumeInsights: VolumeInsights
+  poolVolumeStats: PoolVolumeStats
   holders: HoldersInfo
   initialHoldersCount: number
   topHolders: TopTrader[] | null
@@ -70,17 +61,12 @@ interface SpotTradingState {
     addMarks: (marks: Event[]) => void
     setCurrentToken: (tokenAddress: string) => void
 
-    initializeStore: (
-      tokenAddress: string,
-      initialTimeframe?: TrendingTokenTimeframe
-    ) => Promise<void>
+    initializeStore: (tokenAddress: string) => Promise<void>
     resetStore: () => void
 
     parseInitialData: () => void
 
-    setVolumeInsightsTimeframe: (timeframe: TrendingTokenTimeframe) => Promise<void>
-    startVolumeInsightsRefetch: () => void
-    stopVolumeInsightsRefetch: () => void
+    setVolumeInsightsTimeframe: (timeframe: PoolStatsTimeframe) => void
 
     fetchTokenInfo: (tokenAddress: string) => Promise<void>
     fetchHolders: (tokenAddress: string) => Promise<void>
@@ -88,14 +74,14 @@ interface SpotTradingState {
     fetchDevInfo: (tokenAddress: string) => Promise<void>
     fetchTopTraders: (tokenAddress: string) => Promise<void>
     fetchTransactions: (tokenAddress: string) => Promise<void>
-    fetchVolumeInsights: (timeframe: TrendingTokenTimeframe, tokenAddress: string) => Promise<void>
+    fetchVolumeInsights: (tokenAddress: string) => Promise<void>
 
     updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
-    updateVolumeInsights: (tokenAddress: string, data: Partial<TokenStats>) => void
     updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
     updatePrice: (tokenAddress: string, price: number) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
+    updateVolumeInsights: (tokenAddress: string, volumeInsights: PoolStats) => void
 
     addTransaction: (tx: SpotTransaction) => void
     updateTokenInfoWithTx: (tx: SpotTransaction) => void
@@ -112,11 +98,9 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   tokenInfo: null,
   realTimeTokenInfo: null,
 
-  volumeInsights: {
+  poolVolumeStats: {
     timeframe: "24h",
     statsByTimeframe: null,
-    stats24h: null,
-    refetchInterval: null,
   },
 
   holders: {
@@ -153,18 +137,17 @@ const useSpotTradingStore = create<SpotTradingState>()(
     immer((set, get) => ({
       ...initialState,
       actions: {
-        initializeStore: async (tokenAddress, initialTimeframe = "24h") => {
+        initializeStore: async (tokenAddress) => {
           if (!tokenAddress) return
 
           set((state) => {
             state.currentTokenAddress = tokenAddress
-            state.volumeInsights.timeframe = initialTimeframe
             state.isInitializing = true
           })
 
           const tokenDataPromises = [
             get().actions.fetchTokenInfo(tokenAddress),
-            get().actions.fetchVolumeInsights(initialTimeframe, tokenAddress),
+            get().actions.fetchVolumeInsights(tokenAddress),
             get().actions.fetchHolders(tokenAddress),
             get().actions.fetchTopHolders(tokenAddress),
             get().actions.fetchDevInfo(tokenAddress),
@@ -175,7 +158,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
           await Promise.allSettled([...tokenDataPromises])
 
           get().actions.parseInitialData()
-          get().actions.startVolumeInsightsRefetch()
         },
         parseInitialData: () => {
           const topHolders = get().topHolders
@@ -257,7 +239,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        fetchVolumeInsights: async (timeframe, tokenAddress) => {
+        fetchVolumeInsights: async (tokenAddress) => {
           if (!tokenAddress) return
 
           set((state) => {
@@ -265,17 +247,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
           })
 
           try {
-            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/stats/${timeframe}`)
+            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/stats/main-pool`)
             const res = await fetch(url.toString())
-            const data = await handleApiResponse<TokenStats | null>(res)
+            const data = await handleApiResponse<PoolStats>(res)
 
             set((state) => {
-              state.volumeInsights.statsByTimeframe = data
-              state.volumeInsights.timeframe = timeframe
-
-              if (timeframe === "24h") {
-                state.volumeInsights.stats24h = data
-              }
+              state.poolVolumeStats.statsByTimeframe = data
 
               state.isTokenStatsLoading = false
             })
@@ -285,46 +262,9 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        setVolumeInsightsTimeframe: async (timeframe) => {
-          const currentTimeframe = get().volumeInsights.timeframe
-
-          if (currentTimeframe === timeframe) return
-
+        setVolumeInsightsTimeframe: (timeframe) => {
           set((state) => {
-            state.volumeInsights.timeframe = timeframe
-          })
-
-          const tokenAddress = get().currentTokenAddress
-
-          if (!tokenAddress) return
-
-          await get().actions.fetchVolumeInsights(timeframe, tokenAddress)
-        },
-        startVolumeInsightsRefetch: () => {
-          get().actions.stopVolumeInsightsRefetch()
-
-          const tokenAddress = get().currentTokenAddress
-
-          if (!tokenAddress) return
-
-          const interval = setInterval(() => {
-            const currentTimeframe = get().volumeInsights.timeframe
-            void get().actions.fetchVolumeInsights(currentTimeframe, tokenAddress)
-          }, 60000) // 1 minute
-
-          set((state) => {
-            state.volumeInsights.refetchInterval = interval
-          })
-        },
-        stopVolumeInsightsRefetch: () => {
-          const interval = get().volumeInsights.refetchInterval
-
-          if (!interval) return
-
-          clearInterval(interval)
-
-          set((state) => {
-            state.volumeInsights.refetchInterval = null
+            state.poolVolumeStats.timeframe = timeframe
           })
         },
         fetchHolders: async (tokenAddress) => {
@@ -475,27 +415,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
               : null
           })
         },
-        updateVolumeInsights: (tokenAddress, data) => {
-          if (tokenAddress !== get().currentTokenAddress) return
-
-          set((state) => {
-            state.volumeInsights.statsByTimeframe = state.volumeInsights.statsByTimeframe
-              ? {
-                  ...state.volumeInsights.statsByTimeframe,
-                  ...data,
-                }
-              : null
-          })
-
-          if (get().volumeInsights.timeframe !== "24h") return
-
-          // Update 24h stats if current timeframe is 24h
-          set((state) => {
-            state.volumeInsights.stats24h = state.volumeInsights.stats24h
-              ? { ...state.volumeInsights.stats24h, ...data }
-              : null
-          })
-        },
         updateHolders: (tokenAddress, data) => {
           const currentTokenAddress = get().currentTokenAddress
           const initialHoldersCount = get().initialHoldersCount
@@ -517,6 +436,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
             state.topHolders = state.topHolders
               ? state.topHolders.map((holder) => ({ ...holder, price }))
               : null
+          })
+        },
+        updateVolumeInsights: (tokenAddress, poolStats) => {
+          if (get().currentTokenAddress !== tokenAddress) return
+
+          set((state) => {
+            state.poolVolumeStats.statsByTimeframe = poolStats
           })
         },
         updateTopHoldersWithTx: (tx: SpotTransaction) => {
@@ -603,18 +529,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
             })
           }
         },
-        updateVolumeInsightsWithTx: (tx: SpotTransaction) => {
-          const volumeInsights = get().volumeInsights
-
-          const { statsByTimeframe, stats24h } = volumeInsights
-
-          if (!statsByTimeframe || !stats24h) return
-
-          const newStatsByTimeframe = updateVolumeInsightsWithTx(statsByTimeframe, tx)
-
-          set((state) => {
-            state.volumeInsights.statsByTimeframe = newStatsByTimeframe
-          })
+        updateVolumeInsightsWithTx: (_: SpotTransaction) => {
+          return
         },
 
         updateTokenInfoWithTx: (tx: SpotTransaction) => {
@@ -679,7 +595,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
           )
         },
         resetStore: () => {
-          get().actions.stopVolumeInsightsRefetch()
           set(initialState)
         },
       },
