@@ -6,14 +6,16 @@ import { useAbly } from "ably/react"
 import { toast } from "sonner"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
+import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
 import { TraderType } from "@shotgun/types"
-import { UserTradeForChart } from "@shotgun/types/account"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
+
+import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 
 type UsdSol = {
   usd: number
@@ -41,8 +43,8 @@ type WalletTrade = {
   price: UsdSol
   volume: UsdSol
   wallet: string
-  program: string
   time: number
+  program: string
 }
 
 type WalletTradeFull = WalletTrade & {
@@ -50,16 +52,21 @@ type WalletTradeFull = WalletTrade & {
   pools: string[]
 }
 
-const transformWebSocketDataToChartFormat = (data: WalletTradeFull): UserTradeForChart => {
-  const tokenAddress = data.type === "buy" ? data.to.address : data.from_.address
+const transformWSDataToChartFormat = (data: WalletTradeFull): APIWalletTradeWithTokenAddress => {
+  const isBuy = data.type === "buy"
+
   return {
-    type: data.type,
-    price_usd: data.price.usd,
-    volume_usd: data.volume.usd,
+    kind: data.type,
+    amount: isBuy ? data.to.amount : data.from_.amount,
+    program: data.program,
+    price: { usd: data.price.usd },
+    volume: { usd: data.volume.usd },
     time: data.time,
     wallet: data.wallet,
     tx: data.tx,
-    tokenAddress,
+    fees_paid: 0,
+    pools: [],
+    tokenAddress: isBuy ? data.to.address : data.from_.address,
   }
 }
 
@@ -74,13 +81,15 @@ const WalletTradesWebsocketContext = createContext<WalletTradesWebsocketContextT
 
 export const WalletTradesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
   const profile = useAccountStore((s) => s.profile)
-  const { data: favorites } = useGetAllFavoritesQuery("/api", { type: TraderType.SPOT })
-  const client = useAbly()
-  const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
-  const prevWalletsRef = useRef<string[]>([])
-  const { addUserTransactions } = useAccountStore((s) => s.actions)
+  const { addUserTransactions } = useSpotTradingStore((s) => s.actions)
 
+  const client = useAbly()
   const { spotWallets } = useWalletDataClient()
+
+  const { data: favorites } = useGetAllFavoritesQuery("/api", { type: TraderType.SPOT })
+
+  const prevWalletsRef = useRef<string[]>([])
+  const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
 
   const subscribe = useCallback(
     (room: WalletRoom, isUserWallet = false) => {
@@ -91,11 +100,14 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
           type: "data",
           data: ablyMessage.data as WalletTradeFull,
         }
+
         const data = wsMessage.data
+
         if (isUserWallet) {
-          addUserTransactions([transformWebSocketDataToChartFormat(data)])
+          addUserTransactions([transformWSDataToChartFormat(data)])
           return
         }
+
         // Find the favorite account for display name
         const account = favorites?.find((w) => w.wallet === data.wallet)
         const displayName = account?.name || formatAddress(data.wallet, 1)

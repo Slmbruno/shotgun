@@ -1,6 +1,8 @@
 import { useMemo } from "react"
 import { Droplets, Ghost, PiggyBank, Trophy } from "lucide-react"
 
+import { SpotTradingTradeWithMaxValue } from "../../_hooks/useTradesData"
+
 import { FavoritesButton } from "~/app/traders/favorites/_components"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -13,7 +15,6 @@ import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
-import { SpotTradingTradeWithMaxValue } from "."
 
 interface SpotTraderCellProps {
   data: SpotTradingTradeWithMaxValue | TopTrader

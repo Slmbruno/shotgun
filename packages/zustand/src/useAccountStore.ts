@@ -3,7 +3,7 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { UserProfile, UserTradeForChart, Wallet } from "@shotgun/types/account"
+import { UserProfile, Wallet } from "@shotgun/types/account"
 import { CurrencyKeys } from "@shotgun/types/currencies"
 
 import { createOrUpdateUserStorage, getUserStorageByKey } from "./userStorageApi"
@@ -21,9 +21,6 @@ export enum DateFormat {
   EN_US = "en-US",
   EN_ZA = "en-ZA",
 }
-
-type WalletAddress = string
-type TokenAddress = string
 
 interface Actions {
   setProfile: (profile: UserProfile | null) => void
@@ -47,7 +44,6 @@ interface Actions {
   toggleOIFavorite: (denom: string) => void
   setFirstTradeCompleted: (completed: boolean) => void
 
-  addUserTransactions: (txs: UserTradeForChart[]) => void
   resetAccountStore: () => void
 
   initializeAccountStore: (baseUrl: string, authToken: string | null) => Promise<void>
@@ -70,7 +66,6 @@ export interface AccountStoreState {
   flashBuy: boolean // TODO: is this something we want to persist????
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
-  userTransactions: Record<WalletAddress, Record<TokenAddress, UserTradeForChart[]>>
   firstTradeCompleted: boolean
 
   baseUrl: string | null
@@ -104,7 +99,6 @@ const initialState: Omit<AccountStoreState, "actions"> = {
     fr: [],
     oi: [],
   },
-  userTransactions: {},
   flashBuy: false,
   firstTradeCompleted: false,
   baseUrl: null,
@@ -205,25 +199,7 @@ const useAccountStore = create<AccountStoreState>()(
               `toggleOIFavorite: ${denom}`
             )
           },
-          addUserTransactions: (txs: UserTradeForChart[]) => {
-            set((state) => {
-              txs.forEach((tx) => {
-                const wallet = tx.wallet
-                const tokenAddress = tx.tokenAddress
 
-                if (!state.userTransactions[wallet]) {
-                  state.userTransactions[wallet] = {}
-                }
-                if (!Array.isArray(state.userTransactions[wallet][tokenAddress])) {
-                  state.userTransactions[wallet][tokenAddress] = []
-                }
-
-                const existingTxs = state.userTransactions[wallet][tokenAddress]
-                const filteredTxs = existingTxs.filter((existingTx) => existingTx.tx !== tx.tx)
-                state.userTransactions[wallet][tokenAddress] = [...filteredTxs, tx]
-              })
-            })
-          },
           setFirstTradeCompleted: (completed: boolean) => {
             set({ firstTradeCompleted: completed }, false, `setFirstTradeCompleted: ${completed}`)
             setTimeout(() => void get().actions.saveAccountStore(), 0)
@@ -341,9 +317,7 @@ const useAccountStore = create<AccountStoreState>()(
       {
         name: "persist: shotgun-account",
         partialize: (state) =>
-          Object.fromEntries(
-            Object.entries(state).filter(([key]) => !["actions", "userTransactions"].includes(key))
-          ),
+          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
       }
     ),
     {

@@ -2,6 +2,8 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
+
 import { PoolStats, PoolStatsTimeframe, SpotTransaction } from "@shotgun/types/spot"
 import { DevInfo, HoldersInfo, Pool, TokenInfo, TopTrader } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
@@ -27,6 +29,14 @@ type PoolVolumeStats = {
   statsByTimeframe: PoolStats | null
 }
 
+type WalletAddress = string
+type TokenAddress = string
+
+type UserTransactions = Record<
+  WalletAddress,
+  Record<TokenAddress, APIWalletTradeWithTokenAddress[]>
+>
+
 interface SpotTradingState {
   currentTokenAddress: string | null
 
@@ -41,7 +51,9 @@ interface SpotTradingState {
   topHolders: TopTrader[] | null
   devInfo: DevInfo | null
   topTraders: TopTrader[] | null
+
   transactions: SpotTransaction[]
+  userTransactions: UserTransactions
 
   watchlist: SpotWatchlist
 
@@ -81,6 +93,8 @@ interface SpotTradingState {
     updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
     updatePrice: (tokenAddress: string, price: number) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
+
+    addUserTransactions: (txs: APIWalletTradeWithTokenAddress[]) => void
     updateVolumeInsights: (tokenAddress: string, volumeInsights: PoolStats) => void
 
     addTransaction: (tx: SpotTransaction) => void
@@ -115,7 +129,9 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   topHolders: null,
   devInfo: null,
   topTraders: null,
+
   transactions: [],
+  userTransactions: {},
 
   watchlist: {},
 
@@ -582,10 +598,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
               const existingMarkIds = new Set(
                 state.marks.map((mark) => `${mark.time}-${mark.kind}-${mark.price}-${mark.volume}`)
               )
+
               const newMarks = marks.filter((mark) => {
                 const markId = `${mark.time}-${mark.kind}-${mark.price}-${mark.volume}`
                 return !existingMarkIds.has(markId)
               })
+
               if (newMarks.length > 0) {
                 state.marks = [...newMarks, ...state.marks]
               }
@@ -593,6 +611,27 @@ const useSpotTradingStore = create<SpotTradingState>()(
             false,
             "addMarks"
           )
+        },
+        addUserTransactions: (txs) => {
+          set((state) => {
+            txs.forEach((tx) => {
+              const wallet = tx.wallet
+              const token = tx.tokenAddress
+
+              if (!state.userTransactions[wallet]) {
+                state.userTransactions[wallet] = {}
+              }
+
+              if (!Array.isArray(state.userTransactions[wallet][token])) {
+                state.userTransactions[wallet][token] = []
+              }
+
+              const existingTxs = state.userTransactions[wallet][token]
+              const filteredTxs = existingTxs.filter((existingTx) => existingTx.tx !== tx.tx)
+
+              state.userTransactions[wallet][token] = [...filteredTxs, tx]
+            })
+          })
         },
         resetStore: () => {
           set(initialState)

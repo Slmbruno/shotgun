@@ -1,11 +1,12 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import { SpotTradingTradeWithMaxValue } from "../../_hooks/useTradesData"
+
 import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
 import TraderCell from "~/app/trade/spot/_components/TradesPanel/TraderCell"
 
 import { useSettingsStore } from "@shotgun/zustand"
 
-import { SpotTradingTradeWithMaxValue } from "."
 import AmountCell from "./AmountCell"
 import AmountHeader from "./AmountHeader"
 import PriceCell from "./PriceCell"

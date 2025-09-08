@@ -87,9 +87,16 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const getUser = useCallback(
     async (authToken: string) => {
       try {
-        const user = await fetchUser(authToken)
+        console.log("[GET USER]")
 
-        console.log("user", user)
+        const user = await fetchUser(authToken).catch((fetchError) => {
+          console.error("❌ fetchUser threw an error:", fetchError)
+          alert("Auth Error. Seek Support")
+          // Return null to indicate auth failure instead of letting it throw
+          return null
+        })
+
+        console.log("[FETCHED USER]", user)
 
         if (user === undefined) {
           alert("Do not move or touch the screen.1 Call Renato")

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
+import usePaginatedUserTokenTransactions from "../_hooks/usePaginatedUserTokenTransactions"
 import { useDateFormatter } from "@shotgun/hooks"
-import { usePaginatedUserTokenTransactions } from "@shotgun/hooks/account"
 import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
@@ -10,7 +10,6 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
 import { formartSmartNumberWithPrecisionCallback, formatSmartNumber } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import type {
@@ -110,15 +109,17 @@ const STATIC_OPTIONS = {
 export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
   const [isChartReady, setIsChartReady] = useState(false)
 
-  const { spotWallets } = useWalletDataClient()
-  const isMarketCap = useSettingsStore((s) => s.isMarketCap)
-  const { setIsMarketCap } = useSettingsStore((s) => s.actions)
-  const userTransactions = useAccountStore((s) => s.userTransactions)
-  const marks = useSpotTradingStore((s) => s.marks)
-  const { addMarks } = useSpotTradingStore((s) => s.actions)
   const { theme } = useTheme()
-  const { timeZone, setTimeZone } = useDateFormatter()
   const isDesktop = useIsDesktop()
+  const { spotWallets } = useWalletDataClient()
+  const { timeZone, setTimeZone } = useDateFormatter()
+
+  const marks = useSpotTradingStore((s) => s.marks)
+  const isMarketCap = useSettingsStore((s) => s.isMarketCap)
+  const userTransactions = useSpotTradingStore((s) => s.userTransactions)
+  const { addMarks } = useSpotTradingStore((s) => s.actions)
+  const { setIsMarketCap } = useSettingsStore((s) => s.actions)
+  const addUserTransactions = useSpotTradingStore((s) => s.actions.addUserTransactions)
 
   const [currentTimeframe, setCurrentTimeframe] = useState<{
     from: number
@@ -144,21 +145,34 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     }
   }, [currentTimeframe])
 
-  usePaginatedUserTokenTransactions(
+  const a = usePaginatedUserTokenTransactions(
     solanaApiBaseUrl,
     safeSpotWallets,
     tokenInfo.metadata.address,
-    timeframe
+    timeframe,
+    addUserTransactions
   )
+
+  console.log("a", a)
 
   useEffect(() => {
     const tokenTransactions: UserTradeForChart[] = []
+
     safeSpotWallets.forEach((wallet) => {
       const txs = userTransactions[wallet.address]?.[tokenInfo.metadata.address]
-      if (txs && txs.length > 0) {
-        tokenTransactions.push(...txs)
+
+      const mappedTxs = txs?.map((trade) => ({
+        ...trade,
+        type: trade.kind,
+        price_usd: trade.price.usd,
+        volume_usd: trade.volume.usd,
+      }))
+
+      if (mappedTxs && mappedTxs.length > 0) {
+        tokenTransactions.push(...mappedTxs)
       }
     })
+
     const txMarks: Event[] = tokenTransactions.map(
       (tx) =>
         ({
@@ -380,6 +394,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         ) => {
           const volume = "$" + formatSmartNumber(entry.volume || 0)
           const price = "$" + formatSmartNumber(entry.price || 0)
+
           return {
             id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
             time: entry.time,

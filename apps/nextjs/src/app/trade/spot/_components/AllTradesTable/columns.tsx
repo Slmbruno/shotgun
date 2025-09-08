@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { Filter } from "lucide-react"
 
+import { SpotTradingTradeWithMaxValue } from "../../_hooks/useTradesData"
+
 import { getMigratedTxHash } from "~/app/trade/spot/_components/getMigratedTxHash"
 import { Badge } from "~/components/ui/Badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -10,7 +12,6 @@ import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
-import { SpotTradingTradeWithMaxValue } from "."
 import AmountCell from "../TradesPanel/AmountCell"
 import AmountHeader from "../TradesPanel/AmountHeader"
 import PriceCell from "../TradesPanel/PriceCell"

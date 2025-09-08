@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
+import { SpotTradingTradeWithMaxValue, useTradesData } from "../../_hooks/useTradesData"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -18,31 +19,18 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import useSpotTradingStore from "../../useSpotTradingStore"
-import useWalletDataClient from "../useWalletData"
 import { columns } from "./columns"
 
-export type SpotTradingTradeWithMaxValue = SpotTransaction & {
-  maxValue: number
-}
-
 const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
-  const tableData = useSpotTradingStore((s) => s.transactions)
-  const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
-  const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
-  const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
-  const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
-  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
-
   const router = useRouter()
   const isDesktop = useIsDesktop()
-  const { spotWallets } = useWalletDataClient()
   const containerRef = useRef(null)
+
+  const { data, isLoading } = useTradesData(filter)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -57,33 +45,6 @@ const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
       [isDesktop]
     )
   )
-
-  const isLoading =
-    isTokenInfoLoading || isTopTradersLoading || isTopHoldersLoading || isTransactionsLoading
-
-  const maxUSDValue = useMemo(() => {
-    return Math.max(...tableData.map((trade) => trade.volume.usd))
-  }, [tableData])
-
-  const data = useMemo(() => {
-    if (isLoading) {
-      return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
-    }
-
-    return tableData
-      .filter((trade) => {
-        if (filter === "dev") {
-          return trade.wallet === tokenInfo?.metadata.dev_address
-        }
-
-        if (filter === "you") {
-          return spotWallets?.some((wallet) => wallet.address === trade.wallet)
-        }
-
-        return true
-      })
-      .map((trade) => ({ ...trade, maxValue: maxUSDValue }))
-  }, [filter, isLoading, maxUSDValue, spotWallets, tableData, tokenInfo?.metadata.dev_address])
 
   const columnsData = useMemo(
     () =>
@@ -196,7 +157,7 @@ const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
                 )
               })
             ) : (
-              <TableFallback text="No Trades Found" colSpan={columnsData.length} />
+              <TableFallback text="No Trades Found" colSpan={columns.length} />
             )}
           </TableBody>
         </table>

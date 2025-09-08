@@ -6,7 +6,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { ChefHat, UserCircle } from "lucide-react"
 
-import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
+import { SpotTradingTradeWithMaxValue, useTradesData } from "../../_hooks/useTradesData"
 import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
@@ -20,23 +20,14 @@ import {
   TableRow,
 } from "~/components/ui/Table"
 
-import { TraderType } from "@shotgun/types"
-import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
-import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
-import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import useWebsocketClient from "../../WebsocketClient"
 import TradesPanelToggle from "../TradesPanelToggle"
-import useWalletDataClient from "../useWalletData"
 import WebsocketStatusButton from "../WebsocketStatusButton"
 import { columns } from "./columns"
-
-export type SpotTradingTradeWithMaxValue = SpotTransaction & {
-  maxValue: number
-}
 
 function getClassname(id: string, compactMode: boolean) {
   const isTimeOrType = id === "time" || id === "Type"
@@ -54,25 +45,15 @@ function getClassname(id: string, compactMode: boolean) {
 const TradesPanel = () => {
   const [filter, setFilter] = useState<"dev" | "you" | null>(null)
 
-  const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
-  const tableData = useSpotTradingStore((s) => s.transactions)
-  const isTokenInfoLoading = useSpotTradingStore((s) => s.isTokenInfoLoading)
-  const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
-  const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
-  const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
-
   const compactMode = /*  useSettingsStore((s) => s.trading.compactMode) */ true
 
   const containerRef = useRef(null)
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
-  const { spotWallets } = useWalletDataClient()
   const { pause, resume, isPaused } = useWebsocketClient()
 
-  const { isLoading: isFavoritesLoading } = useGetAllFavoritesQuery(apiBaseUrl, {
-    type: TraderType.SPOT,
-  })
+  const { data, isLoading } = useTradesData(filter)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -87,42 +68,10 @@ const TradesPanel = () => {
     )
   )
 
-  const isLoading =
-    isTokenInfoLoading ||
-    isFavoritesLoading ||
-    isTopTradersLoading ||
-    isTopHoldersLoading ||
-    isTransactionsLoading
-
-  const maxUSDValue = useMemo(() => {
-    return Math.max(...tableData.map((trade) => trade.volume.usd))
-  }, [tableData])
-
-  const data = useMemo(() => {
-    if (isLoading) {
-      return Array(10).fill({}) as SpotTradingTradeWithMaxValue[]
-    }
-
-    //todo: map this into the table data to avoid unnecessary compute on the table cells
-    return tableData
-      .filter((trade) => {
-        if (filter === "dev") {
-          return trade.wallet === tokenInfo?.metadata.dev_address
-        }
-
-        if (filter === "you") {
-          return spotWallets?.some((wallet) => wallet.address === trade.wallet)
-        }
-
-        return true
-      })
-      .map((trade) => ({ ...trade, maxValue: maxUSDValue }))
-  }, [filter, isLoading, maxUSDValue, spotWallets, tableData, tokenInfo?.metadata.dev_address])
-
   const columnsData = useMemo(
     () =>
       isLoading
-        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-5 w-full" /> }))
+        ? columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-4 w-full" /> }))
         : columns,
     [isLoading]
   )
@@ -184,6 +133,7 @@ const TradesPanel = () => {
           >
             <ChefHat className="size-3" /> Dev
           </button>
+
           <button
             onClick={() => setFilter((prev) => (prev === "you" ? null : "you"))}
             className={cn(
@@ -280,7 +230,7 @@ const TradesPanel = () => {
                   )
                 })
               ) : (
-                <TableFallback text="No Trades Found" colSpan={columnsData.length} />
+                <TableFallback text="No Trades Found" colSpan={columns.length} />
               )}
             </TableBody>
           </table>
