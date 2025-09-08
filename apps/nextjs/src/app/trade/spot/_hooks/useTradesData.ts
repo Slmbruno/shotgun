@@ -79,8 +79,6 @@ export const useTradesData = (
     return txs.map((tx) => ({ ...tx, maxValue: maxUSDValue || 0 }))
   }, [currentTokenAddress, activeWallets, userTransactions, maxUSDValue])
 
-  console.log("yourTrades", yourTrades)
-
   const data = useMemo(() => {
     const skeletonData = Array(30).fill({}) as SpotTradingTradeWithMaxValue[]
 

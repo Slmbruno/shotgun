@@ -145,15 +145,13 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     }
   }, [currentTimeframe])
 
-  const a = usePaginatedUserTokenTransactions(
+  usePaginatedUserTokenTransactions(
     solanaApiBaseUrl,
     safeSpotWallets,
     tokenInfo.metadata.address,
     timeframe,
     addUserTransactions
   )
-
-  console.log("a", a)
 
   useEffect(() => {
     const tokenTransactions: UserTradeForChart[] = []
