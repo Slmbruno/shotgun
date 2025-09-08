@@ -211,7 +211,7 @@ const TradesPanel = () => {
                             {index === 0 && (
                               <span
                                 style={{
-                                  width: `${(row.original.volume.usd / row.original.maxValue) * 100}%`,
+                                  width: `0%`,
                                 }}
                                 className={cn(
                                   "pointer-events-none absolute top-0 left-0 h-full bg-gradient-to-r",
