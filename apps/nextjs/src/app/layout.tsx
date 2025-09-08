@@ -8,6 +8,7 @@ import Script from "next/script"
 import "./globals.css"
 
 import { Suspense } from "react"
+import { Analytics } from "@vercel/analytics/next"
 
 import { WalletDataProvider } from "./trade/spot/_components/useWalletData"
 import Layout from "~/components/Layout"
@@ -134,6 +135,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           themes={["light", "dark", "system", "acl-blue"]}
         >
           <TanstackQueryClientProvider>
+            <Analytics />
             <AblyClientProvider>
               <WalletBalancesWebsocketProvider>
                 <WalletDataProvider>
