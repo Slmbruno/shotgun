@@ -15,7 +15,7 @@ export async function fetchAndSetMissingTokenMetadata(
 ) {
   if (!authToken || !data.length) return
 
-  const tokenAddresses = new Set(data.map((order) => getOrderTargetTokenAddress(order)))
+  const tokenAddresses = new Set(data.map((order) => order.token_address))
 
   const missing = [...tokenAddresses].filter((a) => !tokenMetadataRef.current[a])
   if (missing.length === 0) return
@@ -73,25 +73,21 @@ export async function fetchTokensMetadata(
   }))
 }
 
-export function getOrderTargetTokenAddress(order: LimitOrder): string {
-  return order.order_type === OrderType.BUY ? order.to_token : order.from_token
-}
-
 export function limitOrdersToTableData(
   limitOrders: LimitOrder[],
   tokenMetadataMap: Record<string, TokenMetadata>
 ): LimitOrderRowData[] {
   return limitOrders.map((order) => {
-    const targetTokenAddress = getOrderTargetTokenAddress(order)
-    const tokenMetadata = tokenMetadataMap[targetTokenAddress]
+    const tokenAddress = order.token_address
+    const tokenMetadata = tokenMetadataMap[tokenAddress]
     return {
       order_id: order.order_id,
       created_timestamp: order.created_timestamp,
       wallet_address: order.wallet_address,
       asset: tokenMetadata,
-      type: order.order_type,
+      type: order.action as OrderType,
       amount: order.amount,
-      price: order.target_price,
+      price: order.triggers[0]?.value ?? "",
     }
   })
 }
@@ -127,6 +123,6 @@ export async function getUserPendingLimitOrders(authToken: string | null): Promi
     },
   })
   return (await handleApiResponse<LimitOrder[]>(res)).filter(
-    (order) => order.order_status === OrderStatus.PENDING
+    (order) => order.order_status === (OrderStatus.PENDING as string)
   )
 }

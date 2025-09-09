@@ -49,7 +49,7 @@ type CreateLimitOrdersArgs = {
   targetPrice: number
   startPrice: number
   orderType: "buy" | "sell"
-  fromTokenDecimals: number
+  tokenDecimals: number
 }
 
 export const computeTargetPrice = (
@@ -64,7 +64,7 @@ export async function execLimitOrder(
   authToken: string,
   orderArgs: CreateLimitOrdersArgs
 ): Promise<LimitOrder> {
-  const { swapArgs, targetPrice, startPrice, orderType, fromTokenDecimals } = orderArgs
+  const { swapArgs, targetPrice, startPrice, orderType, tokenDecimals } = orderArgs
   const res = await fetch(`${executionApiBaseUrl}/users/me/limit_order`, {
     method: "POST",
     headers: {
@@ -74,12 +74,18 @@ export async function execLimitOrder(
     },
     body: JSON.stringify({
       wallet_address: swapArgs.wallet_address,
-      from_token: swapArgs.from_token,
-      to_token: swapArgs.to_token,
+      token_address: orderType === "buy" ? swapArgs.to_token : swapArgs.from_token,
+      token_decimals: tokenDecimals,
       amount: swapArgs.amountWithDecimals.toString(),
-      target_price: targetPrice.toString(),
-      start_price: startPrice.toString(),
-      order_type: orderType.toUpperCase(),
+      action: orderType.toUpperCase(),
+      expire_at: null, // TODO: add expire at
+      triggers: [
+        {
+          type: "PRICE",
+          value: targetPrice.toString(),
+          condition: startPrice > targetPrice ? "LTE" : "GTE",
+        },
+      ],
       auto_fee: swapArgs.preset.autoFee,
       auto_bribe: swapArgs.preset.autoFee,
       max_slippage_decimal: Number(swapArgs.preset.slippage) / 100,
@@ -95,7 +101,6 @@ export async function execLimitOrder(
             ? Number(swapArgs.preset.bribe)
             : 0,
       },
-      from_token_decimals: fromTokenDecimals,
     }),
   })
 
@@ -154,7 +159,7 @@ export const onLimitOrder = async (
       targetPrice: computeTargetPrice(tokenInfo, currentMktCap, Number(limitMktCap)),
       startPrice: tokenInfo.pool.price,
       orderType: tradeType,
-      fromTokenDecimals: tokenInfo.metadata.decimals!,
+      tokenDecimals: tokenInfo.metadata.decimals!,
     }))
   )
 }

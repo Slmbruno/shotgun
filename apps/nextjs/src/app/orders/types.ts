@@ -1,5 +1,11 @@
 import { ActionSettings } from "../general/types"
 
+export type Trigger = {
+  type: string
+  value: string
+  condition: string
+}
+
 export enum OrderType {
   BUY = "BUY",
   SELL = "SELL",
@@ -13,15 +19,14 @@ export enum OrderStatus {
 export type LimitOrder = {
   order_id: string
   wallet_address: string
-  from_token: string
-  to_token: string
+  token_address: string
   amount: string
-  target_price: string
-  start_price: string
-  order_type: OrderType
-  order_status: OrderStatus
-  auto_fee: boolean
+  action: string
+  expire_at: number | null
+  triggers: Trigger[]
+  order_status: string
   auto_bribe: boolean
+  auto_fee: boolean
   max_slippage_decimal: number
   action_settings: ActionSettings
   created_timestamp: number
