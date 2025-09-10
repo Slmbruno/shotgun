@@ -147,7 +147,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
       </div>
 
       <div className="border-t p-2">
-        <Button variant="secondary" className="w-full" onClick={handleSave}>
+        <Button className="w-full" onClick={handleSave}>
           Save
         </Button>
       </div>

@@ -43,12 +43,22 @@ type PriceUpdate = {
   price_change_24h: number
 }
 
-export type Event = {
-  kind: "DEV_BOUGHT" | "DEV_SOLD" | "MIGRATED" | "USER_BOUGHT" | "USER_SOLD"
+type BaseEvent = {
   price: number | null
   time: number
   volume: number | null
 }
+
+export type Event =
+  | (BaseEvent & {
+      kind: "DEV_BOUGHT" | "DEV_SOLD" | "MIGRATED" | "USER_BOUGHT" | "USER_SOLD"
+    })
+  | (BaseEvent & {
+      kind: "FAV_BOUGHT" | "FAV_SOLD"
+      emoji: string
+      name: string | undefined
+      address: string
+    })
 
 type TokenRoom = `token:${string}`
 type PriceRoom = `price:${string}`

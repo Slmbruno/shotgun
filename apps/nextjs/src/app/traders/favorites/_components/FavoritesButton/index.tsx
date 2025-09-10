@@ -33,7 +33,6 @@ import FavoritesPopover from "./FavoritesPopover"
 
 type Props = {
   traderAddress: string
-  name?: string
   size?: number
   variant?: "default" | "muted"
   tableType: "perps" | "spot"
@@ -55,66 +54,30 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
 
   const profile = useAccountStore((s) => s.profile)
 
-  const { data: lists, isLoading: isLoadingLists } = useGetAllListsQuery(apiBaseUrl, { type })
-  const { data: favorites, isLoading: isLoadingFavorites } = useGetAllFavoritesQuery(apiBaseUrl, {
+  const allListsQuery = useGetAllListsQuery(apiBaseUrl, { type })
+  const allFavoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, {
     type,
   })
+  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(apiBaseUrl, {
+    type,
+    protocol,
+  } as
+    | { type: TraderType.PERPS; protocol: PerpsProtocolKeys }
+    | { type: TraderType.SPOT; protocol: SpotProtocolKeys })
 
-  const { mutate: createFavoriteMutation } = useCreateFavoriteMutation(
-    apiBaseUrl,
-    type === TraderType.PERPS ? { type, protocol } : { type, protocol }
-  )
   const { mutate: deleteFavoriteMutation } = useDeleteFavoriteMutation(apiBaseUrl, { type })
 
   const favoriteTrader = useMemo(() => {
-    if (!favorites || favorites.length === 0) return null
+    const favoritesData = allFavoritesQuery.data
 
-    return favorites.find(({ wallet }) => wallet === traderAddress) ?? null
-  }, [favorites, traderAddress])
+    if (!favoritesData || favoritesData.length === 0) return null
 
-  const handleFavoritesClick = (e: MouseEvent<HTMLButtonElement>) => {
-    e.preventDefault()
-    e.stopPropagation()
-
-    if (!profile) {
-      toast.info("Login to proceed!")
-      return
-    }
-
-    if (lists?.length === 0) {
-      if (favoriteTrader) {
-        deleteFavoriteMutation({ id: favoriteTrader._id })
-      } else {
-        createFavoriteMutation({ address: traderAddress, protocol })
-      }
-
-      return
-    }
-
-    if (!favoriteTrader) {
-      createFavoriteMutation({ address: traderAddress, protocol })
-    }
-
-    setIsOpen(!isOpen)
-    return
-  }
-
-  const renderTooltip = () => {
-    if (isLoadingLists || isLoadingFavorites) return null
-
-    if (!favoriteTrader) {
-      return "Add to Favorites"
-    }
-
-    if (lists?.length === 0) {
-      return "Remove from Favorites"
-    }
-
-    return "Manage Favorites"
-  }
+    return favoritesData.find(({ wallet }) => wallet === traderAddress) ?? null
+  }, [allFavoritesQuery.data, traderAddress])
 
   const scrollRef = useScrollRef(tableType)
 
+  //todo: add tnis to the useScrollRef hook
   useEffect(() => {
     const scrollableDiv = scrollRef?.current
 
@@ -128,13 +91,46 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
     return () => scrollableDiv.removeEventListener("scroll", handleScroll)
   }, [scrollRef])
 
+  const handleFavoritesClick = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault()
+    e.stopPropagation()
+
+    if (!profile) {
+      toast.info("Login to proceed!")
+      return
+    }
+
+    const userHasLists = allListsQuery.data?.length && allListsQuery.data.length > 0
+
+    if (!favoriteTrader) {
+      createFavoriteMutation({ address: traderAddress, protocol })
+    }
+
+    if (!userHasLists) {
+      if (favoriteTrader) deleteFavoriteMutation({ id: favoriteTrader._id })
+
+      return
+    }
+
+    setIsOpen(!isOpen)
+    return
+  }
+
+  const renderTooltip = () => {
+    if (allListsQuery.isLoading || allFavoritesQuery.isLoading) return null
+    if (!favoriteTrader) return "Add to Favorites"
+    if (allListsQuery.data?.length === 0) return "Remove from Favorites"
+
+    return "Manage Favorites"
+  }
+
   if (isDesktop)
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <Tooltip>
           <TooltipTrigger asChild>
             <PopoverTrigger
-              disabled={isLoadingLists || isLoadingFavorites}
+              disabled={allListsQuery.isLoading || allFavoritesQuery.isLoading}
               className={cn("grid place-items-center")}
               onClick={(e) => handleFavoritesClick(e)}
             >
@@ -160,7 +156,7 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
             <FavoritesPopover
               traderAddress={traderAddress}
               type={type}
-              lists={lists ?? []}
+              lists={allListsQuery.data ?? []}
               favoriteTrader={favoriteTrader}
               onClose={() => setIsOpen(false)}
             />
@@ -173,7 +169,7 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
     <Drawer open={isOpen} onOpenChange={setIsOpen}>
       <DrawerTrigger
         className="grid size-4 place-content-center"
-        disabled={isLoadingLists || isLoadingFavorites}
+        disabled={allListsQuery.isLoading || allFavoritesQuery.isLoading}
         onClick={(e) => handleFavoritesClick(e)}
       >
         <Star
@@ -196,7 +192,7 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
         <FavoritesPopover
           traderAddress={traderAddress}
           type={type}
-          lists={lists ?? []}
+          lists={allListsQuery.data ?? []}
           favoriteTrader={favoriteTrader}
           onClose={() => setIsOpen(false)}
         />

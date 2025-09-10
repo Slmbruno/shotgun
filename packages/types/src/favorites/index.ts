@@ -6,6 +6,7 @@ type FavoriteBase = {
   // user_id: string
   wallet: string
   name?: string
+  extra?: Record<string, unknown>
 }
 
 type FavoriteSpot = {

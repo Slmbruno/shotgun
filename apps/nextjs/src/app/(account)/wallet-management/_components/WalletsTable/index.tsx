@@ -54,12 +54,11 @@ const WalletsTable = () => {
     if (isLoadingWallets) {
       return Array(10).fill({}) as Wallet[]
     }
-    const filteredWallets =
-      wallets?.filter(
-        (wallet) =>
-          wallet.address.toLowerCase().includes(search.toLowerCase()) ||
-          wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
-      ) ?? []
+    const filteredWallets = wallets.filter(
+      (wallet) =>
+        wallet.address.toLowerCase().includes(search.toLowerCase()) ||
+        wallet.wallet_name.toLowerCase().includes(search.toLowerCase())
+    )
 
     const sortedWallets = filteredWallets.sort((a, b) => {
       if (a.chain === ChainKeys.HYPERLIQUID) return 1

@@ -70,7 +70,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
 
   const { spotWallets, perpsWallet, balancesByWallet, walletBalances } = useWalletDataClient()
   const [selectedWallet, setSelectedWallet] = useState<string | undefined>(
-    spotWallets?.[0]?.address ?? undefined
+    spotWallets[0]?.address ?? undefined
   )
   const solPrice = useSolPrice()
 
@@ -298,7 +298,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
     resetQuote()
     setFromAmount("")
     setToAmount("")
-    setSelectedWallet(spotWallets?.[0]?.address ?? undefined)
+    setSelectedWallet(spotWallets[0]?.address ?? undefined)
     setOpen(close)
   }
 

@@ -42,7 +42,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
 
   // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
   useEffect(() => {
-    if (!spotWallets || spotWallets.length === 0) return
+    if (spotWallets.length === 0) return
 
     if (primaryWallet && !spotWallets.some((w) => w.address === primaryWallet)) {
       setActiveWallet(spotWallets[0]?.address ?? "")
@@ -60,7 +60,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
     }
   }, [spotWallets, primaryWallet, setPrimaryWallet, activeWallets.length, setActiveWallet])
 
-  if (!spotWallets || spotWallets.length === 0 || !profile) {
+  if (spotWallets.length === 0 || !profile) {
     return <></>
   }
 

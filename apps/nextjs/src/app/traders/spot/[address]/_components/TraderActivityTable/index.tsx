@@ -55,7 +55,7 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
       () => ({
         Trader: trader,
         Tx: isDesktop,
-        actions: spotWallets?.every((wallet) => wallet.address !== traderAddress) ?? false,
+        actions: spotWallets.every((wallet) => wallet.address !== traderAddress),
       }),
       [trader, isDesktop, spotWallets, traderAddress]
     )

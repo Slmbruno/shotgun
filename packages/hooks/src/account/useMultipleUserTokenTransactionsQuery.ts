@@ -38,23 +38,31 @@ const useMultipleUserTokenTransactionsQuery = (
   baseUrl: string,
   args: MultipleUserTokenTransactionsQueryArgs[]
 ) => {
+  const batches = []
+
+  for (let i = 0; i < args.length; i += 20) {
+    batches.push(args.slice(i, i + 20))
+  }
+
   return useQueries({
-    queries: args.map(({ address, tokenAddress, cursor }) => ({
-      queryKey: queryKeys.userTokenTransactions(address, tokenAddress, cursor),
-      queryFn: async () => {
-        const url = new URL(`${baseUrl}/wallet/${address}/trades/${tokenAddress}`)
+    queries: batches.flatMap((batch) =>
+      batch.map(({ address, tokenAddress, cursor }) => ({
+        queryKey: queryKeys.userTokenTransactions(address, tokenAddress, cursor),
+        queryFn: async () => {
+          const url = new URL(`${baseUrl}/wallet/${address}/trades/${tokenAddress}`)
 
-        cursor && url.searchParams.set("next_cursor", cursor)
+          cursor && url.searchParams.set("next_cursor", cursor)
 
-        const res = await fetch(url.toString())
+          const res = await fetch(url.toString())
 
-        const data = await handleApiResponse<WalletTradesResponse>(res)
+          const data = await handleApiResponse<WalletTradesResponse>(res)
 
-        return { ...data, trades: data.trades.map((trade) => ({ ...trade, tokenAddress })) }
-      },
-      enabled: !!address && !!tokenAddress,
-      retry: false,
-    })),
+          return { ...data, trades: data.trades.map((trade) => ({ ...trade, tokenAddress })) }
+        },
+        enabled: !!address && !!tokenAddress,
+        retry: false,
+      }))
+    ),
     combine: (results) => {
       const transactions = results.reduce((acc, result, index) => {
         if (!result.data) return acc

@@ -119,7 +119,7 @@ const ImportWalletDialog = () => {
           <div className="flex flex-col gap-1">
             <Label className="text-foreground-tertiary">Wallet Name</Label>
             <Input
-              placeholder={`Wallet ${(spotWallets?.length ?? 0) + 2}`}
+              placeholder={`Wallet ${spotWallets.length + 2}`}
               value={walletName}
               onChange={(e) => setWalletName(e.target.value)}
             />

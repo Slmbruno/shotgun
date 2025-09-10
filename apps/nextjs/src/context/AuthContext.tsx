@@ -19,34 +19,42 @@ import { env } from "~/env"
 async function fetchUser(authToken: string): Promise<UserProfile | undefined | null> {
   const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
 
-  const res = await fetch(url.toString(), {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${authToken}`,
-    },
-  })
+  try {
+    const res = await fetch(url.toString(), {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    })
 
-  if (res.ok) {
-    return (await res.json()) as UserProfile
-  }
+    if (res.ok) {
+      return (await res.json()) as UserProfile
+    }
 
-  // SERVER DOWN
-  if (res.status >= 500) {
-    console.log("🔴 Server down (500)")
-    alert("Server down")
-    return undefined
-  }
+    // SERVER DOWN
+    if (res.status >= 500) {
+      console.log("🔴 Server down (500)")
+      env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Server down")
+      return undefined
+    }
 
-  // AUTH FAILED
-  if (res.status === 401 || res.status === 403) {
-    console.log("🔐 Auth failed:", res.status, "- token may be expired")
-    alert("Unknown Server Error")
+    // AUTH FAILED
+    if (res.status === 401 || res.status === 403) {
+      console.log("🔐 Auth failed:", res.status, "- token may be expired")
+      env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Unknown Server Error")
+      return null
+    }
+
+    console.log("❌ Unknown server error:", res.status)
+
+    env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Unknown Server Error")
+
     return null
+  } catch (error) {
+    // Network errors, timeouts, etc. - don't logout
+    console.log("🌐 Network error in fetchUser:", error)
+    throw error // Let the caller handle network errors
   }
-
-  console.log("❌ Unknown server error:", res.status)
-  alert("Unknown Server Error")
-  return null
 }
 
 interface AuthContextType {
@@ -89,23 +97,42 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       try {
         console.log("[GET USER]")
 
-        const user = await fetchUser(authToken).catch((fetchError) => {
+        const user = await fetchUser(authToken).catch((fetchError: unknown) => {
           console.error("❌ fetchUser threw an error:", fetchError)
-          alert("Auth Error. Seek Support")
-          // Return null to indicate auth failure instead of letting it throw
+
+          // Check if it's a network error (not an auth error)
+          const isNetworkError =
+            fetchError instanceof TypeError ||
+            (fetchError instanceof Error &&
+              (fetchError.name === "NetworkError" ||
+                fetchError.message.includes("fetch") ||
+                fetchError.message.includes("Failed to fetch")))
+
+          if (isNetworkError) {
+            console.log("🌐 Network error detected, not logging out")
+            // Return undefined to indicate server issue, not auth failure
+            return undefined
+          }
+
+          env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Auth Error. Seek Support")
+          // Return null only for actual auth errors
           return null
         })
 
         console.log("[FETCHED USER]", user)
 
         if (user === undefined) {
-          alert("Do not move or touch the screen.1 Call Renato")
+          // Server is down or network issue - don't logout, just redirect
+          env.NEXT_PUBLIC_DEV_ENV === "true" &&
+            alert("Do not move or touch the screen.1 Call Renato")
           router.push(env.NEXT_PUBLIC_LANDING_URL)
           return
         }
 
         if (user === null) {
-          alert("Do not move or touch the screen.2 Call Renato")
+          // Actual auth failure - logout
+          env.NEXT_PUBLIC_DEV_ENV === "true" &&
+            alert("Do not move or touch the screen.2 Call Renato")
           setProfile(null)
           setAuthToken(null)
           setIsAuthenticated(false)
@@ -117,7 +144,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         return user
       } catch (e) {
         console.error("❌ Error in getUser initialization:", e)
-        alert("Do not move or touch the screen.6 Call Renato")
+        env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Do not move or touch the screen.6 Call Renato")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticating(false)
@@ -158,7 +185,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       } catch (e) {
         console.error("❌ Error in auth initialization:", e)
 
-        alert("Do not move or touch the screen.3 Call Renato")
+        env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Do not move or touch the screen.3 Call Renato")
         setProfile(null)
         setAuthToken(null)
         setIsAuthenticating(false)
@@ -167,7 +194,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     void initialize()
-  }, [accessToken, authToken])
+  }, [accessToken, authToken, getUser, setAuthToken, setProfile])
 
   const login = (connection?: string) => {
     const width = 500

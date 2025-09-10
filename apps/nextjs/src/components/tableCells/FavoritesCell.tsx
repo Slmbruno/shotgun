@@ -1,3 +1,4 @@
+import React from "react"
 import { Check } from "lucide-react"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
@@ -45,4 +46,4 @@ const FavoritesCell = ({ data }: Props) => {
   )
 }
 
-export default FavoritesCell
+export default React.memo(FavoritesCell)

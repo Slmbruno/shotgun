@@ -34,7 +34,7 @@ const WalletSelectionDropdown = ({ instant }: { instant?: boolean }) => {
     return acc + (balancesByWallet[wallet]?.solAmount ?? 0)
   }, 0)
 
-  if (!spotWallets || spotWallets.length === 0 || !profile) {
+  if (spotWallets.length === 0 || !profile) {
     return <></>
   }
 

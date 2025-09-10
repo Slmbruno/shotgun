@@ -16,12 +16,7 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
 
   const handleSave = () => {
     setIsEditing(false)
-
-    if (name.trim() !== "") {
-      onUpdate(name)
-    } else {
-      setName(text)
-    }
+    onUpdate(name)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -44,10 +39,10 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
           onChange={(e) => setName(e.target.value)}
-          className="rounded-sm bg-transparent focus:outline-hidden"
+          className="rounded-sm bg-transparent underline focus:outline-hidden"
         />
       ) : (
-        <p className={cn("", className)}>{text}</p>
+        <p className={cn("", className)}>{name}</p>
       )}
 
       <button onClick={() => setIsEditing(true)} disabled={disabled}>

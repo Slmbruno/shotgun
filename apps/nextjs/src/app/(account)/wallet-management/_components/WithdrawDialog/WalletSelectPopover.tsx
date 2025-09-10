@@ -26,7 +26,7 @@ const WalletSelectPopover = ({ walletAddress, onSubmit }: Props) => {
 
       <PopoverContent align="end" className="w-[430px]">
         {spotWallets
-          ?.filter((wallet) => wallet.address !== walletAddress)
+          .filter((wallet) => wallet.address !== walletAddress)
           .map((wallet) => (
             <button
               key={wallet.address}

@@ -3,12 +3,12 @@ import { PiggyBank, Star, Trophy, UserCircle } from "lucide-react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
+import TraderName from "~/components/TraderName"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
-import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
@@ -34,6 +34,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
     type: TraderType.SPOT,
   })
+
   const isFavorite = useMemo(() => {
     if (!favorites || favorites.length === 0) return false
     return favorites.some(({ wallet: favWallet }) => favWallet === wallet)
@@ -47,7 +48,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
 
   if (isDev) {
     return (
-      <div className={cn("flex items-center gap-1.5")}>
+      <div className={cn("flex items-center gap-1.5 truncate")}>
         {isFavorite && (
           <Tooltip>
             <TooltipTrigger>
@@ -74,7 +75,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
     return (
       <span
         className={cn(
-          "text-primary-yellow flex items-center gap-1",
+          "text-primary-yellow flex items-center gap-1 truncate",
           { "text-xs": compactMode },
           className
         )}
@@ -86,23 +87,16 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
 
   return (
     <div
-      className={
-        "text-foreground-tertiary group-hover:text-foreground flex items-center gap-1.5 group-hover:underline " +
-        (compactMode ? "text-xs" : "") +
-        (className ? ` ${className}` : "")
-      }
-    >
-      {formatAddress(wallet, 1)}
-      <CopyButton text={wallet} size={12} />
-
-      {isFavorite && (
-        <Tooltip>
-          <TooltipTrigger>
-            <Star className="stroke-primary-yellow fill-primary-yellow size-3" />
-          </TooltipTrigger>
-          <TooltipContent>Favorite Trader</TooltipContent>
-        </Tooltip>
+      className={cn(
+        "group-hover:text-foreground flex items-center gap-1.5 truncate group-hover:underline",
+        isFavorite ? "text-primary-yellow" : "text-foreground-tertiary",
+        { "text-xs": compactMode },
+        className
       )}
+    >
+      <TraderName address={wallet} cap={1} />
+
+      <CopyButton text={wallet} size={12} />
 
       {compactMode && (
         <>

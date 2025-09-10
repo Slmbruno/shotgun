@@ -2,11 +2,12 @@ import { createColumnHelper } from "@tanstack/react-table"
 
 import Identicon from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
+import TraderName from "~/components/TraderName"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
-import { formatAddress, formatAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { PortfolioHoldings } from "."
 import useSpotTradingStore from "../../useSpotTradingStore"
@@ -110,7 +111,7 @@ export const columns = [
           <p className="font-medium">{row.original.token?.symbol}</p>
 
           <div className="text-foreground-tertiary flex items-center gap-1">
-            <p>{formatAddress(row.original.token_address, 3)}</p>
+            <TraderName address={row.original.token_address} />
             <CopyButton size={12} text={row.original.token_address} />
           </div>
         </div>

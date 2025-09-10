@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react"
-import { ChefHat, Eye, EyeOff, UserCircle, Zap } from "lucide-react"
+import { ChefHat, Eye, EyeOff, Star, UserCircle, Zap } from "lucide-react"
 
 import InstantTradingPanel from "~/app/trade/spot/_components/InstantTradingPanel"
 import MainTab from "~/components/MainTab"
@@ -15,7 +15,7 @@ import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
 import useWebsocketClient from "../WebsocketClient"
-import AllTradesTable from "./AllTradesTable"
+import AllTradesTable, { TradesFilter } from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
 import HoldersTable from "./HoldersTable"
 import SpotLimitOrdersTable from "./SpotLimitOrdersTable"
@@ -41,8 +41,8 @@ type Props = {
 
 const Tables = ({ token }: Props) => {
   const isDesktop = useIsDesktop()
+  const [filter, setFilter] = useState<TradesFilter>(null)
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
-  const [filter, setFilter] = useState<"dev" | "you" | null>(null)
 
   const authToken = useAccountStore((s) => s.authToken)
   const { pause, resume, isPaused } = useWebsocketClient()
@@ -128,9 +128,18 @@ const Tables = ({ token }: Props) => {
           }))}
         />
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 py-1">
           {activeTableTab === "Pool Trades" && (
             <>
+              <button
+                onClick={() => setFilter((prev) => (prev === "favorites" ? null : "favorites"))}
+                className={cn(
+                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
+                  { "text-primary!": filter === "favorites" }
+                )}
+              >
+                <Star className="size-3" /> Fav
+              </button>
               <button
                 onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
                 className={cn(
@@ -155,7 +164,7 @@ const Tables = ({ token }: Props) => {
           <Button
             variant="outline"
             size="sm"
-            className={cn("border-primary text-primary hover:bg-primary/10")}
+            className={cn("border-primary text-primary hover:bg-primary/10 h-6! px-1.5!")}
             onClick={() => setShowInstantTradingPanel(!showInstantTradingPanel)}
           >
             <Zap className="fill-primary size-4" />

@@ -38,7 +38,7 @@ const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
   const { spotWallets } = useWalletDataClient()
   const { data, isLoading } = useSpotPortfolioTimeseriesQuery(
     selectedWallet,
-    spotWallets?.some((w) => w.address === selectedWallet) ?? false
+    spotWallets.some((w) => w.address === selectedWallet)
   )
 
   const timeseriesData = useMemo(() => {

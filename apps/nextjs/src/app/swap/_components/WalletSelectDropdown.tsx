@@ -25,7 +25,7 @@ const WalletSelectDropdown = ({
 
   const { spotWallets, balancesByWallet } = useWalletDataClient()
 
-  if (!spotWallets || spotWallets.length === 0 || !profile) {
+  if (spotWallets.length === 0 || !profile) {
     return <></>
   }
 

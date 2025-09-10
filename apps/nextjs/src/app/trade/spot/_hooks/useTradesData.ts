@@ -2,10 +2,12 @@ import { useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
-import {
+import useMultipleUserTokenTransactionsQuery, {
   APIWalletTrade,
   WalletTradesResponse,
 } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
+
+import { TradesFilter } from "../_components/AllTradesTable"
 
 import { TraderType } from "@shotgun/types"
 import { SpotTransaction } from "@shotgun/types/spot"
@@ -19,9 +21,7 @@ export type SpotTradingTradeWithMaxValue = SpotTransaction & {
   maxValue: number
 }
 
-export const useTradesData = (
-  filter: "dev" | "you" | null
-): { data: SpotTradingTradeWithMaxValue[]; isLoading: boolean; maxUSDValue: number } => {
+export const useTradesData = (filter: TradesFilter) => {
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
   const tableData = useSpotTradingStore((s) => s.transactions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
@@ -29,11 +29,6 @@ export const useTradesData = (
   const isTopTradersLoading = useSpotTradingStore((s) => s.isTopTradersLoading)
   const isTopHoldersLoading = useSpotTradingStore((s) => s.isTopHoldersLoading)
   const isTransactionsLoading = useSpotTradingStore((s) => s.isTransactionsLoading)
-
-  const { isLoading: isFavoritesLoading } = useGetAllFavoritesQuery(apiBaseUrl, {
-    type: TraderType.SPOT,
-  })
-
   const userTransactions = useSpotTradingStore((s) => s.userTransactions)
 
   const activeWallets = useAccountStore((s) => s.activeWallets)
@@ -50,10 +45,43 @@ export const useTradesData = (
     enabled: !!currentTokenAddress && !!tokenInfo?.metadata.dev_address && filter === "dev",
   })
 
+  const { data: favorites, isLoading: isFavoritesLoading } = useGetAllFavoritesQuery(apiBaseUrl, {
+    type: TraderType.SPOT,
+  })
+
+  const { data: favoritesTrades, pending: isFavoritesTradesLoading } =
+    useMultipleUserTokenTransactionsQuery(
+      solanaApiBaseUrl,
+      favorites?.map((favorite) => ({
+        address: favorite.wallet,
+        tokenAddress: currentTokenAddress ?? "",
+      })) ?? []
+    )
+
+  const favoritesTradesData = useMemo(() => {
+    const favorites = Object.keys(favoritesTrades)
+
+    if (favorites.length === 0) return []
+
+    const trades = []
+
+    for (const query of favorites) {
+      const data = favoritesTrades[query]
+
+      if (!data) continue
+
+      trades.push(...data.trades)
+    }
+
+    return trades
+  }, [favoritesTrades])
+
   const isLoading =
     isTokenInfoLoading ||
+    isDevTradesLoading ||
     isFavoritesLoading ||
     isTopTradersLoading ||
+    isFavoritesTradesLoading ||
     isTopHoldersLoading ||
     isTransactionsLoading
 
@@ -80,28 +108,33 @@ export const useTradesData = (
   }, [currentTokenAddress, activeWallets, userTransactions, maxUSDValue])
 
   const data = useMemo(() => {
-    const skeletonData = Array(30).fill({}) as SpotTradingTradeWithMaxValue[]
+    let selectedData = tableData
+    let isSelectedDataLoading = isLoading
+
+    if (filter === "favorites") {
+      isSelectedDataLoading = isFavoritesTradesLoading
+      selectedData = favoritesTradesData.sort((a, b) => b.time - a.time)
+    }
 
     if (filter === "dev") {
-      if (isDevTradesLoading) return skeletonData
-
-      return devTrades?.trades.map((trade) => ({ ...trade, maxValue: maxUSDValue || 0 }))
+      isSelectedDataLoading = isDevTradesLoading
+      selectedData = devTrades?.trades.sort((a, b) => b.time - a.time) ?? []
     }
 
     if (filter === "you") {
-      if (isTransactionsLoading) return skeletonData
-
-      return yourTrades.map((trade) => ({ ...trade, maxValue: maxUSDValue || 0 }))
+      isSelectedDataLoading = isTransactionsLoading
+      selectedData = yourTrades.sort((a, b) => b.time - a.time)
     }
 
-    if (isLoading) return skeletonData
+    if (isSelectedDataLoading) return Array(30).fill({}) as SpotTradingTradeWithMaxValue[]
 
-    //todo: map this into the table data to avoid unnecessary compute on the table cells
-    return tableData.map((trade) => ({ ...trade, maxValue: maxUSDValue }))
+    return selectedData.map((trade) => ({ ...trade, maxValue: maxUSDValue || 0 }))
   }, [
     devTrades?.trades,
+    favoritesTradesData,
     filter,
     isDevTradesLoading,
+    isFavoritesTradesLoading,
     isLoading,
     isTransactionsLoading,
     maxUSDValue,
@@ -109,9 +142,5 @@ export const useTradesData = (
     yourTrades,
   ])
 
-  return {
-    data: data || [],
-    isLoading: isLoading || isDevTradesLoading,
-    maxUSDValue,
-  }
+  return { data, isLoading, maxUSDValue, favoritesTrades }
 }

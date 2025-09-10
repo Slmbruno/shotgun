@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { ChefHat, UserCircle } from "lucide-react"
+import { ChefHat, Star, UserCircle } from "lucide-react"
 
 import { SpotTradingTradeWithMaxValue, useTradesData } from "../../_hooks/useTradesData"
 import { useColumnVisibility } from "~/hooks"
@@ -19,12 +19,14 @@ import {
   TableHeader,
   TableRow,
 } from "~/components/ui/Table"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import useWebsocketClient from "../../WebsocketClient"
+import { TradesFilter } from "../AllTradesTable"
 import TradesPanelToggle from "../TradesPanelToggle"
 import WebsocketStatusButton from "../WebsocketStatusButton"
 import { columns } from "./columns"
@@ -43,7 +45,7 @@ function getClassname(id: string, compactMode: boolean) {
 }
 
 const TradesPanel = () => {
-  const [filter, setFilter] = useState<"dev" | "you" | null>(null)
+  const [filter, setFilter] = useState<TradesFilter>(null)
 
   const compactMode = /*  useSettingsStore((s) => s.trading.compactMode) */ true
 
@@ -124,6 +126,21 @@ const TradesPanel = () => {
         <div className="flex items-center gap-1">
           {/* <Switch checked={compactMode} onCheckedChange={setCompactMode}></Switch> */}
 
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={() => setFilter((prev) => (prev === "favorites" ? null : "favorites"))}
+                className={cn(
+                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
+                  { "text-primary!": filter === "favorites" }
+                )}
+              >
+                <Star className="size-3" /> Fav
+              </button>
+            </TooltipTrigger>
+            <TooltipContent>Favorites</TooltipContent>
+          </Tooltip>
+
           <button
             onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
             className={cn(
@@ -175,7 +192,7 @@ const TradesPanel = () => {
             <TableBody
               className="grid"
               style={{
-                height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
+                height: rows.length > 0 ? `${rowVirtualizer.getTotalSize()}px` : "100%", //tells scrollbar how big the table is
               }}
             >
               {rowVirtualizer.getVirtualItems().length ? (

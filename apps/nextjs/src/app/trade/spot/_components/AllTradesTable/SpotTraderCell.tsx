@@ -4,6 +4,7 @@ import { Droplets, Ghost, PiggyBank, Trophy } from "lucide-react"
 import { SpotTradingTradeWithMaxValue } from "../../_hooks/useTradesData"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
+import TraderName from "~/components/TraderName"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -11,7 +12,6 @@ import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
-import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
@@ -51,7 +51,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
     return (
       <div className={cn("flex items-center gap-1.5")}>
         <FavoritesButton
-          size={12}
+          size={16}
           traderAddress={address}
           tableType="spot"
           type={TraderType.SPOT}
@@ -78,7 +78,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   }
 
   return (
-    <div className={cn("flex items-center gap-1.5")}>
+    <div className={cn("flex items-center gap-1.5 truncate")}>
       {"tag" in data && data.tag ? (
         <>
           <Droplets className="size-3 stroke-blue-400" />
@@ -94,7 +94,9 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
             type={TraderType.SPOT}
             protocol={SpotProtocolKeys.SOLANA}
           />
-          <p className={cn("text-foreground-secondary", className)}>{formatAddress(address, 3)}</p>
+
+          <TraderName address={address} />
+
           <CopyButton text={address} size={12} />
 
           {isInsider && (

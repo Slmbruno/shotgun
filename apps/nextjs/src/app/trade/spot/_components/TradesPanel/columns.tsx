@@ -14,7 +14,7 @@ import PriceHeader from "./PriceHeader"
 
 const CompactModeSetter: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const compactMode = useSettingsStore((s) => s.trading.compactMode)
-  return <div className={compactMode ? "text-xs" : undefined}>{children}</div>
+  return <div className={compactMode ? "truncate text-xs" : undefined}>{children}</div>
 }
 
 const columnHelper = createColumnHelper<SpotTradingTradeWithMaxValue>()

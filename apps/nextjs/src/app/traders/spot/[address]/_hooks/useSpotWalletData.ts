@@ -28,7 +28,7 @@ const useSpotWalletData = (address: string): SpotWalletData | null => {
   const { data: portfolioData, isLoading: isLoadingPortfolio } = useSpotPortfolioQuery(
     solanaApiBaseUrl,
     address,
-    spotWallets?.some((w) => w.address === address) ?? false
+    spotWallets.some((w) => w.address === address)
   )
 
   const { data: walletBalances, pending: isLoadingWalletBalances } = useGetWalletBalancesQuery(

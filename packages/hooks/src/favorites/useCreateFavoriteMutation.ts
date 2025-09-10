@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
 import { TraderType } from "@shotgun/types"
 import { Favorite } from "@shotgun/types/favorites"
@@ -57,48 +58,36 @@ const useCreateFavoriteMutation = (
 
       return handleApiResponse(res)
     },
-    onMutate: async ({ address, name }) => {
-      // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
-      await queryClient.cancelQueries({ queryKey })
+    // onMutate: async (newEntry) => {
+    //   // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
+    //   await queryClient.cancelQueries({ queryKey })
 
-      // Snapshot the previous value
-      const previous = queryClient.getQueryData<Favorite[]>(queryKey)
+    //   // Snapshot the previous value
+    //   const previous = queryClient.getQueryData(queryKey)
 
-      if (previous) {
-        const newFavorite: Favorite =
-          args.type === TraderType.PERPS
-            ? {
-                wallet: address,
-                name,
-                type: args.type,
-                protocol: args.protocol,
-                _id: `temp-${Date.now()}`,
-              }
-            : {
-                wallet: address,
-                name,
-                type: args.type,
-                protocol: args.protocol,
-                _id: `temp-${Date.now()}`,
-              }
-        // Optimistically update to the new value
-        queryClient.setQueryData<Favorite[]>(queryKey, (old) => {
-          if (old) {
-            return [...old, newFavorite]
-          }
-          return [newFavorite]
-        })
-      }
+    //   const newFavorite = {
+    //     wallet: newEntry.address,
+    //     name: newEntry.name,
+    //     type: args.type,
+    //     protocol: args.protocol,
+    //     _id: `optimistic-${newEntry.address}-${args.protocol}`,
+    //   } as Favorite
 
-      // Return a context object with the snapshotted value
-      return previous
-    },
+    //   // Optimistically update to the new value
+    //   queryClient.setQueryData<Favorite[]>(queryKey, (old) => [...(old ?? []), newFavorite])
+
+    //   // Return a context object with the snapshotted value
+    //   return previous
+    // },
     // If the mutation fails, use the context returned from onMutate to roll back
-    onError: (err, data, context) => {
+    onError: (err, newFavorite, context) => {
+      toast.error("Failed to create favorite")
       queryClient.setQueryData(queryKey, context)
     },
-    onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey })
+    // Always refetch after error or success:
+    onSettled: () => queryClient.invalidateQueries({ queryKey }),
+    onSuccess: () => {
+      toast.success("Favorite created")
     },
   })
 }

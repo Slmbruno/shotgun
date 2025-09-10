@@ -25,7 +25,7 @@ const SpotTraderOverview = () => {
   const statsQuery = useSpotPortfolioQuery(
     solanaApiBaseUrl,
     address,
-    spotWallets?.some((w) => w.address === address) ?? false
+    spotWallets.some((w) => w.address === address)
   )
 
   if (isDesktop) {

@@ -34,34 +34,25 @@ const PortfolioPage = () => {
       return perpsWallet?.address
     }
 
-    // For Spot trading only
-    const availableSpotWallets = spotWallets ?? []
-    if (availableSpotWallets.length === 0) return undefined
+    if (spotWallets.length === 0) return undefined
 
-    // If current wallet is valid for spot, keep it
-    if (wallet && availableSpotWallets.some((w) => w.address === wallet)) {
+    if (wallet && spotWallets.some((w) => w.address === wallet)) {
       return wallet
     }
 
-    // Otherwise use preferred wallet or first available (but only from spot wallets)
     const preferredWallet = portfolioWallet || primaryWallet
     return (
-      availableSpotWallets.find((w) => w.address === preferredWallet)?.address ||
-      availableSpotWallets[0]?.address
+      spotWallets.find((w) => w.address === preferredWallet)?.address || spotWallets[0]?.address
     )
   }, [traderType, perpsWallet?.address, spotWallets, wallet, portfolioWallet, primaryWallet])
 
-  // Ensure we don't pass perps wallet to spot components
   const safeWallet = useMemo(() => {
     if (traderType === "Perps") return expectedWallet
 
-    // For spot, make sure we're not using perps wallet
     if (expectedWallet === perpsWallet?.address) {
-      const availableSpotWallets = spotWallets ?? []
       const preferredWallet = portfolioWallet || primaryWallet
       return (
-        availableSpotWallets.find((w) => w.address === preferredWallet)?.address ||
-        availableSpotWallets[0]?.address
+        spotWallets.find((w) => w.address === preferredWallet)?.address || spotWallets[0]?.address
       )
     }
 
@@ -82,14 +73,12 @@ const PortfolioPage = () => {
     }
   }, [expectedWallet, wallet, setQueryStates])
 
-  // Keep portfolioWallet store synced for spot trading
   useEffect(() => {
     if (traderType === "Spot" && wallet && wallet !== portfolioWallet) {
       setPortfolioWallet(wallet)
     }
   }, [wallet, traderType, portfolioWallet, setPortfolioWallet])
 
-  // Don't render until we have a valid wallet
   if (!safeWallet) {
     return null
   }

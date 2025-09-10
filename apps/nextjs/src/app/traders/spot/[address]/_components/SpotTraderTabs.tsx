@@ -65,7 +65,7 @@ const SpotTraderTabs = ({
 
   const showTradeBar =
     !pathname.includes("portfolio") &&
-    spotWallets?.every((wallet) => wallet.address !== walletAddress)
+    spotWallets.every((wallet) => wallet.address !== walletAddress)
 
   return (
     <div className="flex min-h-[400px] flex-1 flex-col">

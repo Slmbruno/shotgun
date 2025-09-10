@@ -14,8 +14,8 @@ import { executionApiBaseUrl } from "~/constants"
 import { useWalletBalancesStore } from "./useWalletBalancesStore"
 
 const WalletDataContext = createContext<{
-  wallets: Wallet[] | undefined
-  spotWallets: Wallet[] | undefined
+  wallets: Wallet[]
+  spotWallets: Wallet[]
   perpsWallet: Wallet | undefined
   walletBalances: WalletBalances | undefined
   isLoadingWallets: boolean
@@ -41,17 +41,19 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
 
   //todo: there might be a better way to do this
   const wallets = useMemo(() => {
-    return walletsApi?.map((wallet) => {
-      const storeWallet = storeWallets[wallet.address]
+    return (
+      walletsApi?.map((wallet) => {
+        const storeWallet = storeWallets[wallet.address]
 
-      return { ...wallet, wallet_name: storeWallet?.wallet_name ?? wallet.wallet_name }
-    })
+        return { ...wallet, wallet_name: storeWallet?.wallet_name ?? wallet.wallet_name }
+      }) ?? []
+    )
   }, [storeWallets, walletsApi])
 
   const { spotWallets, perpsWallet } = useMemo(() => {
     return {
-      spotWallets: wallets?.filter((wallet) => wallet.chain === ChainKeys.SOLANA),
-      perpsWallet: wallets?.find((wallet) => wallet.chain === ChainKeys.HYPERLIQUID),
+      spotWallets: wallets.filter((wallet) => wallet.chain === ChainKeys.SOLANA),
+      perpsWallet: wallets.find((wallet) => wallet.chain === ChainKeys.HYPERLIQUID),
     }
   }, [wallets])
 
@@ -89,7 +91,7 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
   }, [balances])
 
   useEffect(() => {
-    if (!isInitialized && !isInitializing && spotWallets && spotWallets.length > 0) {
+    if (!isInitialized && !isInitializing && spotWallets.length > 0) {
       void init(spotWallets.map((wallet) => wallet.address))
     }
   }, [isInitialized, isInitializing, init, spotWallets])

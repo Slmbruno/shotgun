@@ -1,10 +1,9 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React from "react"
 import { useParams, useRouter } from "next/navigation"
 import { ArrowLeft, Share2 } from "lucide-react"
 
-import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useTraderTierStatsQuery } from "@shotgun/hooks/perps"
 
 import TraderHeader from "~/app/traders/_components/TraderHeader"
@@ -18,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { Tier, TraderType } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
-import { apiBaseUrl, perpsApiBaseUrl } from "~/constants"
+import { perpsApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 import CopyTradeSheet from "./CopyTradeSheet"
@@ -30,7 +29,6 @@ const PerpTraderHeader = () => {
 
   const router = useRouter()
   const isDesktop = useIsDesktop()
-  const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.PERPS })
 
   const perpsAllTimeStatsQuery = useTraderTierStatsQuery(
     perpsApiBaseUrl,
@@ -40,11 +38,6 @@ const PerpTraderHeader = () => {
       tier: Tier.ALL_TIME,
     },
     { enabled: protocol !== PerpsProtocolKeys.HYPERLIQUID }
-  )
-
-  const favoriteUser = useMemo(
-    () => favoritesQuery.data?.find((t) => t.wallet === address),
-    [address, favoritesQuery.data]
   )
 
   if (isDesktop)
@@ -61,9 +54,9 @@ const PerpTraderHeader = () => {
 
           <TraderHeader
             address={address}
-            favoriteUser={favoriteUser}
+            protocol={protocol}
             volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0}
-            favoritesQuery={favoritesQuery}
+            type={TraderType.PERPS}
           />
 
           <Separator className="h-4" orientation="vertical" />
@@ -71,7 +64,6 @@ const PerpTraderHeader = () => {
           <FavoritesButton
             size={16}
             traderAddress={address}
-            name={favoriteUser?.name}
             type={TraderType.PERPS}
             tableType="perps"
             protocol={protocol}
@@ -112,9 +104,9 @@ const PerpTraderHeader = () => {
         <div className="flex items-center gap-2">
           <TraderHeader
             address={address}
-            favoriteUser={favoriteUser}
             volume={perpsAllTimeStatsQuery.data?.avg_volume ?? 0}
-            favoritesQuery={favoritesQuery}
+            type={TraderType.PERPS}
+            protocol={protocol}
           />
 
           <TraderOptions />

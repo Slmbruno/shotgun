@@ -44,7 +44,7 @@ const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
           setActiveWallet(wallet.address)
 
           if (primaryWallet === wallet.address) {
-            setPrimaryWallet(spotWallets?.find((w) => w.address !== wallet.address)?.address ?? "")
+            setPrimaryWallet(spotWallets.find((w) => w.address !== wallet.address)?.address ?? "")
           }
 
           removeWallet(wallet.address)
@@ -59,7 +59,7 @@ const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
       <Tooltip>
         <TooltipTrigger asChild>
           <DialogTrigger
-            disabled={disabled || spotWallets?.length === 1}
+            disabled={disabled || spotWallets.length === 1}
             className={cn(buttonVariants({ variant: "ghost", size: "icon", className: "group" }))}
           >
             <Trash
@@ -76,7 +76,7 @@ const DeleteWalletDialog = ({ wallet, disabled }: Props) => {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            Delete Wallet: {spotWallets?.find((w) => w.address === wallet.address)?.wallet_name}
+            Delete Wallet: {spotWallets.find((w) => w.address === wallet.address)?.wallet_name}
           </DialogTitle>
         </DialogHeader>
 

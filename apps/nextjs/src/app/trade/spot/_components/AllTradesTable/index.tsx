@@ -25,7 +25,9 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
 
-const AllTradesTable = ({ filter }: { filter: "dev" | "you" | null }) => {
+export type TradesFilter = "dev" | "you" | "favorites" | null
+
+const AllTradesTable = ({ filter }: { filter: TradesFilter }) => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
   const containerRef = useRef(null)

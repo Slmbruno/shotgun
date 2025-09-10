@@ -2,12 +2,9 @@ import type { Metadata } from "next"
 
 import "./globals.css"
 
+import { Suspense } from "react"
 import { Geist, Geist_Mono } from "next/font/google"
 import Script from "next/script"
-
-import "./globals.css"
-
-import { Suspense } from "react"
 import { Analytics } from "@vercel/analytics/next"
 
 import { WalletDataProvider } from "./trade/spot/_components/useWalletData"

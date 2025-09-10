@@ -71,7 +71,7 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => {
       const isPortfolio = pathname.includes("portfolio")
-      const isUserWallet = spotWallets?.some((wallet) => wallet.address === address) ?? false
+      const isUserWallet = spotWallets.some((wallet) => wallet.address === address)
 
       return {
         Holdings: true,

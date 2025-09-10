@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
@@ -32,8 +33,9 @@ const useDeleteFavoriteMutation = (baseUrl: string, { type }: { type: TraderType
 
       return handleApiResponse(res)
     },
-    onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey })
+    onSettled: () => queryClient.invalidateQueries({ queryKey }),
+    onSuccess: () => {
+      toast.success("Favorite deleted")
     },
   })
 }

@@ -1,10 +1,9 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React from "react"
 import { useParams, usePathname, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 
-import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
@@ -20,7 +19,7 @@ import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
@@ -36,17 +35,11 @@ const SpotTraderHeader = () => {
   const statsQuery = useSpotPortfolioQuery(
     solanaApiBaseUrl,
     address,
-    spotWallets?.some((w) => w.address === address) ?? false
-  )
-  const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
-
-  const favoriteUser = useMemo(
-    () => favoritesQuery.data?.find((t) => t.wallet === address),
-    [address, favoritesQuery.data]
+    spotWallets.some((w) => w.address === address)
   )
 
   const showTradeBar =
-    !pathname.includes("portfolio") && spotWallets?.every((wallet) => wallet.address !== address)
+    !pathname.includes("portfolio") && spotWallets.every((wallet) => wallet.address !== address)
 
   if (isDesktop) {
     return (
@@ -61,8 +54,8 @@ const SpotTraderHeader = () => {
 
           <TraderHeader
             address={address}
-            favoriteUser={favoriteUser}
-            favoritesQuery={favoritesQuery}
+            type={TraderType.SPOT}
+            protocol={SpotProtocolKeys.SOLANA}
             volume={statsQuery.data?.summary.total_invested ?? 0}
           />
 
@@ -72,7 +65,6 @@ const SpotTraderHeader = () => {
             size={16}
             tableType="spot"
             traderAddress={address}
-            name={favoriteUser?.name}
             type={TraderType.SPOT}
             protocol={SpotProtocolKeys.SOLANA}
           />
@@ -122,9 +114,9 @@ const SpotTraderHeader = () => {
       <div className="flex items-center">
         <TraderHeader
           address={address}
-          favoriteUser={favoriteUser}
+          protocol={SpotProtocolKeys.SOLANA}
+          type={TraderType.SPOT}
           volume={statsQuery.data?.summary.total_invested ?? 0}
-          favoritesQuery={favoritesQuery}
         />
 
         <TraderOptions />

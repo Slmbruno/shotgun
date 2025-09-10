@@ -2,14 +2,22 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
 import usePaginatedUserTokenTransactions from "../_hooks/usePaginatedUserTokenTransactions"
+import { useTradesData } from "../_hooks/useTradesData"
 import { useDateFormatter } from "@shotgun/hooks"
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+import { getEmojiFromExtra } from "~/app/traders/_components/TraderHeader"
 
+import { TraderType } from "@shotgun/types"
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
-import { formartSmartNumberWithPrecisionCallback, formatSmartNumber } from "@shotgun/utils/format"
+import {
+  formartSmartNumberWithPrecisionCallback,
+  formatAddress,
+  formatSmartNumber,
+} from "@shotgun/utils/format"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import type {
@@ -28,7 +36,7 @@ import { Candle } from "~/app/trade/spot/CandleBuilder"
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { SHOTGUN_RESOLUTIONS } from "~/app/trade/spot/utils"
 import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
-import { solanaApiBaseUrl } from "~/constants"
+import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 type ChartData = {
@@ -135,8 +143,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const tvWidgetRef = useRef<IChartingLibraryWidget | null>(null)
   const marksRef = useRef<Event[]>([])
 
-  const safeSpotWallets = useMemo(() => spotWallets ?? [], [spotWallets])
-
   const timeframe = useMemo(() => {
     if (!currentTimeframe) return null
     return {
@@ -147,16 +153,21 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
   usePaginatedUserTokenTransactions(
     solanaApiBaseUrl,
-    safeSpotWallets,
+    spotWallets,
     tokenInfo.metadata.address,
     timeframe,
     addUserTransactions
   )
 
+  const { favoritesTrades } = useTradesData(null)
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
+    type: TraderType.SPOT,
+  })
+
   useEffect(() => {
     const tokenTransactions: UserTradeForChart[] = []
 
-    safeSpotWallets.forEach((wallet) => {
+    spotWallets.forEach((wallet) => {
       const txs = userTransactions[wallet.address]?.[tokenInfo.metadata.address]
 
       const mappedTxs = txs?.map((trade) => ({
@@ -181,7 +192,55 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         }) as Event
     )
     addMarks(txMarks)
-  }, [userTransactions, tokenInfo.metadata.address, isMarketCap, safeSpotWallets, addMarks])
+  }, [userTransactions, tokenInfo.metadata.address, isMarketCap, spotWallets, addMarks])
+
+  useEffect(() => {
+    const favoritesMarks: Event[] = []
+    const walletKeys = Object.keys(favoritesTrades)
+
+    if (walletKeys.length === 0) return
+
+    for (const walletAddress of walletKeys) {
+      const walletData = favoritesTrades[walletAddress]
+
+      if (!walletData?.trades) continue
+
+      for (const trade of walletData.trades) {
+        const favoriteTrader = favorites?.find((fav) => fav.wallet === trade.wallet)
+
+        let traderEmoji = "👤"
+
+        if (favoriteTrader) {
+          traderEmoji =
+            getEmojiFromExtra(favoriteTrader.extra) || favoriteTrader.name?.slice(0, 2) || "👤"
+        }
+
+        favoritesMarks.push({
+          kind: trade.kind === "buy" ? "FAV_BOUGHT" : "FAV_SOLD",
+          price: trade.price.usd,
+          time: trade.time,
+          volume: trade.volume.usd,
+          emoji: traderEmoji,
+          name: favoriteTrader?.name,
+          address: trade.wallet,
+        })
+      }
+    }
+
+    if (favoritesMarks.length > 0) {
+      addMarks(favoritesMarks)
+    }
+  }, [favoritesTrades, favorites, addMarks])
+
+  useEffect(() => {
+    if (!isChartReady || !tvWidgetRef.current) return
+
+    try {
+      tvWidgetRef.current.activeChart().clearMarks()
+    } catch (error) {
+      console.error("Error clearing marks on favorites change:", error)
+    }
+  }, [favorites, isChartReady])
 
   useEffect(() => {
     marksRef.current = marks
@@ -280,14 +339,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
             if (newEvents.length > 0) {
               console.log("[INITIAL MARKS - ADDING TO STORE]:", newEvents)
-              addMarks(
-                newEvents.map((e) => ({
-                  kind: e.kind,
-                  price: e.price,
-                  time: e.time,
-                  volume: e.volume,
-                }))
-              )
+              addMarks(newEvents)
             }
           }
 
@@ -403,6 +455,29 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           }
         }
 
+        const createEmojiTradeMark = (
+          entry: Event,
+          name: string | undefined,
+          address: string,
+          action: string,
+          color: string,
+          emoji: string
+        ) => {
+          const volume = "$" + formatSmartNumber(entry.volume || 0)
+          const price = "$" + formatSmartNumber(entry.price || 0)
+
+          return {
+            id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+            time: entry.time,
+            text: `${name ?? formatAddress(address, 1)} ${action} ${volume} at ${price} USD`,
+            color,
+            label: emoji,
+            minSize: 28,
+            labelFontSize: 20,
+            borderColor: color,
+          }
+        }
+
         const getMigratedText = (entry: Event) => {
           return `Token migrated at ${new Date(entry.time * 1000).toLocaleString("en-US", { timeZone, month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: false })}`
         }
@@ -418,6 +493,24 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
                 return createTradeMark(entry, "You", "bought", "green", "You")
               case "USER_SOLD":
                 return createTradeMark(entry, "You", "sold", "red", "You")
+              case "FAV_BOUGHT":
+                return createEmojiTradeMark(
+                  entry,
+                  entry.name,
+                  entry.address,
+                  "bought",
+                  "green",
+                  entry.emoji
+                )
+              case "FAV_SOLD":
+                return createEmojiTradeMark(
+                  entry,
+                  entry.name,
+                  entry.address,
+                  "sold",
+                  "red",
+                  entry.emoji
+                )
               case "MIGRATED":
                 return {
                   ...defaultLabel,
