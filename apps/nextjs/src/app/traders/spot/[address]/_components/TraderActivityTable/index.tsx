@@ -1,10 +1,10 @@
 import React, { useCallback, useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
+import { useQuery } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
-import { useTradeActivityQuery } from "@shotgun/hooks/spot"
-import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Loader from "~/components/Loader"
@@ -19,10 +19,12 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
+import { SOL_ADDRESS, USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
+import handleApiResponse from "@shotgun/utils/api"
 
-import { spotApiBaseUrl } from "~/constants"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { useTablesStore } from "~/stores/tableDateFormat"
 import { columns } from "./columns"
@@ -30,10 +32,62 @@ import { columns } from "./columns"
 const PAGE_SIZE = 20
 const ESTIMATED_ROW_HEIGHT = 40
 
+type Trade = {
+  from: {
+    address: string
+    amount: number
+    price_usd: number
+    token: { name: string; image: string; symbol: string; decimals: number }
+  }
+  price: { usd: number; sol: number }
+  program: string
+  time: number
+  to: {
+    address: string
+    amount: number
+    price_usd: number
+    token: { name: string; image: string; symbol: string; decimals: number }
+  }
+  tx: string
+  volume: { usd: number; sol: number }
+  wallet: string
+}
+
+const getWalletTrades = async (walletAddress: string) => {
+  const res = await fetch(`${solanaApiBaseUrl}/wallet/${walletAddress}/trades`)
+  return handleApiResponse<{
+    cursor: string
+    trades: Trade[]
+  }>(res)
+}
+
+const useWalletTradesQuery = (walletAddress: string) => {
+  return useQuery({
+    queryKey: ["walletTrades", walletAddress],
+    queryFn: () => getWalletTrades(walletAddress),
+  })
+}
+
 type Props = {
   trader?: boolean
   traderAddress?: string
   search?: string
+}
+
+const addressesByPriority = [USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS, SOL_ADDRESS]
+
+export function validateTradeKind(trade: Trade): "BUY" | "SELL" {
+  for (const address of addressesByPriority) {
+    if (trade.to.address === address) {
+      return "SELL"
+    }
+
+    if (trade.from.address === address) {
+      return "BUY"
+    }
+  }
+
+  return "BUY"
 }
 
 const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) => {
@@ -42,13 +96,11 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
-    walletAddress: traderAddress ?? address,
-    chain: ChainKeys.SOLANA,
-  })
+  const containerRef = React.useRef<HTMLDivElement>(null)
+
+  const { data, isFetching, isLoading } = useWalletTradesQuery(traderAddress ?? address)
 
   const { spotWallets } = useWalletDataClient()
-  const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -66,13 +118,33 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
       return Array(PAGE_SIZE).fill({}) as (TradeActivity & { maxValue: number })[]
     }
 
-    const maxUSDValue = Math.max(
-      ...(data?.pages.flatMap((page) => page.swapActions) ?? []).map(
-        (trade) => trade.amount * trade.price
-      )
-    )
+    const formattedTrades: TradeActivity[] = (data?.trades ?? []).map((trade) => {
+      const isBuy = validateTradeKind(trade) === "BUY"
 
-    return (data?.pages.flatMap((page) => page.swapActions) ?? [])
+      const relevantData = isBuy ? trade.to : trade.from
+
+      return {
+        chain: ChainKeys.SOLANA,
+        wallet_address: trade.wallet,
+        token: {
+          denom: relevantData.token.symbol,
+          chain: ChainKeys.SOLANA,
+          token_address: relevantData.address,
+          decimals: relevantData.token.decimals,
+          image: relevantData.token.image,
+        },
+        transaction_id: trade.tx,
+        block_number: 0,
+        block_time: trade.time,
+        action_type: isBuy ? "BUY" : "SELL",
+        amount: relevantData.amount,
+        price: relevantData.price_usd,
+      }
+    })
+
+    const maxUSDValue = Math.max(...formattedTrades.map((trade) => trade.amount * trade.price))
+
+    return formattedTrades
       .map((trade) => ({
         ...trade,
         maxValue: maxUSDValue,
@@ -84,7 +156,7 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
           (trade.token.token_address.toLowerCase().includes(search?.toLowerCase() ?? "") ||
             trade.token.denom?.toLowerCase().includes(search?.toLowerCase() ?? ""))
       )
-  }, [data?.pages, isLoading, search])
+  }, [data?.trades, isLoading, search])
 
   const columnsData = useMemo(
     () =>
@@ -157,11 +229,7 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
         </TableHeader>
       </table>
 
-      <div
-        ref={containerRef}
-        className="custom-scrollbar relative size-full overflow-auto"
-        onScroll={onScroll}
-      >
+      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
             className="grid"

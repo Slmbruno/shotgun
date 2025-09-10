@@ -1,11 +1,11 @@
 "use client"
 
-import { useCallback, useMemo } from "react"
+import { useCallback, useMemo, useRef } from "react"
+import { useQuery } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
-import { useTradeActivityQuery } from "@shotgun/hooks/spot"
-import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
+import { useColumnVisibility } from "~/hooks"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
@@ -22,13 +22,49 @@ import { SortDir } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
+import handleApiResponse from "@shotgun/utils/api"
 
-import { spotApiBaseUrl } from "~/constants"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import { validateTradeKind } from "../TraderActivityTable"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 20
 const ESTIMATED_ROW_HEIGHT = 40
+
+const getWalletTokenTrades = async (walletAddress: string, tokenAddress: string) => {
+  const res = await fetch(`${solanaApiBaseUrl}/wallet/${walletAddress}/trades/${tokenAddress}`)
+  return handleApiResponse<{
+    cursor: string
+    trades: {
+      from: {
+        address: string
+        amount: number
+        price_usd: number
+        token: { name: string; image: string; symbol: string; decimals: number }
+      }
+      price: { usd: number; sol: number }
+      program: string
+      time: number
+      to: {
+        address: string
+        amount: number
+        price_usd: number
+        token: { name: string; image: string; symbol: string; decimals: number }
+      }
+      tx: string
+      volume: { usd: number; sol: number }
+      wallet: string
+    }[]
+  }>(res)
+}
+
+const useWalletTokenTradesQuery = (walletAddress: string, tokenAddress: string) => {
+  return useQuery({
+    queryKey: ["walletTokenTrades", walletAddress, tokenAddress],
+    queryFn: () => getWalletTokenTrades(walletAddress, tokenAddress),
+  })
+}
 
 type Props = {
   walletAddress: string
@@ -37,14 +73,8 @@ type Props = {
 
 const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   const isDesktop = useIsDesktop()
-
-  const { data, fetchNextPage, isFetching, isLoading } = useTradeActivityQuery(spotApiBaseUrl, {
-    walletAddress,
-    tokenAddress,
-    chain: ChainKeys.SOLANA,
-  })
-
-  const { containerRef, onScroll } = useInfiniteScroll({ fetchNextPage, isFetching })
+  const containerRef = useRef<HTMLDivElement>(null)
+  const { data, isFetching, isLoading } = useWalletTokenTradesQuery(walletAddress, tokenAddress)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -69,8 +99,31 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
       return Array(PAGE_SIZE).fill({}) as TradeActivity[]
     }
 
-    return data?.pages.flatMap((page) => page.swapActions) ?? []
-  }, [data?.pages, isLoading])
+    const formattedTrades: TradeActivity[] = (data?.trades ?? []).map((trade) => {
+      const isBuy = validateTradeKind(trade) === "BUY"
+      const relevantData = isBuy ? trade.to : trade.from
+
+      return {
+        chain: ChainKeys.SOLANA,
+        wallet_address: trade.wallet,
+        token: {
+          denom: relevantData.token.symbol,
+          chain: ChainKeys.SOLANA,
+          token_address: relevantData.address,
+          decimals: relevantData.token.decimals,
+          image: relevantData.token.image,
+        },
+        transaction_id: trade.tx,
+        block_number: 0,
+        block_time: trade.time,
+        action_type: isBuy ? "BUY" : "SELL",
+        amount: relevantData.amount,
+        price: relevantData.price_usd,
+      }
+    })
+
+    return formattedTrades
+  }, [data?.trades, isLoading])
 
   const table = useReactTable<TradeActivity>({
     data: flatData,
@@ -118,11 +171,7 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
         </TableHeader>
       </table>
 
-      <div
-        ref={containerRef}
-        onScroll={onScroll}
-        className="custom-scrollbar relative size-full overflow-auto"
-      >
+      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
         <table className={cn("size-full caption-bottom border-collapse")}>
           <TableBody
             className="grid"
