@@ -239,6 +239,7 @@ export type TrenchData = {
   holders: number
   dex_paid: boolean
   insiders_percent: number
+  dev_address: string | null
   image_url: string
   liquidity: number
   market: Market

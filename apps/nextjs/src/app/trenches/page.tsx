@@ -2,6 +2,7 @@
 
 import React, { useState } from "react"
 
+import BlacklistDialog from "./_components/BlacklistDialog"
 import Trench from "./_components/Trench"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
@@ -24,6 +25,7 @@ const TrenchesPage = () => {
           <h1 className="text-2xl">Trenches</h1>
 
           <div className="flex items-center gap-4">
+            <BlacklistDialog />
             <WalletsDropdown trading />
           </div>
         </div>

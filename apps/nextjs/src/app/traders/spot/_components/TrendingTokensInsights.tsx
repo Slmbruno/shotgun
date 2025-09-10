@@ -35,6 +35,7 @@ const TrendingTokensInsights = () => {
               token={token.metadata.symbol ?? ""}
               market={token.pool.market}
               percent={token.pool.curve_percent}
+              devAddress={token.metadata.dev_address}
               image={token.metadata.image ?? ""}
             />
 

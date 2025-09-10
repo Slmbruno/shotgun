@@ -11,11 +11,12 @@ import Loader from "~/components/Loader"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
+import { useBlacklistStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import useTrenchesStore from "../useTrenchesStore"
 import useTrenchesWebSocketClient from "../useTrenchesWebSocket"
-import { isFilterValid } from "../utils"
+import { isFilterValid, isTokenBlacklisted } from "../utils"
 import TokenRow from "./TokenRow"
 import TrenchFiltersDialog from "./TrenchFiltersDialog"
 
@@ -32,6 +33,8 @@ const sortBy: Record<CurveStatus, keyof TrenchData> = {
 }
 
 const Trench = ({ title, pageKey, trenchType }: Props) => {
+  const blacklistItems = useBlacklistStore((s) => s.items)
+
   const { pause, resume, isPaused } = useTrenchesWebSocketClient()
   const parentRef = useRef<HTMLDivElement>(null)
 
@@ -46,9 +49,23 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
 
   const data = useMemo(() => {
     return Object.values(trenches)
-      .filter((trench) => trench.curve_status === trenchType && isFilterValid(trench, filters))
+      .filter(
+        (trench) =>
+          trench.curve_status === trenchType &&
+          isFilterValid(trench, filters) &&
+          !isTokenBlacklisted(
+            {
+              address: trench.token_address,
+              dev_address: trench.dev_address,
+              name: trench.name,
+              symbol: trench.symbol,
+            },
+            blacklistItems,
+            false
+          )
+      )
       .sort((a, b) => Number(b[sortBy[trenchType]]) - Number(a[sortBy[trenchType]]))
-  }, [filters, trenchType, trenches])
+  }, [filters, trenchType, trenches, blacklistItems])
 
   const isLarge = useMediaQuery("(min-width: 1536px)")
 

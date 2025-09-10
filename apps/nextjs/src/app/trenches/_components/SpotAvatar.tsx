@@ -1,5 +1,7 @@
 import { useMemo, useRef, useState } from "react"
+import { ChefHat, Eye, EyeOff } from "lucide-react"
 import { createPortal } from "react-dom"
+import { toast } from "sonner"
 
 import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { GoogleLens } from "~/components/icons"
@@ -8,9 +10,12 @@ import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Market } from "@shotgun/types/trenches"
+import { useBlacklistStore } from "@shotgun/zustand"
 
 import CurveIndicator from "./CurveIndicator"
 import { GRADUATED_COLORS } from "./TokenRow"
+
+const BORDER_SIZE = 6
 
 type Props = {
   token: string
@@ -19,7 +24,8 @@ type Props = {
   graduated: boolean
   size?: number
   image: string | undefined
-  address: string | undefined
+  address: string
+  devAddress: string | null
 }
 
 export const SpotAvatar = ({
@@ -30,22 +36,34 @@ export const SpotAvatar = ({
   size = 65,
   address,
   graduated,
+  devAddress,
 }: Props) => {
-  const marketData = useMemo(() => getMarketData(market), [market])
-  const borderSize = 6
-
   const [isHovered, setIsHovered] = useState(false)
   const [hoverPosition, setHoverPosition] = useState<{ left: number; top: number } | null>(null)
+
+  const items = useBlacklistStore((s) => s.items)
+  const actions = useBlacklistStore((s) => s.actions)
+
   const avatarRef = useRef<HTMLDivElement>(null)
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
+  const marketData = useMemo(() => getMarketData(market), [market])
+
+  const isHidden = useMemo(
+    () => items.some((item) => item.type === "token" && item.value === address),
+    [items, address]
+  )
+
   const enterHover = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+
     setIsHovered(true)
+
     if (avatarRef.current) {
       const rect = avatarRef.current.getBoundingClientRect()
+
       setHoverPosition({
-        left: rect.left + borderSize / 2,
+        left: rect.left + BORDER_SIZE / 2,
         top: rect.bottom + 5,
       })
     }
@@ -53,6 +71,7 @@ export const SpotAvatar = ({
 
   const leaveHover = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+
     hoverTimeoutRef.current = setTimeout(() => {
       setIsHovered(false)
       setHoverPosition(null)
@@ -69,6 +88,29 @@ export const SpotAvatar = ({
     )
   }
 
+  const handleClick = (e: React.MouseEvent, type: "token" | "dev") => {
+    e.stopPropagation()
+    e.preventDefault()
+
+    const tokenItem = {
+      value: type === "token" ? address : (devAddress ?? ""),
+      type,
+      createdAt: Date.now(),
+    }
+
+    if (isHidden) {
+      actions.removeItem(tokenItem)
+    } else {
+      actions.addItem(tokenItem)
+      toast.success(type === "token" ? "Token has been hidden" : "Dev has been hidden")
+    }
+  }
+
+  const handleMouseUp = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    e.preventDefault()
+  }
+
   return (
     <div
       ref={avatarRef}
@@ -76,14 +118,43 @@ export const SpotAvatar = ({
       onMouseLeave={leaveHover}
       className="relative shrink-0"
       style={{ width: size, height: size }}
+      onClick={(e) => e.stopPropagation()}
     >
       <CurveIndicator
         colors={graduated ? GRADUATED_COLORS : marketData.color}
         percent={graduated ? 100 : percent}
-        borderSize={borderSize / 2}
+        borderSize={BORDER_SIZE / 2}
         size={size}
         opacity={0.6}
       />
+
+      <div className="absolute top-0 left-0 z-10 hidden flex-col gap-2 group-hover:flex">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              onClick={(e) => handleClick(e, "token")}
+              onMouseUp={handleMouseUp}
+              className="hover:bg-accent hover:text-primary text-foreground-secondary bg-popover grid size-5 place-content-center rounded border"
+            >
+              {isHidden ? <Eye className="size-3" /> : <EyeOff className="size-3" />}
+            </button>
+          </TooltipTrigger>
+          <TooltipContent sideOffset={10}>{isHidden ? "Show Token" : "Hide Token"}</TooltipContent>
+        </Tooltip>
+
+        {devAddress && (
+          <Tooltip>
+            <TooltipTrigger
+              onClick={(e) => handleClick(e, "dev")}
+              onMouseUp={handleMouseUp}
+              className="hover:bg-accent hover:text-primary text-foreground-secondary bg-popover grid size-5 place-content-center rounded border"
+            >
+              <ChefHat className="size-3" />
+            </TooltipTrigger>
+            <TooltipContent sideOffset={10}>Blacklist Dev</TooltipContent>
+          </Tooltip>
+        )}
+      </div>
 
       <Tooltip>
         <TooltipTrigger
@@ -113,12 +184,12 @@ export const SpotAvatar = ({
             alt=""
             src={image}
             className="absolute-center border-background size-[56px] shrink-0 rounded-full border"
-            style={{ width: size - borderSize, height: size - borderSize }}
+            style={{ width: size - BORDER_SIZE, height: size - BORDER_SIZE }}
           />
         </div>
       ) : token.length > 0 ? (
         <div
-          style={{ width: size - borderSize, height: size - borderSize }}
+          style={{ width: size - BORDER_SIZE, height: size - BORDER_SIZE }}
           className="absolute-center border-background rounded-full border-2"
         >
           <p className="absolute-center text-foreground-tertiary text-4xl capitalize">
@@ -128,9 +199,9 @@ export const SpotAvatar = ({
       ) : (
         <div
           style={{
-            width: size - borderSize,
-            height: size - borderSize,
-            backgroundColor: generateColorFromText(address ?? ""),
+            width: size - BORDER_SIZE,
+            height: size - BORDER_SIZE,
+            backgroundColor: generateColorFromText(address),
           }}
           className="absolute-center border-background rounded-full border-2"
         >

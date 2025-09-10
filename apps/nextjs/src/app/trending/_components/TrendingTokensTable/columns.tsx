@@ -45,7 +45,7 @@ export const columns = [
   columnHelper.display({
     header: "Token",
     cell: ({ row }) => (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
         <SpotAvatar
           address={row.original.metadata.address}
           token={row.original.metadata.symbol ?? ""}
@@ -54,6 +54,7 @@ export const columns = [
           graduated={row.original.metadata.curve_status === CurveStatus.GRADUATED}
           image={row.original.metadata.image ?? undefined}
           size={58}
+          devAddress={row.original.metadata.dev_address}
         />
         <div className="flex flex-col gap-2 truncate">
           <div className="flex items-center gap-1">

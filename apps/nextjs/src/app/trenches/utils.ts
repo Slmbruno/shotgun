@@ -1,3 +1,4 @@
+import { BlacklistItem } from "@shotgun/types"
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 
@@ -97,4 +98,35 @@ export function isFilterValid(
     return false
 
   return true
+}
+
+export function isTokenBlacklisted(
+  token: {
+    address: string
+    dev_address?: string | null
+    symbol?: string | null
+    name?: string | null
+  },
+  blacklistItems: BlacklistItem[],
+  showHidden: boolean
+): boolean {
+  if (showHidden) {
+    return false
+  }
+
+  return blacklistItems.some((item) => {
+    switch (item.type) {
+      case "token":
+        return item.value === token.address
+      case "dev":
+        return item.value === token.dev_address
+      case "keyword":
+        return (
+          token.symbol?.toLowerCase().includes(item.value.toLowerCase()) ||
+          token.name?.toLowerCase().includes(item.value.toLowerCase())
+        )
+      default:
+        return false
+    }
+  })
 }

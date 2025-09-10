@@ -355,3 +355,11 @@ export type Mission = {
   completed_at: string | null
   category: MissionCategory
 }
+
+export type BlacklistType = "token" | "dev" | "keyword"
+
+export type BlacklistItem = {
+  value: string
+  type: BlacklistType
+  createdAt: number
+}

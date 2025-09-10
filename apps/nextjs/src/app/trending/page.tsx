@@ -1,13 +1,17 @@
 "use client"
 
 import React, { useState } from "react"
+import { Eye, EyeOff } from "lucide-react"
 
+import BlacklistDialog from "../trenches/_components/BlacklistDialog"
 import TradeBar from "./_components/TradeBar"
 import TrendingTokensTable from "./_components/TrendingTokensTable"
-import { TabSwitch } from "~/components/ui"
+import { Button, TabSwitch } from "~/components/ui"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { TrendingTokenTimeframe } from "@shotgun/types/trending"
+import { useBlacklistStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -16,6 +20,10 @@ const TokenDiscoveryPage = () => {
   const [tier, setTier] = useState<TrendingTokenTimeframe>("1h")
 
   const isDesktop = useIsDesktop()
+
+  const showHidden = useBlacklistStore((s) => s.showHidden)
+  const toggleShowHidden = useBlacklistStore((s) => s.actions.toggleShowHidden)
+
   return (
     <div className="mx-auto flex size-full flex-col p-2 lg:p-6">
       <div className="mb-4 flex items-center justify-between">
@@ -36,6 +44,24 @@ const TokenDiscoveryPage = () => {
               { label: "24h", value: "24h" },
             ]}
           />
+
+          <BlacklistDialog />
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                onClick={toggleShowHidden}
+                variant="ghost"
+                size="icon"
+                className="text-foreground-tertiary hover:text-foreground-secondary"
+              >
+                {showHidden ? <Eye /> : <EyeOff />}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>{showHidden ? "Hide Hidden" : "Show Hidden"}</p>
+            </TooltipContent>
+          </Tooltip>
 
           {isDesktop && <WalletsDropdown trading />}
 

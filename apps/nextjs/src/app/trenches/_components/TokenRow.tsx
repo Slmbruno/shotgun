@@ -242,6 +242,7 @@ const TokenRow = ({ data, pageKey }: { data: TrenchData; pageKey: TPageKey }) =>
                 market={data.market}
                 percent={data.curve_percent ?? 0}
                 image={data.image_url}
+                devAddress={data.dev_address}
               />
 
               <SpotMetadata data={data} pageKey={pageKey} />

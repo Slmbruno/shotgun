@@ -85,6 +85,7 @@ const SpotTradeHeader = () => {
               <SpotAvatar
                 size={52}
                 address={tokenAddress}
+                devAddress={tokenInfo?.metadata.dev_address ?? null}
                 token={tokenInfo?.metadata.symbol ?? ""}
                 market={tokenInfo?.pool.market ?? Market.BOOP}
                 percent={realTimeTokenInfo?.pool.curve_percent ?? 0}
@@ -307,6 +308,7 @@ const SpotTradeHeader = () => {
           <div className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
             <SpotAvatar
               size={36}
+              devAddress={tokenInfo?.metadata.dev_address ?? null}
               address={tokenAddress}
               token={tokenInfo?.metadata.symbol ?? ""}
               market={tokenInfo?.pool.market ?? Market.BOOP}

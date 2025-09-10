@@ -2,7 +2,13 @@
 
 import React, { useEffect } from "react"
 
-import { useAccountStore, usePerpsStore, useSettingsStore, useSpotStore } from "@shotgun/zustand"
+import {
+  useAccountStore,
+  useBlacklistStore,
+  usePerpsStore,
+  useSettingsStore,
+  useSpotStore,
+} from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 
@@ -13,11 +19,13 @@ const SettingsInitializer = ({ children }: { children: React.ReactNode }) => {
   const isInitializedSpot = useSpotStore((s) => s.isInitialized)
   const isInitializedPerps = usePerpsStore((s) => s.isInitialized)
   const isInitializedAccount = useAccountStore((s) => s.isInitialized)
+  const isInitializedBlacklist = useBlacklistStore((s) => s.isInitialized)
 
   const { initializeSettings: initializeSettings } = useSettingsStore((s) => s.actions)
   const { initializeSettings: initializePerpsSettings } = usePerpsStore((s) => s.actions)
   const { initializeSettings: initializeSpotSettings } = useSpotStore((s) => s.actions)
   const { initializeAccountStore } = useAccountStore((s) => s.actions)
+  const { initializeBlacklistStore } = useBlacklistStore((s) => s.actions)
 
   useEffect(() => {
     if (!isInitialized) {
@@ -42,6 +50,12 @@ const SettingsInitializer = ({ children }: { children: React.ReactNode }) => {
       void initializeAccountStore(apiBaseUrl, authToken)
     }
   }, [authToken, initializeAccountStore, isInitializedAccount])
+
+  useEffect(() => {
+    if (!isInitializedBlacklist) {
+      void initializeBlacklistStore(apiBaseUrl, authToken)
+    }
+  }, [authToken, initializeBlacklistStore, isInitializedBlacklist])
 
   return <>{children}</>
 }

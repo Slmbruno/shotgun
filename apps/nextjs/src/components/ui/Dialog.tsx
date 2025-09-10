@@ -39,7 +39,7 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const dialogVariants = cva(
   cn(
-    "absolute-center bg-popover from-background/0 to-foreground/[0.04] fixed z-50 flex w-full flex-col gap-4 border bg-gradient-to-b shadow-lg duration-200 sm:rounded-lg",
+    "absolute-center bg-popover fixed z-50 flex w-full flex-col gap-4 border shadow-lg duration-200 sm:rounded-lg",
     "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-center data-[state=open]:slide-in-from-center"
   ),
   {

@@ -23,6 +23,7 @@ export const columns = [
           token={row.original.metadata.address}
           image={row.original.metadata.image ?? undefined}
           size={40}
+          devAddress={row.original.metadata.dev_address}
         />
         <p className="max-w-24 truncate text-base font-medium group-hover:underline">
           {row.original.metadata.symbol}
