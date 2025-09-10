@@ -14,6 +14,7 @@ import { TimezoneId, timezoneMapping } from "@shotgun/constants"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import FeesPopover from "./FeesPopover"
 import { Button, Separator } from "./ui"
 import { Badge } from "./ui/Badge"
 import {
@@ -71,6 +72,8 @@ const FooterBar = () => {
       </div>
 
       <div className="flex items-center gap-2">
+        <FeesPopover />
+
         <Badge variant="positive" className="gap-1">
           <div className="bg-positive/40 animate relative flex size-3 items-center gap-1 rounded-full">
             <div className="text-positive bg-positive absolute-center size-2 animate-ping rounded-full" />
