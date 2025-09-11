@@ -10,9 +10,20 @@ import { apiBaseUrl } from "~/constants"
 
 type Props = { username: string }
 
+const USERNAME_RE = /^(?!.*(?:twitter|admin|search))[A-Za-z0-9_]{1,15}$/i
+function isValidTwitterUsername(value: string): boolean {
+  console.log(`Validating "${value}"`)
+  if (typeof value !== "string") return false
+  const v = value.startsWith("@") ? value.slice(1) : value
+  return USERNAME_RE.test(v)
+}
+
 export default function TwitterUserProfile({ username }: Props) {
+  const validUsername = isValidTwitterUsername(username) ? username : null
   const { formatDefault } = useCurrencyFormatter()
-  const { data, isError } = useTwitterProfileQuery(apiBaseUrl, username)
+  const { data, isError } = useTwitterProfileQuery(apiBaseUrl, username, {
+    enabled: !!validUsername,
+  })
 
   const joined = useMemo(() => {
     if (!data?.created_at) return null
@@ -21,7 +32,7 @@ export default function TwitterUserProfile({ username }: Props) {
     return new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(d)
   }, [data?.created_at])
 
-  if (isError || !data) return null
+  if (!validUsername || isError || !data) return null
 
   return (
     <div className="pointer-events-auto fixed z-[9999]">
