@@ -78,7 +78,10 @@ const TokenSocials = ({ data }: Props) => {
       <TooltipContent
         onClick={(e) => e.stopPropagation()}
         {...tooltipContentProps}
-        className={cn("max-h-[700px] overflow-auto", tooltipContentProps?.className)}
+        className={cn(
+          "max-h-[700px] overflow-auto !bg-transparent [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          tooltipContentProps?.className
+        )}
       >
         {content}
       </TooltipContent>
