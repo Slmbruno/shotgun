@@ -63,7 +63,7 @@ export const columns = [
             <WatchlistButton data={row.original} />
           </div>
 
-          <TokenSocials data={row.original.metadata} />
+          <TokenSocials key={row.original.metadata.address} data={row.original.metadata} />
         </div>
       </div>
     ),

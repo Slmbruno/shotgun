@@ -50,6 +50,20 @@ const useCurrencyFormatter = () => {
     (value?: number | string | null | undefined, signed?: SignedOption) => {
       if (value === null || value === undefined) return emptyValue
 
+      const numberValue = Number(value)
+      const sign = numberValue < 0 ? "-" : signed?.signed ? "+" : ""
+
+      const formattedValue = formatSmartNumber(numberValue)
+
+      return sign + formattedValue
+    },
+    []
+  )
+
+  const formatCurrencyDefault = useCallback(
+    (value?: number | string | null | undefined, signed?: SignedOption) => {
+      if (value === null || value === undefined) return emptyValue
+
       const numberValue = switchCurrencies(value)
       const sign = numberValue < 0 ? "-" : signed?.signed ? "+" : ""
 
@@ -63,7 +77,7 @@ const useCurrencyFormatter = () => {
   const formatCurrency = useCallback(
     (value?: number | string | null | undefined, options?: FormatCurrencyOptions) => {
       try {
-        return formatDefault(value, { signed: options?.signed })
+        return formatCurrencyDefault(value, { signed: options?.signed })
       } catch {
         console.log(`Formatting error, value: ${value}`)
       }
@@ -81,11 +95,12 @@ const useCurrencyFormatter = () => {
 
       return sign + prefix + formattedValue + suffix
     },
-    [prefix, suffix, switchCurrencies]
+    [prefix, suffix, switchCurrencies, formatCurrencyDefault]
   )
 
   return {
     formatDefault,
+    formatCurrencyDefault,
     formatCurrency,
     switchCurrencies,
   }

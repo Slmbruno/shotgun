@@ -39,6 +39,7 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
           />
 
           <TokenSocials
+            key={data.token_address}
             data={{
               address: data.token_address,
               symbol: data.symbol,

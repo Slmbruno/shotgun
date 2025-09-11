@@ -9,9 +9,12 @@ import XIcon from "public/socials/XIcon"
 import YoutubeIcon from "public/socials/YoutubeIcon"
 import { Tweet } from "react-tweet"
 
+import TwitterCommunityProfile from "../../../components/twitter/TwitterCommunityProfile"
+import TwitterUserProfile from "~/components/twitter/TwitterUserProfile"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TokenMetadata } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 
 type Props = {
   data: Omit<
@@ -27,13 +30,61 @@ type Props = {
   >
 }
 
+type TooltipContentProps = React.ComponentPropsWithoutRef<typeof TooltipContent>
+
+const extractIdFromPath = (url: string, pathSegment: string) => {
+  const regex = new RegExp(`/${pathSegment}/(\\d+)`)
+  const match = regex.exec(url)
+  return match ? match[1] : null
+}
+
+const getTwitterCommunityId = (url: string) => {
+  return extractIdFromPath(url, "communities")
+}
+
 const getTweetId = (url: string) => {
-  const exec = /\/status\/(\d+)/.exec(url)
-  return exec ? exec[1] : null
+  return extractIdFromPath(url, "status")
+}
+
+const getTwitterUsername = (url: string) => {
+  try {
+    const u = new URL(url)
+    const parts = u.pathname.split("/").filter(Boolean)
+    // ignore paths like /status/... or /communities/...
+    if (!parts.length) return null
+    return parts[0]
+  } catch {
+    return null
+  }
 }
 
 const TokenSocials = ({ data }: Props) => {
   const tweetId = data.twitter ? getTweetId(data.twitter) : null
+  const twitterUsername = data.twitter ? getTwitterUsername(data.twitter) : null
+  const communityId = data.twitter ? getTwitterCommunityId(data.twitter) : null
+
+  const renderTwitterLink = (
+    url: string,
+    icon: React.ReactNode,
+    content: React.ReactNode,
+    tooltipContentProps?: Partial<TooltipContentProps>
+  ) => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <a onClick={(e) => e.stopPropagation()} target="_blank" rel="noopener,noreferer" href={url}>
+          {icon}
+        </a>
+      </TooltipTrigger>
+      <TooltipContent
+        onClick={(e) => e.stopPropagation()}
+        {...tooltipContentProps}
+        className={cn("max-h-[700px] overflow-auto", tooltipContentProps?.className)}
+      >
+        {content}
+      </TooltipContent>
+    </Tooltip>
+  )
+
   return (
     <div className="flex items-center gap-2">
       {data.address.endsWith("pump") && (
@@ -48,41 +99,25 @@ const TokenSocials = ({ data }: Props) => {
       )}
 
       {data.twitter &&
-        (data.twitter.includes("/communities/") ? (
-          <a
-            onClick={(e) => e.stopPropagation()}
-            target="_blank"
-            rel="noopener,noreferer"
-            href={data.twitter}
-          >
-            <Users className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
-          </a>
-        ) : data.twitter.includes("/status/") ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <a
-                onClick={(e) => e.stopPropagation()}
-                target="_blank"
-                rel="noopener,noreferer"
-                href={data.twitter}
-              >
-                <Feather className="stroke-foreground-tertiary hover:stroke-foreground size-3" />
-              </a>
-            </TooltipTrigger>
-            <TooltipContent className="max-h-[700px] overflow-auto">
-              {tweetId && <Tweet id={tweetId} />}
-            </TooltipContent>
-          </Tooltip>
-        ) : (
-          <a
-            onClick={(e) => e.stopPropagation()}
-            target="_blank"
-            rel="noopener,noreferer"
-            href={data.twitter}
-          >
-            <XIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />
-          </a>
-        ))}
+        (data.twitter.includes("/communities/")
+          ? renderTwitterLink(
+              data.twitter,
+              <Users className="stroke-foreground-tertiary hover:stroke-foreground size-3" />,
+              communityId && <TwitterCommunityProfile id={communityId} />,
+              { side: "bottom", align: "end" }
+            )
+          : data.twitter.includes("/status/")
+            ? renderTwitterLink(
+                data.twitter,
+                <Feather className="stroke-foreground-tertiary hover:stroke-foreground size-3" />,
+                tweetId && <Tweet id={tweetId} />
+              )
+            : renderTwitterLink(
+                data.twitter,
+                <XIcon className="fill-foreground-tertiary hover:fill-foreground size-3" />,
+                twitterUsername && <TwitterUserProfile username={twitterUsername} />,
+                { side: "bottom", align: "end" }
+              ))}
 
       {data.website && (
         <a
@@ -156,4 +191,4 @@ const TokenSocials = ({ data }: Props) => {
   )
 }
 
-export default TokenSocials
+export default React.memo(TokenSocials)

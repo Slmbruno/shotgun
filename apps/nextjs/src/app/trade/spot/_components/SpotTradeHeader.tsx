@@ -106,7 +106,10 @@ const SpotTradeHeader = () => {
                   </p>
 
                   {realTimeTokenInfo?.metadata && (
-                    <TokenSocials data={realTimeTokenInfo.metadata} />
+                    <TokenSocials
+                      key={realTimeTokenInfo.metadata.address}
+                      data={realTimeTokenInfo.metadata}
+                    />
                   )}
                 </div>
               </div>
@@ -327,7 +330,12 @@ const SpotTradeHeader = () => {
                   {getTimeDifference(Number(realTimeTokenInfo?.metadata.created_time))}
                 </p>
 
-                {realTimeTokenInfo?.metadata && <TokenSocials data={realTimeTokenInfo.metadata} />}
+                {realTimeTokenInfo?.metadata && (
+                  <TokenSocials
+                    key={realTimeTokenInfo.metadata.address}
+                    data={realTimeTokenInfo.metadata}
+                  />
+                )}
               </div>
             </div>
 
