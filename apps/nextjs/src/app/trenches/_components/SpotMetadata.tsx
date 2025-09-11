@@ -2,6 +2,7 @@ import React from "react"
 import { Crown, User2 } from "lucide-react"
 
 import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
+import { TokenBadges } from "~/app/trenches/_components/TokenBadges"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -10,7 +11,6 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { Badges } from "./TokenRow"
 import TokenSocials from "./TokenSocials"
 
 type Props = {
@@ -18,7 +18,7 @@ type Props = {
   pageKey: TPageKey
 }
 
-const SpotMetadata = ({ data, pageKey }: Props) => {
+const SpotMetadata = ({ data }: Props) => {
   return (
     <div className="space-y-1 truncate">
       <div className="flex items-center gap-1 truncate">
@@ -78,7 +78,7 @@ const SpotMetadata = ({ data, pageKey }: Props) => {
         </div>
       </div>
 
-      <Badges data={data} className="hidden 2xl:flex" pageKey={pageKey} />
+      <TokenBadges data={data} className="hidden 2xl:flex" />
     </div>
   )
 }

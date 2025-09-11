@@ -4,9 +4,11 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  Activity,
   AlignHorizontalDistributeCenter,
   CircleDollarSign,
   Coins,
+  Flag,
   Gift,
   Layers2,
   Link2,
@@ -168,14 +170,29 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink
-                  asChild
+                <NavigationMenuTrigger
                   className={cn(navigationMenuTriggerStyle(), {
                     "text-primary!": startPath === "trenches",
                   })}
                 >
-                  <Link href="/trenches">Trenches</Link>
-                </NavigationMenuLink>
+                  Trenches
+                </NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[190px] gap-4">
+                    <li>
+                      <NavigationMenuLink asChild>
+                        <Link href="/trenches">
+                          Trenches <Activity size={16} />
+                        </Link>
+                      </NavigationMenuLink>
+                      <NavigationMenuLink asChild>
+                        <Link href="/trenches?view=Top+Movers">
+                          Top Movers <Flag size={16} />
+                        </Link>
+                      </NavigationMenuLink>
+                    </li>
+                  </ul>
+                </NavigationMenuContent>
               </NavigationMenuItem>
 
               <NavigationMenuItem>

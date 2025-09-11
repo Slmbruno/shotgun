@@ -1,93 +1,73 @@
 "use client"
 
-import React, { useState } from "react"
+import React from "react"
+import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import BlacklistDialog from "./_components/BlacklistDialog"
-import Trench from "./_components/Trench"
+import MainTab from "~/components/MainTab"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
-import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
-import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import TopMoversView from "./TopMoversView"
+import TrenchesView from "./TrenchesView"
+import { TopMoversWebSocketProvider } from "./useTopMoversWebSocket"
 import { TrenchesWebSocketClientProvider } from "./useTrenchesWebSocket"
 
-const TrenchesPage = () => {
-  const [mobileView, setMobileView] = useState<"new" | "graduating" | "graduated">("new")
+const tabs = ["Trenches", "Top Movers"]
 
-  const isDesktop = useIsDesktop()
+const TrenchesPage = () => {
+  const [{ view }, setParams] = useQueryStates({
+    view: parseAsStringLiteral(tabs).withDefault("Trenches"),
+  })
 
   return (
     <TrenchesWebSocketClientProvider>
-      <div className="mx-auto flex size-full flex-col gap-4 p-2 lg:p-6">
-        <div className="hidden items-center justify-between lg:flex">
-          <h1 className="text-2xl">Trenches</h1>
+      <TopMoversWebSocketProvider>
+        <div className="mx-auto flex size-full flex-col gap-4 p-2 lg:p-6">
+          <div className="hidden items-center justify-between lg:flex">
+            <MainTab
+              className="w-fit"
+              activeTab={view}
+              tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+              onChange={(tab) => setParams({ view: tab })}
+            />
 
-          <div className="flex items-center gap-4">
-            <BlacklistDialog />
-            <WalletsDropdown trading />
+            <div className="flex items-center gap-4">
+              <BlacklistDialog />
+              <WalletsDropdown trading />
+            </div>
+          </div>
+
+          {/* Main content area */}
+          {view === "Trenches" ? <TrenchesView /> : <TopMoversView />}
+
+          {/* Mobile main navigation */}
+          <div className="bg-background inset-x-0 bottom-0 z-50 border-t lg:hidden">
+            <div className="flex">
+              <button
+                className={cn(
+                  "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+                  view === "Trenches" && "text-primary"
+                )}
+                onClick={() => setParams({ view: "Trenches" })}
+              >
+                Trenches
+              </button>
+
+              <button
+                className={cn(
+                  "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+                  view === "Top Movers" && "text-primary"
+                )}
+                onClick={() => setParams({ view: "Top Movers" })}
+              >
+                Top Movers
+              </button>
+            </div>
           </div>
         </div>
-
-        <div className="flex min-h-0 flex-1 gap-5">
-          {(isDesktop || mobileView === "new") && (
-            <Trench
-              title="New Pairs"
-              pageKey={TPageKey.TRENCHES_NEW}
-              trenchType={CurveStatus.LATEST}
-            />
-          )}
-
-          {(isDesktop || mobileView === "graduating") && (
-            <Trench
-              title="Graduating"
-              pageKey={TPageKey.TRENCHES_GRADUATING}
-              trenchType={CurveStatus.GRADUATING}
-            />
-          )}
-
-          {(isDesktop || mobileView === "graduated") && (
-            <Trench
-              title="Graduated"
-              pageKey={TPageKey.TRENCHES_GRADUATED}
-              trenchType={CurveStatus.GRADUATED}
-            />
-          )}
-        </div>
-
-        <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
-          <button
-            className={cn(
-              "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-              mobileView === "new" && "text-primary"
-            )}
-            onClick={() => setMobileView("new")}
-          >
-            New Pairs
-          </button>
-
-          <button
-            className={cn(
-              "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-              mobileView === "graduating" && "text-primary"
-            )}
-            onClick={() => setMobileView("graduating")}
-          >
-            Graduating
-          </button>
-
-          <button
-            className={cn(
-              "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-              mobileView === "graduated" && "text-primary"
-            )}
-            onClick={() => setMobileView("graduated")}
-          >
-            Graduated
-          </button>
-        </div>
-      </div>
+      </TopMoversWebSocketProvider>
     </TrenchesWebSocketClientProvider>
   )
 }

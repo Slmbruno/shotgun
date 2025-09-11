@@ -1,4 +1,5 @@
 import { BlacklistItem } from "@shotgun/types"
+import { MarketCapTier } from "@shotgun/types/top-movers"
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 
@@ -129,4 +130,10 @@ export function isTokenBlacklisted(
         return false
     }
   })
+}
+
+export function getMarketCapTier(marketCap: number): MarketCapTier {
+  if (marketCap < 100_000) return MarketCapTier.SMALL
+  if (marketCap < 1_000_000) return MarketCapTier.MEDIUM
+  return MarketCapTier.LARGE
 }

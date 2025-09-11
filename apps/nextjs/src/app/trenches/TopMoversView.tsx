@@ -1,0 +1,87 @@
+"use client"
+
+import React, { useState } from "react"
+
+import TopMover from "~/app/trenches/_components/TopMover"
+
+import { MarketCapTier } from "@shotgun/types/top-movers"
+import { cn } from "@shotgun/utils"
+import { TPageKey } from "@shotgun/zustand/useSettingsStore"
+
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
+interface TopMoversViewProps {
+  className?: string
+}
+
+const TopMoversView = ({ className }: TopMoversViewProps) => {
+  const [topMoversMobileView, setTopMoversMobileView] = useState<"small" | "medium" | "large">(
+    "small"
+  )
+
+  const isDesktop = useIsDesktop()
+
+  return (
+    <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
+      <div className="flex min-h-0 flex-1 gap-5">
+        {(isDesktop || topMoversMobileView === "small") && (
+          <TopMover
+            title="Small Cap"
+            pageKey={TPageKey.TOP_MOVER_SMALL}
+            tier={MarketCapTier.SMALL}
+          />
+        )}
+
+        {(isDesktop || topMoversMobileView === "medium") && (
+          <TopMover
+            title="Medium Cap"
+            pageKey={TPageKey.TOP_MOVER_MEDIUM}
+            tier={MarketCapTier.MEDIUM}
+          />
+        )}
+
+        {(isDesktop || topMoversMobileView === "large") && (
+          <TopMover
+            title="Large Cap"
+            pageKey={TPageKey.TOP_MOVER_LARGE}
+            tier={MarketCapTier.LARGE}
+          />
+        )}
+      </div>
+
+      <div className="flex justify-between lg:hidden">
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            topMoversMobileView === "small" && "text-primary"
+          )}
+          onClick={() => setTopMoversMobileView("small")}
+        >
+          Small
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            topMoversMobileView === "medium" && "text-primary"
+          )}
+          onClick={() => setTopMoversMobileView("medium")}
+        >
+          Medium
+        </button>
+
+        <button
+          className={cn(
+            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
+            topMoversMobileView === "large" && "text-primary"
+          )}
+          onClick={() => setTopMoversMobileView("large")}
+        >
+          Large
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default TopMoversView

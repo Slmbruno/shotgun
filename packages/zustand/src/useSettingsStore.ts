@@ -64,6 +64,9 @@ export enum TPageKey {
   TRENCHES_NEW = "Trenches New",
   TRENCHES_GRADUATING = "Trenches Graduating",
   TRENCHES_GRADUATED = "Trenches Graduated",
+  TOP_MOVER_SMALL = "Top Mover Small",
+  TOP_MOVER_MEDIUM = "Top Mover Medium",
+  TOP_MOVER_LARGE = "Top Mover Large",
   SPOT_ADDRESS = "Spot Address",
 }
 
