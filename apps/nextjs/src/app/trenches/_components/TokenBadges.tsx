@@ -10,7 +10,7 @@ import { formatPercentage } from "@shotgun/utils/format"
 
 export const TokenBadges = ({ data, className }: { data: TrenchData; className?: string }) => {
   return (
-    <div className={cn("flex w-full items-center justify-between", className)}>
+    <div className={cn("flex w-full items-center gap-1.5", className)}>
       <Tooltip>
         <TooltipTrigger>
           <Badge
