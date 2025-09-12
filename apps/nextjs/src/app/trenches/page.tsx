@@ -1,14 +1,16 @@
 "use client"
 
-import React from "react"
+import React, { useEffect } from "react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import BlacklistDialog from "./_components/BlacklistDialog"
+import { FeatureEnabled } from "~/components/FeatureEnabled"
 import MainTab from "~/components/MainTab"
 import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { cn } from "@shotgun/utils"
 
+import { env } from "~/env"
 import TopMoversView from "./TopMoversView"
 import TrenchesView from "./TrenchesView"
 import { TopMoversWebSocketProvider } from "./useTopMoversWebSocket"
@@ -21,17 +23,25 @@ const TrenchesPage = () => {
     view: parseAsStringLiteral(tabs).withDefault("Trenches"),
   })
 
+  useEffect(() => {
+    if (env.NEXT_PUBLIC_QA_TESTING !== "true" && view !== "Trenches") {
+      void setParams({ view: "Trenches" })
+    }
+  }, [setParams, view])
+
   return (
     <TrenchesWebSocketClientProvider>
       <TopMoversWebSocketProvider>
         <div className="mx-auto flex size-full flex-col gap-4 p-2 lg:p-6">
-          <div className="hidden items-center justify-between lg:flex">
-            <MainTab
-              className="w-fit"
-              activeTab={view}
-              tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
-              onChange={(tab) => setParams({ view: tab })}
-            />
+          <div className="hidden items-center justify-end lg:flex">
+            <FeatureEnabled featureFlag="QA_TESTING">
+              <MainTab
+                className="w-fit"
+                activeTab={view}
+                tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+                onChange={(tab) => setParams({ view: tab })}
+              />
+            </FeatureEnabled>
 
             <div className="flex items-center gap-4">
               <BlacklistDialog />
