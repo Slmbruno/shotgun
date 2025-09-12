@@ -107,7 +107,7 @@ export const datafeed: IBasicDataFeed & { cleanupMarksSubscriptions?: () => void
             volume: Number(entry.v),
           }
         }),
-        { noData: false }
+        { noData: data.length === 0 }
       )
     } catch (error) {
       void onErrorCallback(error instanceof Error ? error.message : "Failed to fetch bars")
