@@ -175,7 +175,7 @@ export const marketInfoMap: Record<Market, MarketInfo> = {
   },
   [Market.METEORA_CURVE_MOONSHOT]: {
     label: "Moonshot",
-    color: ["#DEFE18", "#DEFE18", "#DEFE18"],
+    color: ["#FF88FE", "#FF77FF", "#FF67FF"],
     image: "/markets/with-border/moonshot.svg",
     graduatedImage: "/markets/graduated/with-border/moonshot.svg",
   },
@@ -205,7 +205,7 @@ export const marketInfoMap: Record<Market, MarketInfo> = {
   },
   [Market.MOONSHOT]: {
     label: "Moonit",
-    color: ["#FF88FE", "#FF77FF", "#FF67FF"],
+    color: ["#DEFE18", "#DEFE18", "#DEFE18"],
     image: "/markets/with-border/moonit.svg",
     graduatedImage: "/markets/graduated/with-border/moonit.svg",
   },
