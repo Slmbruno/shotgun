@@ -34,7 +34,7 @@ const TopMover = ({ title, pageKey, tier }: Props) => {
       onHoverResume={resume}
       data={data}
       isLoading={isLoading}
-      estimateSize={(isLarge: boolean) => (isLarge ? 125 : 159)}
+      estimateSize={(isLarge: boolean) => (isLarge ? 121 : 159)}
       getKey={(t) => t.token_address}
       renderRow={(t) => <TokenRow key={t.token_address} data={t} pageKey={pageKey} />}
       renderHeaderRight={() => <TradeBar amountPresetKey={pageKey} />}

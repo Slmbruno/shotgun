@@ -170,13 +170,15 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger
-                  className={cn(navigationMenuTriggerStyle(), {
-                    "text-primary!": startPath === "trenches",
-                  })}
-                >
-                  Trenches
-                </NavigationMenuTrigger>
+                <Link href="/trenches">
+                  <NavigationMenuTrigger
+                    className={cn(navigationMenuTriggerStyle(), {
+                      "text-primary!": startPath === "trenches",
+                    })}
+                  >
+                    Trenches
+                  </NavigationMenuTrigger>
+                </Link>
                 <NavigationMenuContent>
                   <ul className="grid w-[190px] gap-4">
                     <li>
