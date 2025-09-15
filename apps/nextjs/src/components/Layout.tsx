@@ -4,6 +4,7 @@ import AuthenticationOverlay from "./AuthenticationOverlay"
 import FooterBar from "./FooterBar"
 import Header from "./Header"
 import OnboardingWrapper from "./OnboardingWrapper"
+import { PnlTrackerWidget } from "./PnLTracker"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -18,6 +19,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <div className="relative mt-[var(--spacing-mobile-header)] h-[calc(100vh-(var(--spacing-mobile-header)))] w-full overflow-auto lg:mt-[var(--spacing-header)] lg:h-[calc(100vh-(var(--spacing-footer))-(var(--spacing-header)))]">
           {children}
         </div>
+
+        <PnlTrackerWidget />
 
         <FooterBar />
       </OnboardingWrapper>

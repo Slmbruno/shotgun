@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { useAbly, useConnectionStateListener } from "ably/react"
-import { Settings2 } from "lucide-react"
+import { LineChart, Settings2 } from "lucide-react"
 import DiscordIcon from "public/socials/DiscordIcon"
 import XIcon from "public/socials/XIcon"
 
@@ -38,6 +38,8 @@ const COMMON_TIMEZONES: { value: TimezoneId; label: string }[] = Object.entries(
 
 const FooterBar = () => {
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
+  const showPnLTracker = useSettingsStore((s) => s.pnlTracker)
+  const setShowPnLTracker = useSettingsStore((s) => s.actions.setShowPnLTracker)
 
   const { timeZone, setTimeZone } = useDateFormatter()
 
@@ -69,6 +71,11 @@ const FooterBar = () => {
         </TradePresetsDialog>
 
         <WalletsDropdown size="sm" perps />
+
+        <Button size="sm" variant="ghost" onClick={() => setShowPnLTracker(!showPnLTracker)}>
+          <LineChart className="size-3" />
+          PnL Tracker
+        </Button>
       </div>
 
       <div className="flex items-center gap-2">

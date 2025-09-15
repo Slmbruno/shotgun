@@ -27,7 +27,14 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
   const numberValue = Number(value)
   const absValue = Math.abs(numberValue)
 
-  const prefix = numberValue < 0 && !options?.absolute ? "-" : options?.signed ? "+" : ""
+  const prefix =
+    numberValue < 0 && !options?.absolute
+      ? "-"
+      : options?.signed
+        ? numberValue === 0
+          ? ""
+          : "+"
+        : ""
 
   if (options?.abbreviate && absValue >= 1_000) {
     return prefix + abbreviate(absValue, options)
@@ -49,7 +56,7 @@ export const formatPercentage = (
   const numberValue = Number(number)
   const absValue = Math.abs(numberValue)
 
-  const prefix = numberValue < 0 ? "-" : options?.signed ? "+" : ""
+  const prefix = numberValue < 0 ? "-" : options?.signed ? (numberValue === 0 ? "" : "+") : ""
 
   if (options?.abbreviate && absValue >= 1_000) {
     return prefix + abbreviate(absValue, options) + "%"

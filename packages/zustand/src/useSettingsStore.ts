@@ -25,6 +25,7 @@ interface Actions {
   setShowInstantTradingPanel: (value: boolean) => void
   setIsMarketCap: (value: boolean) => void
   setTradeMode: (mode: "fixed" | "percent") => void
+  setShowPnLTracker: (value: boolean) => void
 }
 
 export type TradingPreset = {
@@ -98,6 +99,7 @@ export interface SettingsStoreState {
   error: string | null
   isInitialized: boolean
   actions: Actions
+  pnlTracker: boolean
 }
 
 export const DEFAULT_PRESET: TradingPresetSettings = {
@@ -133,6 +135,7 @@ const initialState: Omit<
 > = {
   hideLowHoldings: false,
   tradesPanel: true,
+  pnlTracker: false,
   showInstantTradingPanel: false,
   isMarketCap: true,
   tradeMode: "percent",
@@ -269,6 +272,7 @@ const useSettingsStore = create<SettingsStoreState>()(
             isMarketCap: state.isMarketCap,
             showInstantTradingPanel: state.showInstantTradingPanel,
             tradeMode: state.tradeMode,
+            pnlTracker: state.pnlTracker,
           }
 
           set((state) => {
@@ -423,6 +427,12 @@ const useSettingsStore = create<SettingsStoreState>()(
         updateInstantTradingAmounts: (amounts: InstantTradingAmounts) => {
           set((state) => {
             state.instantTrading = amounts
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setShowPnLTracker: (value: boolean) => {
+          set((state) => {
+            state.pnlTracker = value
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
