@@ -5,7 +5,14 @@ import { immer } from "zustand/middleware/immer"
 import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import { PoolStats, PoolStatsTimeframe, SpotTransaction } from "@shotgun/types/spot"
-import { DevInfo, HoldersInfo, Pool, TokenInfo, TopTrader } from "@shotgun/types/trending"
+import {
+  DevInfo,
+  HoldersInfo,
+  Pool,
+  TokenFees,
+  TokenInfo,
+  TopTrader,
+} from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
@@ -95,6 +102,7 @@ interface SpotTradingState {
     updateWatchlist: (watchlist: SpotWatchlist) => void
 
     addUserTransactions: (txs: APIWalletTradeWithTokenAddress[]) => void
+    updateTokenFees: (tokenAddress: string, fees: TokenFees) => void
     updateVolumeInsights: (tokenAddress: string, volumeInsights: PoolStats) => void
 
     addTransaction: (tx: SpotTransaction) => void
@@ -450,6 +458,15 @@ const useSpotTradingStore = create<SpotTradingState>()(
               : null
             state.topHolders = state.topHolders
               ? state.topHolders.map((holder) => ({ ...holder, price }))
+              : null
+          })
+        },
+        updateTokenFees: (tokenAddress, fees) => {
+          if (get().currentTokenAddress !== tokenAddress) return
+
+          set((state) => {
+            state.realTimeTokenInfo = state.realTimeTokenInfo
+              ? { ...state.realTimeTokenInfo, global_fees: fees }
               : null
           })
         },

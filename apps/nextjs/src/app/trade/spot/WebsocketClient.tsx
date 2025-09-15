@@ -16,7 +16,7 @@ import { useFavoriteAssets } from "./hooks"
 import { useWalletBalancesStore } from "./_components/useWalletBalancesStore"
 
 import { PoolStats, SpotTransaction } from "@shotgun/types/spot"
-import { Pool, PoolPrice, TokenMetadata } from "@shotgun/types/trending"
+import { Pool, PoolPrice, TokenFees, TokenMetadata } from "@shotgun/types/trending"
 
 import { Candle, CandleBuilder } from "~/app/trade/spot/CandleBuilder"
 import {
@@ -67,6 +67,7 @@ type Room = TokenRoom | PriceRoom | PoolRoom
 
 type DataRecord =
   | (Pool & { type: "pool" })
+  | (TokenFees & { type: "fees" })
   | { price: number; type: "price" }
   | { holders: number; type: "holders" }
   | (TokenMetadata & { type: "metadata" })
@@ -317,6 +318,9 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                   break
                 case "holders":
                   actions.updateHolders(tokenAddress, { holders: item.holders })
+                  break
+                case "fees":
+                  actions.updateTokenFees(tokenAddress, item)
                   break
               }
               break
