@@ -79,9 +79,9 @@ export function isFilterValid(
   if (filters.volumeUsd.max !== null && item.volume > filters.volumeUsd.max) return false
   if (filters.marketCapUsd.min !== null && item.market_cap < filters.marketCapUsd.min) return false
   if (filters.marketCapUsd.max !== null && item.market_cap > filters.marketCapUsd.max) return false
-  if (filters.globalFeesSol.min !== null && item.global_fees < filters.globalFeesSol.min)
+  if (filters.globalFeesSol.min !== null && item.global_fees.t < filters.globalFeesSol.min)
     return false
-  if (filters.globalFeesSol.max !== null && item.global_fees > filters.globalFeesSol.max)
+  if (filters.globalFeesSol.max !== null && item.global_fees.t > filters.globalFeesSol.max)
     return false
   if (filters.txns.min !== null && item.txns < filters.txns.min) return false
   if (filters.txns.max !== null && item.txns > filters.txns.max) return false

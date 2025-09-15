@@ -67,7 +67,6 @@ const transformWSDataToChartFormat = (data: WalletTradeFull): APIWalletTradeWith
     time: data.time,
     wallet: data.wallet,
     tx: data.tx,
-    fees_paid: 0,
     pools: [],
     tokenAddress: isBuy ? data.to.address : data.from_.address,
   }

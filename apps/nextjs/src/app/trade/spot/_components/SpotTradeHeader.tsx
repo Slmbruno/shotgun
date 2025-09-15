@@ -209,7 +209,7 @@ const SpotTradeHeader = () => {
                   height={12}
                   className="size-3 shrink-0 rounded-full border"
                 />
-                {formatAmount(realTimeTokenInfo?.pool.global_fees, {
+                {formatAmount(realTimeTokenInfo?.global_fees.t, {
                   abbreviate: true,
                   precision: 2,
                 })}
@@ -454,13 +454,10 @@ const SpotTradeHeader = () => {
               height={12}
               className="size-3 shrink-0 rounded-full border"
             />
-            {formatAmount(
-              Number(realTimeTokenInfo?.pool.global_fees) / Number(solPrice.data?.price),
-              {
-                abbreviate: true,
-                precision: 2,
-              }
-            )}
+            {formatAmount(Number(realTimeTokenInfo?.global_fees.t) / Number(solPrice.data?.price), {
+              abbreviate: true,
+              precision: 2,
+            })}
           </div>
         </div>
 

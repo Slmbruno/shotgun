@@ -67,6 +67,16 @@ export type TokenMetadata = {
   curve_status: CurveStatus | null
 }
 
+// TODO
+/**
+ * @description t - trading
+ * @description p - priority
+ */
+export type TokenFees = {
+  t: number // trading
+  p: number // priority
+}
+
 export type Pool = {
   address: string
   market: Market
@@ -83,7 +93,6 @@ export type Pool = {
   burnt: number
   curve_percent: number
   txns: number
-  global_fees: number
 }
 
 export type PoolPrice = {
@@ -108,6 +117,7 @@ export type TokenInfo = {
   pool: Pool
   risk: Risk
   dex_paid: boolean
+  global_fees: TokenFees
 }
 
 export type DevInfo = {

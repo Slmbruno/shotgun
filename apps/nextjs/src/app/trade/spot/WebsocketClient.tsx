@@ -304,7 +304,6 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
                     blacklist: item.blacklist,
                     burnt: item.burnt,
                     curve_percent: item.curve_percent,
-                    global_fees: item.global_fees,
                   })
                   break
                 // case "price":

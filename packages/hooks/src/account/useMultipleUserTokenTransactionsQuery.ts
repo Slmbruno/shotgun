@@ -7,7 +7,6 @@ import handleApiResponse from "@shotgun/utils/api"
 import { queryKeys } from "./queryKeys"
 
 export type APIWalletTrade = SpotTransaction & {
-  fees_paid: number
   pools: string[]
 }
 

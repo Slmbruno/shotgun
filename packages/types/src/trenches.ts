@@ -1,4 +1,4 @@
-import { CurveStatus } from "./trending"
+import { CurveStatus, TokenFees } from "./trending"
 
 type Risk = {
   name: string
@@ -235,12 +235,12 @@ export type TrenchData = {
   curve_percent: number | null
   dev_percent: number
   discord: string | null
-  global_fees: number
   holders: number
   dex_paid: boolean
   insiders_percent: number
   dev_address: string | null
   image_url: string
+  global_fees: TokenFees
   liquidity: number
   market: Market
   dev_migrations: number
