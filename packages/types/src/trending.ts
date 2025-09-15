@@ -28,6 +28,7 @@ export type TrendingTokenInfo = {
   stats: TokenStats
   holders: HoldersInfo
   migrated: number | null
+  global_fees: TokenFees
 }
 
 export type TokenStats = {
