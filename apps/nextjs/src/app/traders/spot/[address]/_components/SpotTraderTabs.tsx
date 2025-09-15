@@ -91,7 +91,7 @@ const SpotTraderTabs = ({
 
           {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
 
-          <CloseAccountsButton selectedWallets={walletAddresses} />
+          {isPortfolio && <CloseAccountsButton selectedWallets={walletAddresses} />}
         </div>
       </div>
 
