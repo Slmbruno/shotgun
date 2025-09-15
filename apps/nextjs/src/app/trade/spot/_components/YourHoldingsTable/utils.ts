@@ -4,7 +4,38 @@ import { SOL_ADDRESS, USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS } from "@shot
 
 import { PortfolioHoldings } from "."
 
-const isStablecoin = (tokenAddress: string) => {
+// Recursive function to split sell amount between wallets
+export const splitSellAmount = (
+  wallets: { wallet: string; amount: number }[],
+  remainingAmount: number
+): { wallet: string; amount: number; sellAmount: number }[] => {
+  if (wallets.length === 0 || remainingAmount <= 0) return []
+
+  // Try to split equally among all wallets
+  const equalSplit = remainingAmount / wallets.length
+  const allWalletsHaveEnoughBalance = wallets.every(({ amount }) => amount >= equalSplit)
+
+  if (allWalletsHaveEnoughBalance) {
+    return wallets.map(({ wallet, amount }) => ({ wallet, amount, sellAmount: equalSplit }))
+  }
+
+  // Find wallet with lowest balance
+  const lowestBalanceWallet = wallets.reduce((min, { amount }) =>
+    amount < min.amount ? { wallet: min.wallet, amount } : min
+  )
+
+  const cappedResult = [{ ...lowestBalanceWallet, sellAmount: lowestBalanceWallet.amount }]
+
+  // Recursively split the remaining amount
+  const remainingResults = splitSellAmount(
+    wallets.filter((w) => w.wallet !== lowestBalanceWallet.wallet),
+    remainingAmount - lowestBalanceWallet.amount
+  )
+
+  return [...cappedResult, ...remainingResults]
+}
+
+export const isStablecoin = (tokenAddress: string) => {
   return (
     tokenAddress === SOL_ADDRESS ||
     tokenAddress === USDC_SOL_ADDRESS ||

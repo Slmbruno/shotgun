@@ -13,14 +13,19 @@ type Props = {
 
 const SellActionsCell = ({ row }: Props) => {
   const [isBurnDialogOpen, setIsBurnDialogOpen] = useState<boolean>(false)
+
   const hasBallance = row.balanceValue > 0
+
+  const walletAddresses = Array.isArray(row.wallet_address)
+    ? row.wallet_address
+    : [row.wallet_address]
 
   return (
     <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-      {row.balanceValue > 0 && row.balanceValue < MAX_BURN_USD_AMOUNT && (
+      {hasBallance && row.balanceValue < MAX_BURN_USD_AMOUNT && (
         <BurnTokenDialog
           tokenAddress={row.token_address}
-          walletAddress={row.wallet_address}
+          walletAddresses={walletAddresses}
           isOpen={isBurnDialogOpen}
           setIsOpen={setIsBurnDialogOpen}
         />
@@ -51,7 +56,7 @@ const SellActionsCell = ({ row }: Props) => {
               decimals: row.decimals,
               image: row.token?.image ?? "",
             }}
-            walletAddress={row.wallet_address}
+            walletAddresses={walletAddresses}
           />
         </div>
       )}

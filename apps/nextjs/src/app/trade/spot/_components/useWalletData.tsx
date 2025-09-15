@@ -3,10 +3,10 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo } from "react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
-import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
+import { WalletBalances } from "@shotgun/types/pulsar"
 import { SOL_ADDRESS, USDC_SOL_ADDRESS } from "@shotgun/types/solana"
 import { useAccountStore } from "@shotgun/zustand"
 

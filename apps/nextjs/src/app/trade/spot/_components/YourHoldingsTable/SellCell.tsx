@@ -33,11 +33,11 @@ type Props = {
     decimals: number | null
     image: string
   }
-  walletAddress: string
+  walletAddresses: string[]
   isMigrating?: boolean
 }
 
-const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
+const SellCell = React.memo(({ token, walletAddresses, isMigrating }: Props) => {
   const [showDialog, setShowDialog] = useState(false)
   const [amount, setAmount] = useState("0")
   const [percentage, setPercentage] = useState("0")
@@ -53,10 +53,11 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
   const { walletBalances } = useWalletDataClient()
   const batchSwapMutation = useBatchSwapMutation()
 
-  const tokenBalance = useMemo(
-    () => Number(walletBalances?.[walletAddress]?.[token.address]?.balance ?? 0),
-    [walletBalances, walletAddress, token.address]
-  )
+  const tokenBalance = useMemo(() => {
+    return walletAddresses.reduce((acc, walletAddress) => {
+      return acc + Number(walletBalances?.[walletAddress]?.[token.address]?.balance ?? 0)
+    }, 0)
+  }, [walletBalances, walletAddresses, token.address])
 
   useEffect(() => {
     // Set default values to full amount when dialog opens
@@ -68,44 +69,91 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
   }, [showDialog, tokenBalance, token.decimals])
 
   const validateSwap = useCallback(() => {
-    let error = ""
-
-    const solBalance = walletBalances?.[walletAddress]?.[SOL_ADDRESS]?.balance
-
-    if (!solBalance || !Number(solBalance)) error = `No SOL in wallet`
-
-    if (error !== "") {
+    if (!token.decimals) {
       validArgs.current = null
-      invalidWallets.current = [{ address: walletAddress, error }]
+      invalidWallets.current = []
       return null
     }
 
-    const validatedArgs = {
-      amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** (token.decimals ?? 0))),
+    invalidWallets.current = []
+
+    let noBalances = true
+    const invalid: { address: string; error: string }[] = []
+    const valid: { wallet: string; amount: number }[] = []
+
+    // Check each wallet for balances
+    for (const wallet of walletAddresses) {
+      const walletBalance = walletBalances?.[wallet]
+
+      if (!walletBalance) {
+        invalid.push({ address: wallet, error: "Wallet not found" })
+        continue
+      }
+
+      const solBalance = walletBalance[SOL_ADDRESS]?.balance
+
+      if (!solBalance || !Number(solBalance)) {
+        invalid.push({ address: wallet, error: "No SOL in wallet" })
+        continue
+      }
+
+      const tokenBalance = walletBalance[token.address]?.balance
+      if (!tokenBalance || !Number(tokenBalance)) {
+        invalid.push({ address: wallet, error: `No ${token.symbol} in wallet` })
+        continue
+      }
+
+      noBalances = false
+
+      // Calculate sell amount based on percentage
+      const sellAmount = (Number(percentage) / 100) * Number(tokenBalance)
+      valid.push({ wallet, amount: sellAmount })
+    }
+
+    if (noBalances || valid.length === 0) {
+      validArgs.current = null
+      invalidWallets.current = invalid
+      return null
+    }
+
+    // Create validated args for each valid wallet
+    const validatedArgs = valid.map(({ wallet, amount: sellAmount }) => ({
+      amountWithDecimals: BigInt(Math.floor(sellAmount * 10 ** (token.decimals ?? 0))),
       from_token: token.address,
       to_token: WSOL_ADDRESS,
       preset: presets[activePreset].sell,
-      wallet_address: walletAddress,
+      wallet_address: wallet,
       useWSol: null,
-    }
+    }))
 
-    validArgs.current = [validatedArgs]
+    invalidWallets.current = invalid
+    validArgs.current = validatedArgs
     return validatedArgs
-  }, [walletBalances, walletAddress, amount, token.decimals, token.address, presets, activePreset])
+  }, [
+    walletBalances,
+    percentage,
+    token.decimals,
+    token.address,
+    token.symbol,
+    presets,
+    activePreset,
+    walletAddresses,
+  ])
 
   const onSubmit = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.stopPropagation()
     e.preventDefault()
 
-    validateSwap()
+    const validatedArgs = validateSwap()
     console.log("validArgs", validArgs.current)
     console.log("invalidWallets", invalidWallets.current)
-    if (!validArgs.current) return
+
+    if (!validArgs.current || !validatedArgs) return
 
     const { valid, invalid } = validateWallets({
       swapArgs: validArgs.current,
       walletBalances: walletBalances ?? {},
-      amount,
+      amount, // This is the total amount across all wallets
       inDecimals: token.decimals ?? 0,
       outDecimals: 9,
       isBuy: false,
@@ -171,7 +219,14 @@ const SellCell = React.memo(({ token, walletAddress, isMigrating }: Props) => {
               <Input
                 value={amount}
                 onChange={(e) => {
-                  setAmount(e.target.value)
+                  const newAmount = parseInputValue(e.target.value, token.decimals ?? 0)
+                  setAmount(newAmount)
+
+                  // Update percentage based on amount
+                  if (tokenBalance > 0) {
+                    const newPercentage = (Number(newAmount) / tokenBalance) * 100
+                    setPercentage(String(Math.min(100, Math.max(0, newPercentage)).toFixed(0)))
+                  }
                 }}
                 suffix={
                   <Image

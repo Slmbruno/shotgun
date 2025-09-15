@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
+import { useCombinedPortfolio } from "../_hooks/useCombinedPortfolio"
 
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
 import SpotTraderTabs from "~/app/traders/spot/[address]/_components/SpotTraderTabs"
@@ -12,15 +12,13 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { PortfolioToken } from "@shotgun/types/portfolio"
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import CloseTokenAccounts from "./Spot/CloseTokenAccounts/CloseTokenAccount"
 import PnlChart from "./Spot/PnlChart"
 import SpotPortfolioStats from "./Spot/SpotPortfolioStats"
 
 //TODO: move to @shotgun/types
 export type PortfolioTokenConverted = {
-  wallet_address: string
+  wallet_address: string | string[]
   token_address: string
   decimals: number | null
   balance: number
@@ -31,27 +29,26 @@ export type PortfolioTokenConverted = {
   price: number | null
 } & PortfolioToken
 
-const SpotPortfolio = ({ selectedWallet }: { selectedWallet: string }) => {
-  const portfolioQuery = useSpotPortfolioQuery(solanaApiBaseUrl, selectedWallet, true)
-  const isDesktop = useIsDesktop()
+const SpotPortfolio = ({ selectedWallets }: { selectedWallets: string[] }) => {
+  const combinedPortfolio = useCombinedPortfolio(selectedWallets)
 
+  const isDesktop = useIsDesktop()
   if (isDesktop) {
     return (
       <>
         <div className="grid w-full grid-cols-3 gap-2">
           <SpotPortfolioStats
-            summary={portfolioQuery.data?.summary}
-            isLoading={portfolioQuery.isLoading}
+            summary={combinedPortfolio.combined.summary}
+            isLoading={combinedPortfolio.isLoading}
           />
 
-          <PnlChart selectedWallet={selectedWallet} />
+          <PnlChart selectedWallets={selectedWallets} />
 
-          <PortfolioStats traderAddress={selectedWallet} chains={[ChainKeys.SOLANA]} />
+          <PortfolioStats selectedWallets={selectedWallets} chains={[ChainKeys.SOLANA]} />
         </div>
-        <CloseTokenAccounts selectedWallet={selectedWallet} />
 
         <SpotTraderTabs
-          walletAddress={selectedWallet}
+          walletAddresses={selectedWallets}
           tabs={["Token Holdings", "Token Performance", "Trader Activity"]}
           userHoldings={true}
         />
@@ -68,17 +65,17 @@ const SpotPortfolio = ({ selectedWallet }: { selectedWallet: string }) => {
         <CarouselContent>
           <CarouselItem>
             <SpotPortfolioStats
-              summary={portfolioQuery.data?.summary}
-              isLoading={portfolioQuery.isLoading}
+              summary={combinedPortfolio.combined.summary}
+              isLoading={combinedPortfolio.isLoading}
             />{" "}
           </CarouselItem>
 
           <CarouselItem>
-            <PnlChart selectedWallet={selectedWallet} />
+            <PnlChart selectedWallets={selectedWallets} />
           </CarouselItem>
 
           <CarouselItem>
-            <PortfolioStats traderAddress={selectedWallet} chains={[ChainKeys.SOLANA]} />
+            <PortfolioStats selectedWallets={selectedWallets} chains={[ChainKeys.SOLANA]} />
           </CarouselItem>
         </CarouselContent>
 
@@ -86,7 +83,7 @@ const SpotPortfolio = ({ selectedWallet }: { selectedWallet: string }) => {
       </Carousel>
 
       <SpotTraderTabs
-        walletAddress={selectedWallet}
+        walletAddresses={selectedWallets}
         tabs={["Token Holdings", "Trader Activity"]}
         userHoldings={true}
       />

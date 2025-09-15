@@ -20,6 +20,7 @@ const SpotTraderOverview = () => {
   const { address } = useParams<{ address: string }>()
 
   const isDesktop = useIsDesktop()
+
   const { spotWallets } = useWalletDataClient()
 
   const statsQuery = useSpotPortfolioQuery(
@@ -32,10 +33,8 @@ const SpotTraderOverview = () => {
     return (
       <div className="mb-5 grid w-full grid-cols-3 gap-4">
         <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
-
-        <PnlChart selectedWallet={address} />
-
-        <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
+        <PnlChart selectedWallets={[address]} />
+        <PortfolioStats selectedWallets={[address]} chains={[ChainKeys.SOLANA]} />
       </div>
     )
   }
@@ -52,7 +51,7 @@ const SpotTraderOverview = () => {
         </CarouselItem>
 
         <CarouselItem>
-          <PortfolioStats traderAddress={address} chains={[ChainKeys.SOLANA]} />
+          <PortfolioStats selectedWallets={[address]} chains={[ChainKeys.SOLANA]} />
         </CarouselItem>
       </CarouselContent>
 

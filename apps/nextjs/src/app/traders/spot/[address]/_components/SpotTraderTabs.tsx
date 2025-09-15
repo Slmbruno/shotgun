@@ -6,7 +6,9 @@ import { Search } from "lucide-react"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import useSpotWalletData from "../_hooks/useSpotWalletData"
+import useAggregatedPortfolioData from "~/app/portfolio/_hooks/useAggregatedPortfolioData"
 
+import CloseAccountsButton from "~/app/portfolio/_components/CloseAccountsButton"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import TradeBar from "~/app/trending/_components/TradeBar"
 import MainTab from "~/components/MainTab"
@@ -18,16 +20,15 @@ import { cn } from "@shotgun/utils"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import TokenHoldingsTable from "./TokenHoldingsTable"
-// import TokenHoldingsTable from "./TokenHoldingsTable"
 import TokenPerformanceTable from "./TokenPerformanceTable"
 import TraderActivityTable from "./TraderActivityTable"
 
 const SpotTraderTabs = ({
-  walletAddress,
+  walletAddresses,
   tabs = ["Token Performance", "Trader Activity"],
   userHoldings = false,
 }: {
-  walletAddress: string
+  walletAddresses: string[]
   tabs?: readonly string[]
   userHoldings?: boolean
 }) => {
@@ -43,29 +44,27 @@ const SpotTraderTabs = ({
   const { spotWallets } = useWalletDataClient()
 
   const pathname = usePathname()
-  // const isDesktop = useIsDesktop()
 
-  const walletData = useSpotWalletData(walletAddress)
+  const isPortfolio = pathname.includes("portfolio")
+  const walletData = useSpotWalletData(walletAddresses)
+  const aggregatedWalletData = useAggregatedPortfolioData(walletAddresses)
+
+  const dataToUse = isPortfolio && walletAddresses.length > 1 ? aggregatedWalletData : walletData
 
   const tableComponents = useMemo(
     () => ({
       "Token Holdings": (
-        <TokenHoldingsTable
-          walletData={walletData}
-          walletAddress={walletAddress}
-          userHoldings={userHoldings}
-          search={search}
-        />
+        <TokenHoldingsTable walletData={dataToUse} userHoldings={userHoldings} search={search} />
       ),
-      "Token Performance": <TokenPerformanceTable walletData={walletData} search={search} />,
-      "Trader Activity": <TraderActivityTable traderAddress={walletAddress} search={search} />,
+      "Token Performance": <TokenPerformanceTable walletData={dataToUse} search={search} />,
+      "Trader Activity": <TraderActivityTable traderAddresses={walletAddresses} search={search} />,
     }),
-    [walletAddress, walletData, userHoldings, search]
+    [walletAddresses, dataToUse, userHoldings, search]
   )
 
   const showTradeBar =
     !pathname.includes("portfolio") &&
-    spotWallets.every((wallet) => wallet.address !== walletAddress)
+    spotWallets.every((wallet) => !walletAddresses.includes(wallet.address))
 
   return (
     <div className="flex min-h-[400px] flex-1 flex-col">
@@ -79,7 +78,8 @@ const SpotTraderTabs = ({
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}
         />
-        <div className="flex">
+
+        <div className="flex gap-2">
           <Input
             prefix={<Search size={16} className="stroke-foreground-tertiary" />}
             placeholder="Search by token name or address"
@@ -90,6 +90,8 @@ const SpotTraderTabs = ({
           />
 
           {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
+
+          <CloseAccountsButton selectedWallets={walletAddresses} />
         </div>
       </div>
 

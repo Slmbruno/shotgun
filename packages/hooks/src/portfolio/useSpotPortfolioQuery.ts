@@ -4,7 +4,7 @@ import { WalletPortfolio } from "@shotgun/types/portfolio"
 import handleApiResponse from "@shotgun/utils/api"
 
 const useSpotPortfolioQuery = (baseUrl: string, wallet: string, skipCache: boolean) => {
-  return useQuery<WalletPortfolio>({
+  return useQuery({
     queryKey: ["spot-portfolio", wallet],
     queryFn: async () => {
       const url = new URL(`${baseUrl}/wallet/${wallet}/pnl`)
@@ -13,7 +13,7 @@ const useSpotPortfolioQuery = (baseUrl: string, wallet: string, skipCache: boole
 
       const res = await fetch(url.toString())
 
-      return handleApiResponse(res)
+      return handleApiResponse<WalletPortfolio>(res)
     },
     enabled: !!wallet,
   })

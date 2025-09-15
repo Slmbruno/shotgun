@@ -6,10 +6,12 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { SpotWalletData } from "../../_hooks/useSpotWalletData"
+import { AggregatedSpotWalletData } from "~/app/portfolio/_hooks/useAggregatedPortfolioData"
 import { useColumnVisibility } from "~/hooks"
 
 import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
+import { isStablecoin } from "~/app/trade/spot/_components/YourHoldingsTable/utils"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -28,7 +30,7 @@ import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import { columns } from "./columns"
+import { columns } from "../TokenPerformanceTable/columns"
 
 const getClassName = (id: string) =>
   cn("min-w-36 flex-1", {
@@ -39,18 +41,12 @@ const getClassName = (id: string) =>
 const sortBy = "Holdings"
 
 type TokenHoldingsTableProps = {
-  walletAddress: string
-  walletData: SpotWalletData | null
+  walletData: SpotWalletData | AggregatedSpotWalletData | null
   userHoldings?: boolean
   search: string
 }
 
-const TokenHoldingsTable = ({
-  walletAddress,
-  walletData,
-  userHoldings,
-  search,
-}: TokenHoldingsTableProps) => {
+const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsTableProps) => {
   const [{ page, pageSize, sortDir }, setParams] = useQueryStates({
     page: parseAsInteger.withDefault(0),
     pageSize: parseAsInteger.withDefault(20),
@@ -88,17 +84,19 @@ const TokenHoldingsTable = ({
       })
       .filter(
         (holding) =>
-          holding.token_address.toLowerCase().includes(search.toLowerCase()) ||
-          holding.token?.name?.toLowerCase().includes(search.toLowerCase()) ||
-          holding.token?.symbol.toLowerCase().includes(search.toLowerCase())
+          !isStablecoin(holding.token_address) &&
+          (holding.token_address.toLowerCase().includes(search.toLowerCase()) ||
+            holding.token?.name?.toLowerCase().includes(search.toLowerCase()) ||
+            holding.token?.symbol.toLowerCase().includes(search.toLowerCase()))
       )
 
     return sortedHoldings.slice(page * pageSize, (page + 1) * pageSize)
   }, [walletData?.data?.tokenHoldings, walletData?.isLoading, sortDir, page, pageSize, search])
 
   const columnsData = useMemo(() => {
-    if (walletData?.isLoading)
+    if (walletData?.isLoading) {
       return columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
+    }
 
     return columns
   }, [walletData?.isLoading])
@@ -194,11 +192,7 @@ const TokenHoldingsTable = ({
                     : "No balances found"
                 }
                 colSpan={columns.length}
-                node={
-                  walletData?.data?.hasHoldings === false ? (
-                    <DepositDialog address={walletAddress} />
-                  ) : null
-                }
+                node={walletData?.data?.hasHoldings === false ? <DepositDialog /> : null}
               />
             )}
           </TableBody>
@@ -252,7 +246,7 @@ const TokenHoldingsTable = ({
             <TableFallback
               text={"This wallet has no balances"}
               colSpan={columns.length}
-              node={<DepositDialog address={walletAddress} />}
+              node={<DepositDialog />}
             />
           )}
         </TableBody>

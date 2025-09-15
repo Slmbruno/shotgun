@@ -57,7 +57,7 @@ const usePnlMetrics = (data: Record<string, number | null> | undefined) => {
 
       const currentMonthValue = topPnlMap.get(Number(month))
 
-      if (!currentMonthValue || currentMonthValue.value < dayPnL) {
+      if (dayPnL > 0 && (!currentMonthValue || currentMonthValue.value < dayPnL)) {
         topPnlMap.set(Number(month), {
           day: Number(dateKey.split("-")[2]),
           value: dayPnL,

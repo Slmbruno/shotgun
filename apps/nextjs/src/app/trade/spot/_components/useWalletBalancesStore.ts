@@ -4,12 +4,8 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import {
-  TokenBalances,
-  WalletBalances,
-} from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
-
 import { WalletPortfolio } from "@shotgun/types/portfolio"
+import { TokenBalances, WalletBalances } from "@shotgun/types/pulsar"
 import { SpotTransaction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -20,7 +16,10 @@ import { updateTokenStatsWithTx } from "../utils"
 
 interface Actions {
   init: (wallets: string[]) => Promise<void>
+
   updateWalletBalance: (wallet: string, balance: WSBalance) => void
+  burnWalletTokens: (wallet: string, tokenAddresses: string[]) => void
+
   fetchMissingMetadata: () => Promise<void>
   fetchPortfolioData: (wallets: string[]) => Promise<void>
 
@@ -93,6 +92,8 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
               })
             )
 
+            void get().actions.fetchPortfolioData(wallets)
+
             set((state) => {
               state.balances = balances
             })
@@ -104,6 +105,35 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
               state.isInitialized = true
             })
           }
+        },
+        burnWalletTokens: (wallet: string, tokenAddresses: string[]) => {
+          set((state) => {
+            if (state.balances[wallet]) {
+              const balanceEntries = Object.entries(state.balances[wallet])
+
+              state.balances[wallet] = Object.fromEntries(
+                balanceEntries.filter(([tokenAddress]) => !tokenAddresses.includes(tokenAddress))
+              )
+            }
+
+            tokenAddresses.forEach((tokenAddress) => {
+              state.tokensWithoutMetadata.delete(tokenAddress)
+            })
+
+            if (state.portfolioData?.[wallet]) {
+              const portfolioTokens = state.portfolioData[wallet].tokens
+
+              const filteredTokens = Object.fromEntries(
+                Object.entries(portfolioTokens).filter(
+                  ([tokenAddress]) => !tokenAddresses.includes(tokenAddress)
+                )
+              )
+              state.portfolioData[wallet] = {
+                ...state.portfolioData[wallet],
+                tokens: filteredTokens,
+              }
+            }
+          })
         },
         fetchPortfolioData: async (wallets: string[]) => {
           set((state) => {
@@ -142,7 +172,6 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
 
           if (!walletPortfolio) return
 
-          console.log("[UPDATE PORTFOLIO DATA WITH TX]: ", tx)
           const tokenStats = walletPortfolio.tokens[currentTokenAddress]
           const updatedTokenStats = updateTokenStatsWithTx(tx, tokenStats)
 

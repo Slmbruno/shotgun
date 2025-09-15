@@ -1,11 +1,11 @@
 "use client"
 
-import React, { useEffect, useMemo } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
-import WalletSelectDropdown from "../swap/_components/WalletSelectDropdown"
 import useWalletDataClient from "../trade/spot/_components/useWalletData"
 import CopyTradingPortfolio from "./_components/CopyTradingPortfolio"
+import MultiWalletSelectDropdown from "./_components/MultiWalletSelectDropdown"
 import PerpsPortfolio from "./_components/PerpsPortfolio"
 import SpotPortfolio from "./_components/SpotPortfolio"
 import MainTab from "~/components/MainTab"
@@ -22,6 +22,32 @@ const PortfolioPage = () => {
   const { setPortfolioWallet } = useAccountStore((s) => s.actions)
 
   const { perpsWallet, spotWallets } = useWalletDataClient()
+
+  const [selectedWallets, setSelectedWallets] = useState<string[]>([])
+
+  // Ensure selectedWallets is never empty and stays in sync with spotWallets
+  useEffect(() => {
+    const spotAddresses = spotWallets.map((w) => w.address)
+
+    if (spotAddresses.length === 0) {
+      setSelectedWallets([])
+      return
+    }
+
+    // If selectedWallets is empty or contains invalid addresses, reset to all wallets
+    setSelectedWallets((prev) => {
+      const validSelected = prev.filter((addr) => spotAddresses.includes(addr))
+
+      if (validSelected.length === 0) {
+        return spotAddresses
+      } else if (validSelected.length !== prev.length) {
+        // Remove invalid addresses but keep valid ones
+        return validSelected
+      }
+
+      return prev
+    })
+  }, [spotWallets])
 
   const [{ traderType, wallet }, setQueryStates] = useQueryStates({
     traderType: parseAsStringEnum(tabs).withDefault("Spot"),
@@ -93,15 +119,22 @@ const PortfolioPage = () => {
           onChange={async (value) => await setQueryStates({ traderType: value })}
         />
         {traderType === "Spot" && (
-          <WalletSelectDropdown
-            wallet={safeWallet}
-            setSelectedWallet={(w) => setQueryStates({ wallet: w })}
+          <MultiWalletSelectDropdown
+            wallets={spotWallets.map((w) => w.address)}
+            selectedWallets={selectedWallets}
+            setSelectedWallets={(newWallets) => {
+              // Ensure we never set an empty array when wallets are available
+              if (newWallets.length === 0 && spotWallets.length > 0) {
+                return // Don't update if trying to clear all wallets
+              }
+              setSelectedWallets(newWallets)
+            }}
           />
         )}
       </div>
 
       {traderType === "Spot" ? (
-        <SpotPortfolio key={safeWallet} selectedWallet={safeWallet} />
+        <SpotPortfolio key={safeWallet} selectedWallets={selectedWallets} />
       ) : traderType === "Perps" ? (
         <PerpsPortfolio />
       ) : (

@@ -248,23 +248,23 @@ export function hasEnoughSolanaForTx(args: ArgsBase & Args): {
   useWSol: boolean | null
 } {
   const { solBalance, wSolBalance, priorityFee, bribe, outputTokenBalance, priceSol } = args
-  console.log("IN_BUG", 0)
+  console.log("IN_DEBUG", 0)
   let solExpected = priorityFee + bribe
-  console.log("IN_BUG", 1)
+  console.log("IN_DEBUG", 1)
 
   if (wSolBalance === 0n) {
     solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
   }
-  console.log("IN_BUG", 2)
+  console.log("IN_DEBUG", 2)
   if (outputTokenBalance === 0n) {
     solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
   }
-  console.log("IN_BUG", 3)
+  console.log("IN_DEBUG", 3)
   if (args.isInTokenSol) {
     solExpected += args.solAmount
     solExpected += BigInt(Math.floor(Number(args.solAmount) * FEE_PERCENT))
   } else {
-    console.log("IN_BUG", 4)
+    console.log("IN_DEBUG", 4)
     const tokenAmount = args.tokenAmount / BigInt(Math.floor(10 ** args.tokenDecimals))
 
     console.log("tokenAmount", tokenAmount)
@@ -275,7 +275,7 @@ export function hasEnoughSolanaForTx(args: ArgsBase & Args): {
 
     solExpected += BigInt(Math.floor(Number(costInSol) * FEE_PERCENT))
   }
-  console.log("IN_BUG", 5)
+  console.log("IN_DEBUG", 5)
   console.log("solExpected", solExpected)
   if (solBalance > solExpected) {
     return { result: true, useWSol: false }
@@ -366,22 +366,22 @@ export const validateWallets = ({
       const solToken = walletBalances[arg.wallet_address]?.[SOL_ADDRESS]
       const wSolToken = walletBalances[arg.wallet_address]?.[WSOL_ADDRESS]
 
-      console.log("BUG", 1)
+      console.log("DEBUG", 1)
       const solBalance = BigInt(Math.floor(Number(solToken?.balance ?? 0) * solMult))
-      console.log("BUG", 2)
+      console.log("DEBUG", 2)
       const wSolBalance = BigInt(Math.floor(Number(wSolToken?.balance ?? 0) * solMult))
-      console.log("BUG", 3)
+      console.log("DEBUG", 3)
 
       console.log("outToken", outToken)
       console.log("outMult", outMult)
       console.log("outToken?.balance", outToken?.balance)
       const outputTokenBalance = BigInt(Math.floor(Number(outToken?.balance ?? 0) * outMult))
-      console.log("BUG", 4)
+      console.log("DEBUG", 4)
 
       const solPrice = Number(solToken?.price)
       const inTokenPrice = Number(inToken?.price)
 
-      console.log("BUG", 5)
+      console.log("DEBUG", 5)
       console.log("inToken", inToken)
       console.log("inTokenPrice", inTokenPrice)
       const { result, useWSol } = hasEnoughSolanaForTx({
@@ -398,7 +398,7 @@ export const validateWallets = ({
         tokenPrice: inTokenPrice,
       })
 
-      console.log("BUG", 6)
+      console.log("DEBUG", 6)
       console.log("result", result)
       if (!result) {
         invalidWallets.push({

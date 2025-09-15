@@ -1,8 +1,9 @@
 import { useMemo } from "react"
-import { useQuery } from "@tanstack/react-query"
 import { Calendar } from "lucide-react"
 
+import useAggregatedTimeseries from "../../_hooks/useAggregatedTimeseries"
 import usePnlMetrics from "../../_hooks/usePnlMetrics"
+import useSpotPortfolioTimeseriesQuery from "../../_hooks/useSpotPortfolioTimeseriesQuery"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Card, CardContent } from "~/components/Card"
@@ -11,35 +12,26 @@ import Loader from "~/components/Loader"
 import { Button } from "~/components/ui"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/ui/Dialog"
 
-import handleApiResponse from "@shotgun/utils/api"
 import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { CustomCalendar } from "../PerpsPortfolio"
 
-const useSpotPortfolioTimeseriesQuery = (selectedWallet: string, skipCache: boolean) => {
-  return useQuery({
-    queryKey: ["spot-portfolio-timeseries", selectedWallet],
-    queryFn: async () => {
-      const url = new URL(`${solanaApiBaseUrl}/wallet/${selectedWallet}/pnl_timeseries`)
-
-      url.searchParams.append("skip_cache", skipCache ? "true" : "false")
-
-      const res = await fetch(url.toString())
-
-      return handleApiResponse<{
-        timeseries: Record<string, number | null>
-      }>(res)
-    },
-  })
-}
-
-const PnlChart = ({ selectedWallet }: { selectedWallet: string }) => {
+const PnlChart = ({ selectedWallets }: { selectedWallets: string[] }) => {
   const { spotWallets } = useWalletDataClient()
-  const { data, isLoading } = useSpotPortfolioTimeseriesQuery(
-    selectedWallet,
-    spotWallets.some((w) => w.address === selectedWallet)
+
+  const isMultiWallet = selectedWallets.length > 1
+
+  const singleWalletQuery = useSpotPortfolioTimeseriesQuery(
+    selectedWallets[0] ?? "",
+    !isMultiWallet && spotWallets.some((w) => w.address === selectedWallets[0]),
+    !isMultiWallet && selectedWallets.length === 1
   )
+
+  const multiWalletQuery = useAggregatedTimeseries(isMultiWallet ? selectedWallets : [])
+
+  const { data, isLoading } = isMultiWallet
+    ? multiWalletQuery
+    : { data: singleWalletQuery.data, isLoading: singleWalletQuery.isLoading }
 
   const timeseriesData = useMemo(() => {
     return mapTimeSeriesData(Object.entries(data?.timeseries ?? {}))

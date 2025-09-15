@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
-import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
-import { SpotWalletData } from "~/app/traders/spot/[address]/_hooks/useSpotWalletData"
+import useSpotWalletData from "~/app/traders/spot/[address]/_hooks/useSpotWalletData"
 
 import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
@@ -13,7 +12,6 @@ import {
   TableBody,
   TableCell,
   TableFallback,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -24,65 +22,69 @@ import { MAX_BURN_USD_AMOUNT } from "@shotgun/types/solana"
 import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
+import { isStablecoin } from "../YourHoldingsTable/utils"
 import { columns } from "./colums"
 
 const sortBy = "Holdings"
 
 type BurnDialogTableProps = {
   tokenAddress: string
-  walletAddress: string
-  walletData: SpotWalletData | null
-  onSelectionChange?: (selected: string[]) => void
+  walletAddresses: string[]
+  onSelectionChange?: (selected: { wallet: string; tokenAddresses: string[] }[]) => void
 }
 
 const getClassName = (id: string) =>
-  cn("flex-1", {
-    "sticky left-0 z-30 w-28 max-w-28 min-w-28 pr-2": id === "select",
-    "sticky left-28 z-20 min-w-36": id === "Token",
-    "min-w-36": id !== "select",
+  cn(id !== "select" && id !== "Icon" ? "flex-1" : "w-12", {
+    "sticky left-0 z-30 w-28 pr-2": id === "select",
+    "sticky left-28 z-20 min-w-36 flex-1": id === "Token",
     "justify-end": id === "buy-actions" || id === "sell-actions",
   })
 
 const BurnDialogTable = ({
   tokenAddress,
-  walletAddress,
-  walletData,
+  walletAddresses,
   onSelectionChange,
 }: BurnDialogTableProps) => {
-  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>(() =>
-    tokenAddress ? { [tokenAddress]: true } : {}
-  )
-
-  const [{ page, pageSize, sortDir }, setParams] = useQueryStates({
-    page: parseAsInteger.withDefault(0),
-    pageSize: parseAsInteger.withDefault(20),
-    sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
-  })
+  const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
 
   const isDesktop = useIsDesktop()
 
+  const walletData = useSpotWalletData(walletAddresses)
+
   const data = useMemo<PortfolioHoldings[]>(() => {
-    if (walletData?.isLoading) return Array(20).fill({}) as PortfolioHoldings[]
+    if (walletData?.isLoading) {
+      return Array(20).fill({}) as PortfolioHoldings[]
+    }
+
     if (!walletData?.data?.tokenHoldings) return []
+
     const filtered = walletData.data.tokenHoldings.filter(
-      (t) => t.balanceValue && t.balanceValue > 0 && t.balanceValue < MAX_BURN_USD_AMOUNT
+      (t) =>
+        !isStablecoin(t.token_address) &&
+        t.balanceValue &&
+        t.balanceValue > 0 &&
+        t.balanceValue < MAX_BURN_USD_AMOUNT
     )
 
     const sorted = filtered.sort((a, b) => {
       const aBalance = a.balanceValue || 0
       const bBalance = b.balanceValue || 0
-      if (aBalance === bBalance) return a.token_address.localeCompare(b.token_address)
-      return sortDir === SortDir.ASC ? aBalance - bBalance : bBalance - aBalance
+
+      if (aBalance === bBalance) {
+        return a.token_address.localeCompare(b.token_address)
+      }
+
+      return bBalance - aBalance
     })
 
-    return sorted.slice(page * pageSize, (page + 1) * pageSize)
-  }, [walletData?.data?.tokenHoldings, walletData?.isLoading, sortDir, page, pageSize])
+    return sorted
+  }, [walletData?.data?.tokenHoldings, walletData?.isLoading])
 
   const columnsData = useMemo(() => {
     if (walletData?.isLoading) {
       return columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
     }
+
     return columns
   }, [walletData?.isLoading])
 
@@ -92,32 +94,58 @@ const BurnDialogTable = ({
     getCoreRowModel: getCoreRowModel(),
     state: { rowSelection },
     onRowSelectionChange: setRowSelection,
-    getRowId: (row) => row.token_address,
+    getRowId: (row) =>
+      `${row.token_address}-${Array.isArray(row.wallet_address) ? row.wallet_address.join(",") : row.wallet_address}`,
     meta: { isLoading: !!walletData?.isLoading },
-    debugTable: env.NEXT_PUBLIC_DEV_ENV === "true",
-    manualPagination: true,
     enableRowSelection: true,
   })
 
-  const selectedTokenAddresses = useMemo(() => Object.keys(rowSelection), [rowSelection])
+  const selectedData = useMemo(() => {
+    const walletTokenMap: Record<string, string[]> = {}
+
+    Object.keys(rowSelection).forEach((key) => {
+      const [tokenAddress, walletAddress] = key.split("-")
+
+      if (!walletAddress || !tokenAddress) return
+
+      if (!walletTokenMap[walletAddress]) {
+        walletTokenMap[walletAddress] = []
+      }
+
+      if (!walletTokenMap[walletAddress].includes(tokenAddress)) {
+        walletTokenMap[walletAddress].push(tokenAddress)
+      }
+    })
+
+    return Object.entries(walletTokenMap).map(([wallet, tokenAddresses]) => ({
+      wallet,
+      tokenAddresses,
+    }))
+  }, [rowSelection])
+
+  // Set initial selection for the specified tokenAddress
+  useEffect(() => {
+    if (tokenAddress && data.length > 0 && !walletData?.isLoading) {
+      const initialSelection: Record<string, boolean> = {}
+
+      data.forEach((row) => {
+        if (row.token_address === tokenAddress) {
+          const rowId = `${row.token_address}-${Array.isArray(row.wallet_address) ? row.wallet_address.join(",") : row.wallet_address}`
+          initialSelection[rowId] = true
+        }
+      })
+
+      if (Object.keys(initialSelection).length > 0) {
+        setRowSelection(initialSelection)
+      }
+    }
+  }, [tokenAddress, data, walletData?.isLoading])
 
   useEffect(() => {
-    onSelectionChange?.(selectedTokenAddresses)
-  }, [selectedTokenAddresses, onSelectionChange])
+    onSelectionChange?.(selectedData)
+  }, [selectedData, onSelectionChange])
 
   const rows = table.getRowModel().rows
-
-  const onHeaderClick = useCallback(
-    (headerName: string) => {
-      let newSortDir = SortDir.DESC
-      if (sortBy === headerName) {
-        if (sortDir === SortDir.ASC) newSortDir = SortDir.DESC
-        else newSortDir = SortDir.ASC
-      }
-      void setParams({ page, pageSize, sortDir: newSortDir })
-    },
-    [page, pageSize, sortDir, setParams]
-  )
 
   if (isDesktop) {
     return (
@@ -131,8 +159,7 @@ const BurnDialogTable = ({
                     key={header.id}
                     header={header}
                     sortBy={sortBy}
-                    onSortClick={() => onHeaderClick(header.id)}
-                    sortDir={sortDir}
+                    sortDir={SortDir.DESC}
                     className={getClassName(header.id)}
                   />
                 ))}
@@ -145,7 +172,10 @@ const BurnDialogTable = ({
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (
-                <TableRow key={row.id} className="group even:bg-border-subtle/20 border-none!">
+                <TableRow
+                  key={row.id}
+                  className="group even:bg-border-subtle/20 cursor-auto! border-none!"
+                >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -161,30 +191,15 @@ const BurnDialogTable = ({
                     : "No balances found"
                 }
                 colSpan={columns.length}
-                node={
-                  walletData?.data?.hasHoldings === false ? (
-                    <DepositDialog address={walletAddress} />
-                  ) : null
-                }
+                node={walletData?.data?.hasHoldings === false ? <DepositDialog /> : null}
               />
             )}
           </TableBody>
         </Table>
-
-        <TableFooter
-          page={page}
-          pageSize={pageSize}
-          label="Tokens found"
-          isLoading={false}
-          total={rows.length}
-          hasData={Boolean(walletData?.data?.tokenHoldings)}
-          setParams={setParams}
-        />
       </>
     )
   }
 
-  // Mobile
   return (
     <>
       <Table>
@@ -196,8 +211,7 @@ const BurnDialogTable = ({
                   key={header.id}
                   header={header}
                   sortBy={sortBy}
-                  onSortClick={() => onHeaderClick(header.id)}
-                  sortDir={sortDir}
+                  sortDir={SortDir.DESC}
                   className={getClassName(header.id)}
                 />
               ))}
@@ -220,21 +234,11 @@ const BurnDialogTable = ({
             <TableFallback
               text="This wallet has no balances"
               colSpan={columns.length}
-              node={<DepositDialog address={walletAddress} />}
+              node={<DepositDialog />}
             />
           )}
         </TableBody>
       </Table>
-
-      <TableFooter
-        page={page}
-        pageSize={pageSize}
-        label="Tokens found"
-        isLoading={false}
-        total={walletData?.data?.tokenHoldings.length}
-        hasData={Boolean(walletData?.data?.tokenHoldings)}
-        setParams={setParams}
-      />
     </>
   )
 }

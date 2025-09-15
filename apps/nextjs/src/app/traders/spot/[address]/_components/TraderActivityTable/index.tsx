@@ -1,12 +1,13 @@
 import React, { useCallback, useMemo } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { useQuery } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
+import useWalletTradesQuery, { Trade } from "../../_hooks/useWalletTradesQuery"
 import { useColumnVisibility } from "~/hooks"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+import { isStablecoin } from "~/app/trade/spot/_components/YourHoldingsTable/utils"
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 import {
@@ -22,9 +23,7 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { SOL_ADDRESS, USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
-import handleApiResponse from "@shotgun/utils/api"
 
-import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { useTablesStore } from "~/stores/tableDateFormat"
 import { columns } from "./columns"
@@ -32,45 +31,9 @@ import { columns } from "./columns"
 const PAGE_SIZE = 20
 const ESTIMATED_ROW_HEIGHT = 40
 
-type Trade = {
-  from: {
-    address: string
-    amount: number
-    price_usd: number
-    token: { name: string; image: string; symbol: string; decimals: number }
-  }
-  price: { usd: number; sol: number }
-  program: string
-  time: number
-  to: {
-    address: string
-    amount: number
-    price_usd: number
-    token: { name: string; image: string; symbol: string; decimals: number }
-  }
-  tx: string
-  volume: { usd: number; sol: number }
-  wallet: string
-}
-
-const getWalletTrades = async (walletAddress: string) => {
-  const res = await fetch(`${solanaApiBaseUrl}/wallet/${walletAddress}/trades`)
-  return handleApiResponse<{
-    cursor: string
-    trades: Trade[]
-  }>(res)
-}
-
-const useWalletTradesQuery = (walletAddress: string) => {
-  return useQuery({
-    queryKey: ["walletTrades", walletAddress],
-    queryFn: () => getWalletTrades(walletAddress),
-  })
-}
-
 type Props = {
   trader?: boolean
-  traderAddress?: string
+  traderAddresses?: string[]
   search?: string
 }
 
@@ -90,7 +53,7 @@ export function validateTradeKind(trade: Trade): "BUY" | "SELL" {
   return "BUY"
 }
 
-const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) => {
+const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props) => {
   const { address } = useParams<{ address: string }>()
 
   const router = useRouter()
@@ -98,7 +61,7 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
 
   const containerRef = React.useRef<HTMLDivElement>(null)
 
-  const { data, isFetching, isLoading } = useWalletTradesQuery(traderAddress ?? address)
+  const { data, pending: isLoading } = useWalletTradesQuery(traderAddresses ?? [address])
 
   const { spotWallets } = useWalletDataClient()
 
@@ -107,9 +70,9 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
       () => ({
         Trader: trader,
         Tx: isDesktop,
-        actions: spotWallets.every((wallet) => wallet.address !== traderAddress),
+        actions: spotWallets.every((wallet) => !traderAddresses?.includes(wallet.address)),
       }),
-      [trader, isDesktop, spotWallets, traderAddress]
+      [trader, isDesktop, spotWallets, traderAddresses]
     )
   )
 
@@ -118,7 +81,7 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
       return Array(PAGE_SIZE).fill({}) as (TradeActivity & { maxValue: number })[]
     }
 
-    const formattedTrades: TradeActivity[] = (data?.trades ?? []).map((trade) => {
+    const formattedTrades: TradeActivity[] = data.map((trade) => {
       const isBuy = validateTradeKind(trade) === "BUY"
 
       const relevantData = isBuy ? trade.to : trade.from
@@ -145,18 +108,15 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
     const maxUSDValue = Math.max(...formattedTrades.map((trade) => trade.amount * trade.price))
 
     return formattedTrades
-      .map((trade) => ({
-        ...trade,
-        maxValue: maxUSDValue,
-      }))
+      .map((trade) => ({ ...trade, maxValue: maxUSDValue }))
       .filter(
         (trade) =>
-          trade.token.denom !== "SOL" &&
-          trade.token.denom !== "USDC" &&
+          !isStablecoin(trade.token.token_address) &&
           (trade.token.token_address.toLowerCase().includes(search?.toLowerCase() ?? "") ||
             trade.token.denom?.toLowerCase().includes(search?.toLowerCase() ?? ""))
       )
-  }, [data?.trades, isLoading, search])
+      .sort((a, b) => b.block_time - a.block_time)
+  }, [data, isLoading, search])
 
   const columnsData = useMemo(
     () =>
@@ -276,7 +236,7 @@ const TraderActivityTable = ({ trader = false, traderAddress, search }: Props) =
           </TableBody>
         </table>
 
-        {isFetching && (
+        {isLoading && (
           <div className="grid h-12 w-full place-content-center">
             <div className="flex items-center gap-3">
               <p>Loading trades</p>

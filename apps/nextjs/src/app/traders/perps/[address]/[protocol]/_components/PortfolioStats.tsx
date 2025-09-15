@@ -2,44 +2,76 @@ import React, { useMemo } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 
+import { useWalletBalancesStore } from "~/app/trade/spot/_components/useWalletBalancesStore"
 import { Card, CardContent } from "~/components/Card"
 import { Image, Separator, Skeleton } from "~/components/ui"
 
 import { CHAINS } from "@shotgun/constants/chains"
 import { ChainKeys } from "@shotgun/types/chains"
+import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 import { formatAmount } from "@shotgun/utils/format"
 
-import { solanaApiBaseUrl } from "~/constants"
 import PieChart from "./PieChart"
 
 type Props = {
-  traderAddress: string
+  selectedWallets: string[]
   chains: ChainKeys[]
 }
 
-const PortfolioStats = ({ traderAddress, chains }: Props) => {
+const PortfolioStats = ({ selectedWallets, chains }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: walletBalances, pending: isLoading } = useGetWalletBalancesQuery(solanaApiBaseUrl, {
-    addresses: [traderAddress],
-  })
+  const walletBalances = useWalletBalancesStore((s) => s.balances)
+  const isPortfolioLoading = useWalletBalancesStore((s) => s.isPortfolioLoading)
 
-  const { tokenData, totalAssetsValue, solAssetsValue } = useMemo(() => {
-    const parsedData = Object.entries(walletBalances[traderAddress] ?? {}).map(
-      ([address, value]) => {
-        const usdValue = (value.price ?? 0) * Number(value.balance)
-
-        return {
-          denom: value.metadata?.symbol,
-          usdValue,
-          amount: Number(value.balance),
-          address,
-          image: value.metadata?.image,
-        }
+  const { tokenData, totalAssetsValue, solAssetsValue, totalTokens } = useMemo(() => {
+    // Aggregate token balances across all wallets
+    const aggregatedTokens: Record<
+      string,
+      {
+        balance: number
+        decimals: number | null
+        price: number | null
+        metadata: PulsarTokenMetadata | null
       }
-    )
+    > = {}
+
+    Object.entries(walletBalances).forEach(([walletAddress, walletTokens]) => {
+      if (!selectedWallets.includes(walletAddress)) return
+
+      Object.entries(walletTokens).forEach(([tokenAddress, tokenData]) => {
+        if (!aggregatedTokens[tokenAddress]) {
+          aggregatedTokens[tokenAddress] = {
+            decimals: tokenData.decimals,
+            balance: Number(tokenData.balance),
+            price: tokenData.price,
+            metadata: tokenData.metadata ?? null,
+          }
+        } else {
+          aggregatedTokens[tokenAddress].balance += Number(tokenData.balance)
+
+          if (!aggregatedTokens[tokenAddress].price && tokenData.price) {
+            aggregatedTokens[tokenAddress].price = tokenData.price
+          }
+          if (!aggregatedTokens[tokenAddress].metadata && tokenData.metadata) {
+            aggregatedTokens[tokenAddress].metadata = tokenData.metadata
+          }
+        }
+      })
+    })
+
+    const parsedData = Object.entries(aggregatedTokens).map(([address, value]) => {
+      const usdValue = (value.price ?? 0) * value.balance
+
+      return {
+        denom: value.metadata?.symbol,
+        usdValue,
+        amount: value.balance,
+        address,
+        image: value.metadata?.image,
+      }
+    })
 
     const totalAssetsValue = parsedData.reduce((acc, curr) => acc + curr.usdValue, 0)
 
@@ -55,9 +87,9 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
     )
 
     const mappedEntries = parsedData
+      .filter((entry) => entry.denom !== "SOL" && entry.usdValue > 0)
       .sort((a, b) => b.usdValue - a.usdValue)
       .slice(0, 6)
-      .filter((entry) => entry.denom !== "SOL")
       .map((entry) => ({
         ...entry,
         x: entry.amount,
@@ -66,8 +98,13 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
         address: entry.address,
       }))
 
-    return { tokenData: mappedEntries, totalAssetsValue, solAssetsValue }
-  }, [traderAddress, walletBalances])
+    return {
+      tokenData: mappedEntries,
+      totalTokens: parsedData.length,
+      totalAssetsValue,
+      solAssetsValue,
+    }
+  }, [selectedWallets, walletBalances])
 
   return (
     <Card className="size-full">
@@ -99,7 +136,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
 
         <div>
           <p>
-            {isLoading ? (
+            {isPortfolioLoading ? (
               <Skeleton className="h-4 w-14" />
             ) : (
               <span className="text-2xl font-semibold">{formatCurrency(totalAssetsValue)}</span>
@@ -110,7 +147,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
             <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs whitespace-nowrap">
               Token Balance:{" "}
               <span className="text-foreground-secondary font-medium xl:hidden 2xl:block">
-                {tokenData.length} Tokens
+                {totalTokens} Tokens
               </span>
               {formatCurrency(totalAssetsValue - solAssetsValue.value, { abbreviate: true })}
             </p>
@@ -132,7 +169,7 @@ const PortfolioStats = ({ traderAddress, chains }: Props) => {
           <PieChart
             data={tokenData}
             totalValue={totalAssetsValue - solAssetsValue.value}
-            isLoading={isLoading}
+            isLoading={isPortfolioLoading}
           />
         </div>
       </CardContent>

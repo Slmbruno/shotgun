@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react"
+import { useMemo } from "react"
 
 import { Cell } from "~/components/tableCells"
 import { Separator } from "~/components/ui"
@@ -17,11 +17,6 @@ const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: 
   const portfolioData = useWalletBalancesStore((s) => s.portfolioData)
   const isPortfolioLoading = useWalletBalancesStore((s) => s.isPortfolioLoading)
   const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
-  const { fetchPortfolioData } = useWalletBalancesStore((s) => s.actions)
-
-  useEffect(() => {
-    void fetchPortfolioData(activeWallets)
-  }, [])
 
   const walletStats = useMemo(() => {
     const stats = {

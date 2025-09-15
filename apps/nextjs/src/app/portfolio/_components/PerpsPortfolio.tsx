@@ -120,6 +120,7 @@ export const CustomCalendar = ({
       <div className="flex justify-between px-4 py-3">
         <h2 className="text-lg font-semibold">PnL Calendar</h2>
       </div>
+
       <Calendar
         month={selectedMonth}
         fromMonth={firstMonth}

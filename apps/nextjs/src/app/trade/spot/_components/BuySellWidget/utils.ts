@@ -1,8 +1,8 @@
 import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
-import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
+import { WalletBalances } from "@shotgun/types/pulsar"
 import { SOLANA_DECIMALS } from "@shotgun/types/solana"
 import { TokenInfo } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"

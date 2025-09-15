@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
-import { WalletBalances } from "node_modules/@shotgun/hooks/src/spot/useGetWalletBalancesQuery"
 
 import { Button, Input, Slider } from "~/components/ui"
 
+import { WalletBalances } from "@shotgun/types/pulsar"
 import { TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"

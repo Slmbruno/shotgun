@@ -1,16 +1,13 @@
 import { useQueries } from "@tanstack/react-query"
 
-import { PulsarTokenData } from "@shotgun/types/pulsar"
+import { TokenBalances, WalletBalances } from "@shotgun/types/pulsar"
 import handleApiResponse from "@shotgun/utils/api"
 
 type BatchArgs = {
   addresses: string[]
 }
 
-export type TokenBalances = Record<string, PulsarTokenData>
-export type WalletBalances = Record<string, TokenBalances>
-
-export const useGetWalletBalancesQuery = (baseUrl: string, args: BatchArgs) => {
+const useGetWalletBalancesQuery = (baseUrl: string, args: BatchArgs) => {
   return useQueries({
     queries: args.addresses.map((address) => ({
       queryKey: ["wallet-token-balances", address],
@@ -40,3 +37,5 @@ export const useGetWalletBalancesQuery = (baseUrl: string, args: BatchArgs) => {
     },
   })
 }
+
+export default useGetWalletBalancesQuery

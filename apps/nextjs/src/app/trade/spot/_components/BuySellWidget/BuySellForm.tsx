@@ -27,6 +27,7 @@ import useTxClient from "~/context/TransactionsClientProvider"
 import useSpotTradingStore from "../../useSpotTradingStore"
 import { useWalletDataClient } from "../useWalletData"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
+import { splitSellAmount } from "../YourHoldingsTable/utils"
 import LimitOrderForm from "./LimitOrderForm"
 import { validateWallets } from "./transactions"
 import { parseInputValue } from "./utils"
@@ -260,6 +261,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         })
 
         console.log("validatedArgs", validatedArgs)
+
         invalidWallets.current = invalid
         validArgs.current = validatedArgs
       } else {
@@ -302,44 +304,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
         let validWalletsSellAmountMap: { wallet: string; amount: number; sellAmount: number }[] = []
 
-        // Recursive function to split sell amount between wallets
-        const splitSellAmount = (
-          wallets: { wallet: string; amount: number }[],
-          remainingAmount: number
-        ): { wallet: string; amount: number; sellAmount: number }[] => {
-          console.log("wallets", wallets)
-          console.log("remainingAmount", remainingAmount)
-          if (wallets.length === 0 || remainingAmount <= 0) {
-            return []
-          }
-
-          // Try to split equally among all wallets
-          const equalSplit = remainingAmount / wallets.length
-          const allWalletsHaveEnoughBalance = wallets.every(({ amount }) => amount >= equalSplit)
-
-          if (allWalletsHaveEnoughBalance) {
-            return wallets.map(({ wallet, amount }) => ({ wallet, amount, sellAmount: equalSplit }))
-          }
-
-          // Find wallet with lowest balance
-          const lowestBalanceWallet = wallets.reduce((min, { amount }) =>
-            amount < min.amount ? { wallet: min.wallet, amount } : min
-          )
-
-          const cappedResult = [{ ...lowestBalanceWallet, sellAmount: lowestBalanceWallet.amount }]
-
-          // Recursively split the remaining amount
-          const remainingResults = splitSellAmount(
-            wallets.filter((w) => w.wallet !== lowestBalanceWallet.wallet),
-            remainingAmount - lowestBalanceWallet.amount
-          )
-
-          return [...cappedResult, ...remainingResults]
-        }
-
         validWalletsSellAmountMap = splitSellAmount(valid, Number(sellAmount))
 
-        console.log("validWalletsSellAmountMap", validWalletsSellAmountMap)
         const validatedArgs = validWalletsSellAmountMap.map(({ wallet, sellAmount }) => ({
           amountWithDecimals: BigInt(Math.floor(sellAmount * 10 ** tokenDecimals)),
           from_token: tokenInfo.metadata.address,
@@ -453,6 +419,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
   useEffect(() => {
     if (!tokenInfo || !primaryWallet || isInputValid !== "") return
+
     const isBuy = tradeType === "buy"
 
     if ((isBuy && !debouncedBuyAmount) || (!isBuy && !debouncedSellAmount)) {
@@ -573,10 +540,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       )
     }
   }, [sellPercentage, aggregatedInTokenBalance, tradeType, tokenInfo?.metadata.decimals])
-
-  useEffect(() => {
-    console.log("[RUN SIMULATION] : outAmount")
-  }, [outAmount])
 
   const onSwap = async () => {
     if (!validArgs.current || !tokenInfo) {

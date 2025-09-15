@@ -1,13 +1,15 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Wallet } from "lucide-react"
 
-import Identicon from "~/components/Identicon"
+import Identicon, { generateColorFromText } from "~/components/Identicon"
 import { Cell } from "~/components/tableCells"
 import TraderName from "~/components/TraderName"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { formatAmount } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { PortfolioHoldings } from "."
 import useSpotTradingStore from "../../useSpotTradingStore"
@@ -89,7 +91,34 @@ export const columns = [
   columnHelper.display({
     id: "id",
     enableSorting: false,
-    cell: ({ row }) => <Identicon string={row.original.wallet_address} size={12} simple />,
+    cell: ({ row }) => {
+      const walletAddresses = Array.isArray(row.original.wallet_address)
+        ? row.original.wallet_address
+        : [row.original.wallet_address]
+
+      return walletAddresses.length === 1 ? (
+        <Identicon string={walletAddresses[0] ?? ""} size={12} simple />
+      ) : (
+        <Tooltip>
+          <TooltipTrigger>
+            <div className="flex shrink-0 items-center gap-1">
+              <Wallet size={16} className="stroke-foreground-tertiary" />
+              <p className="text-foreground-tertiary">{walletAddresses.length}</p>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent className="px-3! py-1.5!">
+            <div className="flex flex-col gap-2">
+              {walletAddresses.map((address) => (
+                <div key={address} className="flex items-center gap-2">
+                  <Wallet size={12} style={{ stroke: generateColorFromText(address) }} />
+                  <p className="text-xs">{formatAddress(address, 3)}</p>
+                </div>
+              ))}
+            </div>
+          </TooltipContent>
+        </Tooltip>
+      )
+    },
   }),
   columnHelper.display({
     id: "Asset",
@@ -190,7 +219,11 @@ export const columns = [
             decimals: row.original.decimals,
             image: row.original.token?.image ?? "",
           }}
-          walletAddress={row.original.wallet_address}
+          walletAddresses={
+            Array.isArray(row.original.wallet_address)
+              ? row.original.wallet_address
+              : [row.original.wallet_address]
+          }
         />
       </div>
     ),

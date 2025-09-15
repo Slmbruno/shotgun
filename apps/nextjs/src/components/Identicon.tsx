@@ -2,7 +2,12 @@ import React from "react"
 import Image from "next/image"
 import { Wallet } from "lucide-react"
 
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+
 import { cn } from "@shotgun/utils"
+import { formatAddress } from "@shotgun/utils/format"
+
+import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/Tooltip"
 
 export function generateColorFromText(text: string): string {
   let hash = 0
@@ -31,8 +36,22 @@ const Identicon = ({
 }: Props) => {
   const color = generateColorFromText(string)
 
+  const { spotWallets } = useWalletDataClient()
+
   if (simple) {
-    return <Wallet size={size} stroke={color} className={cn("shrink-0", className)} />
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild className={cn("shrink-0", className)}>
+          <Wallet size={size} stroke={color} className={cn("shrink-0", className)} />
+        </TooltipTrigger>
+        <TooltipContent>
+          <p>
+            {spotWallets.find((wallet) => wallet.address === string)?.wallet_name ??
+              formatAddress(string, 3)}
+          </p>
+        </TooltipContent>
+      </Tooltip>
+    )
   }
 
   return (

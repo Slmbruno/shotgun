@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Copy, Timer } from "lucide-react"
 import { parseAsBoolean, useQueryState } from "nuqs"
 import { QRCode } from "react-qrcode-logo"
@@ -28,7 +28,7 @@ import { useCountdownTimerContext } from "~/context/CountdownTimerContext"
 
 type Props = {
   title?: string
-  address: string
+  address?: string
 }
 
 const DepositDialog = ({ address, title }: Props) => {
@@ -37,7 +37,12 @@ const DepositDialog = ({ address, title }: Props) => {
 
   const { timeLeft, isActive, formatTime } = useCountdownTimerContext()
 
-  const { balancesByWallet } = useWalletDataClient()
+  const { spotWallets, balancesByWallet } = useWalletDataClient()
+
+  const addressToUse = useMemo(
+    () => address ?? spotWallets[0]?.address ?? "",
+    [address, spotWallets]
+  )
 
   useEffect(() => {
     if (onboard && !open) {
@@ -100,7 +105,7 @@ const DepositDialog = ({ address, title }: Props) => {
               <Image alt="" src="/Solana.svg" width={12} height={12} className="my-0.5" />
 
               <p className="text-base font-medium">
-                {formatAmount(balancesByWallet[address]?.solAmount)}
+                {formatAmount(balancesByWallet[addressToUse]?.solAmount)}
               </p>
             </div>
           </div>
@@ -124,13 +129,13 @@ const DepositDialog = ({ address, title }: Props) => {
             <p
               className="text-foreground-tertiary text-center text-xs break-all hover:cursor-pointer hover:underline"
               onClick={() => {
-                void navigator.clipboard.writeText(address)
+                void navigator.clipboard.writeText(addressToUse)
                 toast.success("Address copied to clipboard")
               }}
             >
               {address}
             </p>
-            <CopyButton text={address} size={12} />
+            <CopyButton text={addressToUse} size={12} />
           </div>
 
           <div className="mt-4 mb-1">
@@ -144,7 +149,7 @@ const DepositDialog = ({ address, title }: Props) => {
           <Button
             className="w-full"
             onClick={() => {
-              void navigator.clipboard.writeText(address)
+              void navigator.clipboard.writeText(addressToUse)
               toast.success("Address copied to clipboard")
             }}
           >

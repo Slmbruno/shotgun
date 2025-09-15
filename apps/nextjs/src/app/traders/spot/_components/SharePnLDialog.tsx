@@ -12,6 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/Dialog"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { PnLImageGenerator } from "./PnLImageGenerator"
 import { PnLShareData } from "./types"
@@ -35,15 +36,20 @@ const SharePnLDialog = ({ data }: { data: PnLShareData }) => {
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button onClick={(e) => e.stopPropagation()} variant="ghost" size="icon">
-          <ShareIcon className="text-foreground-secondary size-4" />
-        </Button>
-      </DialogTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DialogTrigger asChild>
+            <Button onClick={(e) => e.stopPropagation()} variant="ghost" size="icon">
+              <ShareIcon className="text-foreground-secondary size-4" />
+            </Button>
+          </DialogTrigger>
+        </TooltipTrigger>
+        <TooltipContent>Share PnL</TooltipContent>
+      </Tooltip>
 
       <DialogContent className="max-w-[760px]!">
         <DialogHeader>
-          <DialogTitle>Share PnL 🔥</DialogTitle>
+          <DialogTitle>Share PnL</DialogTitle>
         </DialogHeader>
 
         <DialogBody>

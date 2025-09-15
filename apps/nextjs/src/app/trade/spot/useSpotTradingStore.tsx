@@ -189,7 +189,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
                 if (!holder.tag && !hasRemaining) {
                   filteredHolders++
-                  console.log("[FILTERED HOLDER]: ", holder)
                   return false
                 }
 
@@ -508,8 +507,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
           if (!newTopHolder) return
 
-          console.log("[NEW HOLDER]: ", newTopHolder)
-
           set((state) => {
             state.topHolders = [...(state.topHolders ?? []), newTopHolder]
             state.holders.holders = state.holders.holders + 1
@@ -537,8 +534,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const newTopTrader = createNewTrader(tx, get().tokenInfo, false)
 
             if (!newTopTrader) return
-
-            console.log("[NEW TRADER]: ", newTopTrader)
 
             set((state) => {
               state.topTraders = [...(state.topTraders ?? []), newTopTrader]

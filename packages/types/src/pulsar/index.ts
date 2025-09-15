@@ -313,3 +313,6 @@ export type PulsarTokenData = {
   metadata: PulsarTokenMetadata | undefined
   price: number | null
 }
+
+export type TokenBalances = Record<string, PulsarTokenData>
+export type WalletBalances = Record<string, TokenBalances>

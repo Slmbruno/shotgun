@@ -338,7 +338,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             })
 
             if (newEvents.length > 0) {
-              console.log("[INITIAL MARKS - ADDING TO STORE]:", newEvents)
               addMarks(newEvents)
             }
           }
@@ -429,7 +428,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       },
       getMarks: (symbolInfo, from, to, onDataCallback) => {
         const currentMarks = marksRef.current
-        console.log("getMarks called. Current marks state:", currentMarks)
 
         if (!currentMarks.length) return
 
@@ -526,7 +524,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           })
           .filter(Boolean) // Remove nulls from the array
 
-        console.log("[MARKS CALLBACK]:", marks)
         onDataCallback(marks as Mark[])
       },
       subscribeBars: (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
@@ -784,7 +781,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     if (!isChartReady || !tvWidgetRef.current) return
 
     try {
-      console.log("REFRESH MARKS")
       tvWidgetRef.current.activeChart().refreshMarks()
     } catch (error) {
       console.error("Error refreshing marks:", error)

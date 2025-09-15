@@ -1,13 +1,17 @@
 import { createColumnHelper } from "@tanstack/react-table"
+import { Wallet } from "lucide-react"
 
 import SharePnLDialog from "../../../_components/SharePnLDialog"
+import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
+import Identicon, { generateColorFromText } from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
@@ -16,31 +20,65 @@ import SellActionsCell from "./SellActionsCell"
 
 const columnHelper = createColumnHelper<PortfolioHoldings>()
 
+const TokenCell = ({ row }: { row: PortfolioHoldings }) => {
+  const walletAddresses = Array.isArray(row.wallet_address)
+    ? row.wallet_address
+    : [row.wallet_address]
+  const firstWalletAddress = walletAddresses[0] ?? ""
+
+  const { spotWallets } = useWalletDataClient()
+
+  return (
+    <div className="flex shrink-0 items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
+      {walletAddresses.length === 1 ? (
+        <Identicon string={firstWalletAddress} size={16} simple />
+      ) : (
+        <Tooltip>
+          <TooltipTrigger>
+            <div className="flex shrink-0 items-center gap-1">
+              <Wallet size={16} className="stroke-foreground-tertiary" />
+              <p className="text-foreground-tertiary">{walletAddresses.length}</p>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent className="px-3! py-1.5!">
+            <div className="flex flex-col gap-2">
+              {walletAddresses.map((address) => (
+                <div key={address} className="flex items-center gap-2">
+                  <Wallet size={12} style={{ stroke: generateColorFromText(address) }} />
+                  <p className="text-xs">
+                    {spotWallets.find((wallet) => wallet.address === address)?.wallet_name ??
+                      formatAddress(address, 3)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </TooltipContent>
+        </Tooltip>
+      )}
+
+      <Image
+        alt=""
+        src={decodeURIComponent(row.token?.image || "") || undefined}
+        className="size-10 rounded-full"
+      />
+
+      <div className="truncate">
+        <p className="text-base font-medium group-hover:underline">{row.token?.symbol}</p>
+
+        <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
+          <p>{formatAddress(row.token_address, 3)}</p>
+          <CopyButton size={12} text={row.token_address} />
+        </div>
+      </div>
+    </div>
+  )
+}
 export const columns = [
   columnHelper.accessor("token", {
     id: "Token",
     enableSorting: false,
     header: "Token",
-    cell: ({ row }) => (
-      <div className="flex items-center gap-2.5">
-        <Image
-          alt=""
-          src={decodeURIComponent(row.original.token?.image || "") || undefined}
-          className="size-10 rounded-full"
-        />
-
-        <div>
-          <p className="text-base font-medium group-hover:underline">
-            {row.original.token?.symbol}
-          </p>
-
-          <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
-            <p>{formatAddress(row.original.token_address, 3)}</p>
-            <CopyButton size={12} text={row.original.token_address} />
-          </div>
-        </div>
-      </div>
-    ),
+    cell: ({ row }) => <TokenCell row={row.original} />,
   }),
   columnHelper.accessor("unrealized", {
     enableSorting: true,
@@ -165,14 +203,16 @@ export const columns = [
               />
             )}
 
-          <BuyCell
-            pageKey={TPageKey.SPOT_ADDRESS}
-            token={{
-              address: row.original.token_address,
-              symbol: row.original.token?.symbol ?? "",
-              decimals: row.original.decimals,
-            }}
-          />
+          {row.original.balanceValue > 0 && (
+            <BuyCell
+              pageKey={TPageKey.SPOT_ADDRESS}
+              token={{
+                address: row.original.token_address,
+                symbol: row.original.token?.symbol ?? "",
+                decimals: row.original.decimals,
+              }}
+            />
+          )}
         </div>
       )
     },

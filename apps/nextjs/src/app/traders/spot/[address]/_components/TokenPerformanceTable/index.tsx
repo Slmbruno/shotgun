@@ -7,6 +7,7 @@ import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import { SpotWalletData } from "../../_hooks/useSpotWalletData"
 import { useGetMultipleTokensMetadata } from "@shotgun/hooks/spot"
+import { AggregatedSpotWalletData } from "~/app/portfolio/_hooks/useAggregatedPortfolioData"
 import { useColumnVisibility } from "~/hooks"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
@@ -40,7 +41,7 @@ const getClassName = (id: string) =>
   })
 
 type TokenPerformanceTableProps = {
-  walletData: SpotWalletData | null
+  walletData: SpotWalletData | AggregatedSpotWalletData | null
   search: string
 }
 
