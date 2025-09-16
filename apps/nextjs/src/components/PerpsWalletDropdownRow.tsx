@@ -54,7 +54,6 @@ const PerpsWalletDropdownRow = ({ wallet }: Props) => {
             {formatCurrency(webData2?.clearinghouseState.withdrawable, {
               precision: 2,
             })}{" "}
-            sadfa
           </p>
         </div>
       </div>
