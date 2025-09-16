@@ -112,7 +112,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
 
         void checkStatus()
 
-        intervalId = setInterval(() => void checkStatus(), 3000)
+        intervalId = setInterval(() => void checkStatus(), 500)
 
         timeoutId = setTimeout(() => {
           if (intervalId) {
