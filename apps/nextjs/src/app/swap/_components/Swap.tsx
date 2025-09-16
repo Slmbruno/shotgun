@@ -2,13 +2,13 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import { ArrowRightLeft, ArrowUpDown, RefreshCcw, Rocket, Settings, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
 import { executeSwap, SwapArgs } from "../_hooks/swapExecution"
 import useBuySellTokens from "../_hooks/useBuySellTokens"
-import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
+import { useCurrencyFormatter, useDebounce, useSolPrice } from "@shotgun/hooks"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
 
 import TokenSelectDialog from "~/app/swap/_components/TokenSelectDialog"
@@ -82,21 +82,6 @@ const useSwapMutation = () => {
   })
 }
 
-export const useSolPrice = () => {
-  return useQuery({
-    queryKey: ["solana-price"],
-    queryFn: async () => {
-      const res = await fetch(
-        `${solanaApiBaseUrl}/tokens/So11111111111111111111111111111111111111112/price?price_change=false`
-      )
-      return (await res.json()) as { price: number }
-    },
-    staleTime: 30000, // 30 seconds
-    refetchInterval: 60000, // 1 minute
-    refetchOnWindowFocus: false,
-  })
-}
-
 const Swap = () => {
   const [args, setArgs] = useState<SwapArgs | null>(null)
   const [tab, setTab] = useState<"auto" | "manual">("auto")
@@ -128,21 +113,23 @@ const Swap = () => {
   const { walletBalances } = useWalletDataClient()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: solPrice } = useSolPrice()
+  const { data: solPrice } = useSolPrice(solanaApiBaseUrl)
   const swapMutation = useSwapMutation()
   const { mutateAsync: simulateSwapMutation } = useSimulateSwapMutation(executionApiBaseUrl)
 
   // Update SOL price of initial outToken
   useEffect(() => {
+    if (!solPrice?.price) return
+
     setOutToken((prev) =>
-      prev.denom === "SOL"
+      prev.denom === "SOL" && prev.price !== solPrice.price
         ? {
             ...prev,
-            price: solPrice?.price ?? 0,
+            price: solPrice.price,
           }
         : prev
     )
-  }, [solPrice])
+  }, [solPrice?.price])
 
   const { buyTokens, sellTokens, isBuyTokensLoading, isSellTokensLoading } =
     useBuySellTokens(swapWallet)

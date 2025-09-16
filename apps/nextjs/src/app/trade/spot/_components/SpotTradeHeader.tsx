@@ -4,10 +4,9 @@ import { parseAsString, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
 import { useFavoriteAssets } from "../hooks"
-import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSolPrice } from "@shotgun/hooks"
 
 import AssetDialogPopover from "../../_components/AssetDialogPopover"
-import { useSolPrice } from "~/app/swap/_components/Swap"
 import { SpotAvatar } from "~/app/trenches/_components/SpotAvatar"
 import TokenSocials from "~/app/trenches/_components/TokenSocials"
 import { Card } from "~/components/Card"
@@ -30,6 +29,7 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
 import TokenInformation from "./TokenInformation"
@@ -57,7 +57,7 @@ const SpotTradeHeader = () => {
     [favoriteAssets, tokenAddress]
   )
 
-  const solPrice = useSolPrice()
+  const solPrice = useSolPrice(solanaApiBaseUrl)
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()

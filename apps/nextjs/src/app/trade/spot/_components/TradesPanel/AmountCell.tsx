@@ -3,12 +3,14 @@
 import { useMemo } from "react"
 import Image from "next/image"
 
-import { useSolPrice } from "~/app/swap/_components/Swap"
+import { useSolPrice } from "@shotgun/hooks"
+
 import { Cell } from "~/components/tableCells"
 
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { solanaApiBaseUrl } from "~/constants"
 import { useTablesStore } from "~/stores/tableDateFormat"
 
 type SolArgs = {
@@ -32,7 +34,7 @@ const AmountCell = (props: Props) => {
 
   const tableFormats = useTablesStore((s) => s.tableFormats)
 
-  const solPriceData = useSolPrice()
+  const solPriceData = useSolPrice(solanaApiBaseUrl)
 
   const isToggled = tableFormats[tableId] ?? true
 

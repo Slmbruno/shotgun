@@ -5,11 +5,10 @@ import _ from "lodash"
 import { Wallet } from "lucide-react"
 import { toast } from "sonner"
 
-import { useCurrencyFormatter, useDebounce } from "@shotgun/hooks"
+import { useCurrencyFormatter, useDebounce, useSolPrice } from "@shotgun/hooks"
 import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
 import { executeSwap, SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
-import { useSolPrice } from "~/app/swap/_components/Swap"
 import { txSendFailedToaster } from "~/app/swap/_components/SwapToaster"
 import Migrating from "~/app/trenches/_components/Migrating"
 import MainTab from "~/components/MainTab"
@@ -22,7 +21,7 @@ import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import useTxClient from "~/context/TransactionsClientProvider"
 import useSpotTradingStore from "../../useSpotTradingStore"
 import { useWalletDataClient } from "../useWalletData"
@@ -138,7 +137,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     setTradeType(initialTradeType)
   }, [initialTradeType])
 
-  const solPrice = useSolPrice()
+  const solPrice = useSolPrice(solanaApiBaseUrl)
 
   const { inAmountUSD, outSymbol, inSymbol, inAmountSOL } = useMemo(() => {
     const inSymbol = tradeType === "buy" ? "SOL" : tokenInfo?.metadata.symbol

@@ -7,9 +7,10 @@ import { Connection, VersionedTransaction } from "@solana/web3.js"
 import { ArrowDown, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
+import { useSolPrice } from "@shotgun/hooks"
+
 import { parseInputValue } from "../../spot/_components/BuySellWidget/utils"
 import useWalletDataClient from "../../spot/_components/useWalletData"
-import { useSolPrice } from "~/app/swap/_components/Swap"
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
 import { Button, Input } from "~/components/ui"
 import {
@@ -25,7 +26,7 @@ import {
 
 import { useAccountStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { useHyperliquidStore } from "../hyperliquid-store"
 
@@ -72,7 +73,7 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
   const [selectedWallet, setSelectedWallet] = useState<string | undefined>(
     spotWallets[0]?.address ?? undefined
   )
-  const solPrice = useSolPrice()
+  const solPrice = useSolPrice(solanaApiBaseUrl)
 
   const authToken = useAccountStore((state) => state.authToken ?? "")
 
