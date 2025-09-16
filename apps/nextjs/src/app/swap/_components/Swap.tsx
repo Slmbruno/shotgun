@@ -169,6 +169,12 @@ const Swap = () => {
       return
     }
 
+    if (Number(inAmount) > inTokenBalance) {
+      setMessage(`Insufficent ${inToken.denom} funds`)
+      setArgs(null)
+      return
+    }
+
     setArgs({
       wallet_address: swapWallet,
       amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
@@ -177,13 +183,6 @@ const Swap = () => {
       preset: swapPreset,
       useWSol: null,
     })
-
-    if (Number(inAmount) > inTokenBalance) {
-      setMessage(`Insufficent ${inToken.denom} funds`)
-      setArgs(null)
-      return
-    }
-
     setMessage("valid")
   }, [inToken, outToken, inAmount, inTokenBalance, swapWallet, swapPreset])
 
@@ -206,10 +205,9 @@ const Swap = () => {
         })
 
         if ("error" in res) {
-          if (
-            res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP" ||
-            res.error_type === "LowSolAmountForSwapException"
-          ) {
+          if (res.error_type === "LowSolAmountForSwapException")
+            setMessage(`Value being swapped too low, increase ${inToken.denom} amount`)
+          else if (res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP") {
             setMessage("Low SOL amount for swap")
           } else if (res.error.includes("not tradable")) {
             const errorAddress = res.error.split(" ")[2]
@@ -250,7 +248,7 @@ const Swap = () => {
   )
 
   useEffect(() => {
-    if (!swapWallet || message !== "valid") return
+    if (!swapWallet) return
 
     if (!Number(debouncedInAmount)) {
       setOutAmount(0)
@@ -258,19 +256,18 @@ const Swap = () => {
       return
     }
 
-    const runAutoSimulation = () =>
-      runSimulationCore(debouncedInAmount, () => clearInterval(interval))
-
-    void runAutoSimulation()
-
     const interval = setInterval(() => {
       if (debouncedInAmount) {
-        void runAutoSimulation()
+        void runSimulationCore(debouncedInAmount, () => clearInterval(interval))
       }
     }, 5000)
 
-    return () => clearInterval(interval)
-  }, [debouncedInAmount, swapWallet, message, runSimulationCore])
+    void runSimulationCore(debouncedInAmount, () => clearInterval(interval))
+
+    return () => {
+      clearInterval(interval)
+    }
+  }, [debouncedInAmount, swapWallet, runSimulationCore])
 
   const manualSimulation = useCallback(async () => {
     const success = await runSimulationCore(inAmount)
@@ -287,8 +284,6 @@ const Swap = () => {
       alert("No args or tokens")
       return
     }
-
-    setIsSwapLoading(true)
 
     try {
       const { valid, invalid } = validateWallets({
@@ -307,6 +302,7 @@ const Swap = () => {
 
       if (!valid.length) return
 
+      setIsSwapLoading(true)
       const res = await swapMutation.mutateAsync(valid[0]!)
 
       if (!res.hash) return
@@ -325,10 +321,9 @@ const Swap = () => {
         },
         wallet_address: res.wallet_address,
       })
-
-      setIsSwapLoading(false)
     } catch (error) {
       console.log("Error:", error)
+    } finally {
       setIsSwapLoading(false)
     }
   }
@@ -353,7 +348,10 @@ const Swap = () => {
                 activeTab={tab}
                 role="swapTab"
                 className="w-fit"
-                onChange={(val) => setTab(val)}
+                onChange={(val) => {
+                  setShowSettings(false)
+                  setTab(val)
+                }}
                 tabs={[
                   { label: "Auto", value: "auto" },
                   { label: "Manual", value: "manual" },
@@ -439,9 +437,9 @@ const Swap = () => {
                   onChange={(e) => {
                     const parsedInAmount = parseInputValue(e.target.value, inToken.decimals)
 
-                    if (Number(inAmount) !== Number(parsedInAmount)) {
-                      setIsSimulating(true)
-                    }
+                    //if (Number(inAmount) !== Number(parsedInAmount)) {
+                    //  setIsSimulating(true)
+                    //}
 
                     setInAmount(parsedInAmount)
                   }}
