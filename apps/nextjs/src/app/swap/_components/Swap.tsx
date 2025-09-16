@@ -91,6 +91,9 @@ export const useSolPrice = () => {
       )
       return (await res.json()) as { price: number }
     },
+    staleTime: 30000, // 30 seconds
+    refetchInterval: 60000, // 1 minute
+    refetchOnWindowFocus: false,
   })
 }
 
