@@ -229,6 +229,14 @@ export const marketInfoMap: Record<Market, MarketInfo> = {
   },
 }
 
+type DevFunding = {
+  wa: string // wallet_address
+  fa: string // funder_address
+  ft: number // unix timestamp, fund_time
+  tx: string // tx_hash
+  a: number // sol_amount
+}
+
 export type TrenchData = {
   buys: number
   created_time: number
@@ -256,6 +264,7 @@ export type TrenchData = {
     score: number
     rugged: boolean
   }
+  dev_funding: DevFunding | null
   price: number
   decimals: number | null
   price_sol: number
