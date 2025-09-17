@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import Image from "next/image"
 import { toast } from "sonner"
 
@@ -21,30 +21,34 @@ type ClaimRewardsCardProps = {
   type: ClaimableType
 }
 
-const MIN_LAMPORTS = 0.01 * 1e9 // 0.01 SOL in lamports
+export const MIN_LAMPORTS = 0.01 * 1e9 // 0.01 SOL in lamports
 
 const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
-  const claimableQuery = useClaimableQuery(apiBaseUrl, type)
+  const [claimLoading, setClaimLoading] = useState(false)
 
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const [selectedWallet, setSelectedWallet] = useState<string>(primaryWallet ?? "")
-  const [claimLoading, setClaimLoading] = useState(false)
 
   const claimMutation = useClaimRewardsMutation()
+  const claimableQuery = useClaimableQuery(apiBaseUrl, type)
 
   const handleClaim = async () => {
     if (!selectedWallet) {
       toast.error("Please select a wallet")
       return
     }
+
     setClaimLoading(true)
+
     try {
       const res = await claimMutation.mutateAsync({
         baseUrl: apiBaseUrl,
         type,
         wallet_address: selectedWallet,
       })
+
       txSubmittedToaster(res.tx_hash)
+
       toast.success(`Claim initiated for wallet: ${selectedWallet}`)
     } finally {
       setClaimLoading(false)
@@ -52,15 +56,19 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
   }
 
   const claimableLamports = claimableQuery.data?.amount ?? 0
+
   const isClaimDisabled =
     !selectedWallet || claimableQuery.isLoading || claimLoading || claimableLamports < MIN_LAMPORTS
 
-  let buttonText = "Claim Rewards"
-  if (isClaimDisabled && claimableLamports < MIN_LAMPORTS) {
-    buttonText = `Claimable above ${formatSolAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
-  } else if (claimLoading) {
-    buttonText = "Claiming..."
-  }
+  const buttonText = useMemo(() => {
+    if (isClaimDisabled && claimableLamports < MIN_LAMPORTS) {
+      return `Claimable above ${formatSolAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
+    } else if (claimLoading) {
+      return "Claiming..."
+    }
+
+    return "Claim Rewards"
+  }, [isClaimDisabled, claimableLamports, claimLoading])
 
   return (
     <Card className="col-span-1 overflow-visible!">
@@ -71,13 +79,16 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
             {claimableQuery.isLoading ? "..." : formatSolAmount(lamportsToSol(claimableLamports))}
             <Image src="/Solana.svg" alt="SOL" width={32} height={32} />
           </div>
+
           <div className="flex flex-col gap-3">
             <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+
             <Button disabled={isClaimDisabled} onClick={handleClaim}>
               {buttonText}
             </Button>
           </div>
         </div>
+
         <Image
           className="absolute -top-5 -right-5"
           src="/affiliates/lock&key.png"

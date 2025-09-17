@@ -7,12 +7,12 @@ import { useAuth } from "~/context/AuthContext"
 import { env } from "~/env"
 import Loader from "./Loader"
 
-const LoadingOverlay = () => {
+const LoadingOverlay = ({ text }: { text: string }) => {
   return (
     <div className="bg-background/20 fixed inset-0 z-[9999] flex items-center justify-center backdrop-blur-sm">
       <div className="flex w-full flex-col items-center justify-center">
         <Loader contained />
-        <p className="text-foreground mt-6 text-base font-medium">Authenticating</p>
+        <p className="text-foreground mt-6 text-base font-medium">{text}</p>
       </div>
     </div>
   )
@@ -21,10 +21,14 @@ const LoadingOverlay = () => {
 const AuthenticationOverlay = () => {
   const router = useRouter()
 
-  const { isAuthenticating, isAuthenticated } = useAuth()
+  const { isAuthenticating, isAuthenticated, isLoggingOut } = useAuth()
 
   if (isAuthenticating) {
-    return <LoadingOverlay />
+    return <LoadingOverlay text="Authenticating" />
+  }
+
+  if (isLoggingOut) {
+    return <LoadingOverlay text="Logging Out" />
   }
 
   if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {

@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { useIdentityToken, useLogin, usePrivy } from "@privy-io/react-auth"
 import * as auth0 from "auth0-js"
 import { toast } from "sonner"
 
@@ -17,13 +18,27 @@ import handleApiResponse from "@shotgun/utils/api"
 
 import { env } from "~/env"
 
+async function fetchUser(accessToken: string): Promise<UserProfile | null> {
+  const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
+
+  const res = await fetch(url.toString(), {
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+    },
+  })
+
+  return await handleApiResponse(res)
+}
+
 interface AuthContextType {
   authToken: string | null
   isAuthenticated: boolean
   isLoading: boolean
   webAuth: auth0.WebAuth
   login: (connection?: string) => void
-  logout: () => void
+  loginPrivy: () => void
+  logout: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
@@ -41,6 +56,38 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const router = useRouter()
 
+  const { identityToken } = useIdentityToken()
+  const { authenticated, getAccessToken, logout: logoutPrivy } = usePrivy()
+
+  const { login: loginPrivy } = useLogin({
+    onComplete: ({ wasAlreadyAuthenticated }) => {
+      getAccessToken()
+        .then(async (token) => {
+          const response = await fetch(
+            `${env.NEXT_PUBLIC_API_URL}/auth0/wallet?access_token=${token}&id_token=${identityToken}`,
+            {
+              method: "GET",
+            }
+          )
+          const data = (await response.json()) as { access_token: string; h: string; t: number }
+
+          const newAccessToken = data.access_token
+          setAuthToken(newAccessToken)
+          localStorage.setItem("authToken", newAccessToken)
+
+          if (!wasAlreadyAuthenticated) {
+            router.push(`${env.NEXT_PUBLIC_APP_URL}?access_token=${newAccessToken}`)
+          }
+        })
+        .catch(() => {
+          toast.error("Unexpected error during login, please try again.")
+        })
+    },
+    onError: () => {
+      toast.error("Login failed, please try again.")
+    },
+  })
+
   const webAuth = new auth0.WebAuth({
     responseType: "code",
     scope: "openid profile email",
@@ -51,19 +98,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   })
 
   const getUser = useCallback(async (authToken: string) => {
-    async function fetchUser(accessToken: string): Promise<UserProfile | null> {
-      const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
-
-      const res = await fetch(url.toString(), {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-      })
-
-      return await handleApiResponse(res)
-    }
-
     const user = await fetchUser(authToken)
 
     if (user) {
@@ -73,12 +107,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   }, [])
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
     setAuthToken(null)
     setIsAuthenticated(false)
     localStorage.removeItem("authToken")
+
+    await logoutPrivy()
+
     router.push(env.NEXT_PUBLIC_LANDING_URL)
-  }, [router])
+  }, [logoutPrivy, router])
 
   const login = (connection?: string) => {
     const width = 500
@@ -103,9 +140,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             await getUser(newAccessToken)
 
             localStorage.removeItem("access_token")
-
             router.push(`${env.NEXT_PUBLIC_APP_URL}?access_token=${newAccessToken}`)
-
             setIsAuthenticated(true)
           } catch {
             setIsAuthenticated(false)
@@ -119,47 +154,50 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }
 
   useEffect(() => {
-    const logoutParam = searchParams.get("logout")
-
-    if (logoutParam) {
-      const authToken = localStorage.getItem("authToken")
-
-      if (authToken) {
-        setAuthToken(null)
-        setIsAuthenticated(false)
-        localStorage.removeItem("authToken")
-      }
-
-      const newUrl = new URL(window.location.href)
-      newUrl.searchParams.delete("logout")
-      window.history.replaceState({}, document.title, newUrl.toString())
-    }
-  }, [searchParams])
-
-  useEffect(() => {
-    const initialize = async () => {
-      const params = new URLSearchParams(window.location.search)
-      const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
-
-      if (!authToken) {
-        setIsLoading(false)
-        return
-      }
-
+    const appSyncedLogout = async () => {
       try {
-        setIsLoading(true)
+        const logoutParam = searchParams.get("logout")
 
-        await getUser(authToken)
+        if (logoutParam) {
+          await logoutPrivy()
+          setAuthToken(null)
+          setIsAuthenticated(false)
+          localStorage.removeItem("authToken")
+        }
 
         const newUrl = new URL(window.location.href)
-        newUrl.searchParams.delete("access_token")
+        newUrl.searchParams.delete("logout")
         window.history.replaceState({}, document.title, newUrl.toString())
-
-        setIsAuthenticated(true)
       } catch {
-        setIsAuthenticated(false)
+        toast.error("Error processing logout")
+      }
+    }
+
+    void appSyncedLogout()
+  }, [searchParams, authenticated, logoutPrivy])
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const initialize = async () => {
+      setIsLoading(true)
+
+      const params = new URLSearchParams(window.location.search)
+
+      try {
+        const authToken = localStorage.getItem("authToken") ?? params.get("access_token")
+        if (authToken) {
+          await getUser(authToken)
+
+          const newUrl = new URL(window.location.href)
+          newUrl.searchParams.delete("access_token")
+          window.history.replaceState({}, document.title, newUrl.toString())
+
+          setIsAuthenticated(true)
+        }
+      } catch {
         toast.error("Error in auth initialization")
         params.delete("access_token")
+        setIsAuthenticated(false)
       } finally {
         setIsLoading(false)
       }
@@ -176,6 +214,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         isLoading,
         webAuth,
         login,
+        loginPrivy,
         logout,
       }}
     >

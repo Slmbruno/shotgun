@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import Image from "next/image"
+import { Wallet } from "lucide-react"
 import AppleIcon from "public/socials/AppleIcon"
 import DiscordIcon from "public/socials/DiscordIcon"
 
@@ -23,11 +24,10 @@ type Props = {
 }
 
 const AuthDialog = ({ children, referralCode, type = "login" }: Props) => {
+  const [input, setInput] = useState(referralCode ?? "")
   const [dialogType, setDialogType] = useState<"login" | "register">(type)
 
-  const [input, setInput] = useState(referralCode ?? "")
-
-  const { login } = useAuth()
+  const { login: loginAuth0, loginPrivy } = useAuth()
 
   const onOpenChange = (open: boolean) => {
     if (!open) {
@@ -75,15 +75,19 @@ const AuthDialog = ({ children, referralCode, type = "login" }: Props) => {
             </>
           )}
 
-          <Button variant="outline" onClick={() => login("google-oauth2")} className="w-full">
+          <Button variant="outline" onClick={loginPrivy} className="w-full">
+            <Wallet className="stroke-foreground-secondary size-4" /> Continue with Wallet
+          </Button>
+
+          <Button variant="outline" onClick={() => loginAuth0("google-oauth2")} className="w-full">
             <Image width={16} height={16} alt="google" src="/Google.png" /> Continue with Google
           </Button>
 
-          <Button variant="outline" onClick={() => login("apple")} className="w-full">
+          <Button variant="outline" onClick={() => loginAuth0("apple")} className="w-full">
             <AppleIcon className="fill-secondary-foreground size-4" /> Continue with Apple
           </Button>
 
-          <Button variant="outline" onClick={() => login("discord")} className="w-full">
+          <Button variant="outline" onClick={() => loginAuth0("discord")} className="w-full">
             <DiscordIcon className="fill-secondary-foreground size-4" /> Continue with Discord
           </Button>
         </DialogBody>

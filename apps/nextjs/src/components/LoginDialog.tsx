@@ -1,5 +1,6 @@
 import React from "react"
 import Image from "next/image"
+import { AppleIcon, Wallet } from "lucide-react"
 import DiscordIcon from "public/socials/DiscordIcon"
 
 import { useAuth } from "~/context/AuthContext"
@@ -15,7 +16,7 @@ import {
 } from "./ui/Dialog"
 
 const LoginDialog = () => {
-  const { login } = useAuth()
+  const { login: loginAuth0, loginPrivy } = useAuth()
 
   return (
     <Dialog>
@@ -40,15 +41,21 @@ const LoginDialog = () => {
         </DialogHeader>
 
         <DialogBody className="mb-2 gap-4">
-          <Button variant="outline" onClick={() => login("google-oauth2")} className="w-full">
+          <Button variant="outline" onClick={loginPrivy} className="w-full">
+            <Wallet className="stroke-foreground-secondary size-4" />
+            Continue with Wallet
+          </Button>
+
+          <Button variant="outline" onClick={() => loginAuth0("google-oauth2")} className="w-full">
             <Image width={16} height={16} alt="google" src="/Google.png" /> Continue with Google
           </Button>
 
-          <Button variant="outline" onClick={() => login("apple")} className="w-full">
-             Continue with Apple
+          <Button variant="outline" onClick={() => loginAuth0("apple")} className="w-full">
+            <AppleIcon className="stroke-foreground-secondary fill-foreground-secondary size-4" />{" "}
+            Continue with Apple
           </Button>
 
-          <Button variant="outline" onClick={() => login("discord")} className="w-full">
+          <Button variant="outline" onClick={() => loginAuth0("discord")} className="w-full">
             <DiscordIcon className="fill-foreground-secondary size-4" />
             Continue with Discord
           </Button>

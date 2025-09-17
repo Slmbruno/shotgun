@@ -33,12 +33,7 @@ const LogoutDialog = () => {
           <Button variant="outline">Cancel</Button>
         </DialogClose>
         <DialogClose asChild>
-          <Button
-            variant="destructive"
-            onClick={() => {
-              logout()
-            }}
-          >
+          <Button variant="destructive" onClick={async () => logout()}>
             Logout
           </Button>
         </DialogClose>

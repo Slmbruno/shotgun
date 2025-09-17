@@ -11,6 +11,7 @@ const OnboardingWrapper = ({ children }: { children: React.ReactNode }) => {
 
   const router = useRouter()
 
+  const isInitialized = useAccountStore((s) => s.isInitialized)
   const isOnboarded = useAccountStore((s) => s.onboarded)
   const { setOnboarded } = useAccountStore((s) => s.actions)
 
@@ -50,7 +51,7 @@ const OnboardingWrapper = ({ children }: { children: React.ReactNode }) => {
     }
   }, [isOnboarded, setOnboarded, router])
 
-  if (!isOnboarded)
+  if (isInitialized && !isOnboarded)
     return (
       <div className="relative grid h-dvh w-dvw place-content-center">
         <div className="absolute-center size-[400px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.2)_0%,transparent_100%)] blur-[244px] will-change-transform" />

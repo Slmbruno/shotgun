@@ -166,7 +166,7 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
   const isTimeDifference = useTablesStore((s) => s.tableFormats["trader-activity-table"])
 
   return (
-    <>
+    <div className="flex h-full flex-col">
       <table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -245,7 +245,7 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
           </div>
         )}
       </div>
-    </>
+    </div>
   )
 }
 

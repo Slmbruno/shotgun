@@ -22,6 +22,7 @@ import { WalletTradesWebsocketProvider } from "~/app/traders/favorites/WalletTra
 import { AblyClientProvider } from "~/context/AblyClientProvider"
 import { AuthProvider } from "~/context/AuthContext"
 import { CountdownTimerProvider } from "~/context/CountdownTimerContext"
+import PrivyClientProvider from "~/context/PrivyClientProvider"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
 import ToasterProvider from "~/context/ToasterProvider"
@@ -133,37 +134,39 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           <TanstackQueryClientProvider>
             <Analytics />
-            <AblyClientProvider>
-              <WalletBalancesWebsocketProvider>
-                <WalletDataProvider>
-                  <HyperliquidSubscriptions />
-                  <WalletTradesWebsocketProvider>
-                    <SettingsInitializer>
-                      <Suspense //TODO: CHECK
-                        fallback={
-                          <div className="grid h-screen w-screen place-content-center">
-                            <Loader contained />
-                          </div>
-                        }
-                      >
-                        <ScreenWidthProvider>
-                          <CountdownTimerProvider>
-                            <TxClientProvider>
-                              <AuthProvider>
-                                <TooltipProvider delayDuration={0}>
-                                  <Layout>{children}</Layout>
-                                </TooltipProvider>
-                                <ToasterProvider />
-                              </AuthProvider>
-                            </TxClientProvider>
-                          </CountdownTimerProvider>
-                        </ScreenWidthProvider>
-                      </Suspense>
-                    </SettingsInitializer>
-                  </WalletTradesWebsocketProvider>
-                </WalletDataProvider>
-              </WalletBalancesWebsocketProvider>
-            </AblyClientProvider>
+            <PrivyClientProvider>
+              <AblyClientProvider>
+                <WalletBalancesWebsocketProvider>
+                  <WalletDataProvider>
+                    <HyperliquidSubscriptions />
+                    <WalletTradesWebsocketProvider>
+                      <SettingsInitializer>
+                        <Suspense //TODO: CHECK
+                          fallback={
+                            <div className="grid h-screen w-screen place-content-center">
+                              <Loader contained />
+                            </div>
+                          }
+                        >
+                          <ScreenWidthProvider>
+                            <CountdownTimerProvider>
+                              <TxClientProvider>
+                                <AuthProvider>
+                                  <TooltipProvider delayDuration={0}>
+                                    <Layout>{children}</Layout>
+                                  </TooltipProvider>
+                                  <ToasterProvider />
+                                </AuthProvider>
+                              </TxClientProvider>
+                            </CountdownTimerProvider>
+                          </ScreenWidthProvider>
+                        </Suspense>
+                      </SettingsInitializer>
+                    </WalletTradesWebsocketProvider>
+                  </WalletDataProvider>
+                </WalletBalancesWebsocketProvider>
+              </AblyClientProvider>
+            </PrivyClientProvider>
           </TanstackQueryClientProvider>
         </ThemeProvider>
       </body>

@@ -9,7 +9,9 @@ import React, {
   useState,
 } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
+import { useIdentityToken, useLogin, usePrivy } from "@privy-io/react-auth"
 import * as auth0 from "auth0-js"
+import { toast } from "sonner"
 
 import { UserProfile } from "@shotgun/types/account"
 import { useAccountStore } from "@shotgun/zustand"
@@ -60,8 +62,10 @@ async function fetchUser(authToken: string): Promise<UserProfile | undefined | n
 interface AuthContextType {
   isAuthenticated: boolean
   isAuthenticating: boolean
+  isLoggingOut: boolean
   login: (connection?: string) => void
-  logout: () => void
+  logout: () => Promise<void>
+  loginPrivy: () => void
   webAuth: auth0.WebAuth
 }
 
@@ -72,6 +76,7 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isAuthenticating, setIsAuthenticating] = useState(true)
 
@@ -81,7 +86,32 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const { resetAccountStore } = useAccountStore((s) => s.actions)
   const router = useRouter()
 
+  const { identityToken } = useIdentityToken()
+  const { getAccessToken, logout: logoutPrivy } = usePrivy()
+
   const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
+
+  const { login: loginPrivy } = useLogin({
+    onComplete: () => {
+      getAccessToken()
+        .then(async (token) => {
+          const response = await fetch(
+            `${env.NEXT_PUBLIC_API_URL}/auth0/wallet?access_token=${token}&id_token=${identityToken}`,
+            { method: "GET" }
+          )
+
+          const data = (await response.json()) as { access_token: string; h: string; t: number }
+
+          setAuthToken(data.access_token)
+        })
+        .catch(() => {
+          toast.error("Unexpected error during login, please try again.")
+        })
+    },
+    onError: () => {
+      toast.error("Login failed, please try again.")
+    },
+  })
 
   const webAuth = new auth0.WebAuth({
     responseType: "code",
@@ -181,15 +211,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         setIsAuthenticated(true)
-        setIsAuthenticating(false)
       } catch (e) {
         console.error("❌ Error in auth initialization:", e)
 
         env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Do not move or touch the screen.3 Call Renato")
         setProfile(null)
         setAuthToken(null)
-        setIsAuthenticating(false)
         params.delete("access_token")
+      } finally {
+        setIsAuthenticating(false)
       }
     }
 
@@ -216,13 +246,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
         try {
           localStorage.removeItem("access_token")
-
           router.push(`${window.location.origin}?access_token=${newAccessToken}`)
-
           setIsAuthenticated(true)
-          setIsAuthenticating(false)
         } catch (e) {
-          console.log(e)
+          console.log("Storage event error:", e)
+        } finally {
           setIsAuthenticating(false)
         }
 
@@ -233,11 +261,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     window.addEventListener("storage", handleStorageEvent)
   }
 
-  const logout = () => {
+  const logout = async () => {
+    setIsLoggingOut(true)
     setProfile(null)
     setAuthToken(null)
     resetAccountStore()
     setIsAuthenticated(false)
+
+    await logoutPrivy()
 
     if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
       router.push(env.NEXT_PUBLIC_LANDING_URL + "?logout=true")
@@ -247,7 +278,17 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ isAuthenticating, isAuthenticated, webAuth, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        isAuthenticating,
+        isAuthenticated,
+        isLoggingOut,
+        webAuth,
+        login,
+        logout,
+        loginPrivy,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )
