@@ -16,7 +16,9 @@ export const initialTokensState = (): TokensByTier => ({
 interface Actions {
   initializeStore: () => Promise<void>
   updateTokensByTier: (tokens: TopMoverData[]) => void
+  updateTokensInPlace: (tokensByAddress: Record<string, TopMoverData>) => void
   clearTokens: () => void
+  decayTokenScores: () => void
 }
 
 export interface TopMoversStoreState {
@@ -50,6 +52,9 @@ const fetchInitialData = async (): Promise<TokensByTier | null> => {
     }
 
     const tokens = (await response.json()) as TopMoverData[]
+    if (tokens.length === 0) {
+      return initialTokensState()
+    }
     const tokensByTier: TokensByTier = initialTokensState()
     for (const token of tokens) {
       const tier = getMarketCapTier(token.market_cap)
@@ -59,6 +64,18 @@ const fetchInitialData = async (): Promise<TokensByTier | null> => {
   } catch (error) {
     console.error("Error fetching initial top movers data:", error)
     return null
+  }
+}
+
+const mapTokensByTier = (
+  state: TopMoversStoreState,
+  updateFn: (token: TopMoverData) => TopMoverData
+) => {
+  const tiers = Object.keys(state.tokensByTier) as MarketCapTier[]
+  if (tiers.length === 0) return
+  for (const tier of tiers) {
+    if (state.tokensByTier[tier].length === 0) continue
+    state.tokensByTier[tier] = state.tokensByTier[tier].map(updateFn)
   }
 }
 
@@ -89,6 +106,11 @@ const useTopMoversStore = create<TopMoversStoreState>()(
 
             set((state) => {
               if (data) {
+                Object.values(data).forEach((tokens) => {
+                  tokens.forEach((token) => {
+                    token.lastUpdate = Math.floor(Date.now() / 1000)
+                  })
+                })
                 state.tokensByTier = data
               }
               state.isInitialized = true
@@ -104,8 +126,36 @@ const useTopMoversStore = create<TopMoversStoreState>()(
             })
           }
         },
-        updateTokensByTier: (tokens: TopMoverData[]) => {
+        updateTokensInPlace: (tokensByAddress: Record<string, TopMoverData>) => {
+          if (Object.keys(tokensByAddress).length === 0) return
           set((state) => {
+            mapTokensByTier(state, (token) => {
+              const updatedToken = tokensByAddress[token.token_address]
+              if (!updatedToken) return token
+              return {
+                ...updatedToken,
+                lastUpdate: Math.floor(Date.now() / 1000),
+              }
+            })
+          })
+        },
+        updateTokensByTier: (tokens: TopMoverData[]) => {
+          if (tokens.length === 0) return
+          set((state) => {
+            const tokensByAddress: Record<string, TopMoverData> = {}
+            tokens.forEach((token) => {
+              tokensByAddress[token.token_address] = token
+            })
+
+            mapTokensByTier(state, (token) => {
+              const updatedToken = tokensByAddress[token.token_address]
+              if (!updatedToken) return token
+              return {
+                ...updatedToken,
+                lastUpdate: Math.floor(Date.now() / 1000),
+              }
+            })
+
             const allExisting = new Map<string, MarketCapTier>()
             const tiers = Object.keys(state.tokensByTier) as MarketCapTier[]
             for (const tier of tiers) {
@@ -116,23 +166,56 @@ const useTopMoversStore = create<TopMoversStoreState>()(
 
             for (const token of tokens) {
               const oldTier = allExisting.get(token.token_address)
-              if (!oldTier) continue
+              const newTier = getMarketCapTier(token.market_cap)
+
+              if (!oldTier || oldTier === newTier) continue
+
               state.tokensByTier[oldTier] = state.tokensByTier[oldTier].filter(
                 (t) => t.token_address !== token.token_address
               )
             }
 
             for (const token of tokens) {
+              const oldTier = allExisting.get(token.token_address)
               const newTier = getMarketCapTier(token.market_cap)
-              const tierTokens = state.tokensByTier[newTier]
-              const idx = tierTokens.findIndex((t) => t.token_address === token.token_address)
-              if (idx !== -1) {
-                tierTokens[idx] = token
-              } else {
-                tierTokens.push(token)
-              }
-              state.tokensByTier[newTier] = tierTokens
+
+              if (oldTier && oldTier === newTier) continue
+
+              const existsInNewTier = state.tokensByTier[newTier].some(
+                (t) => t.token_address === token.token_address
+              )
+
+              if (existsInNewTier) continue
+
+              state.tokensByTier[newTier].push({
+                ...token,
+                lastUpdate: Math.floor(Date.now() / 1000),
+              })
             }
+
+            for (const tier of tiers) {
+              state.tokensByTier[tier] = state.tokensByTier[tier]
+                .sort((a, b) => (b.score || 0) - (a.score || 0))
+                .slice(0, 50)
+            }
+          })
+        },
+        decayTokenScores: () => {
+          set((state) => {
+            const tiers = Object.keys(state.tokensByTier) as MarketCapTier[]
+            if (tiers.length === 0) return
+            const now = Math.floor(Date.now() / 1000)
+
+            mapTokensByTier(state, (token) => {
+              if (!token.lastUpdate) token.lastUpdate = now
+              const secondsElapsed = now - token.lastUpdate
+              if (secondsElapsed <= 0) return token
+              return {
+                ...token,
+                score: Math.max(0, (token.score || 0) - 10 * secondsElapsed),
+                lastUpdate: now,
+              }
+            })
 
             for (const tier of tiers) {
               state.tokensByTier[tier] = state.tokensByTier[tier]

@@ -25,7 +25,6 @@ const WebSocketClientContext = createContext<{
 
 export const TopMoversWebSocketProvider = ({ children }: { children: React.ReactNode }) => {
   const [isPaused, setIsPaused] = useState<MarketCapTier | null>(null)
-  const [tempPausedTokens, setTempPausedTokens] = useState<TopMoverData[]>([])
 
   const isJoinedRef = useRef(false)
   const channelRef = useRef<Ably.RealtimeChannel | null>(null)
@@ -33,12 +32,15 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   const tokensByTier = useTopMoversStore((s) => s.tokensByTier)
   const isInitialized = useTopMoversStore((s) => s.isInitialized)
   const isInitializing = useTopMoversStore((s) => s.isInitializing)
+  const decayTokenScores = useTopMoversStore((s) => s.actions.decayTokenScores)
   const updateTokensByTier = useTopMoversStore((s) => s.actions.updateTokensByTier)
+  const updateTokensInPlace = useTopMoversStore((s) => s.actions.updateTokensInPlace)
   const initializeStore = useTopMoversStore((s) => s.actions.initializeStore)
 
   const isPausedRef = useRef(isPaused)
   const tokensByTierRef = useRef(tokensByTier)
   const updateTokensByTierRef = useRef(updateTokensByTier)
+  const updateTokensInPlaceRef = useRef(updateTokensInPlace)
 
   useEffect(() => {
     isPausedRef.current = isPaused
@@ -51,6 +53,19 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   useEffect(() => {
     updateTokensByTierRef.current = updateTokensByTier
   }, [updateTokensByTier])
+
+  useEffect(() => {
+    updateTokensInPlaceRef.current = updateTokensInPlace
+  }, [updateTokensInPlace])
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isPausedRef.current === null) {
+        decayTokenScores()
+      }
+    }, 5000)
+    return () => clearInterval(interval)
+  }, [decayTokenScores])
 
   const client = useAbly()
 
@@ -65,14 +80,9 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   const pause = (tier: MarketCapTier) => {
     isPausedRef.current = tier
     setIsPaused(tier)
-    setTempPausedTokens([])
   }
 
   const resume = () => {
-    if (tempPausedTokens.length > 0) {
-      updateTokensByTierRef.current(tempPausedTokens)
-      setTempPausedTokens([])
-    }
     isPausedRef.current = null
     setIsPaused(null)
   }
@@ -84,20 +94,20 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   const onWSMessage = useCallback((data: WebSocketMessage) => {
     const { data: tokens } = data
 
-    const pausedTokens: TopMoverData[] = []
+    const pausedTokens: Record<string, TopMoverData> = {}
     const regularTokens: TopMoverData[] = []
 
     tokens.forEach((token) => {
       const tier = getMarketCapTier(token.market_cap)
       if (isTierPaused(tier)) {
-        pausedTokens.push(token)
+        pausedTokens[token.token_address] = token
       } else {
         regularTokens.push(token)
       }
     })
 
-    if (pausedTokens.length > 0) {
-      setTempPausedTokens((prev) => [...prev, ...pausedTokens])
+    if (Object.keys(pausedTokens).length > 0) {
+      updateTokensInPlaceRef.current(pausedTokens)
     }
 
     if (regularTokens.length > 0) {
