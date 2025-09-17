@@ -6,6 +6,7 @@ import { Suspense } from "react"
 import { Geist, Geist_Mono } from "next/font/google"
 import Script from "next/script"
 import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import { WalletDataProvider } from "./trade/spot/_components/useWalletData"
 import Layout from "~/components/Layout"
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         suppressHydrationWarning
         className={cn("antialiased", geistSans.variable, geistMono.variable)}
       >
+        <SpeedInsights />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
