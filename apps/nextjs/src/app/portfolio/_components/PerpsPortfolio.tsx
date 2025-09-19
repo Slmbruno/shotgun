@@ -273,7 +273,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
           <div
             className={cn("text-3xl font-semibold", {
               "text-destructive": pnl < 0,
-              "text-primary": pnl > 0,
+              "text-positive": pnl > 0,
             })}
           >
             {pnl > 0 && "+"}
