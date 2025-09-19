@@ -74,18 +74,6 @@ const TermsPage = () => {
         </p>
       </section>
       <section className="flex flex-col gap-4 text-base">
-        <h2 className="text-3xl font-bold">Scope of Services</h2>
-        <p>
-          Shotgun provides access to non-custodial blockchain interfaces that allow Users to
-          generate or import wallets, view balances, and interact with decentralized applications
-          and smart contracts deployed on Solana or other blockchains. Shotgun is not a financial
-          institution, exchange, broker-dealer, wallet provider, custodian, or money transmitter.
-          Shotgun does not take possession, custody, or control of digital assets at any time. You
-          acknowledge and agree that all transactions are executed directly between blockchain-based
-          wallets under your sole control.
-        </p>
-      </section>
-      <section className="flex flex-col gap-4 text-base">
         <h2 className="text-3xl font-bold">Eligibility</h2>
         <p>
           By using the Platform or Services, you represent and warrant that you are not a person or
