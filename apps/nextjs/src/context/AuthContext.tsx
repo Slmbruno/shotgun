@@ -1,15 +1,9 @@
 "use client"
 
-import React, {
-  createContext,
-  ReactNode,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react"
+import React, { createContext, ReactNode, useContext, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useIdentityToken, useLogin, usePrivy } from "@privy-io/react-auth"
+import { useQueryClient } from "@tanstack/react-query"
 import * as auth0 from "auth0-js"
 import { toast } from "sonner"
 
@@ -17,6 +11,8 @@ import { UserProfile } from "@shotgun/types/account"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
+
+const isDev = env.NEXT_PUBLIC_DEV_ENV === "true"
 
 async function fetchUser(authToken: string): Promise<UserProfile | undefined | null> {
   const url = new URL(`${env.NEXT_PUBLIC_API_URL}/users/me`)
@@ -36,20 +32,20 @@ async function fetchUser(authToken: string): Promise<UserProfile | undefined | n
     // SERVER DOWN
     if (res.status >= 500) {
       console.log("🔴 Server down (500)")
-      env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Server down")
+      isDev && alert("Server down")
       return undefined
     }
 
     // AUTH FAILED
     if (res.status === 401 || res.status === 403) {
       console.log("🔐 Auth failed:", res.status, "- token may be expired")
-      env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Unknown Server Error")
+      isDev && alert("Unknown Server Error")
       return null
     }
 
     console.log("❌ Unknown server error:", res.status)
 
-    env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Unknown Server Error")
+    isDev && alert("Unknown Server Error")
 
     return null
   } catch (error) {
@@ -91,6 +87,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
 
+  const queryClient = useQueryClient()
+
   const { login: loginPrivy } = useLogin({
     onComplete: () => {
       getAccessToken()
@@ -122,12 +120,16 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     redirectUri: env.NEXT_PUBLIC_API_URL + "/auth0/callback",
   })
 
-  const getUser = useCallback(
-    async (authToken: string) => {
-      try {
-        console.log("[GET USER]")
+  useEffect(() => {
+    const initialize = async () => {
+      const auth_token = authToken ?? accessToken
 
-        const user = await fetchUser(authToken).catch((fetchError: unknown) => {
+      if (!auth_token) return
+
+      try {
+        setIsAuthenticating(true)
+
+        const user = await fetchUser(auth_token).catch((fetchError: unknown) => {
           console.error("❌ fetchUser threw an error:", fetchError)
 
           // Check if it's a network error (not an auth error)
@@ -144,7 +146,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             return undefined
           }
 
-          env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Auth Error. Seek Support")
+          isDev && alert("Auth Error. Seek Support")
           // Return null only for actual auth errors
           return null
         })
@@ -153,16 +155,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
         if (user === undefined) {
           // Server is down or network issue - don't logout, just redirect
-          env.NEXT_PUBLIC_DEV_ENV === "true" &&
-            alert("Do not move or touch the screen.1 Call Renato")
+          isDev && alert("Unexpected error during auth initialization 1")
           router.push(env.NEXT_PUBLIC_LANDING_URL)
           return
         }
 
         if (user === null) {
           // Actual auth failure - logout
-          env.NEXT_PUBLIC_DEV_ENV === "true" &&
-            alert("Do not move or touch the screen.2 Call Renato")
+          isDev && alert("Unexpected error during auth initialization 2")
           setProfile(null)
           setAuthToken(null)
           setIsAuthenticated(false)
@@ -170,61 +170,25 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         }
 
         setProfile(user)
-        setAuthToken(authToken)
-        return user
-      } catch (e) {
-        console.error("❌ Error in getUser initialization:", e)
-        env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Do not move or touch the screen.6 Call Renato")
-        setProfile(null)
-        setAuthToken(null)
-        setIsAuthenticating(false)
-      }
-    },
-    [router, setAuthToken, setProfile]
-  )
-
-  useEffect(() => {
-    setIsAuthenticating(true)
-
-    const initialize = async () => {
-      const params = new URLSearchParams(window.location.search)
-      const auth_token = authToken ?? accessToken
-
-      if (!auth_token) {
-        setIsAuthenticating(false)
-        return
-      }
-
-      try {
-        const user = await getUser(auth_token)
-        console.log("user2", user)
-        // Only clean URL if access_token exists in URL to avoid unnecessary navigation
-        console.log("BUG: 1", accessToken)
-        if (accessToken) {
-          console.log("BUG: 2")
-          const newUrl = new URL(window.location.href)
-          console.log("BUG: 3")
-          newUrl.searchParams.delete("access_token")
-          console.log("BUG: 4")
-          window.history.replaceState({}, document.title, newUrl.toString())
-          console.log("BUG: 5")
-        }
-
+        setAuthToken(auth_token)
         setIsAuthenticated(true)
-      } catch (e) {
-        console.error("❌ Error in auth initialization:", e)
-
-        env.NEXT_PUBLIC_DEV_ENV === "true" && alert("Do not move or touch the screen.3 Call Renato")
+      } catch {
+        isDev && alert("Unexpected error during auth initialization 3")
         setProfile(null)
         setAuthToken(null)
-        params.delete("access_token")
       } finally {
         setIsAuthenticating(false)
+
+        if (accessToken) {
+          const newUrl = new URL(window.location.href)
+          newUrl.searchParams.delete("access_token")
+          window.history.replaceState({}, document.title, newUrl.toString())
+        }
       }
     }
 
     void initialize()
-  }, [accessToken, authToken, getUser, setAuthToken, setProfile])
+  }, [accessToken, authToken, router, setAuthToken, setProfile])
 
   const login = (connection?: string) => {
     const width = 500
@@ -269,6 +233,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setIsAuthenticated(false)
 
     await logoutPrivy()
+
+    queryClient.clear()
 
     if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
       router.push(env.NEXT_PUBLIC_LANDING_URL + "?logout=true")

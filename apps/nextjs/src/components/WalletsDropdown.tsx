@@ -1,6 +1,5 @@
 "use client"
 
-import { useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronDown, Wallet } from "lucide-react"
@@ -27,10 +26,7 @@ type Props = {
 }
 
 const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
-  const profile = useAccountStore((s) => s.profile)
   const activeWallets = useAccountStore((s) => s.activeWallets)
-  const primaryWallet = useAccountStore((s) => s.primaryWallet)
-  const { setPrimaryWallet, setActiveWallet } = useAccountStore((s) => s.actions)
 
   const { spotWallets, perpsWallet, totalWalletBalances, balancesByWallet } = useWalletDataClient()
 
@@ -40,29 +36,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
 
   const webData2 = useHyperliquidStore((state) => state.webData2)
 
-  // TODO: this is a hack to set the primary wallet and active wallet when the user has no wallets
-  useEffect(() => {
-    if (spotWallets.length === 0) return
-
-    if (primaryWallet && !spotWallets.some((w) => w.address === primaryWallet)) {
-      setActiveWallet(spotWallets[0]?.address ?? "")
-
-      return
-    }
-
-    if (activeWallets.length === 0) {
-      setActiveWallet(spotWallets[0]?.address ?? "")
-      return
-    }
-
-    if (!primaryWallet) {
-      setPrimaryWallet(spotWallets[0]?.address ?? "")
-    }
-  }, [spotWallets, primaryWallet, setPrimaryWallet, activeWallets.length, setActiveWallet])
-
-  if (spotWallets.length === 0 || !profile) {
-    return <></>
-  }
+  if (spotWallets.length === 0) return <></>
 
   return (
     <Popover>

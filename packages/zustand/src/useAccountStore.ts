@@ -25,6 +25,7 @@ export enum DateFormat {
 interface Actions {
   setProfile: (profile: UserProfile | null) => void
   setAuthToken: (token: string | null) => void
+  setActiveWallets: (wallets: string[]) => void
   setActiveWallet: (address: string) => void
   setPrimaryWallet: (address: string) => void
   setPortfolioWallet: (address: string) => void
@@ -147,6 +148,9 @@ const useAccountStore = create<AccountStoreState>()(
           },
           setWallets(wallets) {
             set({ wallets }, false, `setWallets (${Object.keys(wallets).length})`)
+          },
+          setActiveWallets(wallets: string[]) {
+            set({ activeWallets: wallets }, false, `setActiveWallets (${wallets.length})`)
           },
           setActiveWallet(address: string) {
             const currentActiveWallets = get().activeWallets
@@ -278,6 +282,7 @@ const useAccountStore = create<AccountStoreState>()(
 
           saveAccountStore: async () => {
             const state = get()
+
             if (!state.authToken || !state.baseUrl) return
 
             const accountDataToSave = {
@@ -317,7 +322,14 @@ const useAccountStore = create<AccountStoreState>()(
       {
         name: "persist: shotgun-account",
         partialize: (state) =>
-          Object.fromEntries(Object.entries(state).filter(([key]) => !["actions"].includes(key))),
+          Object.fromEntries(
+            Object.entries(state).filter(
+              ([key]) =>
+                !["actions", "baseUrl", "isInitialized", "isLoading", "isSaving", "error"].includes(
+                  key
+                )
+            )
+          ),
       }
     ),
     {
