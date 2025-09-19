@@ -83,7 +83,7 @@ export const useCombinedPortfolio = (
     // Calculate ROI values in one block to avoid duplicate checks
     if (total_invested > 0) {
       // total = realized + unrealized (represents total PnL)
-      combined.summary.roi = (combined.summary.total / total_invested) * 100
+      combined.summary.roi = (combined.summary.realized / total_invested) * 100
       combined.summary.unrealized_roi = (combined.summary.unrealized / total_invested) * 100
     }
 
