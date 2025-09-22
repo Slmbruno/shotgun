@@ -68,10 +68,14 @@ export const TokenBadges = ({ data, className }: { data: TrenchData; className?:
           {data.dev_funding ? (
             <div className="flex flex-col gap-2 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1">
-                  <p className="text-foreground-secondary">{formatAddress(data.dev_funding.fa)}</p>
-                  <CopyButton text={data.dev_funding.fa} size={12} />
-                </div>
+                {data.dev_funding.fa && (
+                  <div className="flex items-center gap-1">
+                    <p className="text-foreground-secondary">
+                      {formatAddress(data.dev_funding.fa)}
+                    </p>
+                    <CopyButton text={data.dev_funding.fa} size={12} />
+                  </div>
+                )}
 
                 <a
                   onClick={(e) => e.stopPropagation()}

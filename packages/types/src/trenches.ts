@@ -231,7 +231,7 @@ export const marketInfoMap: Record<Market, MarketInfo> = {
 
 type DevFunding = {
   wa: string // wallet_address
-  fa: string // funder_address
+  fa: string | null // funder_address
   ft: number // unix timestamp, fund_time
   tx: string // tx_hash
   a: number // sol_amount
