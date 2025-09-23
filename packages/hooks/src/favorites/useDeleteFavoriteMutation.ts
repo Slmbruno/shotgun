@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
 import { TraderType } from "@shotgun/types"
-import { FavoritesList } from "@shotgun/types/favorites"
+import { Favorite } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -18,7 +18,7 @@ const useDeleteFavoriteMutation = (baseUrl: string, { type }: { type: TraderType
   const queryClient = useQueryClient()
   const queryKey = queryKeys.allFavorites({ type })
 
-  return useMutation<unknown, ApiError, InputArgs, FavoritesList[]>({
+  return useMutation<unknown, ApiError, InputArgs>({
     mutationFn: async ({ id }) => {
       const url = new URL(`${baseUrl}/favorites/${id}/delete`)
 
@@ -33,9 +33,29 @@ const useDeleteFavoriteMutation = (baseUrl: string, { type }: { type: TraderType
 
       return handleApiResponse(res)
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey }),
+    onMutate: async ({ id }) => {
+      await queryClient.cancelQueries({ queryKey })
+
+      const previousFavorites = queryClient.getQueryData(queryKey)
+
+      queryClient.setQueryData(queryKey, (old: Favorite[] | undefined) =>
+        old?.filter((favorite) => favorite._id !== id)
+      )
+
+      return previousFavorites
+    },
+    onError: (err, _, onMutateResult) => {
+      toast.error("Failed to delete favorite")
+      queryClient.setQueryData(queryKey, onMutateResult)
+    },
+    onSettled: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.allLists({ type }) }),
+      ])
+    },
     onSuccess: () => {
-      toast.success("Favorite deleted")
+      toast.success("Favorite successfully deleted")
     },
   })
 }

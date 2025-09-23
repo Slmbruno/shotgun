@@ -3,6 +3,7 @@
 import React from "react"
 import { useParams, usePathname, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
+import XIcon from "public/socials/XIcon"
 
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
@@ -15,6 +16,7 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { kols } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
@@ -40,6 +42,8 @@ const SpotTraderHeader = () => {
 
   const showTradeBar =
     !pathname.includes("portfolio") && spotWallets.every((wallet) => wallet.address !== address)
+
+  const kol = kols[address]
 
   if (isDesktop) {
     return (
@@ -68,6 +72,12 @@ const SpotTraderHeader = () => {
             type={TraderType.SPOT}
             protocol={SpotProtocolKeys.SOLANA}
           />
+
+          {kol && (
+            <a href={`https://x.com/${kol.twitter}`} target="_blank" rel="noopener noreferrer">
+              <XIcon className="fill-foreground-tertiary hover:fill-foreground size-4 rounded-full" />
+            </a>
+          )}
 
           <Tooltip>
             <TooltipTrigger asChild>

@@ -15,7 +15,7 @@ const columnHelper = createColumnHelper<Spot>()
 export const columns = [
   columnHelper.display({
     header: "Trader",
-    cell: ({ row }) => <AccountCell data={row.original} />,
+    cell: ({ row }) => <AccountCell data={row.original} size={32} />,
   }),
 
   columnHelper.display({

@@ -2,6 +2,8 @@ import type { ClassValue } from "clsx"
 import { clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
 
+import { emojis } from "@shotgun/constants/emojis"
+
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs))
 export function getTimeDifference(
   startTimestamp: number | undefined | null,
@@ -81,4 +83,8 @@ export function getSpotTag(vol: number) {
   }
 
   return "/trader-tag/Fish.png"
+}
+
+export const getRandomEmoji = (): string => {
+  return emojis[Math.floor(Math.random() * emojis.length)]!
 }

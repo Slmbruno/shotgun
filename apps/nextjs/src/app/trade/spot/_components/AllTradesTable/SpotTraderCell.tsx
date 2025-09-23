@@ -1,13 +1,16 @@
 import { useMemo } from "react"
-import { Droplets, Ghost, PiggyBank, Trophy } from "lucide-react"
+import { Droplets, Ghost, PiggyBank, Trophy, UserCircle } from "lucide-react"
 
 import { SpotTradingTradeWithMaxValue } from "../../_hooks/useTradesData"
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
 import TraderName from "~/components/TraderName"
+import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { kols } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
@@ -15,6 +18,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
+import { apiBaseUrl } from "~/constants"
 
 interface SpotTraderCellProps {
   data: SpotTradingTradeWithMaxValue | TopTrader
@@ -34,22 +38,28 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
     s.topHolders ? s.topHolders.map((h) => h.address) : undefined
   )
 
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
+    type: TraderType.SPOT,
+  })
+
+  const favoriteUser = useMemo(() => {
+    return favorites?.find((t) => t.wallet === address)
+  }, [address, favorites])
+
   const isDev = tokenInfo?.metadata.dev_address === address
   const isUserWallet = userWallets.includes(address)
   const isTopTrader = topTraders?.includes(address)
   const isTopHolder = topHolders?.includes(address)
 
   const isInsider = useMemo(() => {
-    if ("remaining" in data) {
-      return data.remaining + data.sold > data.bought
-    }
+    if ("remaining" in data) return data.remaining + data.sold > data.bought
 
     return false
   }, [data])
 
   if (isDev) {
     return (
-      <div className={cn("flex items-center gap-1.5")}>
+      <div className="flex items-center gap-1.5">
         <FavoritesButton
           size={16}
           traderAddress={address}
@@ -57,6 +67,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
           type={TraderType.SPOT}
           protocol={SpotProtocolKeys.SOLANA}
         />
+
         <span
           className={cn(
             kind === "buy"
@@ -74,11 +85,17 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   }
 
   if (isUserWallet) {
-    return <span className={cn("font-bold", className)}>YOU</span>
+    return (
+      <span
+        className={cn("text-primary-yellow flex items-center gap-1 truncate font-bold", className)}
+      >
+        <UserCircle className="size-3" /> YOU
+      </span>
+    )
   }
 
   return (
-    <div className={cn("flex items-center gap-1.5 truncate")}>
+    <div className="flex items-center gap-1.5 truncate">
       {"tag" in data && data.tag ? (
         <>
           <Droplets className="size-3 stroke-blue-400" />
@@ -95,7 +112,21 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
             protocol={SpotProtocolKeys.SOLANA}
           />
 
-          <TraderName address={address} />
+          {kols[address] && (
+            <Image
+              src={kols[address].avatar}
+              alt={kols[address].name}
+              width={16}
+              height={16}
+              className="rounded-full"
+            />
+          )}
+
+          {favoriteUser?.extra.emoji && (
+            <span className="text-foreground-tertiary text-sm">{favoriteUser.extra.emoji}</span>
+          )}
+
+          <TraderName address={address} type={TraderType.SPOT} />
 
           <CopyButton text={address} size={12} />
 

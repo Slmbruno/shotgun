@@ -53,7 +53,12 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
   const { mutate: markAsSeen } = useSaveSeenWalletMutation(apiBaseUrl)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
-    useCallback(() => ({ Copy: env.NEXT_PUBLIC_QA_TESTING === "true" }), [])
+    useCallback(
+      () => ({
+        Copy: env.NEXT_PUBLIC_QA_TESTING === "true",
+      }),
+      []
+    )
   )
 
   const tableData = useMemo(() => {

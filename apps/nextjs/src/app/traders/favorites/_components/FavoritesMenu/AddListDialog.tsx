@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
@@ -10,7 +10,6 @@ import { useCreateListMutation } from "@shotgun/hooks/favorites"
 import { Button, Input } from "~/components/ui"
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
@@ -32,20 +31,31 @@ type Props = {
 }
 
 const AddListDialog = ({ children, type }: Props) => {
+  const [open, setOpen] = useState(false)
+
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<Form>({ resolver: zodResolver(FormSchema), defaultValues: { name: "" } })
 
   const createListMutation = useCreateListMutation(apiBaseUrl, type)
 
   const onSubmit = (data: Form) => {
-    createListMutation.mutate({ name: data.name, type })
+    createListMutation.mutate(
+      { name: data.name, type },
+      {
+        onSuccess: () => {
+          setOpen(false)
+          reset()
+        },
+      }
+    )
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       {children}
 
       <DialogContent>
@@ -58,29 +68,16 @@ const AddListDialog = ({ children, type }: Props) => {
           className="custom-scrollbar flex flex-col overflow-y-auto"
         >
           <div className="p-4">
-            <div className="mb-3 text-sm">
-              <label>List Name</label>{" "}
-              <span
-                className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "invisible"}`}
-              >
-                ({errors.name?.message ?? "\u00A0"})
-              </span>
-            </div>
-            <Input error={!!errors.name?.message} {...register("name")} />
+            <span className={`mt-1 text-sm text-red-400 ${errors.name?.message ? "" : "hidden"}`}>
+              ({errors.name?.message ?? "\u00A0"})
+            </span>
+            <Input error={!!errors.name?.message} placeholder="List Name" {...register("name")} />
           </div>
 
           <DialogFooter>
-            <DialogClose asChild>
-              <Button variant="outline" className="w-full">
-                Cancel
-              </Button>
-            </DialogClose>
-
-            <DialogClose asChild>
-              <Button type="submit" variant="secondary" className="w-full" disabled={isSubmitting}>
-                Add
-              </Button>
-            </DialogClose>
+            <Button type="submit" className="flex-1" disabled={isSubmitting}>
+              Create
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>

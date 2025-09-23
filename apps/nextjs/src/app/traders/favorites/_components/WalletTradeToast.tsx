@@ -1,11 +1,11 @@
 import React from "react"
 import { useRouter } from "next/navigation"
-import { Star, XIcon } from "lucide-react"
+import { CircleCheck, XIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button, Image } from "~/components/ui"
-import { Badge } from "~/components/ui/Badge"
 
+import { cn } from "@shotgun/utils"
 import { formatSolAmount } from "@shotgun/utils/format"
 
 type WalletTradeToastProps = {
@@ -16,9 +16,11 @@ type WalletTradeToastProps = {
   tokenImage?: string | null
   type: "buy" | "sell"
   toastId: string | number
+  emoji?: string
 }
 
 function WalletTradeToast({
+  emoji,
   displayName,
   solAmount,
   symbol,
@@ -34,14 +36,17 @@ function WalletTradeToast({
       className="bg-muted text-foreground hover:bg-accent relative w-sm cursor-pointer space-y-2 rounded-md border p-4 shadow-lg"
       onClick={() => router.push(`/trade/spot?token=${tokenAddress}`)}
     >
-      <div className="flex items-center justify-between text-sm">
+      <div className="flex items-center justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <Star className="stroke-primary-yellow fill-primary-yellow size-4" />
-          {displayName}
-          <Badge variant={type === "buy" ? "positive" : "destructive"}>
-            {type === "buy" ? "Bought" : "Sold"}
-          </Badge>
-          <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
+          <CircleCheck className="stroke-positive size-4" />
+          <span>{emoji}</span>
+          <p>{displayName}</p>
+          <p
+            className={cn({ "text-positive": type === "buy", "text-destructive": type === "sell" })}
+          >
+            {type === "buy" ? "bought" : "sold"}
+          </p>
+          <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
           {formatSolAmount(solAmount)} of
           <span className="flex items-center gap-1">
             <Image
@@ -54,6 +59,7 @@ function WalletTradeToast({
             {symbol}
           </span>
         </div>
+
         <Button
           variant="ghost"
           className="group -my-1.5 -me-2 size-8 shrink-0 p-0 hover:bg-transparent"

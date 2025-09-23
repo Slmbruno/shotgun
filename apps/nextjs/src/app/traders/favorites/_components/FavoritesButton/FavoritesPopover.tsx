@@ -5,6 +5,7 @@ import {
   useAddToListMutation,
   useDeleteFavoriteMutation,
   useGetAllFavoritesQuery,
+  useGetAllListsQuery,
   useRemoveFromListMutation,
 } from "@shotgun/hooks/favorites"
 
@@ -22,15 +23,15 @@ import AddListDialog from "../FavoritesMenu/AddListDialog"
 type Props = {
   traderAddress: string
   type: TraderType
-  lists: FavoritesList[]
   favoriteTrader: Favorite | null
   onClose: () => void
 }
 
-const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
+const FavoritesPopover = ({ type, favoriteTrader, onClose }: Props) => {
   const [inputValue, setInputValue] = useState("")
   const [isChecked, setIsChecked] = useState(true)
 
+  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
   const { mutate: deleteFavoriteMutation } = useDeleteFavoriteMutation(apiBaseUrl, { type })
@@ -40,7 +41,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
   const initiallySelectedLists = useMemo(() => {
     return new Set(
       lists
-        .filter((list) => list.favorites.includes(favoriteTrader?._id ?? ""))
+        ?.filter((list) => list.favorites.includes(favoriteTrader?._id ?? ""))
         .map((list) => list._id)
     )
   }, [lists, favoriteTrader?._id])
@@ -48,7 +49,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
 
   const filteredLists = useMemo(
     () =>
-      lists.filter((list) =>
+      lists?.filter((list) =>
         inputValue === "" ? true : list.name.toLowerCase().includes(inputValue.toLowerCase())
       ),
     [lists, inputValue]
@@ -68,7 +69,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
 
   const handleSave = () => {
     if (favoriteTrader) {
-      lists.forEach((list) => {
+      lists?.forEach((list) => {
         const isSelected = selectedLists.has(list._id)
         const wasInitiallySelected = initiallySelectedLists.has(list._id)
         const mutationArgs = { id: list._id, favorite_id: favoriteTrader._id }
@@ -92,7 +93,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
     <>
       <p className="border-b px-3 py-2 text-xs font-medium">Saved In</p>
 
-      {lists.length > 5 && (
+      {lists?.length && lists.length > 5 && (
         <div className="border-b p-2">
           <Input
             placeholder="Search for a list"
@@ -136,7 +137,7 @@ const FavoritesPopover = ({ type, lists, favoriteTrader, onClose }: Props) => {
       </div>
 
       <div className="custom-scrollbar flex flex-1 flex-col overflow-auto">
-        {filteredLists.map((list) => (
+        {filteredLists?.map((list) => (
           <ListItem
             key={list._id}
             list={list}

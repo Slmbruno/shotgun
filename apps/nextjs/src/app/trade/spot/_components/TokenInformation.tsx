@@ -36,11 +36,12 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
       .sort((a, b) => b.remaining - a.remaining)
       .slice(0, 10)
 
-    return (
+    const percentage =
       (top10.reduce((acc, curr) => acc + curr.remaining, 0) /
         (realTimeTokenInfo?.pool.supply ?? 0)) *
       100
-    )
+
+    return Math.min(percentage, 100)
   }, [realTimeTokenInfo?.pool.supply, topHolders])
 
   return (

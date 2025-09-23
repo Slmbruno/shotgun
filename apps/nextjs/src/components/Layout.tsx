@@ -5,6 +5,7 @@ import FooterBar from "./FooterBar"
 import Header from "./Header"
 import OnboardingWrapper from "./OnboardingWrapper"
 import { PnlTrackerWidget } from "./PnLTracker"
+import { WalletTrackerWidget } from "./WalletTracker"
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -21,6 +22,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         </div>
 
         <PnlTrackerWidget />
+        <WalletTrackerWidget />
 
         <FooterBar />
       </OnboardingWrapper>

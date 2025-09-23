@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { ChevronDown, Plus, Sparkles, Star } from "lucide-react"
+import { ChevronDown, Info, Plus, Sparkles, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import {
@@ -25,6 +25,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "~/components/ui/Drawer"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
@@ -88,22 +89,33 @@ const PerpsFavorites = () => {
   if (isDesktop) {
     return (
       <div className="flex min-h-0 flex-1 gap-2">
-        <PerpsTable query={tradersQuery} isEmpty={wallets?.length === 0} />
-
         <div className="flex h-full w-[363px] shrink-0 flex-col gap-2">
           <FavoritesCard />
 
           <Card title="Insights" className="flex min-h-0 flex-1 flex-col">
-            <CardHeader>
+            <CardHeader className="py-3.5!">
               <CardTitle>
-                <Sparkles size={16} className="stroke-foreground-tertiary size-4" />
+                <Sparkles className="stroke-foreground-tertiary size-4" />
                 Insights
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info className="size-3 opacity-60" />
+                  </TooltipTrigger>
+                  <TooltipContent className="flex max-w-[330px] flex-col gap-1">
+                    <p>
+                      Trader insights breakdown and their average performance - Long VS Short. Not
+                      considering Hyperliquid.
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
               </CardTitle>
             </CardHeader>
 
             <TraderInsights query={insightsQuery} />
           </Card>
         </div>
+
+        <PerpsTable query={tradersQuery} isEmpty={wallets?.length === 0} />
       </div>
     )
   }

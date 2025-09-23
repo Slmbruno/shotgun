@@ -2,6 +2,8 @@ export { default as useGetAllFavoritesQuery } from "./useGetAllFavoritesQuery"
 export { default as useCreateFavoriteMutation } from "./useCreateFavoriteMutation"
 export { default as useUpdateFavoriteMutation } from "./useUpdateFavoriteMutation"
 export { default as useDeleteFavoriteMutation } from "./useDeleteFavoriteMutation"
+export { default as useUpdateAllFavoritesMutation } from "./useUpdateAllFavoritesMutation"
+export { default as useUpdateAllFavoritesFromListMutation } from "./useUpdateAllFavoritesFromListMutation"
 
 export { default as useGetAllListsQuery } from "./useGetAllListsQuery"
 export { default as useCreateListMutation } from "./useCreateListMutation"

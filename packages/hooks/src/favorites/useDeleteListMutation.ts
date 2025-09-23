@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
@@ -53,6 +54,12 @@ const useDeleteListMutation = (baseUrl: string, type: TraderType) => {
     // },
     onSettled: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.allLists({ type }) })
+    },
+    onSuccess: () => {
+      toast.success("List successfully deleted")
+    },
+    onError: () => {
+      toast.error("Failed to delete list")
     },
   })
 }

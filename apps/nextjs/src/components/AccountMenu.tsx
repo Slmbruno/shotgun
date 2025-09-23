@@ -88,7 +88,7 @@ const AccountMenu = () => {
           </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent className="w-56" align="end">
+        <DropdownMenuContent className="w-72" align="end">
           <div className="flex flex-col gap-3 p-2">
             <div className="flex items-center justify-between gap-2">
               <p className="truncate">{profile.email}</p>

@@ -26,6 +26,7 @@ interface Actions {
   setIsMarketCap: (value: boolean) => void
   setTradeMode: (mode: "fixed" | "percent") => void
   setShowPnLTracker: (value: boolean) => void
+  setShowWalletTracker: (value: boolean) => void
 }
 
 export type TradingPreset = {
@@ -100,6 +101,7 @@ export interface SettingsStoreState {
   isInitialized: boolean
   actions: Actions
   pnlTracker: boolean
+  walletTracker: boolean
 }
 
 export const DEFAULT_PRESET: TradingPresetSettings = {
@@ -136,6 +138,7 @@ const initialState: Omit<
   hideLowHoldings: false,
   tradesPanel: true,
   pnlTracker: false,
+  walletTracker: false,
   showInstantTradingPanel: false,
   isMarketCap: true,
   tradeMode: "percent",
@@ -200,6 +203,8 @@ const useSettingsStore = create<SettingsStoreState>()(
               isMarketCap?: boolean
               showInstantTradingPanel?: boolean
               tradeMode?: "fixed" | "percent"
+              pnlTracker?: boolean
+              walletTracker?: boolean
             }
 
             set((state) => {
@@ -231,6 +236,12 @@ const useSettingsStore = create<SettingsStoreState>()(
               }
               if (parsedSettings.tradeMode) {
                 state.tradeMode = parsedSettings.tradeMode
+              }
+              if (typeof parsedSettings.pnlTracker === "boolean") {
+                state.pnlTracker = parsedSettings.pnlTracker
+              }
+              if (typeof parsedSettings.walletTracker === "boolean") {
+                state.walletTracker = parsedSettings.walletTracker
               }
               state.isLoading = false
               state.isInitialized = true
@@ -273,6 +284,7 @@ const useSettingsStore = create<SettingsStoreState>()(
             showInstantTradingPanel: state.showInstantTradingPanel,
             tradeMode: state.tradeMode,
             pnlTracker: state.pnlTracker,
+            walletTracker: state.walletTracker,
           }
 
           set((state) => {
@@ -433,6 +445,12 @@ const useSettingsStore = create<SettingsStoreState>()(
         setShowPnLTracker: (value: boolean) => {
           set((state) => {
             state.pnlTracker = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setShowWalletTracker: (value: boolean) => {
+          set((state) => {
+            state.walletTracker = value
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },

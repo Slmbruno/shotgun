@@ -4,9 +4,11 @@ import { PiggyBank, Star, Trophy, UserCircle } from "lucide-react"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import TraderName from "~/components/TraderName"
+import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { kols } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
@@ -35,9 +37,10 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
     type: TraderType.SPOT,
   })
 
-  const isFavorite = useMemo(() => {
+  const favorite = useMemo(() => {
     if (!favorites || favorites.length === 0) return false
-    return favorites.some(({ wallet: favWallet }) => favWallet === wallet)
+
+    return favorites.find(({ wallet: favWallet }) => favWallet === wallet)
   }, [favorites, wallet])
 
   const devAddress = tokenInfo?.metadata.dev_address
@@ -49,23 +52,25 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
   if (isDev) {
     return (
       <div className={cn("flex items-center gap-1.5 truncate")}>
-        {isFavorite && (
+        {favorite && (
           <Tooltip>
             <TooltipTrigger>
               <Star className="size-3 stroke-white" />
             </TooltipTrigger>
-            <TooltipContent>Favorited Trader</TooltipContent>
+            <TooltipContent>Favorite Trader</TooltipContent>
           </Tooltip>
         )}
+
         <span
-          className={
-            (compactMode ? "text-xs " : "") +
-            (kind === "buy" ? "bg-positive rounded px-2" : "bg-destructive rounded px-2") +
-            (className ? ` ${className}` : "")
-          }
+          className={cn(
+            kind === "buy" ? "bg-positive rounded px-2" : "bg-destructive rounded px-2",
+            { "text-xs": compactMode },
+            className
+          )}
         >
           DEV
         </span>
+
         <CopyButton text={wallet} size={12} />
       </div>
     )
@@ -89,12 +94,24 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
     <div
       className={cn(
         "group-hover:text-foreground flex items-center gap-1.5 truncate group-hover:underline",
-        isFavorite ? "text-primary-yellow" : "text-foreground-tertiary",
+        favorite ? "text-primary-yellow" : "text-foreground-tertiary",
         { "text-xs": compactMode },
         className
       )}
     >
-      <TraderName address={wallet} cap={1} />
+      {kols[wallet] && (
+        <Image
+          src={kols[wallet].avatar}
+          alt={kols[wallet].name}
+          width={16}
+          height={16}
+          className="rounded-full"
+        />
+      )}
+
+      {favorite && <span className="text-foreground-tertiary">{favorite.extra.emoji}</span>}
+
+      <TraderName address={wallet} type={TraderType.SPOT} cap={1} />
 
       <CopyButton text={wallet} size={12} />
 

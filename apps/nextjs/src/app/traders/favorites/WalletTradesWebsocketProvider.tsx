@@ -10,15 +10,16 @@ import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
-import { getEmojiFromExtra } from "~/app/traders/_components/TraderHeader"
 import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
+import { kols } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { Event } from "~/app/trade/spot/WebsocketClient"
+import { apiBaseUrl } from "~/constants"
 
 type UsdSol = {
   usd: number
@@ -89,7 +90,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   const client = useAbly()
   const { spotWallets } = useWalletDataClient()
 
-  const { data: favorites } = useGetAllFavoritesQuery("/api", { type: TraderType.SPOT })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
 
   const prevWalletsRef = useRef<string[]>([])
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
@@ -101,13 +102,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
       if (channelHandlers.current.has(room)) return
 
       const messageHandler = (ablyMessage: Ably.Message) => {
-        const wsMessage = {
-          room,
-          type: "data",
-          data: ablyMessage.data as WalletTradeFull,
-        }
-
-        const data = wsMessage.data
+        const data = ablyMessage.data as WalletTradeFull
 
         const formattedData = transformWSDataToChartFormat(data)
 
@@ -136,39 +131,38 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
                 trades: [formattedData],
               }
             }
+
             return { ...old, trades: [...prevTrades, formattedData] }
           }
         )
 
         if (currentTokenAddress === tokenAddress) {
           const favoriteTrader = favorites?.find((fav) => fav.wallet === data.wallet)
-          let traderEmoji = "👤"
-
-          if (favoriteTrader) {
-            traderEmoji =
-              getEmojiFromExtra(favoriteTrader.extra) || favoriteTrader.name?.slice(0, 2) || "👤"
-          }
 
           const mark: Event = {
             kind: data.type === "buy" ? "FAV_BOUGHT" : "FAV_SOLD",
             price: data.price.usd,
             time: data.time,
             volume: data.volume.usd,
-            emoji: traderEmoji,
+            emoji: favoriteTrader?.extra.emoji ?? "👤",
             name: favoriteTrader?.name,
             address: data.wallet,
           }
           addMarks([mark])
         }
 
-        const account = favorites?.find((w) => w.wallet === data.wallet)
-        const displayName = account?.name || formatAddress(data.wallet, 1)
+        const favorite = favorites?.find((w) => w.wallet === data.wallet)
+        const displayName =
+          favorite?.name ?? kols[data.wallet]?.name ?? formatAddress(data.wallet, 1)
         const tokenDetails = data.type === "buy" ? data.to : data.from_
         const symbol = tokenDetails.token.symbol || tokenDetails.token.name || "TOKEN"
+
+        if (favorite?.extra.notifications.active === false) return
 
         toast.custom(
           (t) => (
             <WalletTradeToast
+              emoji={favorite?.extra.emoji}
               displayName={displayName}
               solAmount={Number(data.volume.sol)}
               tokenAddress={tokenDetails.address}

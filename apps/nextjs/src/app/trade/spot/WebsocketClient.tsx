@@ -338,6 +338,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
         let updated = false
         const pausedTxs: SpotTransaction[] = []
+
         for (const item of data) {
           switch (item.type) {
             case "stats": {

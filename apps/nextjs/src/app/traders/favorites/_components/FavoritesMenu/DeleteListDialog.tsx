@@ -7,16 +7,13 @@ import { parseAsInteger, useQueryState } from "nuqs"
 import { useDeleteListMutation } from "@shotgun/hooks/favorites"
 
 import { Button } from "~/components/ui"
-import { buttonVariants } from "~/components/ui/Button"
 import {
-  Dialog,
   DialogBody,
   DialogClose,
   DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "~/components/ui/Dialog"
 
 import { TraderType } from "@shotgun/types"
@@ -49,44 +46,29 @@ const DeleteListDialog = ({ type, list, index }: Props) => {
   }
 
   return (
-    <Dialog>
-      <DialogTrigger
-        onClick={(e) => e.stopPropagation()}
-        className={buttonVariants({ variant: "ghost", size: "icon" })}
-      >
-        <Trash size={16} />
-      </DialogTrigger>
+    <DialogContent onClick={(e) => e.stopPropagation()}>
+      <DialogHeader>
+        <DialogTitle className="flex items-center gap-4">
+          <Trash className="stroke-foreground-tertiary size-4" />
+          Delete List
+        </DialogTitle>
+      </DialogHeader>
 
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-4">
-            <Trash className="stroke-foreground-tertiary size-4" />
-            Delete List
-          </DialogTitle>
-        </DialogHeader>
+      <DialogBody>
+        <p className="text-center">Are you sure you want to delete “{list.name}” favorites list?</p>
+      </DialogBody>
 
-        <DialogBody>
-          <p className="text-center">
-            Are you sure you want to delete “{list.name}” favorites list?
-          </p>
-        </DialogBody>
-
-        <DialogFooter>
-          <DialogClose asChild>
-            <Button variant="outline">Cancel</Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button
-              onClick={onDelete}
-              variant="destructive"
-              disabled={deleteListMutation.isPending}
-            >
-              Delete
-            </Button>
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+      <DialogFooter>
+        <DialogClose asChild>
+          <Button variant="outline">Cancel</Button>
+        </DialogClose>
+        <DialogClose asChild>
+          <Button onClick={onDelete} variant="destructive" disabled={deleteListMutation.isPending}>
+            Delete
+          </Button>
+        </DialogClose>
+      </DialogFooter>
+    </DialogContent>
   )
 }
 

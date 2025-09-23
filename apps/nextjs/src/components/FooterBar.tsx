@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { useAbly, useConnectionStateListener } from "ably/react"
-import { LineChart, Settings2 } from "lucide-react"
+import { LineChart, Settings2, Wallet } from "lucide-react"
 import DiscordIcon from "public/socials/DiscordIcon"
 import XIcon from "public/socials/XIcon"
 
@@ -12,6 +12,7 @@ import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
 
 import { TimezoneId, timezoneMapping } from "@shotgun/constants"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
+import { cn } from "@shotgun/utils"
 import { useSettingsStore } from "@shotgun/zustand"
 
 import FeesPopover from "./FeesPopover"
@@ -40,6 +41,9 @@ const FooterBar = () => {
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const showPnLTracker = useSettingsStore((s) => s.pnlTracker)
   const setShowPnLTracker = useSettingsStore((s) => s.actions.setShowPnLTracker)
+
+  const showWalletTracker = useSettingsStore((s) => s.walletTracker)
+  const setShowWalletTracker = useSettingsStore((s) => s.actions.setShowWalletTracker)
 
   const { timeZone, setTimeZone } = useDateFormatter()
 
@@ -72,9 +76,24 @@ const FooterBar = () => {
 
         <WalletsDropdown size="sm" perps />
 
-        <Button size="sm" variant="ghost" onClick={() => setShowPnLTracker(!showPnLTracker)}>
+        <Button
+          size="sm"
+          variant="ghost"
+          className={cn({ "text-foreground": showPnLTracker })}
+          onClick={() => setShowPnLTracker(!showPnLTracker)}
+        >
           <LineChart className="size-3" />
           PnL Tracker
+        </Button>
+
+        <Button
+          size="sm"
+          variant="ghost"
+          className={cn({ "text-foreground": showWalletTracker })}
+          onClick={() => setShowWalletTracker(!showWalletTracker)}
+        >
+          <Wallet size={12} />
+          Wallet Tracker
         </Button>
       </div>
 

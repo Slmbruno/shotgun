@@ -1,8 +1,7 @@
 "use client"
 
 import React, { useMemo, useState } from "react"
-import dynamic from "next/dynamic"
-import { Theme } from "emoji-picker-react"
+import { toast } from "sonner"
 
 import {
   useCreateFavoriteMutation,
@@ -12,44 +11,18 @@ import {
 } from "@shotgun/hooks/favorites"
 
 import UserAvatar from "../perps/_components/UserAvatar"
+import EmojiPickerDialog from "~/components/EmojiPickerDialog"
 import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "~/components/ui/Dialog"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 
+import { kols } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { PerpsProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
+import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
-
-type EmojiExtra = {
-  emoji: string
-}
-
-export const getEmojiFromExtra = (extra?: Record<string, unknown>): string | null => {
-  if (!extra) return null
-
-  try {
-    if (typeof extra === "string") {
-      const parsed = JSON.parse(extra) as EmojiExtra
-      return parsed.emoji || null
-    }
-
-    const emojiData = extra as EmojiExtra
-
-    return emojiData.emoji || null
-  } catch {
-    return null
-  }
-}
-
-const EmojiPicker = dynamic(
-  () => {
-    return import("emoji-picker-react")
-  },
-  { ssr: false }
-)
 
 type TraderHeaderProps = {
   address: string
@@ -76,7 +49,7 @@ const TraderHeader = ({
     [address, favoritesQuery.data]
   )
 
-  const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl)
+  const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl, { type })
   const { mutate: createFavorite } = useCreateFavoriteMutation(
     apiBaseUrl,
     type === TraderType.SPOT ? { type, protocol } : { type, protocol }
@@ -84,8 +57,6 @@ const TraderHeader = ({
   const { mutate: deleteFavorite } = useDeleteFavoriteMutation(apiBaseUrl, {
     type,
   })
-
-  const emoji = useMemo(() => getEmojiFromExtra(favoriteUser?.extra), [favoriteUser?.extra])
 
   const handleEditFavorite = (name: string) => {
     if (!favoriteUser) {
@@ -100,7 +71,17 @@ const TraderHeader = ({
       return
     }
 
-    updateFavorite({ id, name, extra: { emoji } })
+    updateFavorite(
+      { id, name, extra: favoriteUser.extra },
+      {
+        onSuccess: () => {
+          toast.success("Name successfully updated")
+        },
+        onError: () => {
+          toast.error("Failed to update name")
+        },
+      }
+    )
   }
 
   const handleClick = () => {
@@ -117,31 +98,34 @@ const TraderHeader = ({
         handleClick={handleClick}
         volume={volume}
         hasOpenTrade={hasOpenTrade}
-        emoji={emoji}
+        emoji={favoriteUser?.extra.emoji}
         isEditable={favoriteUser ? true : false}
       />
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogHeader className="hidden">
-          <DialogTitle>Emoji</DialogTitle>
-        </DialogHeader>
-        <DialogContent className="w-auto! border-none! p-0!" closeButton={false}>
-          <EmojiPicker
-            open={open}
-            onEmojiClick={(emojiData) => {
-              if (favoriteUser) {
-                updateFavorite({
-                  id: favoriteUser._id,
-                  name: favoriteUser.name || "",
-                  extra: { emoji: emojiData.emoji },
-                })
+      <EmojiPickerDialog
+        onSubmit={(emoji) => {
+          if (favoriteUser) {
+            updateFavorite(
+              {
+                id: favoriteUser._id,
+                name: favoriteUser.name || "",
+                extra: { ...favoriteUser.extra, emoji },
+              },
+              {
+                onSuccess: () => {
+                  toast.success("Emoji successfully updated")
+                },
+                onError: () => {
+                  toast.error("Failed to update emoji")
+                },
               }
-              setOpen(false)
-            }}
-            theme={Theme.DARK}
-          />
-        </DialogContent>
-      </Dialog>
+            )
+          }
+          setOpen(false)
+        }}
+        open={open}
+        setOpen={setOpen}
+      />
 
       <div className="flex flex-col truncate">
         <div className="flex items-center gap-1">
@@ -149,7 +133,12 @@ const TraderHeader = ({
             <Skeleton className="h-5 w-24" />
           ) : (
             <InlineEditableText
-              text={favoriteUser ? favoriteUser.name || "Rename wallet" : "Rename to track"}
+              className={cn({ "text-primary-yellow": favoriteUser })}
+              text={
+                favoriteUser
+                  ? (favoriteUser.name ?? kols[address]?.name ?? "Rename wallet")
+                  : "Rename to track"
+              }
               onUpdate={handleEditFavorite}
             />
           )}

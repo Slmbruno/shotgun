@@ -8,8 +8,8 @@ import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
-import { getEmojiFromExtra } from "~/app/traders/_components/TraderHeader"
 
+import { kols } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
@@ -125,7 +125,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const marks = useSpotTradingStore((s) => s.marks)
   const isMarketCap = useSettingsStore((s) => s.isMarketCap)
   const userTransactions = useSpotTradingStore((s) => s.userTransactions)
-  const { addMarks } = useSpotTradingStore((s) => s.actions)
+  const { addMarks, removeMarks } = useSpotTradingStore((s) => s.actions)
   const { setIsMarketCap } = useSettingsStore((s) => s.actions)
   const addUserTransactions = useSpotTradingStore((s) => s.actions.addUserTransactions)
 
@@ -191,11 +191,13 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           volume: tx.volume_usd,
         }) as Event
     )
+
     addMarks(txMarks)
   }, [userTransactions, tokenInfo.metadata.address, isMarketCap, spotWallets, addMarks])
 
   useEffect(() => {
     const favoritesMarks: Event[] = []
+    const filteredMarks: Event[] = []
     const walletKeys = Object.keys(favoritesTrades)
 
     if (walletKeys.length === 0) return
@@ -208,29 +210,32 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       for (const trade of walletData.trades) {
         const favoriteTrader = favorites?.find((fav) => fav.wallet === trade.wallet)
 
-        let traderEmoji = "👤"
-
-        if (favoriteTrader) {
-          traderEmoji =
-            getEmojiFromExtra(favoriteTrader.extra) || favoriteTrader.name?.slice(0, 2) || "👤"
-        }
-
-        favoritesMarks.push({
+        const mark: Event = {
           kind: trade.kind === "buy" ? "FAV_BOUGHT" : "FAV_SOLD",
           price: trade.price.usd,
           time: trade.time,
           volume: trade.volume.usd,
-          emoji: traderEmoji,
+          emoji: favoriteTrader?.extra.emoji ?? "👤",
           name: favoriteTrader?.name,
           address: trade.wallet,
-        })
+        }
+
+        if (favoriteTrader?.extra.bubbles.active === false) {
+          filteredMarks.push(mark)
+        } else {
+          favoritesMarks.push(mark)
+        }
       }
     }
 
     if (favoritesMarks.length > 0) {
       addMarks(favoritesMarks)
     }
-  }, [favoritesTrades, favorites, addMarks])
+
+    if (filteredMarks.length > 0) {
+      removeMarks(filteredMarks)
+    }
+  }, [favoritesTrades, favorites, addMarks, removeMarks])
 
   useEffect(() => {
     if (!isChartReady || !tvWidgetRef.current) return
@@ -463,6 +468,22 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         ) => {
           const volume = "$" + formatSmartNumber(entry.volume || 0)
           const price = "$" + formatSmartNumber(entry.price || 0)
+
+          const kol = kols[address]
+
+          if (kol) {
+            return {
+              id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+              time: entry.time,
+              text: `${kol.name} ${action} ${volume} at ${price} USD`,
+              color,
+              label: "K",
+              imageUrl: kol.avatar,
+              minSize: 28,
+              labelFontSize: 20,
+              borderColor: color,
+            }
+          }
 
           return {
             id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,

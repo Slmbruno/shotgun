@@ -78,6 +78,7 @@ interface SpotTradingState {
 
   actions: {
     addMarks: (marks: Event[]) => void
+    removeMarks: (marks: Event[]) => void
     setCurrentToken: (tokenAddress: string) => void
 
     initializeStore: (tokenAddress: string) => Promise<void>
@@ -205,7 +206,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
               .map((holder) => {
                 if (holder.tag) return holder
 
-                const remaining = holder.bought !== holder.sold ? holder.bought - holder.sold : 0
+                const remaining =
+                  holder.bought !== holder.sold ? holder.bought - holder.sold : holder.remaining
 
                 const remainingPercent = Number(
                   ((remaining / (holder.supply ?? 0)) * 100).toFixed(2)
@@ -602,6 +604,20 @@ const useSpotTradingStore = create<SpotTradingState>()(
         setCurrentToken: (tokenAddress) => {
           set((state) => {
             state.currentTokenAddress = tokenAddress
+          })
+        },
+        removeMarks: (marks) => {
+          set((state) => {
+            state.marks = state.marks.filter(
+              (mark) =>
+                !marks.find(
+                  (m) =>
+                    m.time === mark.time &&
+                    m.kind === mark.kind &&
+                    m.price === mark.price &&
+                    m.volume === mark.volume
+                )
+            )
           })
         },
         addMarks: (marks) => {

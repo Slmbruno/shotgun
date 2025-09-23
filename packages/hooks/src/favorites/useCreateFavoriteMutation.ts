@@ -4,6 +4,7 @@ import { toast } from "sonner"
 import { TraderType } from "@shotgun/types"
 import { Favorite } from "@shotgun/types/favorites"
 import { PerpsProtocolKeys, ProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
+import { getRandomEmoji } from "@shotgun/utils"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -32,20 +33,6 @@ const useCreateFavoriteMutation = (
 
       url.searchParams.append("protocol", args.protocol)
 
-      const favoriteUser: Omit<Favorite, "_id"> = {
-        wallet: address,
-        name,
-        ...(args.type === TraderType.PERPS //TODO: check all of these types
-          ? {
-              type: TraderType.PERPS,
-              protocol: args.protocol,
-            }
-          : {
-              type: TraderType.SPOT,
-              protocol: args.protocol,
-            }),
-      }
-
       const res = await fetch(url.toString(), {
         method: "POST",
         headers: {
@@ -53,7 +40,24 @@ const useCreateFavoriteMutation = (
           "Content-Type": "application/json",
           Authorization: `Bearer ${authToken}`,
         },
-        body: JSON.stringify(favoriteUser),
+        body: JSON.stringify({
+          wallet: address,
+          name,
+          ...(args.type === TraderType.PERPS //TODO: check all of these types
+            ? {
+                type: TraderType.PERPS,
+                protocol: args.protocol,
+              }
+            : {
+                type: TraderType.SPOT,
+                protocol: args.protocol,
+              }),
+          extra: JSON.stringify({
+            bubbles: { active: true },
+            notifications: { active: true },
+            emoji: getRandomEmoji(),
+          }),
+        }),
       })
 
       return handleApiResponse(res)
@@ -87,7 +91,7 @@ const useCreateFavoriteMutation = (
     // Always refetch after error or success:
     onSettled: () => queryClient.invalidateQueries({ queryKey }),
     onSuccess: () => {
-      toast.success("Favorite created")
+      toast.success("Favorite successfully created")
     },
   })
 }

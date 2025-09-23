@@ -1,17 +1,19 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "sonner"
 
-import { Favorite } from "@shotgun/types/favorites"
+import { TraderType } from "@shotgun/types"
+import { Favorite, FavoriteExtraData } from "@shotgun/types/favorites"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
+
+import { queryKeys } from "./queryKeys"
 
 export type UpdateFavoritesMutationArgs = {
   id: string
   name?: string
-  extra?: Record<string, string | null>
+  extra?: FavoriteExtraData
 }
 
-const useUpdateFavoriteMutation = (baseUrl: string) => {
+const useUpdateFavoriteMutation = (baseUrl: string, { type }: { type: TraderType }) => {
   const queryClient = useQueryClient()
 
   const authToken = useAccountStore((s) => s.authToken)
@@ -38,25 +40,23 @@ const useUpdateFavoriteMutation = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
-    //TODO: optimistic update
-    // onSettled: async (data, error, variables) => {
-    //   return await Promise.all([
-    //     queryClient.invalidateQueries({
-    //       queryKey: queryKeys.userLists(ownerAddress),
-    //     }),
-    //     queryClient.invalidateQueries({
-    //       queryKey: queryKeys.favoritesLists(ownerAddress),
-    //     }),
-    //     queryClient.invalidateQueries({
-    //       queryKey: queryKeys.favorite(variables.userAddress, ownerAddress),
-    //     }),
-    //   ])
-    // },
-    onSettled: async () => {
-      await queryClient.invalidateQueries({})
+    onMutate: async ({ id, name, extra }) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.allFavorites({ type }) })
+
+      const previousFavorites = queryClient.getQueryData(queryKeys.allFavorites({ type }))
+
+      queryClient.setQueryData(queryKeys.allFavorites({ type }), (old: Favorite[] | undefined) =>
+        old?.map((favorite) => (favorite._id === id ? { ...favorite, name, extra } : favorite))
+      )
+
+      return previousFavorites
     },
-    onSuccess: () => {
-      toast.success("Favorite updated")
+    onSettled: async () => {
+      return await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.allFavorites({ type }),
+        }),
+      ])
     },
   })
 }

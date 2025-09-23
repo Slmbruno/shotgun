@@ -9,6 +9,7 @@ import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { TraderType } from "@shotgun/types"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { PortfolioHoldings } from "."
@@ -140,7 +141,7 @@ export const columns = [
           <p className="font-medium">{row.original.token?.symbol}</p>
 
           <div className="text-foreground-tertiary flex items-center gap-1">
-            <TraderName address={row.original.token_address} />
+            <TraderName address={row.original.token_address} type={TraderType.SPOT} />
             <CopyButton size={12} text={row.original.token_address} />
           </div>
         </div>

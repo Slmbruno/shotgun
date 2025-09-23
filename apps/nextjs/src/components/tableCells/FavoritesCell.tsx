@@ -10,9 +10,10 @@ import { useAccountStore } from "@shotgun/zustand"
 
 type Props = {
   data: TraderStats | Spot
+  size?: number
 }
 
-const FavoritesCell = ({ data }: Props) => {
+const FavoritesCell = ({ data, size = 16 }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   if (activeWallets.includes(data.wallet_address))
@@ -38,7 +39,7 @@ const FavoritesCell = ({ data }: Props) => {
 
   return (
     <FavoritesButton
-      size={16}
+      size={size}
       traderAddress={data.wallet_address}
       tableType={isSpot ? "spot" : "perps"}
       {...favoriteArgs}

@@ -124,7 +124,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const initialize = async () => {
       const auth_token = authToken ?? accessToken
 
-      if (!auth_token) return
+      if (!auth_token) {
+        setIsAuthenticating(false)
+        return
+      }
 
       try {
         setIsAuthenticating(true)
@@ -231,6 +234,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setAuthToken(null)
     resetAccountStore()
     setIsAuthenticated(false)
+    setIsAuthenticating(false)
 
     await logoutPrivy()
 

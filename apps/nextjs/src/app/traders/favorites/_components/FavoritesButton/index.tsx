@@ -152,11 +152,10 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
         </Tooltip>
 
         {isOpen && (
-          <PopoverContent align="start" className="h-80" onClick={(e) => e.stopPropagation()}>
+          <PopoverContent align="start" className="h-96" onClick={(e) => e.stopPropagation()}>
             <FavoritesPopover
               traderAddress={traderAddress}
               type={type}
-              lists={allListsQuery.data ?? []}
               favoriteTrader={favoriteTrader}
               onClose={() => setIsOpen(false)}
             />
@@ -192,7 +191,6 @@ const FavoritesButton = ({ traderAddress, size = 20, type, tableType, protocol }
         <FavoritesPopover
           traderAddress={traderAddress}
           type={type}
-          lists={allListsQuery.data ?? []}
           favoriteTrader={favoriteTrader}
           onClose={() => setIsOpen(false)}
         />

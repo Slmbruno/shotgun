@@ -5,14 +5,11 @@ import { useMutationState } from "@tanstack/react-query"
 import { parseAsInteger, useQueryState } from "nuqs"
 
 import useFavoritesQueryState from "../../_hooks/useFavoritesQueryState"
-import {
-  useGetAllFavoritesQuery,
-  useGetAllListsQuery,
-  useUpdateListMutation,
-} from "@shotgun/hooks/favorites"
+import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 
 import LoginDialog from "~/components/LoginDialog"
-import InlineEditableText from "~/components/ui/InlineEditableText"
+import { Button } from "~/components/ui"
+import { DialogTrigger } from "~/components/ui/Dialog"
 
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
@@ -20,7 +17,8 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
-import DeleteListDialog from "./DeleteListDialog"
+import AddListDialog from "./AddListDialog"
+import FavoritesListOptionsPopover from "./FavoritesListOptionsPopover"
 
 const Indicator = () => (
   <div className="bg-primary absolute top-1/2 left-0 h-9 w-1 -translate-y-1/2 rounded-r-md" />
@@ -48,7 +46,7 @@ const FavoritesMenu = () => {
     )
 
   return (
-    <div className="flex h-full w-full flex-col lg:mt-0">
+    <div className="flex size-full flex-col lg:mt-0">
       <List
         type={traderType}
         index={0}
@@ -60,7 +58,22 @@ const FavoritesMenu = () => {
         }}
       />
 
-      <div className="custom-scrollbar overflow-auto">
+      <div className="custom-scrollbar h-full overflow-auto">
+        {lists?.length === 0 && (
+          <div className="flex size-full flex-col items-center justify-center gap-2">
+            <p className="text-base font-semibold">No custom lists found</p>
+            <p className="text-foreground-tertiary mb-4">
+              You haven't created any custom lists yet
+            </p>
+
+            <AddListDialog type={traderType}>
+              <DialogTrigger asChild>
+                <Button size="sm">New List</Button>
+              </DialogTrigger>
+            </AddListDialog>
+          </div>
+        )}
+
         {lists?.map((list, index) => (
           <List key={list._id} list={list} index={index + 1} type={traderType} />
         ))}
@@ -92,22 +105,12 @@ type ListProps = {
 
 function List({ list, index, className, type }: ListProps) {
   const [listIdx, setListIdx] = useQueryState("listIdx", parseAsInteger.withDefault(0))
-  //TODO
-  const variables = useMutationState<FavoritesList>({
-    filters: { mutationKey: ["updateFavoritesListMutation"], status: "pending" },
-    select: (mutation) => mutation.state.variables as FavoritesList,
-  })
-
-  const isUpdating = variables.length > 0 && variables[0]?._id === list._id
-
-  const updateListMutation = useUpdateListMutation(apiBaseUrl)
 
   return (
     <div
       onClick={() => setListIdx((prev) => (prev === index ? null : index))}
       className={cn(
-        "relative flex items-center justify-between gap-4 px-4 py-[10px]",
-        { "border-t border-white/5": index !== 0 },
+        "relative flex items-center justify-between gap-4 border-b border-white/5 px-4 py-[10px]",
         listIdx === index
           ? "from-primary/[0.06] to-background/0 bg-linear-to-r"
           : "hover:bg-accent cursor-pointer",
@@ -117,16 +120,13 @@ function List({ list, index, className, type }: ListProps) {
       {listIdx === index && <Indicator />}
 
       <div className="space-y-1">
-        <InlineEditableText
-          text={isUpdating ? (variables[0]?.name ?? "") : list.name}
-          onUpdate={(value) => updateListMutation.mutate({ id: list._id, name: value })}
-        />
+        <p>{list.name}</p>
         <p className="text-foreground-tertiary">
           {list.favorites.length} Trader{list.favorites.length === 1 ? "" : "s"}
         </p>
       </div>
 
-      {index > 0 && <DeleteListDialog list={list} index={index} type={type} />}
+      {index > 0 && <FavoritesListOptionsPopover list={list} index={index} type={type} />}
     </div>
   )
 }

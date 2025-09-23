@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
@@ -10,6 +11,7 @@ import { queryKeys } from "./queryKeys"
 export type UpdateFavoritesListMutationArgs = {
   id: string
   name: string
+  type: TraderType
 }
 
 const useUpdateListMutation = (baseUrl: string) => {
@@ -34,10 +36,23 @@ const useUpdateListMutation = (baseUrl: string) => {
 
       return handleApiResponse(res)
     },
-    onSettled: async () => {
-      return await queryClient.invalidateQueries({
-        queryKey: queryKeys.allLists({ type: TraderType.PERPS }),
-      })
+    onMutate: async ({ id, name, type }) => {
+      await queryClient.cancelQueries({ queryKey: queryKeys.allLists({ type }) })
+
+      const previousLists = queryClient.getQueryData(queryKeys.allLists({ type }))
+
+      queryClient.setQueryData(queryKeys.allLists({ type }), (old: FavoritesList[]) =>
+        old.map((list) => (list._id === id ? { ...list, name } : list))
+      )
+
+      return previousLists
+    },
+    onSettled: (data, error, variables) =>
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.allLists({ type: variables.type }),
+      }),
+    onSuccess: () => {
+      toast.success("List updated successfully")
     },
   })
 }
