@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect } from "react"
+import React from "react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import BlacklistDialog from "./_components/BlacklistDialog"
@@ -10,7 +10,6 @@ import WalletsDropdown from "~/components/WalletsDropdown"
 
 import { cn } from "@shotgun/utils"
 
-import { env } from "~/env"
 import TopMoversView from "./TopMoversView"
 import TrenchesView from "./TrenchesView"
 import { TopMoversWebSocketProvider } from "./useTopMoversWebSocket"
@@ -22,12 +21,6 @@ const TrenchesPage = () => {
   const [{ view }, setParams] = useQueryStates({
     view: parseAsStringLiteral(tabs).withDefault("Trenches"),
   })
-
-  useEffect(() => {
-    if (env.NEXT_PUBLIC_QA_TESTING !== "true" && view !== "Trenches") {
-      void setParams({ view: "Trenches" })
-    }
-  }, [setParams, view])
 
   return (
     <TrenchesWebSocketClientProvider>

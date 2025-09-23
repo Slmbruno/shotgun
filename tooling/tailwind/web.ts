@@ -29,6 +29,16 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "barber-pole-spin": {
+          "0%": { backgroundPosition: "0 0" },
+          "100%": { backgroundPosition: "12px 0" },
+        },
+        sparkler: {
+          to: {
+            opacity: "0",
+            transform: "rotate(var(--rotation)) translate(0, calc(var(--travel) * 1px))",
+          },
+        },
       },
       animation: {
         wave: "2s linear infinite wave-motion",

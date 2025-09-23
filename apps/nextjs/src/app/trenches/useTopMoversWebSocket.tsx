@@ -36,6 +36,7 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   const updateTokensByTier = useTopMoversStore((s) => s.actions.updateTokensByTier)
   const updateTokensInPlace = useTopMoversStore((s) => s.actions.updateTokensInPlace)
   const initializeStore = useTopMoversStore((s) => s.actions.initializeStore)
+  const sortTier = useTopMoversStore((s) => s.actions.sortTier)
 
   const isPausedRef = useRef(isPaused)
   const tokensByTierRef = useRef(tokensByTier)
@@ -83,8 +84,13 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   }
 
   const resume = () => {
+    const previouslyPausedTier = isPausedRef.current
     isPausedRef.current = null
     setIsPaused(null)
+
+    if (previouslyPausedTier) {
+      sortTier(previouslyPausedTier)
+    }
   }
 
   const isTierPaused = (tier: MarketCapTier): boolean => {
@@ -111,7 +117,7 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
     }
 
     if (regularTokens.length > 0) {
-      updateTokensByTierRef.current(regularTokens)
+      updateTokensByTierRef.current(regularTokens, isPausedRef.current)
     }
   }, [])
 
