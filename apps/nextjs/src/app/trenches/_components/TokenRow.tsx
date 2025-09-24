@@ -45,6 +45,48 @@ const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
 
 const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => {
   const { formatCurrency } = useCurrencyFormatter()
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const prevDataRef = React.useRef<TokenType | null>(null)
+
+  const txBatch = React.useCallback((orders: { side: "buy" | "sell"; count: number }[]) => {
+    const container = containerRef.current
+    if (!container || !Array.isArray(orders)) return
+    const h = container.offsetHeight
+    const w = container.offsetWidth
+    if (h === 0 || w === 0) return
+    const th = Math.max(6, Math.min(12, h / 6))
+    const total = orders.reduce((sum, o) => sum + o.count, 0)
+    if (total < 1) return
+    const step = h / (total + 1)
+    let y = h - th
+    for (const { side, count } of orders) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div")
+        el.className = `sweep ${side}`
+        el.style.top = `${Math.max(0, y)}px`
+        el.style.setProperty("--th", `${th}px`)
+        el.style.setProperty("--endX", `${w + 140}px`)
+        container.appendChild(el)
+        el.addEventListener("animationend", () => el.remove(), { once: true })
+        y -= step
+      }
+    }
+  }, [])
+
+  React.useEffect(() => {
+    const prev = prevDataRef.current
+    if (prev && prev.token_address === data.token_address) {
+      const buysDiff = Math.max(0, (data.buys || 0) - (prev.buys || 0))
+      const sellsDiff = Math.max(0, (data.sells || 0) - (prev.sells || 0))
+      if (buysDiff > 0 || sellsDiff > 0) {
+        txBatch([
+          { side: "buy", count: Math.min(buysDiff, 4) },
+          { side: "sell", count: Math.min(sellsDiff, 4) },
+        ])
+      }
+    }
+    prevDataRef.current = data
+  }, [data, txBatch])
 
   const volumeFormatted = useMemo(
     () => formatCurrency(data.volume, { abbreviate: true, decimals: 0 }),
@@ -59,9 +101,9 @@ const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
   }, [data])
 
   return (
-    <TokenRowContainer data={data}>
+    <TokenRowContainer data={data} ref={containerRef}>
       {data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING && (
-        <div className="via-primary/20 animate-wave pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent to-transparent" />
+        <div className="via-primary/20 animate-wave pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-transparent to-transparent" />
       )}
 
       <div className="flex justify-between truncate">

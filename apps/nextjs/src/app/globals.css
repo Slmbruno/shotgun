@@ -99,3 +99,43 @@ a {
 * {
   @apply custom-scrollbar;
 }
+
+.sweep {
+  --sw: 140;
+  --th: 12px;
+  position: absolute;
+  left: calc(var(--sw) * -1px);
+  width: calc(var(--sw) * 1px);
+  height: var(--th);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    currentColor 40%,
+    currentColor 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  border-radius: 999px;
+  transform: translateX(0) skewX(-14deg);
+  animation: sweep 900ms cubic-bezier(0.2, 0.6, 0.2, 1) forwards;
+  filter: drop-shadow(0 0 2px currentColor);
+  mix-blend-mode: normal;
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: -1;
+}
+.sweep.buy {
+  color: var(--positive);
+}
+.sweep.sell {
+  color: var(--destructive);
+}
+@keyframes sweep {
+  0% {
+    transform: translateX(0) skewX(-14deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(var(--endX)) skewX(-14deg);
+    opacity: 0.3;
+  }
+}
