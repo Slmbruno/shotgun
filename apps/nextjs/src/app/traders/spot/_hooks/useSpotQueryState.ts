@@ -15,13 +15,15 @@ export const spotSortArray = [
 export type SpotSortType = (typeof spotSortArray)[number]
 
 const useSpotQueryState = () => {
-  const topTradersOnly = useSpotStore((s) => s.topTradersOnly)
+  const topTraders = useSpotStore((s) => s.topTraders)
+  const kolTraders = useSpotStore((s) => s.kolTraders)
 
   return useQueryStates({
     page: parseAsInteger.withDefault(0),
 
     // IMP: DO NOT CHANGE WITHOUT CHECKING WITH THE BACKEND
-    topTraders: parseAsBoolean.withDefault(topTradersOnly),
+    topTraders: parseAsBoolean.withDefault(topTraders),
+    kolTraders: parseAsBoolean.withDefault(kolTraders),
     pageSize: parseAsInteger.withDefault(50),
     sortBy: parseAsStringLiteral(spotSortArray).withDefault("pnl"),
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),

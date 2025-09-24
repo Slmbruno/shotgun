@@ -21,7 +21,7 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FiltersMenu from "./FiltersMenu"
 
 const SpotTradersPage = () => {
-  const [{ sortBy, sortDir, tier, page, pageSize, topTraders }] = useSpotQueryState()
+  const [{ sortBy, sortDir, tier, page, pageSize, topTraders, kolTraders }] = useSpotQueryState()
 
   const isDesktop = useIsDesktop()
 
@@ -38,6 +38,7 @@ const SpotTradersPage = () => {
     filters,
     traderAddresses: undefined,
     topTraders,
+    kolTraders,
   })
 
   if (isDesktop) {

@@ -24,10 +24,12 @@ type Actions = {
   saveSettings: () => Promise<void>
 
   toggleTopTraders: () => void
+  toggleKolTraders: () => void
 }
 
 export type SpotStoreState = {
-  topTradersOnly: boolean
+  topTraders: boolean
+  kolTraders: boolean
   filters: Filters<SpotFilterKey>
   pagination: Pagination[]
   isLoading: boolean
@@ -41,7 +43,8 @@ const initialState: Omit<
   SpotStoreState,
   "actions" | "isLoading" | "isSaving" | "error" | "isInitialized"
 > = {
-  topTradersOnly: true,
+  topTraders: true,
+  kolTraders: true,
   filters: SPOT_FILTERS_DEFAULTS,
   pagination: [[]],
 }
@@ -74,7 +77,8 @@ const useSpotStore = create<SpotStoreState>()(
 
             const parsedSettings = JSON.parse(settings.data) as {
               filters?: Partial<typeof initialState.filters>
-              topTradersOnly?: boolean
+              topTraders?: boolean
+              kolTraders?: boolean
               pagination?: Partial<typeof initialState.pagination>
             }
 
@@ -82,8 +86,11 @@ const useSpotStore = create<SpotStoreState>()(
               if (parsedSettings.filters) {
                 state.filters = { ...state.filters, ...parsedSettings.filters }
               }
-              if (parsedSettings.topTradersOnly) {
-                state.topTradersOnly = parsedSettings.topTradersOnly
+              if (parsedSettings.topTraders) {
+                state.topTraders = parsedSettings.topTraders
+              }
+              if (parsedSettings.kolTraders) {
+                state.kolTraders = parsedSettings.kolTraders
               }
 
               state.isLoading = false
@@ -120,7 +127,8 @@ const useSpotStore = create<SpotStoreState>()(
 
           const settingsToSave = {
             filters: state.filters,
-            topTradersOnly: state.topTradersOnly,
+            topTraders: state.topTraders,
+            kolTraders: state.kolTraders,
           }
 
           set((state) => {
@@ -161,7 +169,8 @@ const useSpotStore = create<SpotStoreState>()(
             (state) => ({
               ...state,
               filters: initialState.filters,
-              topTradersOnly: true,
+              topTraders: true,
+              kolTraders: true,
             }),
             false,
             `resetFilters`
@@ -187,7 +196,12 @@ const useSpotStore = create<SpotStoreState>()(
         },
         toggleTopTraders: () => {
           set((state) => {
-            state.topTradersOnly = !state.topTradersOnly
+            state.topTraders = !state.topTraders
+          })
+        },
+        toggleKolTraders: () => {
+          set((state) => {
+            state.kolTraders = !state.kolTraders
           })
         },
       },

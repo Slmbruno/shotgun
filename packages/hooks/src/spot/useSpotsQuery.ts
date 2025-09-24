@@ -18,6 +18,7 @@ export type SpotQueryArgs = {
   filters: Filters<SpotFilterKey>
   traderAddresses?: string[]
   topTraders?: boolean
+  kolTraders?: boolean
 }
 
 const useSpotsQuery = (
@@ -37,7 +38,8 @@ const useSpotsQuery = (
       url.searchParams.append("sort_direction", args.sortDir)
       args.sortBy && url.searchParams.append("sort_by", args.sortBy)
 
-      args.topTraders && url.searchParams.append("top_traders_only", args.topTraders.toString())
+      args.topTraders && url.searchParams.append("top_traders", args.topTraders.toString())
+      args.kolTraders && url.searchParams.append("kol_traders", args.kolTraders.toString())
 
       const res = await fetch(url.toString(), {
         method: "POST",

@@ -54,14 +54,14 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
     parseAsStringEnum(["Spot", "Perps"]).withDefault("Spot")
   )
 
-  const { toggleTopTraders } = useSpotStore((s) => s.actions)
+  const { toggleTopTraders, toggleKolTraders } = useSpotStore((s) => s.actions)
 
   const tier = usePerpsStore((s) => s.tier)
   const openOrders = usePerpsStore((s) => s.openOrders)
 
   const { toggleOpenOrders, setTier } = usePerpsStore((s) => s.actions)
 
-  const [{ topTraders }, setSpotParams] = useSpotQueryState()
+  const [{ topTraders, kolTraders }, setSpotParams] = useSpotQueryState()
   const [, setPerpsParams] = usePerpsQueryState()
 
   const isSpot = traderType === "Spot"
@@ -114,22 +114,43 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
         )}
 
         <div className="custom-scrollbar h-full overflow-auto">
-          <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
-            <p className="text-foreground-tertiary flex-1">
-              {isSpot ? "Top Traders Only" : "Open Orders"}
-            </p>
+          {isSpot ? (
+            <>
+              <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
+                <p className="text-foreground-tertiary flex-1">Top Traders Only</p>
 
-            <div className="flex flex-1 justify-end">
-              {isSpot ? (
-                <Switch
-                  checked={topTraders}
-                  onCheckedChange={async () => {
-                    await setSpotParams({ topTraders: !topTraders })
-                    toggleTopTraders()
-                    resetPagination()
-                  }}
-                />
-              ) : (
+                <div className="flex flex-1 justify-end">
+                  <Switch
+                    checked={topTraders}
+                    onCheckedChange={async () => {
+                      await setSpotParams({ topTraders: !topTraders })
+                      toggleTopTraders()
+                      resetPagination()
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
+                <p className="text-foreground-tertiary flex-1">Kol Traders</p>
+
+                <div className="flex flex-1 justify-end">
+                  <Switch
+                    checked={kolTraders}
+                    onCheckedChange={async () => {
+                      await setSpotParams({ kolTraders: !kolTraders })
+                      toggleKolTraders()
+                      resetPagination()
+                    }}
+                  />
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
+              <p className="text-foreground-tertiary flex-1">Open Orders</p>
+
+              <div className="flex flex-1 justify-end">
                 <Switch
                   checked={openOrders}
                   onCheckedChange={async () => {
@@ -138,9 +159,9 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
                     resetPagination()
                   }}
                 />
-              )}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="flex w-full items-center gap-4 px-4 py-2">
             <p className="text-foreground-tertiary flex-1">Data Since</p>
