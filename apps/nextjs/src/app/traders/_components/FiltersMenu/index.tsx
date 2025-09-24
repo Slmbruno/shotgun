@@ -117,7 +117,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
           {isSpot ? (
             <>
               <div className="flex w-full items-center justify-between gap-4 px-4 py-3">
-                <p className="text-foreground-tertiary flex-1">Top Traders Only</p>
+                <p className="text-foreground-tertiary flex-1">Top Traders</p>
 
                 <div className="flex flex-1 justify-end">
                   <Switch
