@@ -1,8 +1,16 @@
 "use client"
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react"
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import * as Ably from "ably"
-import { useAbly } from "ably/react"
+import { useAbly, useConnectionStateListener } from "ably/react"
 
 import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 
@@ -29,6 +37,8 @@ export const WalletBalancesWebsocketContext =
   createContext<WalletBalancesWebsocketContextType | null>(null)
 
 export const WalletBalancesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
+  const [connectionState, setConnectionState] = useState<Ably.ConnectionState>("disconnected")
+
   const client = useAbly()
   const channelHandlersRef = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
 
@@ -74,8 +84,12 @@ export const WalletBalancesWebsocketProvider = ({ children }: { children: React.
     [client.channels]
   )
 
+  useConnectionStateListener((state) => {
+    setConnectionState(state.current)
+  })
+
   useEffect(() => {
-    if (!wallets || client.connection.state !== "connected" || !isInitialized) return
+    if (!wallets || connectionState !== "connected" || !isInitialized) return
 
     const spotWallets = wallets.filter((wallet) => wallet.chain === ChainKeys.SOLANA)
 
@@ -90,7 +104,7 @@ export const WalletBalancesWebsocketProvider = ({ children }: { children: React.
         unsubscribe(`balances:${wallet.address}`)
       })
     }
-  }, [wallets, subscribe, client.connection.state, unsubscribe, isInitialized])
+  }, [wallets, subscribe, connectionState, unsubscribe, isInitialized])
 
   const contextValue = useMemo(
     () => ({
