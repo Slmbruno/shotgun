@@ -42,3 +42,11 @@ export type ExecutionToken = {
   price_data: TokenPriceData
   socials: null
 }
+
+export type ExecutionSettings = {
+  prio_fee: number | null
+  compute_units_budget: number | null
+  blockhash: string | null
+  use_jito: boolean
+  bribe: number | null
+}

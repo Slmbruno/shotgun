@@ -3,6 +3,7 @@ import { fetchRecommendedFee } from "node_modules/@shotgun/hooks/src/swap/useGet
 
 import { txFailedToaster } from "../_components/SwapToaster"
 
+import { ExecutionSettings } from "@shotgun/types/execution"
 import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 export type SwapArgs = {
@@ -71,7 +72,13 @@ export async function executeSwap(
 
   const { bribe, prioFee } = await getAutoFees(config)
 
-  const isbloxroute = Number(config.bribe) >= 0.001 && !config.antiMEV
+  const executionSettings: ExecutionSettings = {
+    prio_fee: Number(prioFee),
+    use_jito: config.antiMEV,
+    bribe: Number(bribe),
+    compute_units_budget: null,
+    blockhash: null,
+  }
 
   const res = await fetch(url.toString(), {
     method: "POST",
@@ -80,14 +87,7 @@ export async function executeSwap(
       "Content-Type": "application/json",
       Authorization: `Bearer ${config.authToken}`,
     },
-    body: JSON.stringify({
-      gas_price: Number(prioFee),
-      gas_limit: 0,
-      use_jito: config.antiMEV,
-      jito_bribe: config.antiMEV ? Number(bribe) : 0,
-      use_bloxroute: isbloxroute,
-      bloxroute_bribe: isbloxroute ? Number(bribe) : 0,
-    }),
+    body: JSON.stringify(executionSettings),
   })
 
   if (!res.ok) {

@@ -1,9 +1,18 @@
 import { useMutation } from "@tanstack/react-query"
 
+import { ExecutionSettings } from "@shotgun/types/execution"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
+
+const executionSettings: ExecutionSettings = {
+  prio_fee: 50_000,
+  bribe: 0,
+  use_jito: false,
+  compute_units_budget: null,
+  blockhash: null,
+}
 
 const useCloseTokenAccountsMutation = () => {
   const authToken = useAccountStore((s) => s.authToken)
@@ -18,14 +27,7 @@ const useCloseTokenAccountsMutation = () => {
             Authorization: `Bearer ${authToken}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            gas_price: 50_000,
-            use_jito: false,
-            jito_bribe: 0,
-            bloxroute_bribe: 0,
-            use_bloxroute: false,
-            use_tpu_client: false,
-          }),
+          body: JSON.stringify(executionSettings),
         }
       )
       return handleApiResponse<string[]>(response)

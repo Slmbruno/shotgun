@@ -1,9 +1,18 @@
 import { useMutation } from "@tanstack/react-query"
 
+import { ExecutionSettings } from "@shotgun/types/execution"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { executionApiBaseUrl } from "~/constants"
+
+const executionSettings: ExecutionSettings = {
+  prio_fee: 50_000,
+  bribe: 0,
+  use_jito: false,
+  compute_units_budget: null,
+  blockhash: null,
+}
 
 type BurnTokensArgs = {
   walletAddress: string
@@ -27,15 +36,7 @@ export const useBurnTokensMutation = () => {
         },
         body: JSON.stringify({
           token_addresses: burnableAddresses,
-          action_settings: {
-            gas_price: 50_000,
-            gas_limit: 0,
-            use_jito: false,
-            jito_bribe: 0,
-            bloxroute_bribe: 0,
-            use_bloxroute: false,
-            use_tpu_client: false,
-          },
+          action_settings: executionSettings,
         }),
       })
 

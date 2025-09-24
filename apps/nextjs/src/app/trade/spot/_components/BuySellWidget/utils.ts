@@ -2,6 +2,7 @@ import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
 
+import { ExecutionSettings } from "@shotgun/types/execution"
 import { WalletBalances } from "@shotgun/types/pulsar"
 import { SOLANA_DECIMALS } from "@shotgun/types/solana"
 import { TokenInfo } from "@shotgun/types/trending"
@@ -11,8 +12,6 @@ import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 import { LimitOrder } from "~/app/orders/types"
 import { executionApiBaseUrl } from "~/constants"
 import { validateWallets } from "./transactions"
-
-export const MIN_BLOXROUTE_AMOUNT = 0.001
 
 export function parseInputValue(value: string, maxDecimals?: number): string {
   // Convert commas to dots and only allow numbers and dots
@@ -65,6 +64,15 @@ export async function execLimitOrder(
   orderArgs: CreateLimitOrdersArgs
 ): Promise<LimitOrder> {
   const { swapArgs, targetPrice, startPrice, orderType, tokenDecimals } = orderArgs
+
+  const executionSettings: ExecutionSettings = {
+    prio_fee: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
+    use_jito: swapArgs.preset.antiMEV,
+    bribe: Number(swapArgs.preset.bribe),
+    compute_units_budget: null,
+    blockhash: null,
+  }
+
   const res = await fetch(`${executionApiBaseUrl}/users/me/limit_order`, {
     method: "POST",
     headers: {
@@ -89,18 +97,7 @@ export async function execLimitOrder(
       auto_fee: swapArgs.preset.autoFee,
       auto_bribe: swapArgs.preset.autoFee,
       max_slippage_decimal: Number(swapArgs.preset.slippage) / 100,
-      action_settings: {
-        gas_price: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
-        gas_limit: 0,
-        use_jito: swapArgs.preset.antiMEV,
-        jito_bribe: swapArgs.preset.antiMEV ? Number(swapArgs.preset.bribe) : 0,
-        use_bloxroute:
-          Number(swapArgs.preset.bribe) >= MIN_BLOXROUTE_AMOUNT && !swapArgs.preset.antiMEV,
-        bloxroute_bribe:
-          Number(swapArgs.preset.bribe) >= MIN_BLOXROUTE_AMOUNT && !swapArgs.preset.antiMEV
-            ? Number(swapArgs.preset.bribe)
-            : 0,
-      },
+      action_settings: executionSettings,
     }),
   })
 

@@ -1,10 +1,16 @@
 import { useMutation } from "@tanstack/react-query"
 
-import { BlockchainRes } from "@shotgun/types/execution"
+import { BlockchainRes, ExecutionSettings } from "@shotgun/types/execution"
 import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-const SOL_FEE = 0.000005 // 5000 lamports
+const executionSettings: ExecutionSettings = {
+  prio_fee: 5_000,
+  use_jito: false,
+  bribe: 0,
+  compute_units_budget: null,
+  blockhash: null,
+}
 
 type Res = {
   transaction_hash: string
@@ -36,15 +42,7 @@ const useSolNativeTransferMutation = (baseUrl: string) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${authToken}`,
         },
-        body: JSON.stringify({
-          gas_price: SOL_FEE * 10 ** 9,
-          gas_limit: 0,
-          use_jito: false,
-          jito_bribe: 0,
-          bloxroute_bribe: 0,
-          use_bloxroute: false,
-          use_tpu_client: false,
-        }),
+        body: JSON.stringify(executionSettings),
       })
 
       return handleApiResponse<Res>(res)

@@ -99,8 +99,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         },
         buy_settings: {
           anti_mev: values.buyMevProtection,
-          use_bloxroute:
-            values.buyPriorityFee && Number(values.buyPriorityFee) > 0.001 ? true : false,
+
           gas_fee: Number(values.buyPriorityFee) * 10 ** 9,
           prio_fee: Number(values.buyPriorityFee) * 10 ** 9,
           slippage: Number(values.buySlippage) / 100,
@@ -110,8 +109,6 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         },
         sell_settings: {
           anti_mev: values.sellMevProtection,
-          use_bloxroute:
-            values.sellPriorityFee && Number(values.sellPriorityFee) > 0.001 ? true : false,
           gas_fee: Number(values.sellPriorityFee) * 10 ** 9,
           prio_fee: Number(values.sellPriorityFee) * 10 ** 9,
           slippage: Number(values.sellSlippage) / 100,

@@ -1,4 +1,4 @@
-import { ActionSettings } from "../general/types"
+import { ExecutionSettings } from "@shotgun/types/execution"
 
 export type Trigger = {
   type: string
@@ -28,7 +28,7 @@ export type LimitOrder = {
   auto_bribe: boolean
   auto_fee: boolean
   max_slippage_decimal: number
-  action_settings: ActionSettings
+  action_settings: ExecutionSettings
   created_timestamp: number
   executed_tx_hash?: string
 }

@@ -2,7 +2,6 @@ import { ChainKeys } from "../chains"
 
 type TradeSettingsBase = {
   anti_mev: boolean | null
-  use_bloxroute: boolean | null
   gas_fee: number | null
   prio_fee: number | null
   fixed_amount: number | null
