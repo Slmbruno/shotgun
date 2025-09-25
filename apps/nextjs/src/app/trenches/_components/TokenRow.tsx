@@ -1,6 +1,7 @@
 import React, { useMemo } from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
 import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import ATHBar from "~/app/trenches/_components/ATHBar"
@@ -11,6 +12,7 @@ import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { apiBaseUrl } from "~/constants"
 import Migrating from "./Migrating"
 import { SpotAvatar } from "./SpotAvatar"
 import SpotMetadata from "./SpotMetadata"
@@ -45,6 +47,7 @@ const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
 
 const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => {
   const { formatCurrency } = useCurrencyFormatter()
+  const userQuery = useGetUserAccountQuery(apiBaseUrl)
   const containerRef = React.useRef<HTMLDivElement>(null)
   const prevDataRef = React.useRef<TokenType | null>(null)
 
@@ -74,6 +77,8 @@ const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
   }, [])
 
   React.useEffect(() => {
+    if (userQuery.data?.id !== "google-oauth2|116643643253713950842") return
+
     const prev = prevDataRef.current
     if (prev && prev.token_address === data.token_address) {
       const buysDiff = Math.max(0, (data.buys || 0) - (prev.buys || 0))
@@ -86,7 +91,7 @@ const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
       }
     }
     prevDataRef.current = data
-  }, [data, txBatch])
+  }, [data, txBatch, userQuery.data?.id])
 
   const volumeFormatted = useMemo(
     () => formatCurrency(data.volume, { abbreviate: true, decimals: 0 }),
