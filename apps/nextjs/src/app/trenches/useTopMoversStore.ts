@@ -84,7 +84,7 @@ function sortTierArray(tokens: TopMoverData[]): TopMoverData[] {
   return tokens.sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 50)
 }
 
-const DECAY_RATE = 1
+const DECAY_RATE = 10
 
 const useTopMoversStore = create<TopMoversStoreState>()(
   devtools(
@@ -208,7 +208,7 @@ const useTopMoversStore = create<TopMoversStoreState>()(
               if (secondsElapsed <= 0) return token
               return {
                 ...token,
-                score: Math.max(0, (token.score || 0) - DECAY_RATE * secondsElapsed),
+                score: (token.score || 0) - DECAY_RATE * secondsElapsed,
                 lastUpdate: now,
               }
             })

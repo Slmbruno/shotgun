@@ -133,7 +133,7 @@ export function isTokenBlacklisted(
 }
 
 export function getMarketCapTier(marketCap: number): MarketCapTier {
-  if (marketCap < 100_000) return MarketCapTier.SMALL
-  if (marketCap < 1_000_000) return MarketCapTier.MEDIUM
+  if (marketCap < 50_000) return MarketCapTier.SMALL
+  if (marketCap < 500_000) return MarketCapTier.MEDIUM
   return MarketCapTier.LARGE
 }
