@@ -38,7 +38,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
   const tabKeys = useMemo(() => Object.keys(tabs), [tabs])
 
   return (
-    <div className="border-input flex h-7 items-center rounded-md border lg:h-9">
+    <div className="flex h-7 items-center rounded-md border lg:h-9">
       <div className="flex items-center gap-1 pl-2.5">
         <Zap size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
         <Tooltip>
@@ -62,67 +62,69 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
         <Image src="/Solana.svg" width={12} height={12} alt="SOL" />
       </div>
 
-      <Separator orientation="vertical" className="bg-input h-7 lg:h-9" />
+      <>
+        <Separator orientation="vertical" className="bg-input h-7 lg:h-9" />
 
-      <div className="relative flex gap-0.5 p-px text-center lg:gap-px">
-        {tabKeys.map((key, index) => (
-          <Tooltip key={index}>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  trenchType
-                    ? setTrenchPreset(trenchType, key as TPresetKey)
-                    : setTPreset(key as TPresetKey)
-                }}
-                className={cn(
-                  "relative grid size-6 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-8 lg:text-sm",
-                  activePreset === (key as TPresetKey)
-                    ? "text-primary font-semibold"
-                    : "text-foreground-tertiary hover:bg-accent"
-                )}
-              >
-                <p className="relative z-10">{key}</p>
-
-                {activePreset === (key as TPresetKey) && (
-                  <motion.span
-                    layoutId={`pill-tab-${key}-${trenchType ?? "default"}`}
-                    transition={{ type: "spring", duration: 0.3 }}
-                    className="bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors"
-                  />
-                )}
-              </button>
-            </TooltipTrigger>
-
-            <TooltipContent side="bottom" align="center">
-              <p className="mb-2">Trading Preset {index + 1}</p>
-              <div className="text-foreground-tertiary flex flex-col gap-1 text-xs">
-                <div className="flex items-center gap-1">
-                  <Banana className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].buy.slippage}%</p>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Fuel className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].buy.prioFee}</p>
-                </div>
-                <div className="flex items-center gap-1">
-                  <HandCoins className="size-2.5 opacity-60" />
-                  <p>{tabs[key as TPresetKey].buy.bribe}</p>
-                </div>
-                <div className="flex items-center gap-1">
-                  {tabs[key as TPresetKey].buy.antiMEV ? (
-                    <Shield className="size-2.5 opacity-60" />
-                  ) : (
-                    <ShieldOff className="size-2.5 opacity-60" />
+        <div className="relative flex gap-0.5 p-px text-center lg:gap-px">
+          {tabKeys.map((key, index) => (
+            <Tooltip key={index}>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    trenchType
+                      ? setTrenchPreset(trenchType, key as TPresetKey)
+                      : setTPreset(key as TPresetKey)
+                  }}
+                  className={cn(
+                    "relative grid size-6 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-8 lg:text-sm",
+                    activePreset === (key as TPresetKey)
+                      ? "text-primary font-semibold"
+                      : "text-foreground-tertiary hover:bg-accent"
                   )}
-                  <p>{tabs[key as TPresetKey].buy.antiMEV ? "On" : "Off"}</p>
+                >
+                  <p className="relative z-10">{key}</p>
+
+                  {activePreset === (key as TPresetKey) && (
+                    <motion.span
+                      layoutId={`pill-tab-${key}-${trenchType ?? "default"}`}
+                      transition={{ type: "spring", duration: 0.3 }}
+                      className="bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors"
+                    />
+                  )}
+                </button>
+              </TooltipTrigger>
+
+              <TooltipContent side="bottom" align="center">
+                <p className="mb-2">Trading Preset {index + 1}</p>
+                <div className="text-foreground-tertiary flex flex-col gap-1 text-xs">
+                  <div className="flex items-center gap-1">
+                    <Banana className="size-2.5 opacity-60" />
+                    <p>{tabs[key as TPresetKey].buy.slippage}%</p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <Fuel className="size-2.5 opacity-60" />
+                    <p>{tabs[key as TPresetKey].buy.prioFee}</p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <HandCoins className="size-2.5 opacity-60" />
+                    <p>{tabs[key as TPresetKey].buy.bribe}</p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    {tabs[key as TPresetKey].buy.antiMEV ? (
+                      <Shield className="size-2.5 opacity-60" />
+                    ) : (
+                      <ShieldOff className="size-2.5 opacity-60" />
+                    )}
+                    <p>{tabs[key as TPresetKey].buy.antiMEV ? "On" : "Off"}</p>
+                  </div>
                 </div>
-              </div>
-            </TooltipContent>
-          </Tooltip>
-        ))}
-      </div>
+              </TooltipContent>
+            </Tooltip>
+          ))}
+        </div>
+      </>
 
       {settings && (
         <>

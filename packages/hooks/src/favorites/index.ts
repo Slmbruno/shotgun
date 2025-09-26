@@ -4,6 +4,7 @@ export { default as useUpdateFavoriteMutation } from "./useUpdateFavoriteMutatio
 export { default as useDeleteFavoriteMutation } from "./useDeleteFavoriteMutation"
 export { default as useUpdateAllFavoritesMutation } from "./useUpdateAllFavoritesMutation"
 export { default as useUpdateAllFavoritesFromListMutation } from "./useUpdateAllFavoritesFromListMutation"
+export { default as useImportWalletsMutation } from "./useImportWalletsMutation"
 
 export { default as useGetAllListsQuery } from "./useGetAllListsQuery"
 export { default as useCreateListMutation } from "./useCreateListMutation"

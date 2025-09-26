@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
 import { TraderType } from "@shotgun/types"
-import { Favorite } from "@shotgun/types/favorites"
+import { Favorite, FavoriteExtraData } from "@shotgun/types/favorites"
 import { PerpsProtocolKeys, ProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
 import { getRandomEmoji } from "@shotgun/utils"
 import handleApiResponse from "@shotgun/utils/api"
@@ -33,6 +33,20 @@ const useCreateFavoriteMutation = (
 
       url.searchParams.append("protocol", args.protocol)
 
+      const extraData: FavoriteExtraData = {
+        feed: { active: true },
+        bubbles: { active: true },
+        notifications: { active: true },
+        emoji: getRandomEmoji(),
+      }
+
+      const favoriteData: Omit<Favorite, "extra" | "_id"> = {
+        wallet: address,
+        name,
+        type: args.type,
+        protocol: args.protocol,
+      }
+
       const res = await fetch(url.toString(), {
         method: "POST",
         headers: {
@@ -41,22 +55,8 @@ const useCreateFavoriteMutation = (
           Authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
-          wallet: address,
-          name,
-          ...(args.type === TraderType.PERPS //TODO: check all of these types
-            ? {
-                type: TraderType.PERPS,
-                protocol: args.protocol,
-              }
-            : {
-                type: TraderType.SPOT,
-                protocol: args.protocol,
-              }),
-          extra: JSON.stringify({
-            bubbles: { active: true },
-            notifications: { active: true },
-            emoji: getRandomEmoji(),
-          }),
+          ...favoriteData,
+          extra: JSON.stringify(extraData),
         }),
       })
 

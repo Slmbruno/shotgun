@@ -1,5 +1,7 @@
 import React, { useState } from "react"
-import { Ellipsis, Pen, Trash } from "lucide-react"
+import { Download, Ellipsis, Pen, Trash, Upload } from "lucide-react"
+
+import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import Button from "~/components/ui/Button"
 import { Dialog, DialogTrigger } from "~/components/ui/Dialog"
@@ -8,6 +10,9 @@ import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 
+import { apiBaseUrl } from "~/constants"
+import { exportWallets } from "../../utils"
+import ImportFavoriteWalletsDialog from "../ImportFavoriteWalletsDialog"
 import DeleteListDialog from "./DeleteListDialog"
 import EditListDialog from "./EditListDialog"
 
@@ -20,11 +25,20 @@ type Props = {
 const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+  const [isImportDialogOpen, setIsImportDialogOpen] = useState(false)
+
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
   return (
     <Dialog
-      open={isEditDialogOpen || isDeleteDialogOpen}
-      onOpenChange={isEditDialogOpen ? setIsEditDialogOpen : setIsDeleteDialogOpen}
+      open={isEditDialogOpen || isDeleteDialogOpen || isImportDialogOpen}
+      onOpenChange={
+        isEditDialogOpen
+          ? setIsEditDialogOpen
+          : isDeleteDialogOpen
+            ? setIsDeleteDialogOpen
+            : setIsImportDialogOpen
+      }
     >
       <Popover>
         <PopoverTrigger asChild>
@@ -53,8 +67,12 @@ const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
               <Pen size={12} className="stroke-foreground-tertiary" />
             </DialogTrigger>
 
-            {/* <button
-              disabled
+            <button
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                exportWallets(list, favorites)
+              }}
               className="hover:bg-accent-popover flex items-center justify-between rounded-md px-4 py-2"
             >
               <p className="text-foreground-secondary">Export Wallets</p>
@@ -62,12 +80,16 @@ const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
             </button>
 
             <button
-              disabled
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                setIsImportDialogOpen(true)
+              }}
               className="hover:bg-accent-popover flex items-center justify-between rounded-md px-4 py-2"
             >
               <p className="text-foreground-secondary">Import Wallets</p>
               <Upload size={12} className="stroke-foreground-tertiary" />
-            </button> */}
+            </button>
 
             <DialogTrigger
               onClick={(e) => {
@@ -89,6 +111,13 @@ const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
       )}
 
       {isDeleteDialogOpen && <DeleteListDialog list={list} index={index} type={type} />}
+
+      {isImportDialogOpen && (
+        <ImportFavoriteWalletsDialog
+          onClose={() => setIsImportDialogOpen(false)}
+          initialSelectedListId={list._id}
+        />
+      )}
     </Dialog>
   )
 }

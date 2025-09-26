@@ -35,6 +35,8 @@ export const useTablesStore = create<TablesStoreState>()(
           "funding-history-table": true,
           "recent-fills-table": true,
           "limit-orders-table": true,
+          "live-trades-table-amount": true,
+          "live-trades-table-price": true,
         },
         actions: {
           toggleFormat: (tableId: string) =>

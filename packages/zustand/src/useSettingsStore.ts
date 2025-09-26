@@ -70,6 +70,7 @@ export enum TPageKey {
   TOP_MOVER_MEDIUM = "Top Mover Medium",
   TOP_MOVER_LARGE = "Top Mover Large",
   SPOT_ADDRESS = "Spot Address",
+  WALLET_TRACKER = "Wallet Tracker",
 }
 
 export interface SettingsStoreState {

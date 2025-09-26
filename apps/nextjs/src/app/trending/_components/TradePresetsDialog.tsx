@@ -90,7 +90,7 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger>{children}</DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
 
       <DialogContent width="md">
         <DialogHeader>

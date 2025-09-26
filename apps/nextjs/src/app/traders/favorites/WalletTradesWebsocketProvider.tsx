@@ -7,6 +7,7 @@ import { useAbly } from "ably/react"
 import { toast } from "sonner"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
+import { Trade } from "~/app/traders/spot/[address]/_hooks/useWalletTradesQuery"
 import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
@@ -113,26 +114,65 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
 
         const tokenAddress = data.type === "buy" ? data.to.address : data.from_.address
 
+        // Update the walletTrades query that LiveTradesTable uses
         queryClient.setQueryData(
-          ["favoritesTrades", data.wallet, tokenAddress],
+          ["walletTrades", data.wallet],
           (
             old: {
-              trades: APIWalletTradeWithTokenAddress[]
-              next_cursor: string | null
-              has_next_page: boolean
+              cursor: string
+              trades: Trade[]
             } | null
           ) => {
             const prevTrades = old?.trades || []
 
+            // TODO: Check if this is necessary
+            // Transform the websocket data to match the Trade format
+            const transformedTrade: Trade = {
+              from: {
+                address: data.from_.address,
+                amount: data.from_.amount,
+                price_usd: data.from_.price_usd,
+                token: {
+                  name: data.from_.token.name || "",
+                  image: data.from_.token.image || "",
+                  symbol: data.from_.token.symbol || "",
+                  decimals: data.from_.token.decimals || 0,
+                },
+              },
+              to: {
+                address: data.to.address,
+                amount: data.to.amount,
+                price_usd: data.to.price_usd,
+                token: {
+                  name: data.to.token.name || "",
+                  image: data.to.token.image || "",
+                  symbol: data.to.token.symbol || "",
+                  decimals: data.to.token.decimals || 0,
+                },
+              },
+              price: {
+                usd: data.price.usd,
+                sol: data.price.sol || 0,
+              },
+              program: data.program,
+              time: data.time,
+              tx: data.tx,
+              volume: {
+                usd: data.volume.usd,
+                sol: data.volume.sol || 0,
+              },
+              wallet: data.wallet,
+            }
+
             if (prevTrades.length === 0) {
               return {
-                next_cursor: null,
-                has_next_page: false,
-                trades: [formattedData],
+                cursor: "",
+                trades: [transformedTrade],
               }
             }
 
-            return { ...old, trades: [...prevTrades, formattedData] }
+            // Add new trade at the beginning (most recent first)
+            return { ...old, trades: [transformedTrade, ...prevTrades] }
           }
         )
 

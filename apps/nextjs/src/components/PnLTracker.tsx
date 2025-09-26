@@ -2,15 +2,16 @@
 
 import type { DraggableAttributes } from "@dnd-kit/core"
 import type { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities"
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useMemo, useState } from "react"
 import Image from "next/image"
-import { DndContext, DragEndEvent, useDraggable } from "@dnd-kit/core"
+import { DndContext, useDraggable } from "@dnd-kit/core"
 import { restrictToWindowEdges } from "@dnd-kit/modifiers"
 import { GripHorizontal, RefreshCcw, RefreshCcwDot, X } from "lucide-react"
 import { createPortal } from "react-dom"
 import useLocalStorageState from "use-local-storage-state"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useDraggablePosition } from "~/hooks/useDraggablePosition"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Button } from "~/components/ui"
@@ -224,50 +225,16 @@ function DraggablePanel({ onClose }: { onClose: () => void }) {
 }
 
 export default function PnLTracker({ onClose }: { onClose: () => void }) {
-  const [isDragging, setIsDragging] = useState(false)
-  const [position, setPosition] = useState(() => ({
-    x: (window.innerWidth - 408) / 2,
-    y: (window.innerHeight - 408) / 2,
-  }))
-
-  const PANEL_WIDTH = 408
-  const PANEL_HEIGHT = 174 // Approximate panel height
-
-  const constrainPosition = useCallback((x: number, y: number) => {
-    const maxX = window.innerWidth - PANEL_WIDTH
-    const maxY = window.innerHeight - PANEL_HEIGHT
-
-    return {
-      x: Math.max(0, Math.min(x, maxX)),
-      y: Math.max(0, Math.min(y, maxY)),
-    }
-  }, [])
-
-  const handleDragEnd = (event: DragEndEvent) => {
-    const { delta } = event
-
-    setPosition((prev) => {
-      const newX = prev.x + delta.x
-      const newY = prev.y + delta.y
-      return constrainPosition(newX, newY)
-    })
-    setIsDragging(false)
-  }
-
-  // Handle window resize to keep panel within bounds
-  useEffect(() => {
-    const handleResize = () => {
-      setPosition((prev) => constrainPosition(prev.x, prev.y))
-    }
-
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [constrainPosition])
+  const { position, isDragging, handleDragEnd, handleDragStart } = useDraggablePosition({
+    panelWidth: 408,
+    panelHeight: 174,
+    localStorageKey: "pnl-tracker-position",
+  })
 
   return (
     <DndContext
       modifiers={[restrictToWindowEdges]}
-      onDragStart={() => setIsDragging(true)}
+      onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
     >
       <div

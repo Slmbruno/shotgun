@@ -1,5 +1,6 @@
 import React, { useCallback, useRef } from "react"
 import { Zap } from "lucide-react"
+import SolanaIcon from "public/external/SolanaIcon"
 import { toast } from "sonner"
 
 import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
@@ -32,11 +33,20 @@ type Props = {
   trenchType?: CurveStatus | null
   pageKey: TPageKey
   className?: string
+  compact?: boolean
   size?: "sm" | "lg"
 }
 
 const BuyCell = React.memo(
-  ({ isMigrating = false, token, trenchType, pageKey, className, size = "sm" }: Props) => {
+  ({
+    isMigrating = false,
+    token,
+    trenchType,
+    pageKey,
+    className,
+    size = "sm",
+    compact = false,
+  }: Props) => {
     const presets = useSettingsStore((s) => s.trading.presets)
     const activeWallets = useAccountStore((s) => s.activeWallets)
     const selectedPreset = useSettingsStore((s) => s.trading.selectedPreset)
@@ -178,13 +188,23 @@ const BuyCell = React.memo(
           e.stopPropagation()
           e.preventDefault()
         }}
+        variant={compact ? "positive" : "default"}
         onClick={onSubmit}
         disabled={isMigrating}
-        className={cn("group flex w-fit items-center gap-1.5 transition-colors", className)}
+        className={cn(
+          "group flex w-fit items-center gap-1.5 transition-colors",
+          compact ? "text-background!" : "",
+          className
+        )}
       >
-        <Zap className="fill-background stroke-background size-3 shrink-0 transition-colors" />
+        {compact ? (
+          <SolanaIcon className="fill-background size-4" />
+        ) : (
+          <Zap className="fill-background stroke-background size-3 shrink-0 transition-colors" />
+        )}
         <p className="text-base font-medium">
-          {formatAmount(amount, { abbreviate: true, precision: 2 })} SOL
+          {formatAmount(amount, { abbreviate: true, precision: 1 })}
+          {!compact && <span> SOL</span>}
         </p>
       </Button>
     )

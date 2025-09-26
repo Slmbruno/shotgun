@@ -162,7 +162,7 @@ const AddFavoriteWalletDialog = () => {
               />
             </div>
 
-            {lists?.length && lists.length > 0 && (
+            {Boolean(lists?.length && lists.length > 0) && (
               <Popover open={openListPopover} onOpenChange={setOpenListPopover}>
                 <PopoverTrigger asChild>
                   <Button variant="outline" className="w-full justify-start text-left font-normal">
@@ -171,7 +171,7 @@ const AddFavoriteWalletDialog = () => {
                 </PopoverTrigger>
                 <PopoverContent className="w-[328px] p-0" align="start">
                   <div className="max-h-60 overflow-auto">
-                    {lists.map((list) => (
+                    {lists?.map((list) => (
                       <button
                         key={list._id}
                         className="hover:bg-accent-popover flex w-full cursor-pointer items-center justify-between space-x-2 px-3 py-2"

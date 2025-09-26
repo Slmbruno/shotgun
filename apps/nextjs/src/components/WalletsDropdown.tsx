@@ -58,7 +58,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
             <div className="flex items-center gap-1">
               <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
               <p className="font-medium">
-                {formatAmount(selectedWalletsBalances, { precision: 2 })} SOL
+                {formatAmount(selectedWalletsBalances, { precision: 2 })}
               </p>
             </div>
           </>
@@ -96,7 +96,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
             </div>
           </>
         )}
-        {size === "md" && <ChevronDown size={16} />}
+        <ChevronDown size={size === "sm" ? 12 : 16} className="stroke-foreground-secondary" />
       </PopoverTrigger>
 
       <PopoverContent

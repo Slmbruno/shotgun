@@ -8,7 +8,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table"
-import { Bell, CircleUser, Search } from "lucide-react"
+import { Bell, CircleUser, RadioTower, Search } from "lucide-react"
 import { toast } from "sonner"
 
 import useSpotQueryState, { SpotSortType } from "../../spot/_hooks/useSpotQueryState"
@@ -24,6 +24,7 @@ import { useSpotsQuery } from "@shotgun/hooks/spot"
 import { Cell } from "~/components/tableCells"
 import { Button, Input, Skeleton } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
+import { Dialog, DialogTrigger } from "~/components/ui/Dialog"
 import {
   HeaderTableRow,
   Table,
@@ -48,9 +49,12 @@ import { formatAmount } from "@shotgun/utils/format"
 import { useSpotStore } from "@shotgun/zustand"
 
 import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { exportWallets } from "../utils"
 import AddFavoriteWalletDialog from "./AddFavoriteWalletDialog"
 import FavoriteTraderCell from "./FavoriteTraderCell"
 import FavoriteTraderOptions from "./FavoriteTraderOptions"
+import ImportFavoriteWalletsDialog from "./ImportFavoriteWalletsDialog"
+import LiveTradesTable from "./LiveTradesTable"
 
 type Props = {
   listIdx: number
@@ -64,6 +68,8 @@ type SpotWithFavorite = Favorite & { spotData?: Spot }
 const columnHelper = createColumnHelper<SpotWithFavorite>()
 
 const FavoritesSpotTable = ({ listIdx }: Props) => {
+  const [open, setOpen] = useState(false)
+  const [tab, setTab] = useState<"favorites" | "live">("favorites")
   const [searchValue, setSearchValue] = useState("")
 
   const [debouncedSearchValue] = useDebounce(searchValue, 500)
@@ -129,7 +135,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
         ),
       }),
     ],
-    [listIdx]
+    [listIdx] // TODO: this is needed when switching between lists
   )
 
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useSpotQueryState()
@@ -255,14 +261,15 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
     }
   }
 
-  const { isAllNotificationsActive, isAllBubblesActive } = useMemo(() => {
+  const { isAllNotificationsActive, isAllBubblesActive, isAllFeedActive } = useMemo(() => {
     return {
       isAllNotificationsActive: favorites?.every((favorite) => favorite.extra.notifications.active),
       isAllBubblesActive: favorites?.every((favorite) => favorite.extra.bubbles.active),
+      isAllFeedActive: favorites?.every((favorite) => favorite.extra.feed.active),
     }
   }, [favorites])
 
-  const togleAll = (field: "notifications" | "bubbles", value: boolean) => {
+  const togleAll = (field: "notifications" | "bubbles" | "feed", value: boolean) => {
     if (selectedList) {
       updateAllFavoritesFromListMutation(
         {
@@ -305,18 +312,32 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
     <div className="flex flex-1 flex-col overflow-hidden rounded-md border">
       <div className="bg-card flex items-center justify-between border-b px-3 py-2.5">
         <div className="flex items-center gap-2">
-          <Badge variant="primary">Tracked Traders</Badge>
-          {/* <Badge variant="secondary">Live Trades</Badge> */}
+          <Badge
+            variant={tab === "favorites" ? "primary" : "secondary"}
+            onClick={() => setTab("favorites")}
+            className="cursor-pointer"
+          >
+            Tracked Traders
+          </Badge>
+          <Badge
+            variant={tab === "live" ? "primary" : "secondary"}
+            onClick={() => setTab("live")}
+            className="cursor-pointer"
+          >
+            Live Trades
+          </Badge>
         </div>
 
         <div className="flex items-center gap-2">
-          <Input
-            prefix={<Search className="size-3" />}
-            placeholder="Search for name or wallet address"
-            inputSize="small"
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-          />
+          {tab === "favorites" && (
+            <Input
+              prefix={<Search className="size-3" />}
+              placeholder="Search for name or wallet address"
+              inputSize="small"
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+            />
+          )}
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -353,99 +374,119 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
                 : `Show All ${selectedList ? `${selectedList.name} ` : ""}Bubbles`}
             </TooltipContent>
           </Tooltip>
-          {/* <Button disabled variant="ghost" size="sm">
-          <RadioTower className="size-3" />
-          <p>Live Trades Feed</p>
-        </Button> */}
 
-          {/* <Button disabled variant="execution" size="sm">
-          Import
-        </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className={cn({ "text-primary": isAllFeedActive })}
+            onClick={() => togleAll("feed", !isAllFeedActive)}
+          >
+            <RadioTower className="size-3" />
+            <p>Feed</p>
+          </Button>
 
-        <Button disabled variant="execution" size="sm">
-          Export
-        </Button> */}
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button variant="execution" size="sm">
+                Import
+              </Button>
+            </DialogTrigger>
+            <ImportFavoriteWalletsDialog onClose={() => setOpen(false)} />
+          </Dialog>
 
+          <Button
+            onClick={() => exportWallets(selectedList, favorites)}
+            variant="execution"
+            size="sm"
+          >
+            Export
+          </Button>
           <AddFavoriteWalletDialog />
         </div>
       </div>
 
-      <SpotTableScrollRefContext.Provider value={scrollRef}>
-        <TableWrapper className={cn({ "rounded-none! border-none!": favorites })}>
-          <table>
-            <TableHeader>
-              {table.getHeaderGroups().map((headerGroup) => (
-                <HeaderTableRow key={headerGroup.id}>
-                  {headerGroup.headers.map((header) => (
-                    <TableHead
-                      key={header.id}
-                      header={header}
-                      sortBy={sortBy}
-                      sortDir={sortDir}
-                      colSpan={header.colSpan}
-                      onSortClick={() => onHeaderClick(header.id)}
-                      className={cn({
-                        "flex-1": header.id !== "Trader",
-                        "flex-[2]": header.id === "Trader",
-                      })}
-                    />
-                  ))}
-                </HeaderTableRow>
-              ))}
-            </TableHeader>
-          </table>
-
-          <Table wrapperRef={scrollRef}>
-            <TableBody>
-              {table.getRowModel().rows.length ? (
-                table.getRowModel().rows.map((row) => (
-                  <TableRow
-                    key={row.id}
-                    className="even:bg-border-subtle/20 border-none!"
-                    onClick={(e) => handleRowClick(row.original, e)}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell
-                        key={cell.id}
-                        onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+      {tab === "favorites" ? (
+        <SpotTableScrollRefContext.Provider value={scrollRef}>
+          <TableWrapper className={cn({ "rounded-none! border-none!": favorites })}>
+            <table>
+              <TableHeader>
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <HeaderTableRow key={headerGroup.id}>
+                    {headerGroup.headers.map((header) => (
+                      <TableHead
+                        key={header.id}
+                        header={header}
+                        sortBy={sortBy}
+                        sortDir={sortDir}
+                        colSpan={header.colSpan}
+                        onSortClick={() => onHeaderClick(header.id)}
                         className={cn({
-                          "flex-1": cell.column.id !== "Trader",
-                          "flex-[2]": cell.column.id === "Trader",
+                          "flex-1": header.id !== "Trader",
+                          "flex-[2]": header.id === "Trader",
                         })}
-                      >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </TableCell>
+                      />
                     ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableFallback
-                  text=""
-                  colSpan={columns.length}
-                  node={
-                    <div className="flex flex-col items-center gap-2">
-                      <p className="text-foreground text-base font-semibold">No traders found</p>
-                      <p className="text-foreground-tertiary mb-4">
-                        You are not tracking any traders
-                      </p>
-                      <AddFavoriteWalletDialog />
-                    </div>
-                  }
-                />
-              )}
-            </TableBody>
-          </Table>
+                  </HeaderTableRow>
+                ))}
+              </TableHeader>
+            </table>
 
-          <TableFooter
-            page={page}
-            pageSize={pageSize}
-            isLoading={isLoading}
-            total={tableData.length}
-            hasData={Boolean(tableData)}
-            setParams={setParams}
-          />
+            <Table wrapperRef={scrollRef}>
+              <TableBody>
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row) => (
+                    <TableRow
+                      key={row.id}
+                      className="even:bg-border-subtle/20 border-none!"
+                      onClick={(e) => handleRowClick(row.original, e)}
+                    >
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell
+                          key={cell.id}
+                          onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                          className={cn({
+                            "flex-1": cell.column.id !== "Trader",
+                            "flex-[2]": cell.column.id === "Trader",
+                          })}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableFallback
+                    text=""
+                    colSpan={columns.length}
+                    node={
+                      <div className="flex flex-col items-center gap-2">
+                        <p className="text-foreground text-base font-semibold">No traders found</p>
+                        <p className="text-foreground-tertiary mb-4">
+                          You are not tracking any traders
+                        </p>
+                        <AddFavoriteWalletDialog />
+                      </div>
+                    }
+                  />
+                )}
+              </TableBody>
+            </Table>
+
+            <TableFooter
+              page={page}
+              pageSize={pageSize}
+              isLoading={isLoading}
+              total={tableData.length}
+              hasData={Boolean(tableData)}
+              setParams={setParams}
+            />
+          </TableWrapper>
+        </SpotTableScrollRefContext.Provider>
+      ) : (
+        <TableWrapper>
+          <LiveTradesTable />
         </TableWrapper>
-      </SpotTableScrollRefContext.Provider>
+      )}
     </div>
   )
 }

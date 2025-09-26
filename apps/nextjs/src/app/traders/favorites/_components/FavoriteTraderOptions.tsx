@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import { Bell, CircleUser, Trash } from "lucide-react"
+import { Bell, CircleUser, RadioTower, Trash } from "lucide-react"
 import { toast } from "sonner"
 
 import { useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
@@ -61,6 +61,20 @@ const FavoriteTraderOptions = ({ favorite }: Props) => {
     )
   }
 
+  const handleToggleFeed = () => {
+    updateFavorite(
+      {
+        id: favorite._id,
+        extra: { ...favorite.extra, ["feed"]: { active: !favorite.extra.feed.active } },
+      },
+      {
+        onSuccess: () => {
+          toast.success("Feed updated")
+        },
+      }
+    )
+  }
+
   return (
     <>
       <Tooltip>
@@ -101,14 +115,24 @@ const FavoriteTraderOptions = ({ favorite }: Props) => {
         <TooltipContent>{isBubblesActive ? "Hide bubbles" : "Show bubbles"}</TooltipContent>
       </Tooltip>
 
-      {/* <Tooltip>
- <TooltipTrigger asChild>
-   <Button variant="ghost" size="icon" className={cn("group ",size='sm'  ? "":'size-6! p-0!')} onClick={() => {}}>
-     <RadioTower size={12} className="stroke-foreground-tertiary" />
-   </Button>
- </TooltipTrigger>
- <TooltipContent>Show live trades</TooltipContent>
-</Tooltip> */}
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="group size-6! p-0"
+            onClick={handleToggleFeed}
+          >
+            <RadioTower
+              size={12}
+              className={cn(
+                favorite.extra.feed.active ? "stroke-primary" : "stroke-foreground-tertiary"
+              )}
+            />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{favorite.extra.feed.active ? "Hide feed" : "Show feed"}</TooltipContent>
+      </Tooltip>
 
       <Tooltip>
         <Popover>

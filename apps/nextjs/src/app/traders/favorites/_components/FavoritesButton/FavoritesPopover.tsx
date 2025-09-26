@@ -93,7 +93,7 @@ const FavoritesPopover = ({ type, favoriteTrader, onClose }: Props) => {
     <>
       <p className="border-b px-3 py-2 text-xs font-medium">Saved In</p>
 
-      {lists?.length && lists.length > 5 && (
+      {Boolean(lists?.length && lists.length > 5) && (
         <div className="border-b p-2">
           <Input
             placeholder="Search for a list"

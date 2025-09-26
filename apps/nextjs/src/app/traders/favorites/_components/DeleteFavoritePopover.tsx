@@ -75,7 +75,7 @@ const FavoritesPopover = ({ type, favoriteTrader }: Props) => {
 
   return (
     <>
-      {lists?.length && lists.length > 5 && (
+      {Boolean(lists?.length && lists.length > 5) && (
         <div className="border-b p-2">
           <Input
             placeholder="Search for a list"

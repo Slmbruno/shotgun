@@ -23,9 +23,9 @@ const buttonVariants = cva(
         outline: "hover:bg-accent border",
         ghost: "hover:bg-foreground/[0.03] text-foreground-secondary",
         link: "underline-offset-4 hover:underline",
-        positive: "from-positive to-positive/80 bg-gradient-to-b hover:opacity-90",
+        positive: "bg-positive hover:opacity-90",
         alert: "from-alert to-alert/80 bg-gradient-to-b hover:opacity-90",
-        execution: "bg-foreground/10",
+        execution: "bg-foreground/10 hover:bg-foreground/20",
       },
       size: {
         default: "h-9 gap-2 px-4 py-2",

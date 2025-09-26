@@ -40,6 +40,7 @@ const useWalletTradesQuery = (walletAddresses: string[]) => {
     })),
     combine: (results) => {
       const allTrades = [] as Trade[]
+
       for (const result of results) {
         if (result.data) {
           allTrades.push(...result.data.trades)
