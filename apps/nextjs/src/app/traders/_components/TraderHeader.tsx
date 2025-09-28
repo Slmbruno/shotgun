@@ -16,7 +16,7 @@ import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { PerpsProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
@@ -41,6 +41,8 @@ const TraderHeader = ({
   protocol,
 }: TraderHeaderProps) => {
   const [open, setOpen] = useState(false)
+
+  const { kols } = useKolsData()
 
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type })
 

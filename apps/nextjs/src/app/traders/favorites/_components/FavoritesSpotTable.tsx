@@ -39,7 +39,7 @@ import {
 } from "~/components/ui/Table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { SortDir, SpotTier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Favorite } from "@shotgun/types/favorites"
@@ -151,6 +151,8 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
     { type: TraderType.SPOT }
   )
 
+  const { kols } = useKolsData()
+
   const selectedList = useMemo(() => lists?.[listIdx - 1] ?? null, [listIdx, lists])
 
   const filteredFavorites = useMemo(() => {
@@ -212,7 +214,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
           favorite.name?.toLowerCase().includes(debouncedSearchValue.toLowerCase())
         )
       })
-  }, [isLoading, filteredFavorites, pageSize, data?.response, debouncedSearchValue])
+  }, [isLoading, filteredFavorites, pageSize, data?.response, debouncedSearchValue, kols])
 
   const columnsData = useMemo(
     () =>
@@ -395,7 +397,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
           </Dialog>
 
           <Button
-            onClick={() => exportWallets(selectedList, favorites)}
+            onClick={() => exportWallets(selectedList, favorites, kols)}
             variant="execution"
             size="sm"
           >

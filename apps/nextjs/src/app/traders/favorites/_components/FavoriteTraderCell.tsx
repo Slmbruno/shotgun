@@ -8,7 +8,7 @@ import EmojiPickerDialog from "~/components/EmojiPickerDialog"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { Favorite } from "@shotgun/types/favorites"
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -17,6 +17,9 @@ import { apiBaseUrl } from "~/constants"
 const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
   const [isEditing, setIsEditing] = useState(false)
   const [openEmojiPicker, setOpenEmojiPicker] = useState(false)
+
+  const { kols } = useKolsData()
+
   const [inputValue, setInputValue] = useState(
     favorite.name ?? kols[favorite.wallet]?.name ?? "Rename Wallet"
   )

@@ -8,7 +8,7 @@ import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
@@ -36,6 +36,8 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
     type: TraderType.SPOT,
   })
+
+  const { kols } = useKolsData()
 
   const favorite = useMemo(() => {
     if (!favorites || favorites.length === 0) return false

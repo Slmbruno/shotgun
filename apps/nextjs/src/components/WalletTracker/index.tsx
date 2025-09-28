@@ -26,7 +26,7 @@ import ImportFavoriteWalletsDialog from "~/app/traders/favorites/_components/Imp
 import LiveTradesTable from "~/app/traders/favorites/_components/LiveTradesTable"
 import { Button, Input } from "~/components/ui"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import { cn } from "@shotgun/utils"
@@ -165,6 +165,8 @@ const Panel = ({
     { type }
   )
 
+  const { kols } = useKolsData()
+
   const filteredFavorites = useMemo(() => {
     return favorites
       ?.filter((favorite) => (selectedList ? selectedList.favorites.includes(favorite._id) : true))
@@ -179,7 +181,7 @@ const Panel = ({
 
         return favorite.name?.toLowerCase().includes(inputValue.toLowerCase()) || addressMatches
       })
-  }, [favorites, inputValue, selectedList])
+  }, [favorites, inputValue, selectedList, kols])
 
   const togleAll = (field: "notifications" | "bubbles", value: boolean) => {
     if (selectedList) {
@@ -397,7 +399,7 @@ const Panel = ({
               <Button
                 variant="execution"
                 size="sm"
-                onClick={() => exportWallets(selectedList, favorites)}
+                onClick={() => exportWallets(selectedList, favorites, kols)}
               >
                 Export
               </Button>

@@ -2,7 +2,7 @@ import React, { useMemo } from "react"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -19,6 +19,8 @@ type Props = {
 const TraderName = ({ address, type, cap = 3, className = "" }: Props) => {
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
+  const { kols } = useKolsData()
+
   const favoriteUser = useMemo(() => {
     return favoritesQuery.data?.find((t) => t.wallet === address)
   }, [address, favoritesQuery.data])
@@ -29,7 +31,7 @@ const TraderName = ({ address, type, cap = 3, className = "" }: Props) => {
     if (kols[address]) return kols[address].name
 
     return formatAddress(address, cap)
-  }, [favoriteUser, address, cap])
+  }, [favoriteUser, address, cap, kols])
 
   return (
     <span className={cn("truncate", className, { "text-primary-yellow": favoriteUser })}>

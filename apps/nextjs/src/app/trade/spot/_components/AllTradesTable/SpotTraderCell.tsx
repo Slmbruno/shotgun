@@ -10,7 +10,7 @@ import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
@@ -41,6 +41,8 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
     type: TraderType.SPOT,
   })
+
+  const { kols } = useKolsData()
 
   const favoriteUser = useMemo(() => {
     return favorites?.find((t) => t.wallet === address)

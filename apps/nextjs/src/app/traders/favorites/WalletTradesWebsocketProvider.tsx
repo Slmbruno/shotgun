@@ -13,7 +13,7 @@ import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -92,6 +92,8 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   const { spotWallets } = useWalletDataClient()
 
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
+
+  const { kols } = useKolsData()
 
   const prevWalletsRef = useRef<string[]>([])
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
@@ -219,7 +221,15 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
       void client.channels.get(room).subscribe(messageHandler)
       channelHandlers.current.set(room, messageHandler)
     },
-    [client.channels, queryClient, favorites, addUserTransactions, addMarks, currentTokenAddress]
+    [
+      client.channels,
+      queryClient,
+      favorites,
+      addUserTransactions,
+      addMarks,
+      currentTokenAddress,
+      kols,
+    ]
   )
 
   const unsubscribe = useCallback(

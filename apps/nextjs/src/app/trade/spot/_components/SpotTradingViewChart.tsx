@@ -9,7 +9,7 @@ import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFor
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
@@ -163,6 +163,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
     type: TraderType.SPOT,
   })
+
+  const { kols } = useKolsData()
 
   useEffect(() => {
     const tokenTransactions: UserTradeForChart[] = []
@@ -632,6 +634,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       addMarks, // Keep addMarks here because getBars calls it directly
       setCurrentTimeframe, // Add setCurrentTimeframe for getBars function
       timeZone,
+      kols,
     ]
   )
 

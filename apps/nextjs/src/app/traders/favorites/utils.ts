@@ -1,6 +1,6 @@
 import { toast } from "sonner"
 
-import { kols } from "@shotgun/constants/kolsData"
+import type { Kol } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import {
   AnyImportWallet,
@@ -24,7 +24,11 @@ import {
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { getRandomEmoji } from "@shotgun/utils"
 
-const convertWalletName = (wallet: string, name?: string | null): string | null => {
+const convertWalletName = (
+  wallet: string,
+  kols: Record<string, Kol>,
+  name?: string | null
+): string | null => {
   if (!name || name === "Rename wallet") return kols[wallet]?.name ?? null
 
   return name
@@ -85,11 +89,14 @@ function convertWalletExtra(wallet: AnyImportWallet): string {
   return JSON.stringify(extraContent)
 }
 
-export const convertImportedWallet = (wallet: AnyImportWallet): WalletToImport => {
+export const convertImportedWallet = (
+  wallet: AnyImportWallet,
+  kols: Record<string, Kol>
+): WalletToImport => {
   const walletAddress = convertWalletAddress(wallet)
   return {
     address: walletAddress,
-    name: convertWalletName(walletAddress, wallet.name),
+    name: convertWalletName(walletAddress, kols, wallet.name),
     existing_list: null,
     type: TraderType.SPOT,
     protocol: SpotProtocolKeys.SOLANA,
@@ -164,7 +171,11 @@ export const parseImportData = (input: string, type: ImportType): AnyImportWalle
   }
 }
 
-export const exportWallets = (list: FavoritesList | null, favorites: Favorite[] | undefined) => {
+export const exportWallets = (
+  list: FavoritesList | null,
+  favorites: Favorite[] | undefined,
+  kols: Record<string, Kol>
+) => {
   if (!list) {
     // Export all favorites if no list is selected
     const allWallets =

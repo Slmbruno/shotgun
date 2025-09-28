@@ -16,7 +16,7 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
@@ -42,6 +42,8 @@ const SpotTraderHeader = () => {
 
   const showTradeBar =
     !pathname.includes("portfolio") && spotWallets.every((wallet) => wallet.address !== address)
+
+  const { kols } = useKolsData()
 
   const kol = kols[address]
 

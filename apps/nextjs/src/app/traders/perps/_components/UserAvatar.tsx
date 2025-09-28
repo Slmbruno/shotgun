@@ -7,7 +7,7 @@ import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { kols } from "@shotgun/constants/kolsData"
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
@@ -50,6 +50,8 @@ const UserAvatar = ({
   const favoriteUser = useMemo(() => {
     return favorites?.find((t) => t.wallet === address)
   }, [address, favorites])
+
+  const { kols } = useKolsData()
 
   if (kols[address])
     return (

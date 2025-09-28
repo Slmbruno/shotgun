@@ -7,6 +7,7 @@ import Button from "~/components/ui/Button"
 import { Dialog, DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 
@@ -28,6 +29,8 @@ const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
   const [isImportDialogOpen, setIsImportDialogOpen] = useState(false)
 
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
+
+  const { kols } = useKolsData()
 
   return (
     <Dialog
@@ -71,7 +74,7 @@ const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
               onClick={(e) => {
                 e.preventDefault()
                 e.stopPropagation()
-                exportWallets(list, favorites)
+                exportWallets(list, favorites, kols)
               }}
               className="hover:bg-accent-popover flex items-center justify-between rounded-md px-4 py-2"
             >

@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
+import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 
 import { apiBaseUrl } from "~/constants"
@@ -42,6 +43,8 @@ const ImportFavoriteWalletsDialog = ({
 
   const { mutate: importWallets } = useImportWalletsMutation(apiBaseUrl, { type: TraderType.SPOT })
 
+  const { kols } = useKolsData()
+
   const onSubmit = () => {
     const detectedType = detectImportType(inputValue)
 
@@ -58,7 +61,7 @@ const ImportFavoriteWalletsDialog = ({
     }
 
     const walletsToImport = parsedData.map((wallet) => {
-      const walletToImport = convertImportedWallet(wallet)
+      const walletToImport = convertImportedWallet(wallet, kols)
 
       if (addToList) {
         walletToImport.existing_list = selectedListId
