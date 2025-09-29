@@ -1,11 +1,11 @@
 import React, { useRef, useState } from "react"
-import Image from "next/image"
 import { Pencil } from "lucide-react"
 
 import { useKolsDataQuery } from "@shotgun/hooks"
 import { useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 
 import EmojiPickerDialog from "~/components/EmojiPickerDialog"
+import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -33,8 +33,9 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
 
     if (newName && newName !== "Rename Wallet" && newName !== favorite.name) {
       updateFavorite({ id: favorite._id, name: newName, extra: favorite.extra })
-      setIsEditing(false)
     }
+
+    setIsEditing(false)
   }
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -44,7 +45,9 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
     }
   }
 
-  const onEditClick = () => {
+  const onEditClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation()
+
     if (!isEditing) {
       setTimeout(() => inputRef.current?.focus(), 0)
     } else {
@@ -63,7 +66,7 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
       ) : (
         <>
           <Tooltip>
-            <TooltipTrigger>
+            <TooltipTrigger asChild>
               <span className="cursor-pointer text-base" onClick={() => setOpenEmojiPicker(true)}>
                 {favorite.extra.emoji}
               </span>
@@ -87,7 +90,7 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
 
       <input
         ref={inputRef}
-        className="overflow-hidden bg-transparent text-[12px] text-ellipsis whitespace-nowrap outline-none focus:border-b"
+        className="overflow-hidden bg-transparent text-[12px] text-ellipsis whitespace-nowrap outline-none group-hover:underline focus:border-b"
         title="My Wallet"
         disabled={!isEditing}
         type="text"

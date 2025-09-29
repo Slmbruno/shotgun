@@ -32,6 +32,7 @@ type Props = {
   handleClick?: () => void
   emoji?: string | null
   isEditable?: boolean
+  type: TraderType
 }
 
 const UserAvatar = ({
@@ -41,11 +42,12 @@ const UserAvatar = ({
   size = 18,
   handleClick,
   isEditable = false,
+  type,
 }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const isMyWallet = activeWallets.includes(address)
 
-  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
   const favoriteUser = useMemo(() => {
     return favorites?.find((t) => t.wallet === address)
@@ -53,7 +55,6 @@ const UserAvatar = ({
 
   const { kols } = useKolsDataQuery(apiBaseUrl)
 
-  console.log(kols)
   if (kols[address])
     return (
       <Image

@@ -58,6 +58,7 @@ const PerpsCard = ({ data }: Props) => {
             volume={data.avg_volume}
             address={data.wallet_address}
             hasOpenTrade={data.has_open_trade}
+            type={TraderType.PERPS}
           />
 
           <button

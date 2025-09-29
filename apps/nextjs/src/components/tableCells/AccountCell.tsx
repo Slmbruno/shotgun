@@ -30,6 +30,7 @@ const AccountCell = ({ data, size }: Props) => {
         address={data.wallet_address}
         volume={isPerp ? data.avg_volume : data.avg_buy_amount}
         hasOpenTrade={isPerp ? data.has_open_trade : false}
+        type={isPerp ? TraderType.PERPS : TraderType.SPOT}
       />
 
       <div

@@ -374,7 +374,7 @@ const Panel = ({
             {filteredFavorites?.map((favorite) => (
               <div
                 key={favorite._id}
-                className="flex w-full items-center justify-between p-2 text-xs"
+                className="group flex w-full items-center justify-between p-2 text-xs"
               >
                 <FavoriteTraderCell favorite={favorite} />
 

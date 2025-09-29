@@ -64,6 +64,7 @@ const SpotCard = ({ data }: Props) => {
             address={data.wallet_address}
             volume={data.avg_buy_amount}
             hasOpenTrade={false}
+            type={TraderType.SPOT}
           />
 
           <button

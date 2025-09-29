@@ -101,7 +101,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
         className
       )}
     >
-      {kols[wallet] && (
+      {kols[wallet] ? (
         <Image
           src={kols[wallet].avatar}
           alt={kols[wallet].name}
@@ -109,9 +109,11 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
           height={16}
           className="rounded-full"
         />
+      ) : favorite ? (
+        <span className="text-foreground-tertiary">{favorite.extra.emoji}</span>
+      ) : (
+        <></>
       )}
-
-      {favorite && <span className="text-foreground-tertiary">{favorite.extra.emoji}</span>}
 
       <TraderName address={wallet} type={TraderType.SPOT} cap={1} />
 

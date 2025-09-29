@@ -61,6 +61,15 @@ const TraderHeader = ({
   })
 
   const handleEditFavorite = (name: string) => {
+    if (
+      name === kols[address]?.name ||
+      name === "Rename wallet" ||
+      name === "Rename to track" ||
+      name === favoriteUser?.name
+    ) {
+      return
+    }
+
     if (!favoriteUser) {
       createFavorite({ address, name, protocol })
       return
@@ -102,6 +111,7 @@ const TraderHeader = ({
         hasOpenTrade={hasOpenTrade}
         emoji={favoriteUser?.extra.emoji}
         isEditable={favoriteUser ? true : false}
+        type={type}
       />
 
       <EmojiPickerDialog
@@ -139,7 +149,7 @@ const TraderHeader = ({
               text={
                 favoriteUser
                   ? (favoriteUser.name ?? kols[address]?.name ?? "Rename wallet")
-                  : "Rename to track"
+                  : (kols[address]?.name ?? "Rename to track")
               }
               onUpdate={handleEditFavorite}
             />

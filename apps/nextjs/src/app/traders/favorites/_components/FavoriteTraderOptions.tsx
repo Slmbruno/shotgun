@@ -145,7 +145,7 @@ const FavoriteTraderOptions = ({ favorite }: Props) => {
             >
               <Trash
                 size={12}
-                className="stroke-foreground-tertiary group-hover:stroke-destructive size-3"
+                className="stroke-foreground-tertiary hover:stroke-destructive size-3"
               />
             </PopoverTrigger>
           </TooltipTrigger>
