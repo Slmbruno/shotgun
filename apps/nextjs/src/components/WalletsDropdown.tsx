@@ -123,7 +123,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
         )}
 
         {spotWallets.map((wallet, index) => (
-          <SpotWalletDropdownRow key={index} wallet={wallet} />
+          <SpotWalletDropdownRow key={index} wallet={wallet} trading={trading} />
         ))}
 
         {perps && (

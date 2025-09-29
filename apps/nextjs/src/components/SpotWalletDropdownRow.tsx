@@ -1,5 +1,6 @@
 import React from "react"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import { Star } from "lucide-react"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
@@ -15,9 +16,12 @@ import CopyButton from "./ui/CopyButton"
 
 type Props = {
   wallet: Wallet
+  trading?: boolean
 }
 
-const SpotWalletDropdownRow = ({ wallet }: Props) => {
+const SpotWalletDropdownRow = ({ wallet, trading }: Props) => {
+  const router = useRouter()
+
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
 
@@ -39,9 +43,16 @@ const SpotWalletDropdownRow = ({ wallet }: Props) => {
 
         <Identicon size={32} string={wallet.address} className="mr-2.5 ml-4" />
 
-        <div className="min-w-0 flex-1">
+        <div
+          className={cn("group min-w-0 flex-1", { "cursor-pointer": !trading })}
+          onClick={() => !trading && router.push(`/portfolio?wallet=${wallet.address}`)}
+        >
           <div className="flex items-center gap-1">
-            <p className="truncate font-medium">
+            <p
+              className={cn("truncate font-medium", {
+                "group-hover:underline": !trading,
+              })}
+            >
               {wallet.wallet_name !== "" ? wallet.wallet_name : formatAddress(wallet.address)}
             </p>
             {primaryWallet === wallet.address && (

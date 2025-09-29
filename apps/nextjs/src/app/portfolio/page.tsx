@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useMemo, useState } from "react"
-import { parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
+import { parseAsString, parseAsStringEnum, useQueryState, useQueryStates } from "nuqs"
 
 import useWalletDataClient from "../trade/spot/_components/useWalletData"
 import CopyTradingPortfolio from "./_components/CopyTradingPortfolio"
@@ -21,9 +21,11 @@ const PortfolioPage = () => {
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { setPortfolioWallet } = useAccountStore((s) => s.actions)
 
+  const [walletParam] = useQueryState("wallet")
+
   const { perpsWallet, spotWallets } = useWalletDataClient()
 
-  const [selectedWallets, setSelectedWallets] = useState<string[]>([])
+  const [selectedWallets, setSelectedWallets] = useState<string[]>(walletParam ? [walletParam] : [])
 
   // Ensure selectedWallets is never empty and stays in sync with spotWallets
   useEffect(() => {
