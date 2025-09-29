@@ -58,6 +58,7 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
+        id: userHoldings ?? false,
         "sell-actions": userHoldings ?? false,
         "buy-actions": !userHoldings,
       }),

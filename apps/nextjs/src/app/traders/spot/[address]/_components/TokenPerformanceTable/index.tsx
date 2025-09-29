@@ -75,6 +75,7 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
 
       return {
         Holdings: true,
+        id: isPortfolio,
         "sell-actions": isPortfolio || isUserWallet,
         "buy-actions": !isPortfolio && !isUserWallet,
       }
