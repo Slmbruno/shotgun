@@ -28,7 +28,7 @@ interface Actions {
   setActiveWallets: (wallets: string[]) => void
   setActiveWallet: (address: string) => void
   setPrimaryWallet: (address: string) => void
-  setPortfolioWallet: (address: string) => void
+  setPortfolioWallets: (addresses: string[]) => void
 
   setWallets: (wallets: Record<string, Wallet>) => void
   updateWallet: (wallet: Wallet) => void
@@ -60,7 +60,7 @@ export interface AccountStoreState {
 
   activeWallets: string[]
   primaryWallet: string | null
-  portfolioWallet: string | null
+  portfolioWallets: string[]
   wallets: Record<string, Wallet>
 
   dateFormat: DateFormat
@@ -90,7 +90,7 @@ const initialState: Omit<AccountStoreState, "actions"> = {
   dateFormat: DateFormat.EN_GB,
   primaryWallet: null,
   wallets: {},
-  portfolioWallet: null,
+  portfolioWallets: [],
   currency: {
     id: null,
     key: CurrencyKeys.USD,
@@ -119,7 +119,7 @@ const useAccountStore = create<AccountStoreState>()(
         error: null,
         isInitialized: false,
         actions: {
-          setPortfolioWallet: (address) => set({ portfolioWallet: address }),
+          setPortfolioWallets: (addresses) => set({ portfolioWallets: addresses }),
           setOnboarded: (onboarded: boolean) => {
             set({ onboarded })
             setTimeout(() => void get().actions.saveAccountStore(), 0)
@@ -325,9 +325,15 @@ const useAccountStore = create<AccountStoreState>()(
           Object.fromEntries(
             Object.entries(state).filter(
               ([key]) =>
-                !["actions", "baseUrl", "isInitialized", "isLoading", "isSaving", "error"].includes(
-                  key
-                )
+                ![
+                  "actions",
+                  "baseUrl",
+                  "isInitialized",
+                  "isLoading",
+                  "isSaving",
+                  "error",
+                  "portfolioWallet",
+                ].includes(key)
             )
           ),
       }
