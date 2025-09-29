@@ -14,6 +14,10 @@ interface TopMoversViewProps {
   className?: string
 }
 
+function getTooltipText(marketCap: string) {
+  return `Tokens ${marketCap} market cap are ranked according to Shotgun's algorithm to improve your chances of buying the next moonshots.`
+}
+
 const TopMoversView = ({ className }: TopMoversViewProps) => {
   const [topMoversMobileView, setTopMoversMobileView] = useState<"small" | "medium" | "large">(
     "small"
@@ -26,7 +30,8 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
       <div className="flex min-h-0 flex-1 gap-5">
         {(isDesktop || topMoversMobileView === "small") && (
           <TopMover
-            title="Small Cap"
+            title="Small Cap <$50k"
+            titleTooltip={getTooltipText("below $50k")}
             pageKey={TPageKey.TOP_MOVER_SMALL}
             tier={MarketCapTier.SMALL}
           />
@@ -34,7 +39,8 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
 
         {(isDesktop || topMoversMobileView === "medium") && (
           <TopMover
-            title="Medium Cap"
+            title="Medium Cap $50k-$500k"
+            titleTooltip={getTooltipText("between $50k and $500k")}
             pageKey={TPageKey.TOP_MOVER_MEDIUM}
             tier={MarketCapTier.MEDIUM}
           />
@@ -42,7 +48,8 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
 
         {(isDesktop || topMoversMobileView === "large") && (
           <TopMover
-            title="Large Cap"
+            title="Large Cap >$500k"
+            titleTooltip={getTooltipText("above $500k")}
             pageKey={TPageKey.TOP_MOVER_LARGE}
             tier={MarketCapTier.LARGE}
           />

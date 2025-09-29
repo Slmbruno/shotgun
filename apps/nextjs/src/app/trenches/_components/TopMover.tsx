@@ -14,11 +14,12 @@ import TokenRow from "./TokenRow"
 
 type Props = {
   title: string
+  titleTooltip?: string
   pageKey: TPageKey
   tier: MarketCapTier
 }
 
-const TopMover = ({ title, pageKey, tier }: Props) => {
+const TopMover = ({ title, titleTooltip, pageKey, tier }: Props) => {
   const { pause, resume, isPaused } = useTopMoversWebSocket()
 
   const { data, isLoading } = useTopMoversStore((s) => ({
@@ -29,6 +30,7 @@ const TopMover = ({ title, pageKey, tier }: Props) => {
   return (
     <TokenList
       title={title}
+      titleTooltip={titleTooltip}
       isPausedFlag={isPaused === tier}
       onHoverPause={() => pause(tier)}
       onHoverResume={resume}
@@ -36,7 +38,9 @@ const TopMover = ({ title, pageKey, tier }: Props) => {
       isLoading={isLoading}
       estimateSize={(isLarge: boolean) => (isLarge ? 121 : 159)}
       getKey={(t) => t.token_address}
-      renderRow={(t) => <TokenRow key={t.token_address} data={t} pageKey={pageKey} />}
+      renderRow={(t, i) => (
+        <TokenRow key={t.token_address} data={t} pageKey={pageKey} position={i} />
+      )}
       renderHeaderRight={() => <TradeBar amountPresetKey={pageKey} />}
     />
   )

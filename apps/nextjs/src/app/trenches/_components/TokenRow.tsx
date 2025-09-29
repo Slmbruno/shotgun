@@ -45,7 +45,24 @@ const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
   )
 }
 
-const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => {
+const PositionBadge = ({ position }: { position?: number }) => {
+  if (typeof position !== "number") return null
+  const place = position + 1
+  if (place === 1) return <span className="text-2xl font-bold">🥇</span>
+  if (place === 2) return <span className="text-2xl font-bold">🥈</span>
+  if (place === 3) return <span className="text-2xl font-bold">🥉</span>
+  return <span className="text-foreground text-sm">#{place} </span>
+}
+
+const TokenRow = ({
+  data,
+  pageKey,
+  position,
+}: {
+  data: TokenType
+  pageKey: TPageKey
+  position?: number
+}) => {
   const { formatCurrency } = useCurrencyFormatter()
   const userQuery = useGetUserAccountQuery(apiBaseUrl)
   const containerRef = React.useRef<HTMLDivElement>(null)
@@ -113,6 +130,7 @@ const TokenRow = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
 
       <div className="flex justify-between truncate">
         <div className="flex items-center gap-3 truncate">
+          <PositionBadge position={position} />
           <SpotAvatar
             graduated={data.curve_status === CurveStatus.GRADUATED}
             address={data.token_address}

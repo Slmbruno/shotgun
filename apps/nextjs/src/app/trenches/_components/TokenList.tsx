@@ -7,12 +7,14 @@ import { useMediaQuery } from "~/hooks/useMediaQuery"
 
 import WebsocketStatusButton from "~/app/trade/spot/_components/WebsocketStatusButton"
 import Loader from "~/components/Loader"
+import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TopMoverData } from "@shotgun/types/top-movers"
 import { TrenchData } from "@shotgun/types/trenches"
 
 type TokenListProps<T extends TrenchData | TopMoverData> = {
   title: string
+  titleTooltip?: string
   isPausedFlag: boolean
   onHoverPause: () => void
   onHoverResume: () => void
@@ -23,13 +25,14 @@ type TokenListProps<T extends TrenchData | TopMoverData> = {
   estimateSize: (isLarge: boolean) => number
 
   getKey: (item: T, index: number) => React.Key
-  renderRow: (item: T) => React.ReactNode
+  renderRow: (item: T, index: number) => React.ReactNode
 
   renderHeaderRight?: () => React.ReactNode
 }
 
 const TokenListInner = <T extends TrenchData | TopMoverData>({
   title,
+  titleTooltip,
   isPausedFlag,
   onHoverPause,
   onHoverResume,
@@ -58,7 +61,16 @@ const TokenListInner = <T extends TrenchData | TopMoverData>({
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">
       <div className="bg-card flex flex-shrink-0 items-center justify-between border-b py-3 pr-2 pl-4">
         <div className="flex items-center gap-2">
-          <h1 className="font-medium lg:text-base">{title}</h1>
+          {titleTooltip ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <h1 className="cursor-help font-medium lg:text-base">{title}</h1>
+              </TooltipTrigger>
+              <TooltipContent sideOffset={4}>{titleTooltip}</TooltipContent>
+            </Tooltip>
+          ) : (
+            <h1 className="font-medium lg:text-base">{title}</h1>
+          )}
           <WebsocketStatusButton isPaused={isPausedFlag} />
         </div>
         <div className="flex items-center gap-2">{renderHeaderRight?.()}</div>
@@ -97,7 +109,7 @@ const TokenListInner = <T extends TrenchData | TopMoverData>({
                     transform: `translateY(${start}px)`,
                   }}
                 >
-                  {renderRow(item)}
+                  {renderRow(item, index)}
                 </div>
               )
             })}
