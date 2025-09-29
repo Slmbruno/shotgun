@@ -1,4 +1,5 @@
 import React, { useMemo, useRef } from "react"
+import { useRouter } from "next/navigation"
 import {
   createColumnHelper,
   flexRender,
@@ -47,7 +48,7 @@ type LiveTradeData = SpotTransaction & {
 const columnHelper = createColumnHelper<LiveTradeData>()
 
 const getClassname = (id: string) => {
-  return cn(id === "time" ? "w-12" : "flex-1")
+  return cn(id === "time" ? "w-14" : "flex-1")
 }
 
 const Trader = ({ wallet }: { wallet: string }) => {
@@ -61,6 +62,7 @@ const Trader = ({ wallet }: { wallet: string }) => {
 }
 
 const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => {
+  const router = useRouter()
   const containerRef = useRef<HTMLDivElement>(null)
 
   const columns = useMemo(
@@ -80,7 +82,7 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
         cell: ({ row }) => (
           <div className="flex items-center gap-1 text-xs">
             <Image src={row.original.token.image ?? undefined} className="size-5 rounded-full" />
-            <p>{row.original.token.denom}</p>
+            <p className="group-hover:underline">{row.original.token.denom}</p>
           </div>
         ),
       }),
@@ -278,6 +280,9 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
                 return (
                   <TableRow
                     key={row.id}
+                    onClick={() =>
+                      router.push(`/trade/spot?token=${row.original.token.token_address}`)
+                    }
                     data-index={virtualRow.index}
                     ref={(node) => rowVirtualizer.measureElement(node)}
                     style={{

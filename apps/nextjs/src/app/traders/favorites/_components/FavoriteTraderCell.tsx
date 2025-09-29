@@ -90,7 +90,7 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
 
       <input
         ref={inputRef}
-        className="overflow-hidden bg-transparent text-[12px] text-ellipsis whitespace-nowrap outline-none group-hover:underline focus:border-b"
+        className="overflow-hidden bg-transparent text-[12px] text-ellipsis whitespace-nowrap outline-none focus:border-b"
         title="My Wallet"
         disabled={!isEditing}
         type="text"
