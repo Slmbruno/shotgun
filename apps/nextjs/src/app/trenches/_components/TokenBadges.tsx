@@ -36,7 +36,10 @@ export const TokenBadges = ({ data, className }: { data: TrenchData; className?:
         <TooltipTrigger>
           <Badge
             variant="outline"
-            className={cn("h-5", data.top_10_percent > 15 ? "text-destructive" : "text-primary")}
+            className={cn(
+              "h-5",
+              data.top_10_percent > 15 ? "text-primary-red" : "text-primary-green"
+            )}
           >
             <UserRoundCheck className="size-3" />
             {formatPercentage(data.top_10_percent, { decimals: 0 })}
@@ -51,7 +54,7 @@ export const TokenBadges = ({ data, className }: { data: TrenchData; className?:
         <TooltipTrigger>
           <Badge
             variant="outline"
-            className={cn("h-5", data.dev_percent > 25 ? "text-destructive" : "text-primary")}
+            className={cn("h-5", data.dev_percent > 25 ? "text-primary-red" : "text-primary-green")}
           >
             <ChefHat className="size-3" />
             <div className="flex items-center gap-2">
@@ -118,7 +121,10 @@ export const TokenBadges = ({ data, className }: { data: TrenchData; className?:
         <TooltipTrigger>
           <Badge
             variant="outline"
-            className={cn("h-5", data.snipers_percent > 5 ? "text-destructive" : "text-primary")}
+            className={cn(
+              "h-5",
+              data.snipers_percent > 5 ? "text-primary-red" : "text-primary-green"
+            )}
           >
             <Crosshair className="size-3" />
             {formatPercentage(data.snipers_percent, { decimals: 0 })}
@@ -133,7 +139,10 @@ export const TokenBadges = ({ data, className }: { data: TrenchData; className?:
         <TooltipTrigger>
           <Badge
             variant="outline"
-            className={cn("h-5", data.insiders_percent > 5 ? "text-destructive" : "text-primary")}
+            className={cn(
+              "h-5",
+              data.insiders_percent > 5 ? "text-primary-red" : "text-primary-green"
+            )}
           >
             <Ghost className="size-3" />
             {formatPercentage(data.insiders_percent, { decimals: 0 })}
