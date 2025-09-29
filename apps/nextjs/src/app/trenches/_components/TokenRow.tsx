@@ -1,4 +1,4 @@
-import React, { useMemo } from "react"
+import React, { useEffect, useMemo } from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
@@ -64,15 +64,20 @@ const TokenRow = ({
   position?: number
 }) => {
   const { formatCurrency } = useCurrencyFormatter()
-  const userQuery = useGetUserAccountQuery(apiBaseUrl)
+
+  const { data: userData } = useGetUserAccountQuery(apiBaseUrl)
+
   const containerRef = React.useRef<HTMLDivElement>(null)
   const prevDataRef = React.useRef<TokenType | null>(null)
 
   const txBatch = React.useCallback((orders: { side: "buy" | "sell"; count: number }[]) => {
     const container = containerRef.current
+
     if (!container || !Array.isArray(orders)) return
+
     const h = container.offsetHeight
     const w = container.offsetWidth
+
     if (h === 0 || w === 0) return
     const th = Math.max(6, Math.min(12, h / 6))
     const total = orders.reduce((sum, o) => sum + o.count, 0)
@@ -93,13 +98,15 @@ const TokenRow = ({
     }
   }, [])
 
-  React.useEffect(() => {
-    if (userQuery.data?.id !== "google-oauth2|116643643253713950842") return
+  useEffect(() => {
+    if (userData?.id !== "google-oauth2|116643643253713950842") return
 
     const prev = prevDataRef.current
+
     if (prev && prev.token_address === data.token_address) {
       const buysDiff = Math.max(0, (data.buys || 0) - (prev.buys || 0))
       const sellsDiff = Math.max(0, (data.sells || 0) - (prev.sells || 0))
+
       if (buysDiff > 0 || sellsDiff > 0) {
         txBatch([
           { side: "buy", count: Math.min(buysDiff, 4) },
@@ -108,7 +115,7 @@ const TokenRow = ({
       }
     }
     prevDataRef.current = data
-  }, [data, txBatch, userQuery.data?.id])
+  }, [data, txBatch, userData?.id])
 
   const volumeFormatted = useMemo(
     () => formatCurrency(data.volume, { abbreviate: true, decimals: 0 }),

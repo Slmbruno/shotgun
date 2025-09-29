@@ -25,6 +25,8 @@ const useGetUserAccountQuery = (baseUrl: string) => {
       return handleApiResponse<UserProfile>(res)
     },
     enabled: !!authToken,
+    staleTime: 1000 * 60 * 1, // 1 minute
+    refetchInterval: 1000 * 60 * 1, // 1 minute
   })
 }
 

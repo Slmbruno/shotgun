@@ -89,7 +89,6 @@ interface SpotTradingState {
     setVolumeInsightsTimeframe: (timeframe: PoolStatsTimeframe) => void
 
     fetchTokenInfo: (tokenAddress: string) => Promise<void>
-    fetchHolders: (tokenAddress: string) => Promise<void>
     fetchTopHolders: (tokenAddress: string) => Promise<void>
     fetchDevInfo: (tokenAddress: string) => Promise<void>
     fetchTopTraders: (tokenAddress: string) => Promise<void>
@@ -173,7 +172,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
           const tokenDataPromises = [
             get().actions.fetchTokenInfo(tokenAddress),
             get().actions.fetchVolumeInsights(tokenAddress),
-            get().actions.fetchHolders(tokenAddress),
             get().actions.fetchTopHolders(tokenAddress),
             get().actions.fetchDevInfo(tokenAddress),
             get().actions.fetchTopTraders(tokenAddress),
@@ -251,11 +249,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
               window.location.href = window.location.origin + `/trade/spot?token=${redirectTo}`
             }
 
-            const data = await handleApiResponse(res)
+            const data = await handleApiResponse<TokenInfo>(res)
 
             set((state) => {
-              state.tokenInfo = data as TokenInfo
-              state.realTimeTokenInfo = data as TokenInfo
+              state.tokenInfo = data
+              state.realTimeTokenInfo = data
+              state.holders = data.holders
               state.isTokenInfoLoading = false
             })
           } catch {
@@ -291,26 +290,6 @@ const useSpotTradingStore = create<SpotTradingState>()(
           set((state) => {
             state.poolVolumeStats.timeframe = timeframe
           })
-        },
-        fetchHolders: async (tokenAddress) => {
-          set((state) => {
-            state.isHoldersLoading = true
-          })
-
-          try {
-            const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/holders`)
-            const res = await fetch(url.toString())
-            const data = await handleApiResponse<HoldersInfo | null>(res)
-
-            set((state) => {
-              state.holders = data ?? state.holders
-              state.isHoldersLoading = false
-            })
-          } catch {
-            set((state) => {
-              state.isHoldersLoading = false
-            })
-          }
         },
         fetchTopHolders: async (tokenAddress) => {
           set((state) => {
