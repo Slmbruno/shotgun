@@ -19,7 +19,7 @@ const PriceCell = ({ value, tableId, className }: Props) => {
 
   const isToggled = tableFormats[tableId] ?? true
 
-  if (isToggled) {
+  if (!isToggled) {
     return <Cell value={value} colorCoded={false} precision={3} className={cn(className)} />
   }
 

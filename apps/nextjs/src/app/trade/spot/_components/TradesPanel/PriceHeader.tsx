@@ -18,7 +18,7 @@ const AmountHeader = ({ tableId }: Props) => {
 
   return (
     <div className="flex items-center gap-1">
-      <span>{isToggled ? "Price" : "MCap"}</span>
+      <span>{isToggled ? "MCap" : "Price"}</span>
       <button
         onClick={() => {
           setIsSpinning(true)
