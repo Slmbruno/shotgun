@@ -18,7 +18,7 @@ export default function useKolsDataQuery(baseUrl: string) {
   const { data, ...rest } = useQuery({
     queryKey: ["kols"],
     queryFn: async (): Promise<{ kolData: Kol[]; kols: Record<string, Kol> }> => {
-      const res = await fetch(`${baseUrl}/data/kols/fast`)
+      const res = await fetch(`${baseUrl}/kols`)
 
       if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`)
