@@ -2,13 +2,13 @@ import React, { useRef, useState } from "react"
 import Image from "next/image"
 import { Pencil } from "lucide-react"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 
 import EmojiPickerDialog from "~/components/EmojiPickerDialog"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { Favorite } from "@shotgun/types/favorites"
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -18,7 +18,7 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
   const [isEditing, setIsEditing] = useState(false)
   const [openEmojiPicker, setOpenEmojiPicker] = useState(false)
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const [inputValue, setInputValue] = useState(
     favorite.name ?? kols[favorite.wallet]?.name ?? "Rename Wallet"

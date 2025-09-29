@@ -1,13 +1,17 @@
 "use client"
 
-import { kolData } from "@shotgun/constants"
+import { useKolsDataQuery } from "@shotgun/hooks"
+
+import { apiBaseUrl } from "~/constants"
 
 export default function KolsPage() {
+  const { kols } = useKolsDataQuery(apiBaseUrl)
+
   return (
     <div className="container mx-auto p-6">
       <h1 className="mb-6 text-3xl font-bold">KOLs Data</h1>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {kolData.map((kol, index) => (
+        {Object.values(kols).map((kol, index) => (
           <div key={index} className="rounded-lg border p-4 shadow-md">
             <div className="mb-4 flex items-center gap-4">
               <img

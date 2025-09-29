@@ -1,20 +1,25 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { Kol } from "@shotgun/types/spot"
+
 type RawKol = [number, string[], string, string, string, string]
 
 function xorBytes(buf: Uint8Array, key: Uint8Array): Uint8Array {
   const out = new Uint8Array(buf.length)
+
   for (let i = 0; i < buf.length; i++) {
     out[i] = buf[i]! ^ key[i % key.length]!
   }
+
   return out
 }
 
-function useKolsRaw() {
-  return useQuery({
+export default function useKolsDataQuery(baseUrl: string) {
+  const { data, ...rest } = useQuery({
     queryKey: ["kols"],
     queryFn: async (): Promise<{ kolData: Kol[]; kols: Record<string, Kol> }> => {
-      const res = await fetch("http://localhost:8000/data/kols/fast")
+      const res = await fetch(`${baseUrl}/data/kols/fast`)
+
       if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`)
       }
@@ -31,10 +36,12 @@ function useKolsRaw() {
 
       const kolData = rawData.map((item: RawKol) => {
         let avatar = item[2]
+
         if (avatar === "png" || avatar === "jpg") {
           const mainWallet = item[1][item[0]]!
           avatar = `https://shotgun.fra1.cdn.digitaloceanspaces.com/kols/${mainWallet}.${avatar}`
         }
+
         return {
           mainWallet: item[1][item[0]]!,
           wallets: item[1],
@@ -44,6 +51,7 @@ function useKolsRaw() {
           telegram: item[5],
         }
       })
+
       const kols = kolData.reduce(
         (acc: Record<string, Kol>, item: Kol) => {
           acc[item.mainWallet] = item
@@ -51,6 +59,7 @@ function useKolsRaw() {
         },
         {} as Record<string, Kol>
       )
+
       return { kolData, kols }
     },
     staleTime: Infinity,
@@ -59,21 +68,8 @@ function useKolsRaw() {
     refetchOnMount: false,
     refetchOnReconnect: false,
   })
-}
 
-export type Kol = {
-  mainWallet: string
-  wallets: string[]
-  avatar: string
-  name: string
-  twitter: string
-  telegram: string
-}
+  if (!data) return { kolData: [] as Kol[], kols: {} as Record<string, Kol>, ...rest }
 
-export const useKolsData = () => {
-  const { data, ...rest } = useKolsRaw()
-  if (!data) {
-    return { kolData: [] as Kol[], kols: {} as Record<string, Kol>, ...rest }
-  }
   return { ...data, ...rest }
 }

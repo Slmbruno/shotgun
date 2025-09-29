@@ -9,6 +9,7 @@ import { Bell, Check, CircleUser, GripHorizontal, Plus, Search, X } from "lucide
 import { createPortal } from "react-dom"
 import { toast } from "sonner"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import {
   useGetAllFavoritesQuery,
   useGetAllListsQuery,
@@ -26,7 +27,6 @@ import ImportFavoriteWalletsDialog from "~/app/traders/favorites/_components/Imp
 import LiveTradesTable from "~/app/traders/favorites/_components/LiveTradesTable"
 import { Button, Input } from "~/components/ui"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 import { cn } from "@shotgun/utils"
@@ -165,7 +165,7 @@ const Panel = ({
     { type }
   )
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const filteredFavorites = useMemo(() => {
     return favorites

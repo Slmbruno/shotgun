@@ -6,6 +6,7 @@ import * as Ably from "ably"
 import { useAbly } from "ably/react"
 import { toast } from "sonner"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { Trade } from "~/app/traders/spot/[address]/_hooks/useWalletTradesQuery"
 import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
@@ -13,7 +14,6 @@ import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -93,7 +93,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
 
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const prevWalletsRef = useRef<string[]>([])
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())

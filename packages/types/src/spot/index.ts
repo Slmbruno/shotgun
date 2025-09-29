@@ -110,3 +110,12 @@ export type PoolStats = {
   "6h": IntervalStats
   "24h": IntervalStats
 }
+
+export type Kol = {
+  mainWallet: string
+  wallets: string[]
+  avatar: string
+  name: string
+  twitter: string
+  telegram: string
+}

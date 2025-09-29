@@ -1,13 +1,13 @@
 import React, { useState } from "react"
 import { Download, Ellipsis, Pen, Trash, Upload } from "lucide-react"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import Button from "~/components/ui/Button"
 import { Dialog, DialogTrigger } from "~/components/ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { FavoritesList } from "@shotgun/types/favorites"
 
@@ -30,7 +30,7 @@ const FavoritesListOptionsPopover = ({ list, index, type }: Props) => {
 
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   return (
     <Dialog

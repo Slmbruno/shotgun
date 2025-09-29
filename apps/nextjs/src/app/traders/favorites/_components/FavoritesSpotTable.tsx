@@ -12,7 +12,7 @@ import { Bell, CircleUser, RadioTower, Search } from "lucide-react"
 import { toast } from "sonner"
 
 import useSpotQueryState, { SpotSortType } from "../../spot/_hooks/useSpotQueryState"
-import { useDebounce } from "@shotgun/hooks"
+import { useDebounce, useKolsDataQuery } from "@shotgun/hooks"
 import {
   useGetAllFavoritesQuery,
   useGetAllListsQuery,
@@ -39,7 +39,6 @@ import {
 } from "~/components/ui/Table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { SortDir, SpotTier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Favorite } from "@shotgun/types/favorites"
@@ -151,7 +150,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
     { type: TraderType.SPOT }
   )
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const selectedList = useMemo(() => lists?.[listIdx - 1] ?? null, [listIdx, lists])
 

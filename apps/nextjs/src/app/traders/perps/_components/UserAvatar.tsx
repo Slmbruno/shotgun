@@ -2,12 +2,12 @@ import React, { useMemo } from "react"
 import NextImage from "next/image"
 import { Edit, User } from "lucide-react"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
@@ -51,8 +51,9 @@ const UserAvatar = ({
     return favorites?.find((t) => t.wallet === address)
   }, [address, favorites])
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
+  console.log(kols)
   if (kols[address])
     return (
       <Image

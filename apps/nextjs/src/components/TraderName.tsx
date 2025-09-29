@@ -1,8 +1,8 @@
 import React, { useMemo } from "react"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
@@ -19,7 +19,7 @@ type Props = {
 const TraderName = ({ address, type, cap = 3, className = "" }: Props) => {
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const favoriteUser = useMemo(() => {
     return favoritesQuery.data?.find((t) => t.wallet === address)

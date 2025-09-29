@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react"
 import { toast } from "sonner"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import {
   useCreateFavoriteMutation,
   useDeleteFavoriteMutation,
@@ -16,7 +17,6 @@ import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import InlineEditableText from "~/components/ui/InlineEditableText"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { PerpsProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
@@ -42,7 +42,7 @@ const TraderHeader = ({
 }: TraderHeaderProps) => {
   const [open, setOpen] = useState(false)
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const favoritesQuery = useGetAllFavoritesQuery(apiBaseUrl, { type })
 

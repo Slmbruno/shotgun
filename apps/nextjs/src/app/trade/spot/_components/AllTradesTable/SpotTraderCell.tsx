@@ -2,6 +2,7 @@ import { useMemo } from "react"
 import { Droplets, Ghost, PiggyBank, Trophy, UserCircle } from "lucide-react"
 
 import { SpotTradingTradeWithMaxValue } from "../../_hooks/useTradesData"
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import { FavoritesButton } from "~/app/traders/favorites/_components"
@@ -10,7 +11,6 @@ import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
@@ -42,7 +42,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
     type: TraderType.SPOT,
   })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const favoriteUser = useMemo(() => {
     return favorites?.find((t) => t.wallet === address)

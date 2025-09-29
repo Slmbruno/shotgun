@@ -3,13 +3,12 @@ import { useTheme } from "next-themes"
 
 import usePaginatedUserTokenTransactions from "../_hooks/usePaginatedUserTokenTransactions"
 import { useTradesData } from "../_hooks/useTradesData"
-import { useDateFormatter } from "@shotgun/hooks"
+import { useDateFormatter, useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { UserTradeForChart } from "@shotgun/types/account"
 import { TokenInfo } from "@shotgun/types/trending"
@@ -164,7 +163,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     type: TraderType.SPOT,
   })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   useEffect(() => {
     const tokenTransactions: UserTradeForChart[] = []

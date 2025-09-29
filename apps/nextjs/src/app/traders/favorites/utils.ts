@@ -1,6 +1,5 @@
 import { toast } from "sonner"
 
-import type { Kol } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import {
   AnyImportWallet,
@@ -22,6 +21,7 @@ import {
   WalletToImport,
 } from "@shotgun/types/favorites"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
+import { Kol } from "@shotgun/types/spot"
 import { getRandomEmoji } from "@shotgun/utils"
 
 const convertWalletName = (

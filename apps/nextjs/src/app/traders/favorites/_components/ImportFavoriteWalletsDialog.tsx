@@ -4,6 +4,7 @@ import React, { useState } from "react"
 import Image from "next/image"
 import { toast } from "sonner"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllListsQuery, useImportWalletsMutation } from "@shotgun/hooks/favorites"
 
 import { Button, Switch, TextArea } from "~/components/ui"
@@ -22,7 +23,6 @@ import {
   SelectValue,
 } from "~/components/ui/Select"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 
 import { apiBaseUrl } from "~/constants"
@@ -43,7 +43,7 @@ const ImportFavoriteWalletsDialog = ({
 
   const { mutate: importWallets } = useImportWalletsMutation(apiBaseUrl, { type: TraderType.SPOT })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const onSubmit = () => {
     const detectedType = detectImportType(inputValue)

@@ -1,6 +1,7 @@
 import React, { useMemo } from "react"
 import { PiggyBank, Star, Trophy, UserCircle } from "lucide-react"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
 import TraderName from "~/components/TraderName"
@@ -8,7 +9,6 @@ import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
@@ -37,7 +37,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
     type: TraderType.SPOT,
   })
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const favorite = useMemo(() => {
     if (!favorites || favorites.length === 0) return false

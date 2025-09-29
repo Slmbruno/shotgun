@@ -5,6 +5,7 @@ import { useParams, usePathname, useRouter } from "next/navigation"
 import { ArrowLeft, Edit, Share2 } from "lucide-react"
 import XIcon from "public/socials/XIcon"
 
+import { useKolsDataQuery } from "@shotgun/hooks"
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
@@ -16,12 +17,11 @@ import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { useKolsData } from "@shotgun/constants/kolsData"
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { solanaApiBaseUrl } from "~/constants"
+import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { copyClipboard } from "~/utils"
 
@@ -43,7 +43,7 @@ const SpotTraderHeader = () => {
   const showTradeBar =
     !pathname.includes("portfolio") && spotWallets.every((wallet) => wallet.address !== address)
 
-  const { kols } = useKolsData()
+  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const kol = kols[address]
 

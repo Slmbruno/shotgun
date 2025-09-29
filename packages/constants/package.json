@@ -17,7 +17,6 @@
     "./protocols": "./src/protocols.ts",
     "./queryKeys": "./src/queryKeys.ts",
     "./socials": "./src/socials.ts",
-    "./kolsData": "./src/kolsData.ts",
     "./emojis": "./src/emojis.ts"
   },
   "license": "MIT",
