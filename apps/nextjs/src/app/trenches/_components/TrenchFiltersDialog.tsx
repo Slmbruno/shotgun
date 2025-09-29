@@ -466,7 +466,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           </Button>
         </div>
 
-        <div className="overflow-y-auto px-4 pb-3">
+        <div className="h-full overflow-y-auto px-4 pb-3">
           {filtersType === FilterType.AUDIT ? (
             <>
               <div className="mb-4 grid grid-cols-2 gap-4">
