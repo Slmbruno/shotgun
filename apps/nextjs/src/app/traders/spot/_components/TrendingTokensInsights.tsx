@@ -54,7 +54,7 @@ const TrendingTokensInsights = () => {
                   <span className="opacity-60">
                     <User className="size-3" />
                   </span>
-                  {formatAmount(token.holders.holders, { abbreviate: true, decimals: 0 })}
+                  {formatAmount(token.holders.count, { abbreviate: true, decimals: 0 })}
                 </p>
               </div>
             </div>

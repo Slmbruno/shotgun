@@ -116,7 +116,7 @@ const Tables = ({ token }: Props) => {
                 </>
               ) : tab === "Holders" ? (
                 <>
-                  {tab} ({formatAmount(holders.holders, { abbreviate: true, decimals: 0 })})
+                  {tab} ({formatAmount(holders.count, { abbreviate: true, decimals: 0 })})
                 </>
               ) : tab === "Dev Tokens" ? (
                 <>

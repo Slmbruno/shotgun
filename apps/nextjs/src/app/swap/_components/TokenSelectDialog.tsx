@@ -165,7 +165,7 @@ const TokenSelectDialog = ({
                         name: entry.data.metadata.name ?? "",
                         price: entry.data.pool.price,
                         price_change_24h: null,
-                        holders: entry.data.holders,
+                        holders: entry.data.holders.count,
                         decimals: entry.data.metadata.decimals ?? 0,
                       }
 

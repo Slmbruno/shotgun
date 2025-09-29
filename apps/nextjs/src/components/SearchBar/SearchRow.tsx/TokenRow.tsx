@@ -14,7 +14,7 @@ import { Badge } from "../../ui/Badge"
 import CopyButton from "../../ui/CopyButton"
 
 type Props = {
-  tokenData: TokenInfo & { holders: number }
+  tokenData: TokenInfo
   showHistory?: boolean
   setHistory: React.Dispatch<React.SetStateAction<SearchHistory>>
   onClose: () => void
@@ -66,7 +66,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
                 <User2 className="size-3" />
               </p>
               <span className="font-semibold">
-                {formatAmount(tokenData.holders, { precision: 2, abbreviate: true })}
+                {formatAmount(tokenData.holders.count, { precision: 2, abbreviate: true })}
               </span>
             </div>
           </TooltipTrigger>

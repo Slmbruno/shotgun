@@ -117,6 +117,7 @@ export type TokenInfo = {
   metadata: TokenMetadata
   pool: Pool
   risk: Risk
+  holders: HoldersInfo
   dex_paid: boolean
   global_fees: TokenFees
 }
@@ -137,7 +138,7 @@ export type DevTokenInfo = TokenInfo & {
 }
 
 export type HoldersInfo = {
-  holders: number
+  count: number
   dev_percent: number
   insiders_percent: number
   top_10_percent: number

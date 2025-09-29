@@ -33,6 +33,7 @@ const SpotPortfolio = ({ selectedWallets }: { selectedWallets: string[] }) => {
   const combinedPortfolio = useCombinedPortfolio(selectedWallets)
 
   const isDesktop = useIsDesktop()
+
   if (isDesktop) {
     return (
       <>

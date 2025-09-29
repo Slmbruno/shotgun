@@ -174,7 +174,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
                 <Skeleton className="h-5 w-12" />
               ) : (
                 <p className="font-medium">
-                  {formatAmount(holders.holders, { abbreviate: true, decimals: 0 })}
+                  {formatAmount(holders.count, { abbreviate: true, decimals: 0 })}
                 </p>
               )}
             </div>

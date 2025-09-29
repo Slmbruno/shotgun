@@ -108,7 +108,7 @@ export const columns = [
     header: "Holders",
     cell: ({ row }) => (
       <p className="text-foreground-secondary">
-        {formatAmount(row.original.holders.holders, { abbreviate: true, precision: 2 })}
+        {formatAmount(row.original.holders.count, { abbreviate: true, precision: 2 })}
       </p>
     ),
   }),

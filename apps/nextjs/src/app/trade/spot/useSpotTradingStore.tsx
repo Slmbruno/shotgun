@@ -98,7 +98,7 @@ interface SpotTradingState {
 
     updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
-    updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
+    updateHolders: (tokenAddress: string, data: HoldersInfo) => void
     updatePrice: (tokenAddress: string, price: number) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
 
@@ -127,7 +127,7 @@ const initialState: Omit<SpotTradingState, "actions"> = {
   },
 
   holders: {
-    holders: 0,
+    count: 0,
     dev_percent: 0,
     insiders_percent: 0,
     top_10_percent: 0,
@@ -222,12 +222,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
             set((state) => {
               state.topHolders = updatedTopHolders
               state.initialHoldersCount = initialHoldersCount
-              state.holders.holders = initialHoldersCount
+              state.holders.count = initialHoldersCount
             })
           } else {
             set((state) => {
               state.topHolders = topHolders
-              state.initialHoldersCount = holders.holders
+              state.initialHoldersCount = holders.count
             })
           }
 
@@ -504,7 +504,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
             if (updatedTrader?.remaining === 0) {
               set((state) => {
                 state.topHolders = topHolders.filter((holder) => holder.address !== tx.wallet)
-                state.holders.holders = state.holders.holders - 1
+                state.holders.count = state.holders.count - 1
               })
               return
             }
@@ -528,7 +528,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
           set((state) => {
             state.topHolders = [...(state.topHolders ?? []), newTopHolder]
-            state.holders.holders = state.holders.holders + 1
+            state.holders.count = state.holders.count + 1
           })
         },
         updateTopTradersWithTx: (tx: SpotTransaction) => {
