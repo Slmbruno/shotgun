@@ -8,7 +8,6 @@ import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components
 import SpotTraderTabs from "~/app/traders/spot/[address]/_components/SpotTraderTabs"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
-import { ChainKeys } from "@shotgun/types/chains"
 import { PortfolioToken } from "@shotgun/types/portfolio"
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 
@@ -45,7 +44,7 @@ const SpotPortfolio = ({ selectedWallets }: { selectedWallets: string[] }) => {
 
           <PnlChart selectedWallets={selectedWallets} />
 
-          <PortfolioStats selectedWallets={selectedWallets} chains={[ChainKeys.SOLANA]} />
+          <PortfolioStats selectedWallets={selectedWallets} />
         </div>
 
         <SpotTraderTabs
@@ -76,7 +75,7 @@ const SpotPortfolio = ({ selectedWallets }: { selectedWallets: string[] }) => {
           </CarouselItem>
 
           <CarouselItem>
-            <PortfolioStats selectedWallets={selectedWallets} chains={[ChainKeys.SOLANA]} />
+            <PortfolioStats selectedWallets={selectedWallets} />
           </CarouselItem>
         </CarouselContent>
 

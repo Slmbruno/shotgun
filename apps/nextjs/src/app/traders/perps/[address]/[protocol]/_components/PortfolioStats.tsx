@@ -2,8 +2,10 @@ import React, { useMemo } from "react"
 import { ArrowUpRight } from "lucide-react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useGetWalletBalancesQuery } from "@shotgun/hooks/spot"
 
 import { useWalletBalancesStore } from "~/app/trade/spot/_components/useWalletBalancesStore"
+import { useWalletDataClient } from "~/app/trade/spot/_components/useWalletData"
 import { Card, CardContent } from "~/components/Card"
 import { Image, Separator, Skeleton } from "~/components/ui"
 
@@ -12,20 +14,41 @@ import { ChainKeys } from "@shotgun/types/chains"
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 import { formatAmount } from "@shotgun/utils/format"
 
+import { solanaApiBaseUrl } from "~/constants"
 import PieChart from "./PieChart"
 
 type Props = {
   selectedWallets: string[]
-  chains: ChainKeys[]
 }
 
-const PortfolioStats = ({ selectedWallets, chains }: Props) => {
+const PortfolioStats = ({ selectedWallets }: Props) => {
   const { formatCurrency } = useCurrencyFormatter()
 
-  const walletBalances = useWalletBalancesStore((s) => s.balances)
+  const { spotWallets } = useWalletDataClient()
+  const portfolioWalletBalances = useWalletBalancesStore((s) => s.balances)
   const isPortfolioLoading = useWalletBalancesStore((s) => s.isPortfolioLoading)
 
+  const isPortfolioWallets = useMemo(
+    () => selectedWallets.every((w) => spotWallets.some((s) => s.address === w)),
+    [selectedWallets, spotWallets]
+  )
+
+  const { data: walletBalancesData, pending: isLoadingWalletBalances } = useGetWalletBalancesQuery(
+    solanaApiBaseUrl,
+    { addresses: selectedWallets },
+    { enabled: isPortfolioWallets }
+  )
+
   const { tokenData, totalAssetsValue, solAssetsValue, totalTokens } = useMemo(() => {
+    if (isPortfolioWallets && isLoadingWalletBalances)
+      return {
+        tokenData: [],
+        totalAssetsValue: 0,
+        solAssetsValue: { amount: 0, value: 0 },
+        totalTokens: 0,
+      }
+
+    const walletBalances = isPortfolioWallets ? portfolioWalletBalances : walletBalancesData
     // Aggregate token balances across all wallets
     const aggregatedTokens: Record<
       string,
@@ -104,7 +127,13 @@ const PortfolioStats = ({ selectedWallets, chains }: Props) => {
       totalAssetsValue,
       solAssetsValue,
     }
-  }, [selectedWallets, walletBalances])
+  }, [
+    isLoadingWalletBalances,
+    isPortfolioWallets,
+    portfolioWalletBalances,
+    selectedWallets,
+    walletBalancesData,
+  ])
 
   return (
     <Card className="size-full">
@@ -120,16 +149,14 @@ const PortfolioStats = ({ selectedWallets, chains }: Props) => {
             </div>
 
             <div className="flex items-center gap-1">
-              {chains.map((chain) => (
-                <Image
-                  alt=""
-                  key={chain}
-                  width={16}
-                  height={16}
-                  src={CHAINS[chain]?.image}
-                  className="size-4 shrink-0 rounded-full"
-                />
-              ))}
+              <Image
+                alt=""
+                key={ChainKeys.SOLANA}
+                width={16}
+                height={16}
+                src={CHAINS[ChainKeys.SOLANA]?.image}
+                className="size-4 shrink-0 rounded-full"
+              />
             </div>
           </div>
         </div>

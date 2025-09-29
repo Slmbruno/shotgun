@@ -1,4 +1,4 @@
-import { useQueries } from "@tanstack/react-query"
+import { useQueries, UseQueryOptions } from "@tanstack/react-query"
 
 import { TokenBalances, WalletBalances } from "@shotgun/types/pulsar"
 import handleApiResponse from "@shotgun/utils/api"
@@ -7,7 +7,11 @@ type BatchArgs = {
   addresses: string[]
 }
 
-const useGetWalletBalancesQuery = (baseUrl: string, args: BatchArgs) => {
+const useGetWalletBalancesQuery = (
+  baseUrl: string,
+  args: BatchArgs,
+  queryOptions?: Partial<UseQueryOptions<TokenBalances, Error>>
+) => {
   return useQueries({
     queries: args.addresses.map((address) => ({
       queryKey: ["wallet-token-balances", address],
@@ -22,8 +26,9 @@ const useGetWalletBalancesQuery = (baseUrl: string, args: BatchArgs) => {
 
         return handleApiResponse<TokenBalances>(res)
       },
-      enabled: !!address,
+      enabled: !!address && queryOptions?.enabled,
       retry: false,
+      ...queryOptions,
     })),
     combine: (results): { data: WalletBalances; pending: boolean } => {
       const balances = results.reduce((acc, result, index) => {

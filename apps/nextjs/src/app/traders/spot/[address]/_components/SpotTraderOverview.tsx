@@ -11,8 +11,6 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
 import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
-import { ChainKeys } from "@shotgun/types/chains"
-
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
@@ -34,7 +32,7 @@ const SpotTraderOverview = () => {
       <div className="mb-5 grid w-full grid-cols-3 gap-4">
         <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
         <PnlChart selectedWallets={[address]} />
-        <PortfolioStats selectedWallets={[address]} chains={[ChainKeys.SOLANA]} />
+        <PortfolioStats selectedWallets={[address]} />
       </div>
     )
   }
@@ -51,7 +49,7 @@ const SpotTraderOverview = () => {
         </CarouselItem>
 
         <CarouselItem>
-          <PortfolioStats selectedWallets={[address]} chains={[ChainKeys.SOLANA]} />
+          <PortfolioStats selectedWallets={[address]} />
         </CarouselItem>
       </CarouselContent>
 
