@@ -66,7 +66,9 @@ const TokenListInner = <T extends TrenchData | TopMoverData>({
               <TooltipTrigger asChild>
                 <h1 className="cursor-help font-medium lg:text-base">{title}</h1>
               </TooltipTrigger>
-              <TooltipContent sideOffset={4}>{titleTooltip}</TooltipContent>
+              <TooltipContent sideOffset={4} className="w-xs">
+                {titleTooltip}
+              </TooltipContent>
             </Tooltip>
           ) : (
             <h1 className="font-medium lg:text-base">{title}</h1>
