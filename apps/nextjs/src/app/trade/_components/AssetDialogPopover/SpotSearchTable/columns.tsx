@@ -81,6 +81,7 @@ export const columns = [
   columnHelper.display({
     header: "24h Change",
     cell: ({ row }) => {
+      console.log(row.original)
       if (row.original.stats.price_change?.["24h"])
         return (
           <Cell

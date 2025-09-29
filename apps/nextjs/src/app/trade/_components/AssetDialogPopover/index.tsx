@@ -2,8 +2,6 @@ import { useMemo, useState } from "react"
 import { SearchIcon } from "lucide-react"
 
 import { useHyperliquidAssets } from "../../perps/_hooks"
-import { useDebounce } from "@shotgun/hooks"
-import { useSpotSearchQuery } from "@shotgun/hooks/spot"
 import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 
 import MainTab from "~/components/MainTab"
@@ -12,9 +10,8 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { TraderType } from "@shotgun/types"
-import { TrendingTokenInfo } from "@shotgun/types/trending"
 
-import { solanaApiBaseUrl, trenchesApiBaseUrl } from "~/constants"
+import { trenchesApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import PerpsSearchTable from "./PerpsSearchTable"
 import SpotSearchTable from "./SpotSearchTable"
@@ -36,26 +33,21 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
     sortBy: "market_cap",
   })
 
-  const [debouncedSearchTerm] = useDebounce(searchTerm, 500)
+  // const [debouncedSearchTerm] = useDebounce(searchTerm, 500)
 
-  const { data: spotSearchData, isLoading: isSpotSearchLoading } = useSpotSearchQuery(
-    solanaApiBaseUrl,
-    debouncedSearchTerm
-  )
+  // const { data: spotSearchData, isLoading: isSpotSearchLoading } = useSpotSearchQuery(
+  //   solanaApiBaseUrl,
+  //   debouncedSearchTerm
+  // )
 
   const spotData = useMemo(() => {
-    if (!debouncedSearchTerm) {
-      return { data: trendingTokensQuery.data, isLoading: trendingTokensQuery.isLoading }
-    }
+    // TODO: remove when search is implemented
+    // if (!debouncedSearchTerm) {
+    return { data: trendingTokensQuery.data, isLoading: trendingTokensQuery.isLoading }
+    // }
 
-    return { data: spotSearchData, isLoading: isSpotSearchLoading }
-  }, [
-    debouncedSearchTerm,
-    spotSearchData,
-    isSpotSearchLoading,
-    trendingTokensQuery.data,
-    trendingTokensQuery.isLoading,
-  ])
+    // return { data: spotSearchData, isLoading: isSpotSearchLoading }
+  }, [trendingTokensQuery.data, trendingTokensQuery.isLoading])
 
   const isDesktop = useIsDesktop()
 
@@ -100,7 +92,7 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
           ) : (
             <SpotSearchTable
               className="h-[400px]"
-              tableData={spotData.data as TrendingTokenInfo[]}
+              tableData={spotData.data}
               isLoading={spotData.isLoading}
               onClose={() => setIsOpen(false)}
             />
@@ -144,7 +136,7 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
           />
         ) : (
           <SpotSearchTable
-            tableData={spotData.data as TrendingTokenInfo[]}
+            tableData={spotData.data}
             isLoading={spotData.isLoading}
             onClose={() => setIsOpen(false)}
           />
