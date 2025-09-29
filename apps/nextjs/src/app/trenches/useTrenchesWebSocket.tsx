@@ -87,12 +87,19 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     payload.forEach((updatedToken) => {
       const currentToken = trenchesRef.current[updatedToken.token_address]
 
-      function addToPausedItems(token: TrenchData) {
-        pausedItems[token.token_address] = token
+      function addToPausedItems(token: Partial<TrenchData> | TrenchData) {
+        if (currentToken) {
+          pausedItems[token.token_address!] = { ...currentToken, ...token }
+        } else {
+          pausedItems[token.token_address!] = token as TrenchData
+        }
       }
-
-      function addToRegularItems(token: TrenchData) {
-        regularItems[token.token_address] = token
+      function addToRegularItems(token: Partial<TrenchData> | TrenchData) {
+        if (currentToken) {
+          regularItems[token.token_address!] = { ...currentToken, ...token }
+        } else {
+          regularItems[token.token_address!] = token as TrenchData
+        }
       }
 
       // no previous token state existed

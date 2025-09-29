@@ -50,7 +50,7 @@ const Stats = ({ data, volumeFormatted }: StatsProps) => {
           <Image alt="" width={12} height={12} src="/Solana.svg" />
           <span className="text-foreground">
             {" "}
-            {formatAmount(data.global_fees.t, { precision: 2 })}
+            {formatAmount(data.global_fees.t + data.global_fees.p, { precision: 2 })}
           </span>
         </div>
 
