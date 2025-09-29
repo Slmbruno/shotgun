@@ -2,7 +2,6 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { Wallet } from "lucide-react"
 
 import SharePnLDialog from "../../../_components/SharePnLDialog"
-import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import Identicon, { generateColorFromText } from "~/components/Identicon"
@@ -21,41 +20,8 @@ import SellActionsCell from "./SellActionsCell"
 const columnHelper = createColumnHelper<PortfolioHoldings>()
 
 const TokenCell = ({ row }: { row: PortfolioHoldings }) => {
-  const walletAddresses = Array.isArray(row.wallet_address)
-    ? row.wallet_address
-    : [row.wallet_address]
-  const firstWalletAddress = walletAddresses[0] ?? ""
-
-  const { spotWallets } = useWalletDataClient()
-
   return (
     <div className="flex shrink-0 items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
-      {walletAddresses.length === 1 ? (
-        <Identicon string={firstWalletAddress} size={16} simple />
-      ) : (
-        <Tooltip>
-          <TooltipTrigger>
-            <div className="flex shrink-0 items-center gap-1">
-              <Wallet size={16} className="stroke-foreground-tertiary" />
-              <p className="text-foreground-tertiary">{walletAddresses.length}</p>
-            </div>
-          </TooltipTrigger>
-          <TooltipContent className="px-3! py-1.5!">
-            <div className="flex flex-col gap-2">
-              {walletAddresses.map((address) => (
-                <div key={address} className="flex items-center gap-2">
-                  <Wallet size={12} style={{ stroke: generateColorFromText(address) }} />
-                  <p className="text-xs">
-                    {spotWallets.find((wallet) => wallet.address === address)?.wallet_name ??
-                      formatAddress(address, 3)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </TooltipContent>
-        </Tooltip>
-      )}
-
       <Image
         alt=""
         src={decodeURIComponent(row.token?.image || "") || undefined}
@@ -73,7 +39,40 @@ const TokenCell = ({ row }: { row: PortfolioHoldings }) => {
     </div>
   )
 }
+
 export const columns = [
+  columnHelper.display({
+    id: "id",
+    enableSorting: false,
+    cell: ({ row }) => {
+      const walletAddresses = Array.isArray(row.original.wallet_address)
+        ? row.original.wallet_address
+        : [row.original.wallet_address]
+
+      return walletAddresses.length === 1 ? (
+        <Identicon string={walletAddresses[0] ?? ""} size={12} simple />
+      ) : (
+        <Tooltip>
+          <TooltipTrigger>
+            <div className="flex shrink-0 items-center gap-1">
+              <Wallet size={16} className="stroke-foreground-tertiary" />
+              <p className="text-foreground-tertiary">{walletAddresses.length}</p>
+            </div>
+          </TooltipTrigger>
+          <TooltipContent className="px-3! py-1.5!">
+            <div className="flex flex-col gap-2">
+              {walletAddresses.map((address) => (
+                <div key={address} className="flex items-center gap-2">
+                  <Wallet size={12} style={{ stroke: generateColorFromText(address) }} />
+                  <p className="text-xs">{formatAddress(address, 3)}</p>
+                </div>
+              ))}
+            </div>
+          </TooltipContent>
+        </Tooltip>
+      )
+    },
+  }),
   columnHelper.accessor("token", {
     id: "Token",
     enableSorting: false,

@@ -35,8 +35,7 @@ import { env } from "~/env"
 import { columns } from "./columns"
 
 const getClassName = (id: string) =>
-  cn("min-w-36 flex-1", {
-    "sticky left-0 z-20": id === "Token",
+  cn(id === "id" ? "w-14" : "min-w-36 flex-1", {
     "justify-end": id === "buy-actions" || id === "sell-actions",
   })
 
