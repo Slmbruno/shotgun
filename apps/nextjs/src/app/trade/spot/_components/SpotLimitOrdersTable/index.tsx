@@ -35,7 +35,7 @@ const SpotLimitOrdersTable = () => {
 
   const [tokenMetadataMap, setTokenMetadataMap] = useState<Record<string, TokenMetadata>>({})
 
-  const { data, isLoading, isFetching } = useUserPendingLimitOrders(authToken)
+  const { data, isLoading, isFetching } = useUserPendingLimitOrders()
 
   const tableData = useMemo(() => {
     if (!data) return Array(10).fill({}) as LimitOrderRowData[]

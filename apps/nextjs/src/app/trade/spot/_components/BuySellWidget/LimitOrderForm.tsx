@@ -56,15 +56,18 @@ export const LimitOrderForm = ({
   currentPreset: TradingPresetSettings
   walletBalances: WalletBalances | undefined
 }) => {
+  const [limitMktCapPct, setLimitMktCapPct] = useState<string>("0")
+
   const authToken = useAccountStore((s) => s.authToken)
-  const { refetch } = useUserPendingLimitOrders(authToken)
-  const refetchUserLimitOrders = refetch
+
+  const { refetch: refetchUserLimitOrders } = useUserPendingLimitOrders()
+
   const currentMktCap: number = useMemo(() => {
     return tokenInfo?.pool.market_cap ?? 0
   }, [tokenInfo])
 
   const [limitMktCap, setLimitMktCap] = useState<string>(Math.floor(currentMktCap).toString())
-  const [limitMktCapPct, setLimitMktCapPct] = useState<string>("0")
+
   const submitButton = useMemo(() => {
     return submitOrderButton(
       isMigrating,

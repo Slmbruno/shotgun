@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { TokenMetadata } from "@shotgun/types/execution"
 import handleApiResponse from "@shotgun/utils/api"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { LimitOrder, OrderStatus, OrderType } from "~/app/orders/types"
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
@@ -37,10 +38,26 @@ export async function fetchAndSetMissingTokenMetadata(
   })
 }
 
-export function useUserPendingLimitOrders(authToken: string | null) {
+export function useUserPendingLimitOrders() {
+  const authToken = useAccountStore((s) => s.authToken)
+
   return useQuery({
     queryKey: ["user-limit-orders", authToken],
-    queryFn: () => getUserPendingLimitOrders(authToken),
+    queryFn: async (): Promise<LimitOrder[]> => {
+      if (!authToken) return []
+      const url = new URL(`${executionApiBaseUrl}/users/me/limit_order`)
+      const res = await fetch(url, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      })
+      return (await handleApiResponse<LimitOrder[]>(res)).filter(
+        (order) => order.order_status === (OrderStatus.PENDING as string)
+      )
+    },
     enabled: true,
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,
@@ -109,20 +126,4 @@ export async function deleteSpotOrder(authToken: string | null, orderID: string)
       Authorization: `Bearer ${authToken}`,
     },
   })
-}
-
-export async function getUserPendingLimitOrders(authToken: string | null): Promise<LimitOrder[]> {
-  if (!authToken) return []
-  const url = new URL(`${executionApiBaseUrl}/users/me/limit_order`)
-  const res = await fetch(url, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${authToken}`,
-    },
-  })
-  return (await handleApiResponse<LimitOrder[]>(res)).filter(
-    (order) => order.order_status === (OrderStatus.PENDING as string)
-  )
 }

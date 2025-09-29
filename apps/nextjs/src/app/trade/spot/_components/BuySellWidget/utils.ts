@@ -68,7 +68,7 @@ export async function execLimitOrder(
   const executionSettings: ExecutionSettings = {
     prio_fee: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
     use_jito: swapArgs.preset.antiMEV,
-    bribe: Number(swapArgs.preset.bribe),
+    bribe: Number(swapArgs.preset.bribe) * 10 ** SOLANA_DECIMALS,
     compute_units_budget: null,
     blockhash: null,
   }

@@ -10,7 +10,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
-import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
+import { useSettingsStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
@@ -44,7 +44,6 @@ const Tables = ({ token }: Props) => {
   const [filter, setFilter] = useState<TradesFilter>(null)
   const [activeTableTab, setActiveTableTab] = useState<TableTab>("Pool Trades")
 
-  const authToken = useAccountStore((s) => s.authToken)
   const { pause, resume, isPaused } = useWebsocketClient()
   const hideLowHoldings = useSettingsStore((s) => s.hideLowHoldings)
   const toggleLowHoldings = useSettingsStore((s) => s.actions.toggleLowHoldings)
@@ -54,7 +53,7 @@ const Tables = ({ token }: Props) => {
   const showInstantTradingPanel = useSettingsStore((s) => s.showInstantTradingPanel)
   const setShowInstantTradingPanel = useSettingsStore((s) => s.actions.setShowInstantTradingPanel)
 
-  const { data, isLoading } = useUserPendingLimitOrders(authToken)
+  const { data, isLoading } = useUserPendingLimitOrders()
   const pendingLimitOrders = useMemo(() => (isLoading ? 0 : (data?.length ?? 0)), [data, isLoading])
 
   const filteredTableTabs = useMemo(() => {

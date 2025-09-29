@@ -6,7 +6,9 @@ import { deleteSpotOrder, useUserPendingLimitOrders } from "./utils"
 
 const CancelSpotOrderButton = ({ orderID }: { orderID: string }) => {
   const authToken = useAccountStore((s) => s.authToken)
-  const { refetch } = useUserPendingLimitOrders(authToken)
+
+  const { refetch } = useUserPendingLimitOrders()
+
   return (
     <Button
       variant="link"
