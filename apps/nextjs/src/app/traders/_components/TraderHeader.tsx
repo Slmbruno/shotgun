@@ -136,7 +136,11 @@ const TraderHeader = ({
             <Skeleton className="h-5 w-24" />
           ) : (
             <EditableInput
-              value={favoriteUser?.name ?? kols[address]?.name ?? ""}
+              value={
+                favoriteUser?.name ??
+                kols[address]?.name ??
+                (favoriteUser ? "Rename wallet" : "Rename to track")
+              }
               onUpdate={handleEditFavorite}
               placeholder={favoriteUser ? "Rename wallet" : "Rename to track"}
               emptyErrorMessage="Wallet name cannot be empty"

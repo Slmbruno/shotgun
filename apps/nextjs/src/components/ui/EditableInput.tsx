@@ -74,10 +74,13 @@ const EditableInput = ({
   }, [value])
 
   return (
-    <div className="flex items-center">
+    <div className="flex items-center gap-0.5">
       <input
         ref={inputRef}
-        className={cn("truncate bg-transparent text-[12px] outline-none focus:border-b", className)}
+        className={cn(
+          "truncate bg-transparent text-[12px] outline-none focus:cursor-text! focus:border-b",
+          className
+        )}
         title={placeholder}
         disabled={!isEditing || disabled}
         type="text"

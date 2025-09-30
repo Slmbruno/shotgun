@@ -1,4 +1,5 @@
 import React, { useState } from "react"
+import { useRouter } from "next/navigation"
 
 import { useKolsDataQuery } from "@shotgun/hooks"
 import { useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
@@ -17,8 +18,9 @@ import { apiBaseUrl } from "~/constants"
 const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
   const [openEmojiPicker, setOpenEmojiPicker] = useState(false)
 
-  const { kols } = useKolsDataQuery(apiBaseUrl)
+  const router = useRouter()
 
+  const { kols } = useKolsDataQuery(apiBaseUrl)
   const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl, { type: favorite.type })
 
   const handleUpdateName = (newName: string) => {
@@ -28,7 +30,12 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
   const kol = kols[favorite.wallet]
 
   return (
-    <div className="flex flex-1 items-center gap-2.5">
+    <div
+      className="group/favorite flex flex-1 items-center gap-2.5 hover:cursor-pointer"
+      onClick={() => {
+        router.push(`/traders/spot/${favorite.wallet}`)
+      }}
+    >
       {kol ? (
         <Image src={kol.avatar} alt={kol.name} width={20} height={20} className="rounded-full" />
       ) : (
@@ -61,6 +68,7 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
         onUpdate={handleUpdateName}
         placeholder="Rename Wallet"
         emptyErrorMessage="Wallet name cannot be empty"
+        className="group-hover/favorite:cursor-pointer group-hover/favorite:underline"
       />
 
       <div className="flex items-center gap-1.5">
