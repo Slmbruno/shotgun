@@ -6,7 +6,6 @@ import { toast } from "sonner"
 import { useKolsDataQuery } from "@shotgun/hooks"
 import {
   useCreateFavoriteMutation,
-  useDeleteFavoriteMutation,
   useGetAllFavoritesQuery,
   useUpdateFavoriteMutation,
 } from "@shotgun/hooks/favorites"
@@ -15,7 +14,7 @@ import UserAvatar from "../perps/_components/UserAvatar"
 import EmojiPickerDialog from "~/components/EmojiPickerDialog"
 import { Skeleton } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import InlineEditableText from "~/components/ui/InlineEditableText"
+import EditableInput from "~/components/ui/EditableInput"
 
 import { TraderType } from "@shotgun/types"
 import { PerpsProtocolKeys, SpotProtocolKeys } from "@shotgun/types/protocols"
@@ -56,9 +55,6 @@ const TraderHeader = ({
     apiBaseUrl,
     type === TraderType.SPOT ? { type, protocol } : { type, protocol }
   )
-  const { mutate: deleteFavorite } = useDeleteFavoriteMutation(apiBaseUrl, {
-    type,
-  })
 
   const handleEditFavorite = (name: string) => {
     if (
@@ -76,11 +72,6 @@ const TraderHeader = ({
     }
 
     const id = favoriteUser._id
-
-    if (name.trim() === "") {
-      deleteFavorite({ id })
-      return
-    }
 
     updateFavorite(
       { id, name, extra: favoriteUser.extra },
@@ -144,14 +135,15 @@ const TraderHeader = ({
           {favoritesQuery.isLoading ? (
             <Skeleton className="h-5 w-24" />
           ) : (
-            <InlineEditableText
-              className={cn({ "text-primary-yellow": favoriteUser })}
-              text={
-                favoriteUser
-                  ? (favoriteUser.name ?? kols[address]?.name ?? "Rename wallet")
-                  : (kols[address]?.name ?? "Rename to track")
-              }
+            <EditableInput
+              value={favoriteUser?.name ?? kols[address]?.name ?? ""}
               onUpdate={handleEditFavorite}
+              placeholder={favoriteUser ? "Rename wallet" : "Rename to track"}
+              emptyErrorMessage="Wallet name cannot be empty"
+              className={cn(
+                "max-w-[100px] min-w-4 truncate bg-transparent text-[12px] outline-none focus:border-b",
+                favoriteUser ? "text-primary-yellow" : ""
+              )}
             />
           )}
         </div>

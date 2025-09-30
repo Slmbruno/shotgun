@@ -1,5 +1,4 @@
-import React, { useRef, useState } from "react"
-import { Pencil } from "lucide-react"
+import React, { useState } from "react"
 
 import { useKolsDataQuery } from "@shotgun/hooks"
 import { useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
@@ -7,6 +6,7 @@ import { useUpdateFavoriteMutation } from "@shotgun/hooks/favorites"
 import EmojiPickerDialog from "~/components/EmojiPickerDialog"
 import { Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
+import EditableInput from "~/components/ui/EditableInput"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { Favorite } from "@shotgun/types/favorites"
@@ -15,46 +15,14 @@ import { formatAddress } from "@shotgun/utils/format"
 import { apiBaseUrl } from "~/constants"
 
 const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
-  const [isEditing, setIsEditing] = useState(false)
   const [openEmojiPicker, setOpenEmojiPicker] = useState(false)
 
   const { kols } = useKolsDataQuery(apiBaseUrl)
 
-  const [inputValue, setInputValue] = useState(
-    favorite.name ?? kols[favorite.wallet]?.name ?? "Rename Wallet"
-  )
-
-  const inputRef = useRef<HTMLInputElement>(null)
-
   const { mutate: updateFavorite } = useUpdateFavoriteMutation(apiBaseUrl, { type: favorite.type })
 
-  const onBlur = () => {
-    const newName = inputValue.trim()
-
-    if (newName && newName !== "Rename Wallet" && newName !== favorite.name) {
-      updateFavorite({ id: favorite._id, name: newName, extra: favorite.extra })
-    }
-
-    setIsEditing(false)
-  }
-
-  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      e.currentTarget.blur()
-      setIsEditing(false)
-    }
-  }
-
-  const onEditClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
-
-    if (!isEditing) {
-      setTimeout(() => inputRef.current?.focus(), 0)
-    } else {
-      setTimeout(() => inputRef.current?.blur(), 0)
-    }
-
-    setIsEditing(!isEditing)
+  const handleUpdateName = (newName: string) => {
+    updateFavorite({ id: favorite._id, name: newName, extra: favorite.extra })
   }
 
   const kol = kols[favorite.wallet]
@@ -88,27 +56,12 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
         </>
       )}
 
-      <input
-        ref={inputRef}
-        className="overflow-hidden bg-transparent text-[12px] text-ellipsis whitespace-nowrap outline-none focus:border-b"
-        title="My Wallet"
-        disabled={!isEditing}
-        type="text"
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
-        onBlur={onBlur}
-        onKeyDown={onKeyDown}
-        style={{ width: 64 }}
+      <EditableInput
+        value={favorite.name ?? kols[favorite.wallet]?.name ?? "Rename Wallet"}
+        onUpdate={handleUpdateName}
+        placeholder="Rename Wallet"
+        emptyErrorMessage="Wallet name cannot be empty"
       />
-
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button onClick={onEditClick}>
-            <Pencil className="stroke-foreground-tertiary" size={12} />
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>Edit wallet name</TooltipContent>
-      </Tooltip>
 
       <div className="flex items-center gap-1.5">
         <p className="text-foreground-tertiary text-xs">{formatAddress(favorite.wallet)}</p>
