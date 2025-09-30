@@ -57,7 +57,7 @@ const FavoriteTraderCell = ({ favorite }: { favorite: Favorite }) => {
       )}
 
       <EditableInput
-        value={favorite.name ?? kols[favorite.wallet]?.name ?? "Rename Wallet"}
+        value={favorite.name ?? kol?.name ?? "Rename Wallet"}
         onUpdate={handleUpdateName}
         placeholder="Rename Wallet"
         emptyErrorMessage="Wallet name cannot be empty"

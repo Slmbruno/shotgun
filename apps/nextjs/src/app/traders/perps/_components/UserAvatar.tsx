@@ -5,7 +5,7 @@ import { Edit, User } from "lucide-react"
 import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 
-import { Image } from "~/components/ui"
+import KolAvatar from "../../spot/_components/KolAvatar"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
@@ -55,16 +55,9 @@ const UserAvatar = ({
 
   const { kols } = useKolsDataQuery(apiBaseUrl)
 
-  if (kols[address])
-    return (
-      <Image
-        src={kols[address].avatar}
-        alt={kols[address].name}
-        width={size}
-        height={size}
-        className="rounded-full"
-      />
-    )
+  if (kols[address]) {
+    return <KolAvatar address={address} size={size} />
+  }
 
   const avatarContent = (
     <div
