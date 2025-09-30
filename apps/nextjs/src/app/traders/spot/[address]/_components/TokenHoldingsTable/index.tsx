@@ -93,6 +93,10 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
     return sortedHoldings.slice(page * pageSize, (page + 1) * pageSize)
   }, [walletData?.data?.tokenHoldings, walletData?.isLoading, sortDir, page, pageSize, search])
 
+  const getTokensLabel = (length: number) => {
+    return length === 500 ? "Tokens found (Capped at 500)" : "Tokens Found"
+  }
+
   const columnsData = useMemo(() => {
     if (walletData?.isLoading) {
       return columns.map((col) => ({ ...col, cell: () => <Skeleton className="h-10 w-full" /> }))
@@ -200,7 +204,7 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
         <TableFooter
           page={page}
           pageSize={pageSize}
-          label="Tokens found"
+          label={getTokensLabel(walletData?.data?.tokenHoldings.length || 0)}
           isLoading={false}
           total={walletData?.data?.tokenHoldings.length}
           hasData={Boolean(walletData?.data?.tokenHoldings)}
@@ -254,7 +258,7 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
       <TableFooter
         page={page}
         pageSize={pageSize}
-        label="Tokens found"
+        label={getTokensLabel(walletData?.data?.tokenHoldings.length || 0)}
         isLoading={false}
         total={walletData?.data?.tokenHoldings.length}
         hasData={Boolean(walletData?.data?.tokenHoldings)}
