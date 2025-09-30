@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
 import { skipToken, useQuery, UseQueryOptions } from "@tanstack/react-query"
 import useLocalStorageState from "use-local-storage-state"
@@ -49,6 +49,11 @@ export const useHyperliquidAddressWithFallback = () => {
 
 export const useExchangeClient = () => {
   const hyperliquidPrivateKey = useHyperliquidPrivateKey()
+  const [isApprovingFee, setIsApprovingFee] = useState(false)
+  const [approvalError, setApprovalError] = useState<unknown>(null)
+  const [isFeeApproved, setIsFeeApproved] = useState(
+    localStorage.getItem("hyperliquid-user") === "true"
+  )
 
   const exchangeClientQuery = useQuery({
     queryKey: ["exchangeClient", hyperliquidPrivateKey],
@@ -63,9 +68,12 @@ export const useExchangeClient = () => {
 
   useEffect(() => {
     const approveBuilderFeeIfNeeded = async () => {
-      if (!exchangeClientQuery.data || localStorage.getItem("hyperliquid-user") === "true") {
+      if (!exchangeClientQuery.data || isFeeApproved) {
         return
       }
+
+      setIsApprovingFee(true)
+      setApprovalError(null)
 
       try {
         await exchangeClientQuery.data.approveBuilderFee({
@@ -74,15 +82,24 @@ export const useExchangeClient = () => {
         })
 
         localStorage.setItem("hyperliquid-user", "true")
+        setIsFeeApproved(true)
       } catch (error) {
         console.warn("Failed to approve builder fee:", error)
+        setApprovalError(error)
+      } finally {
+        setIsApprovingFee(false)
       }
     }
 
     void approveBuilderFeeIfNeeded()
-  }, [exchangeClientQuery.data])
+  }, [exchangeClientQuery.data, isFeeApproved])
 
-  return exchangeClientQuery
+  return {
+    ...exchangeClientQuery,
+    isApprovingFee,
+    approvalError,
+    isFeeApproved,
+  }
 }
 
 export const usePerpsFavoriteAssets = () => {
