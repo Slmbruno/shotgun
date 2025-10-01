@@ -196,7 +196,7 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
   if (isDesktop)
     return (
       <>
-        <table>
+        <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <HeaderTableRow key={headerGroup.id}>
@@ -213,8 +213,6 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
               </HeaderTableRow>
             ))}
           </TableHeader>
-        </table>
-        <Table>
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (

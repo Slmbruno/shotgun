@@ -154,7 +154,7 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
   if (isDesktop)
     return (
       <>
-        <table>
+        <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <HeaderTableRow key={headerGroup.id}>
@@ -171,8 +171,6 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
               </HeaderTableRow>
             ))}
           </TableHeader>
-        </table>
-        <Table>
           <TableBody>
             {rows.length > 0 ? (
               rows.map((row) => (

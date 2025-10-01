@@ -108,44 +108,40 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
   }
 
   return (
-    <>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} header={header} className={getClassName(header.id)} />
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead key={header.id} header={header} className={getClassName(header.id)} />
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
+      <TableBody>
+        {table.getRowModel().rows.length > 0 ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow
+              key={row.id}
+              onMouseUp={(e) => handleMouseUp(e, row.original)}
+              onClick={(e) => handleRowClick(e, row.original)}
+              className="even:bg-border-subtle/20 border-none!"
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
               ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length > 0 ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onMouseUp={(e) => handleMouseUp(e, row.original)}
-                onClick={(e) => handleRowClick(e, row.original)}
-                className="even:bg-border-subtle/20 border-none!"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback
-              text={hasHoldings ? "The selected wallets have no balances" : "No balances found"}
-              colSpan={columns.length}
-            />
-          )}
-        </TableBody>
-      </Table>
-    </>
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback
+            text={hasHoldings ? "The selected wallets have no balances" : "No balances found"}
+            colSpan={columns.length}
+          />
+        )}
+      </TableBody>
+    </Table>
   )
 }
 

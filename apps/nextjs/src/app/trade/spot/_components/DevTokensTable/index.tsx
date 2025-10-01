@@ -83,54 +83,49 @@ const DevTokensTable = () => {
   }
 
   return (
-    <>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(header.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]", {
-                    "justify-center": header.id === "Migrated",
-                  })}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                className={cn(header.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]", {
+                  "justify-center": header.id === "Migrated",
+                })}
+              />
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                className="group even:bg-border-subtle/20 border-none!"
-                onClick={(e) => handleClick(e, row.original.metadata.address)}
-                onMouseUp={(e) => onMouseUp(e, row.original.metadata.address)}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      cell.column.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]",
-                      { "justify-center": cell.column.id === "Migrated" }
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Trades Found" colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
-    </>
+      <TableBody>
+        {table.getRowModel().rows.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow
+              key={row.id}
+              className="group even:bg-border-subtle/20 border-none!"
+              onClick={(e) => handleClick(e, row.original.metadata.address)}
+              onMouseUp={(e) => onMouseUp(e, row.original.metadata.address)}
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn(cell.column.id === "Pair Info" ? "min-w-46 flex-1" : "flex-[0.5]", {
+                    "justify-center": cell.column.id === "Migrated",
+                  })}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback text="No Trades Found" colSpan={columnsData.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }
 

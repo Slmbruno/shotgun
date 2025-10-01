@@ -85,57 +85,53 @@ const HoldersTable = () => {
   }
 
   return (
-    <>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(
-                    header.id === "Rank" ? "w-12" : header.id === "Trader" ? "flex-1" : "flex-[0.5]"
-                  )}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <HeaderTableRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                className={cn(
+                  header.id === "Rank" ? "w-12" : header.id === "Trader" ? "flex-1" : "flex-[0.5]"
+                )}
+              />
+            ))}
+          </HeaderTableRow>
+        ))}
+      </TableHeader>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleClick(e, row.original.address)}
-                onMouseUp={(e) => onMouseUp(e, row.original.address)}
-                className="even:bg-border-subtle/20 border-none!"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      cell.column.id === "Rank"
-                        ? "w-12"
-                        : cell.column.id === "Trader"
-                          ? "flex-1"
-                          : "flex-[0.5]"
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Trades Found" colSpan={columnsData.length} />
-          )}
-        </TableBody>
-      </Table>
-    </>
+      <TableBody>
+        {table.getRowModel().rows.length ? (
+          table.getRowModel().rows.map((row) => (
+            <TableRow
+              key={row.id}
+              onClick={(e) => handleClick(e, row.original.address)}
+              onMouseUp={(e) => onMouseUp(e, row.original.address)}
+              className="even:bg-border-subtle/20 border-none!"
+            >
+              {row.getVisibleCells().map((cell) => (
+                <TableCell
+                  key={cell.id}
+                  className={cn(
+                    cell.column.id === "Rank"
+                      ? "w-12"
+                      : cell.column.id === "Trader"
+                        ? "flex-1"
+                        : "flex-[0.5]"
+                  )}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        ) : (
+          <TableFallback text="No Trades Found" colSpan={columnsData.length} />
+        )}
+      </TableBody>
+    </Table>
   )
 }
 

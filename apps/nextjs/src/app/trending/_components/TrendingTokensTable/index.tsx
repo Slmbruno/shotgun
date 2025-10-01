@@ -91,8 +91,8 @@ const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
 
   return (
     <TableWrapper>
-      <table>
-        <TableHeader className="bg-card">
+      <Table>
+        <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
             <HeaderTableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -108,9 +108,7 @@ const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
             </HeaderTableRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
         <TableBody>
           {table.getRowModel().rows.length ? (
             table.getRowModel().rows.map((row) => (
