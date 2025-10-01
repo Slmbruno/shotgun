@@ -25,7 +25,7 @@ const TokenDiscoveryPage = () => {
   const toggleShowHidden = useBlacklistStore((s) => s.actions.toggleShowHidden)
 
   return (
-    <div className="mx-auto flex size-full flex-col p-2 lg:p-6">
+    <div className="mx-auto flex min-w-0 flex-1 flex-col p-2 lg:p-6">
       <div className="mb-4 flex items-center justify-between">
         <div className="hidden items-center gap-4 lg:flex">
           <h1 className="text-xl font-bold whitespace-nowrap">Trending Tokens</h1>

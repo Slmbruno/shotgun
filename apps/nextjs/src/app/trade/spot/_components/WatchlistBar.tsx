@@ -1,3 +1,5 @@
+"use client"
+
 import { useRouter } from "next/navigation"
 import { ArrowUpRight, StarIcon, X } from "lucide-react"
 
@@ -21,7 +23,7 @@ export const WatchlistBar = () => {
   const watchlist = useSpotTradingStore((s) => s.watchlist)
 
   return (
-    <div className="hidden h-10 items-center gap-x-3 border-y px-6 py-1 lg:flex">
+    <div className="top-header bg-background h-watchlist-bar fixed inset-x-0 z-10 hidden items-center gap-x-3 border-y px-6 lg:flex">
       <StarIcon className="stroke-primary-yellow fill-primary-yellow size-3" />
 
       {favoriteAssets.map((asset) => {

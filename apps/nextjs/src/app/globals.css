@@ -14,6 +14,7 @@
   --spacing-header: 52px;
   --spacing-footer: 36px;
   --spacing-mobile-header: 56px;
+  --spacing-watchlist-bar: 36px;
 }
 
 @layer base {

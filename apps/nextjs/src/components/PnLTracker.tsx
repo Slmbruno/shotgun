@@ -88,6 +88,7 @@ const Panel = ({
   }, [totalWalletBalances.totalSolAmount, pnlSol])
 
   const { formatCurrency } = useCurrencyFormatter()
+
   return (
     <>
       <div className="relative flex w-full items-center justify-between gap-2 px-2 py-1.5">

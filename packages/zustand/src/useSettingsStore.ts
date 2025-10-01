@@ -27,6 +27,7 @@ interface Actions {
   setTradeMode: (mode: "fixed" | "percent") => void
   setShowPnLTracker: (value: boolean) => void
   setShowWalletTracker: (value: boolean) => void
+  setWalletTrackerLayoutMode: (mode: "draggable" | "left" | "right") => void
 }
 
 export type TradingPreset = {
@@ -103,6 +104,7 @@ export interface SettingsStoreState {
   actions: Actions
   pnlTracker: boolean
   walletTracker: boolean
+  walletTrackerLayoutMode: "draggable" | "left" | "right"
 }
 
 export const DEFAULT_PRESET: TradingPresetSettings = {
@@ -140,6 +142,7 @@ const initialState: Omit<
   tradesPanel: true,
   pnlTracker: false,
   walletTracker: false,
+  walletTrackerLayoutMode: "draggable",
   showInstantTradingPanel: false,
   isMarketCap: true,
   tradeMode: "percent",
@@ -206,6 +209,7 @@ const useSettingsStore = create<SettingsStoreState>()(
               tradeMode?: "fixed" | "percent"
               pnlTracker?: boolean
               walletTracker?: boolean
+              walletTrackerLayoutMode?: "draggable" | "left" | "right"
             }
 
             set((state) => {
@@ -243,6 +247,9 @@ const useSettingsStore = create<SettingsStoreState>()(
               }
               if (typeof parsedSettings.walletTracker === "boolean") {
                 state.walletTracker = parsedSettings.walletTracker
+              }
+              if (parsedSettings.walletTrackerLayoutMode) {
+                state.walletTrackerLayoutMode = parsedSettings.walletTrackerLayoutMode
               }
               state.isLoading = false
               state.isInitialized = true
@@ -286,6 +293,7 @@ const useSettingsStore = create<SettingsStoreState>()(
             tradeMode: state.tradeMode,
             pnlTracker: state.pnlTracker,
             walletTracker: state.walletTracker,
+            walletTrackerLayoutMode: state.walletTrackerLayoutMode,
           }
 
           set((state) => {
@@ -452,6 +460,12 @@ const useSettingsStore = create<SettingsStoreState>()(
         setShowWalletTracker: (value: boolean) => {
           set((state) => {
             state.walletTracker = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setWalletTrackerLayoutMode: (mode: "draggable" | "left" | "right") => {
+          set((state) => {
+            state.walletTrackerLayoutMode = mode
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },

@@ -24,7 +24,7 @@ const TrenchesPage = () => {
   return (
     <TrenchesWebSocketClientProvider>
       <TopMoversWebSocketProvider>
-        <div className="mx-auto flex size-full flex-col gap-4 p-2 lg:p-6">
+        <div className="mx-auto flex min-w-0 flex-1 flex-col gap-4 p-2 lg:p-6">
           <div className="hidden items-center justify-between lg:flex">
             <MainTab
               className="w-fit"

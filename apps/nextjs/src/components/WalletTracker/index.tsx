@@ -5,7 +5,18 @@ import type { SyntheticListenerMap } from "@dnd-kit/core/dist/hooks/utilities"
 import React, { useMemo, useState } from "react"
 import { DndContext, useDraggable } from "@dnd-kit/core"
 import { restrictToWindowEdges } from "@dnd-kit/modifiers"
-import { Bell, Check, CircleUser, GripHorizontal, Plus, Search, X } from "lucide-react"
+import {
+  Bell,
+  Check,
+  CircleUser,
+  GripHorizontal,
+  PanelLeft,
+  PanelRight,
+  Plus,
+  Search,
+  SquareSquare,
+  X,
+} from "lucide-react"
 import { createPortal } from "react-dom"
 import { toast } from "sonner"
 
@@ -42,13 +53,24 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/Tooltip"
 import WalletsDropdown from "../WalletsDropdown"
 import CompactTradeBar from "./CompactTradeBar"
 
+const type = TraderType.SPOT
+
 export const WalletTrackerWidget = () => {
   const showWalletTracker = useSettingsStore((s) => s.walletTracker)
   const setShowWalletTracker = useSettingsStore((s) => s.actions.setShowWalletTracker)
 
   return showWalletTracker ? <WalletTracker onClose={() => setShowWalletTracker(false)} /> : null
 }
-const type = TraderType.SPOT
+
+export const WalletTrackerInline = () => {
+  const showWalletTracker = useSettingsStore((s) => s.walletTracker)
+  const layoutMode = useSettingsStore((s) => s.walletTrackerLayoutMode)
+  const setShowWalletTracker = useSettingsStore((s) => s.actions.setShowWalletTracker)
+
+  if (!showWalletTracker || layoutMode === "draggable") return null
+
+  return <WalletTrackerInlineContent onClose={() => setShowWalletTracker(false)} />
+}
 
 const MultiListSelect = ({
   lists,
@@ -145,18 +167,25 @@ const MultiListSelect = ({
 const Panel = ({
   dragHandleProps,
   onClose,
+  isInline = false,
 }: {
-  dragHandleProps: {
+  dragHandleProps?: {
     listeners: SyntheticListenerMap | undefined
     attributes: DraggableAttributes
   }
   onClose: () => void
+  isInline?: boolean
 }) => {
   const [selectedList, setSelectedList] = useState<FavoritesList | null>(null)
   const [selectedLists, setSelectedLists] = useState<Set<string>>(new Set())
   const [inputValue, setInputValue] = useState("")
   const [open, setOpen] = useState(false)
   const [tab, setTab] = useState<"favorites" | "live">("favorites")
+
+  const layoutMode = useSettingsStore((s) => s.walletTrackerLayoutMode)
+  const setLayoutMode = useSettingsStore((s) => s.actions.setWalletTrackerLayoutMode)
+
+  const { kols } = useKolsDataQuery(apiBaseUrl)
   const lists = useGetAllListsQuery(apiBaseUrl, { type })
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type })
   const { mutate: updateAllFavoritesMutation } = useUpdateAllFavoritesMutation(apiBaseUrl, { type })
@@ -164,8 +193,6 @@ const Panel = ({
     apiBaseUrl,
     { type }
   )
-
-  const { kols } = useKolsDataQuery(apiBaseUrl)
 
   const filteredFavorites = useMemo(() => {
     return favorites
@@ -251,15 +278,54 @@ const Panel = ({
           </Badge>
         </div>
 
-        <div
-          {...dragHandleProps.listeners}
-          {...dragHandleProps.attributes}
-          className="hover:bg-border-secondary/20 absolute top-0 right-1/2 translate-x-1/2 -translate-y-1 cursor-move rounded p-1"
-        >
-          <GripHorizontal size={16} className="stroke-foreground-tertiary" />
-        </div>
+        {!isInline && layoutMode === "draggable" && dragHandleProps && (
+          <div
+            className="size-full cursor-move"
+            {...dragHandleProps.listeners}
+            {...dragHandleProps.attributes}
+          >
+            <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1">
+              <GripHorizontal size={16} className="stroke-foreground-tertiary" />
+            </div>
+          </div>
+        )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-0">
+          <>
+            {layoutMode !== "left" && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" onClick={() => setLayoutMode("left")}>
+                    <PanelLeft size={12} className="stroke-foreground-secondary" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Dock to the left</TooltipContent>
+              </Tooltip>
+            )}
+
+            {layoutMode !== "right" && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" onClick={() => setLayoutMode("right")}>
+                    <PanelRight size={12} className="stroke-foreground-secondary" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Dock to the right</TooltipContent>
+              </Tooltip>
+            )}
+
+            {layoutMode !== "draggable" && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button variant="ghost" size="icon" onClick={() => setLayoutMode("draggable")}>
+                    <SquareSquare size={12} className="stroke-foreground-secondary" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Undock</TooltipContent>
+              </Tooltip>
+            )}
+          </>
+
           {tab === "favorites" && (
             <>
               <Tooltip>
@@ -446,17 +512,30 @@ function DraggablePanel({ onClose }: { onClose: () => void }) {
         isDragging ? "opacity-80" : ""
       }`}
     >
-      <Panel dragHandleProps={{ listeners, attributes }} onClose={onClose} />
+      <Panel dragHandleProps={{ listeners, attributes }} onClose={onClose} isInline={false} />
+    </div>
+  )
+}
+
+function WalletTrackerInlineContent({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="bg-card flex h-full flex-col items-center justify-center">
+      <Panel onClose={onClose} isInline={true} />
     </div>
   )
 }
 
 export default function WalletTracker({ onClose }: { onClose: () => void }) {
+  const layoutMode = useSettingsStore((s) => s.walletTrackerLayoutMode)
+
   const { position, isDragging, handleDragEnd, handleDragStart } = useDraggablePosition({
     panelWidth: 408,
     panelHeight: 500,
     localStorageKey: "wallet-tracker-position",
   })
+
+  // Only show draggable panel when in draggable mode
+  if (layoutMode !== "draggable") return null
 
   return (
     <DndContext

@@ -13,7 +13,7 @@ const FavoritesPage = () => {
   const [{ traderType }, setParams] = useFavoritesQueryState()
 
   return (
-    <div className="flex size-full flex-col lg:gap-3 lg:px-6 lg:pt-2 lg:pb-6">
+    <div className="flex min-w-0 flex-1 flex-col lg:gap-3 lg:px-6 lg:pt-2 lg:pb-6">
       <div className="flex items-center justify-between px-4">
         <MainTab
           role="trade-sheet-tab"

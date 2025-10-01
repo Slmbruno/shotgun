@@ -11,7 +11,7 @@ const SpotTraderPageClient = () => {
   const { address } = useParams<{ address: string }>()
 
   return (
-    <div className="mx-auto flex size-full max-w-[1550px] flex-col gap-2 pt-4 lg:gap-0 lg:p-5">
+    <div className="mx-auto flex max-w-[1550px] min-w-0 flex-1 flex-col gap-2 pt-4 lg:gap-0 lg:p-5">
       <SpotTraderHeader />
 
       <SpotTraderOverview />

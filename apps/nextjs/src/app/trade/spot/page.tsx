@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import { AlertTriangle, ArrowLeft, BarChartBig, ChevronDown, List, Table } from "lucide-react"
 import { parseAsString, parseAsStringEnum, useQueryState } from "nuqs"
 
-import { useFavoriteAssets } from "./hooks"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import BuySellWidget from "./_components/BuySellWidget"
@@ -15,7 +14,6 @@ import TokenInformation from "./_components/TokenInformation"
 import TradesPanel from "./_components/TradesPanel"
 import UserStats from "./_components/UserStats"
 import VolumeInsights from "./_components/VolumeInsights"
-import { WatchlistBar } from "./_components/WatchlistBar"
 import { Card } from "~/components/Card"
 import ResizableDiv from "~/components/ResizeableDiv"
 import { Button } from "~/components/ui"
@@ -56,7 +54,6 @@ function SpotTradingPageInner() {
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
   const { setShowTradesPanel } = useSettingsStore((s) => s.actions)
 
-  const [favoriteAssets] = useFavoriteAssets()
   const { subscribe, unsubscribe } = useWebsocketClient()
 
   const isDesktop = useIsDesktop()
@@ -111,12 +108,10 @@ function SpotTradingPageInner() {
   }, [isDesktop])
 
   return (
-    <div className="flex size-full flex-col">
-      {favoriteAssets.length > 0 && <WatchlistBar />}
-
+    <>
       {isDesktop ? (
-        <div className="grid size-full grid-cols-[minmax(700px,_1fr)_364px] gap-1 p-1">
-          <div className="flex h-full flex-1 flex-col gap-1">
+        <div className="grid min-w-0 flex-1 flex-grow grid-cols-[1fr_364px] gap-1 overflow-y-auto p-1">
+          <div className="flex h-full min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-col gap-1">
               <SpotTradeHeader />
 
@@ -193,7 +188,7 @@ function SpotTradingPageInner() {
             </div>
           </div>
 
-          <div className="hidden min-h-0 flex-col gap-1 lg:flex">
+          <div className="hidden min-h-0 min-w-0 flex-col gap-1 lg:flex">
             <UserStats tokenAddress={tokenAddress} />
             <BuySellWidget />
 
@@ -290,7 +285,7 @@ function SpotTradingPageInner() {
           Tables
         </button>
       </div>
-    </div>
+    </>
   )
 }
 
