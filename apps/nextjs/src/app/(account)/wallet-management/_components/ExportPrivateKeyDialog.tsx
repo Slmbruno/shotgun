@@ -137,10 +137,12 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
               <CopyButton text={isHyperliquid ? (hyperliquidData ?? "") : privateKeyString} />
             </div>
           </div>
-          <Badge variant="alert" size="lg" className="gap-2">
+          <Badge variant="alert" size="lg" className="justify-start gap-2">
             <AlertTriangle size={12} className="shrink-0" />
-            Warning: Your private keys grant you control over this wallet. DON’T SHARE IT and store
-            it securely.
+            <span>
+              Warning: Your private keys grant you control over this wallet.
+              <br /> DON’T SHARE IT and store it securely.
+            </span>
           </Badge>
         </DialogBody>
 
