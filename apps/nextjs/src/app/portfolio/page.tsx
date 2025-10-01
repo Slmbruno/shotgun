@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { parseAsString, parseAsStringEnum, useQueryStates } from "nuqs"
 
 import useWalletDataClient from "../trade/spot/_components/useWalletData"
@@ -27,18 +27,19 @@ const PortfolioPage = () => {
   const portfolioWallets = useAccountStore((s) => s.portfolioWallets)
   const { setPortfolioWallets } = useAccountStore((s) => s.actions)
 
-  const [selectedWallets, setSelectedWallets] = useState<string[]>(
-    wallet
-      ? [wallet]
-      : portfolioWallets.length > 0
-        ? portfolioWallets
-        : spotWallets.map((w) => w.address)
-  )
+  const [selectedWallets, setSelectedWallets] = useState<string[]>([])
 
-  console.log("wallet", wallet)
-  console.log("selectedWallets", selectedWallets)
-  console.log("portfolioWallets", portfolioWallets)
-  console.log("spotWallets", spotWallets)
+  // Update selectedWallets when dependencies change
+  useEffect(() => {
+    if (wallet) {
+      setSelectedWallets([wallet])
+    } else if (portfolioWallets.length > 0) {
+      setSelectedWallets(portfolioWallets)
+    } else if (spotWallets.length > 0) {
+      setSelectedWallets(spotWallets.map((w) => w.address))
+    }
+  }, [wallet, portfolioWallets, spotWallets])
+
   return (
     <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col gap-5 pt-4 lg:p-5">
       <div className="flex items-center justify-between px-4 lg:px-0">
