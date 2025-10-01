@@ -91,7 +91,7 @@ export default function TradeClient() {
   if (!derivedAsset) return null
 
   return (
-    <div className="flex size-full flex-col">
+    <div className="flex min-w-0 flex-1 flex-col">
       <div className="hidden items-center gap-x-3 border-y px-6 py-1 lg:flex">
         <StarIcon className="stroke-primary-yellow fill-primary-yellow size-3" />
 
@@ -147,8 +147,8 @@ export default function TradeClient() {
       </div>
 
       {isDesktop ? (
-        <div className="grid grid-cols-[minmax(700px,_1fr)_364px] gap-1 p-1">
-          <div className="flex h-full flex-1 flex-col gap-1">
+        <div className="grid min-w-0 flex-1 grid-cols-[1fr_364px] gap-1 overflow-y-auto p-1">
+          <div className="flex h-full min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-col gap-1">
               <PerpsTradeHeader asset={derivedAsset} />
 
