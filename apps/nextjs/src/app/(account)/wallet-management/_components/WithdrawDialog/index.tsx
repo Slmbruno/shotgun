@@ -13,7 +13,7 @@ import { useForm } from "react-hook-form"
 import { toast } from "sonner"
 import { z } from "zod"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSolPrice } from "@shotgun/hooks"
 import { useSolNativeTransferMutation } from "@shotgun/hooks/execution"
 
 import WalletSelectDropdown from "~/app/swap/_components/WalletSelectDropdown"
@@ -46,7 +46,7 @@ import { BlockchainRes } from "@shotgun/types/execution"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { executionApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import WalletSelectPopover from "./WalletSelectPopover"
 
 const SOL_FEE = 0.000005 // 5000 lamports
@@ -77,7 +77,8 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
   const solNativeTransferMutation = useSolNativeTransferMutation(executionApiBaseUrl)
   const { balancesByWallet } = useWalletDataClient()
   const totalSolAmount = balancesByWallet[fromWallet]?.solAmount ?? 0
-  const solValue = balancesByWallet[fromWallet]?.solValue ?? 0
+
+  const { data: solPrice } = useSolPrice(solanaApiBaseUrl)
 
   const withdrawSchema = useMemo(
     () =>
@@ -313,39 +314,35 @@ const WithdrawDialog = ({ wallet, icon = false }: Props) => {
                           </div>
 
                           <div className="flex items-center justify-between">
-                            {
-                              <>
-                                <div className="flex items-center gap-2">
-                                  <Image
-                                    src="/Solana.svg"
-                                    alt=""
-                                    className="size-6 shrink-0 rounded-full border"
-                                  />
-                                  SOL
-                                </div>
-                                <div>
-                                  <FormControl>
-                                    <Input
-                                      {...field}
-                                      type="text"
-                                      inputMode="numeric"
-                                      pattern="[0-9]*[.,]?[0-9]*"
-                                      max={totalSolAmount}
-                                      placeholder="0.00"
-                                      className="border-none hover:bg-transparent!"
-                                      inputClassname="text-3xl px-0 text-right"
-                                      onChange={(e) =>
-                                        field.onChange(parseInputValue(e.target.value, 9))
-                                      }
-                                    />
-                                  </FormControl>
-                                  <p className="text-foreground-tertiary mt-2 text-end text-xs">
-                                    {formatCurrency(Number(field.value) * solValue)}
-                                  </p>
-                                  {(touchedFields.amount || isSubmitted) && <FormMessage />}
-                                </div>
-                              </>
-                            }
+                            <div className="flex items-center gap-2">
+                              <Image
+                                src="/Solana.svg"
+                                alt=""
+                                className="size-6 shrink-0 rounded-full border"
+                              />
+                              SOL
+                            </div>
+                            <div>
+                              <FormControl>
+                                <Input
+                                  {...field}
+                                  type="text"
+                                  inputMode="numeric"
+                                  pattern="[0-9]*[.,]?[0-9]*"
+                                  max={totalSolAmount}
+                                  placeholder="0.00"
+                                  className="border-none hover:bg-transparent!"
+                                  inputClassname="text-3xl px-0 text-right"
+                                  onChange={(e) =>
+                                    field.onChange(parseInputValue(e.target.value, 9))
+                                  }
+                                />
+                              </FormControl>
+                              <p className="text-foreground-tertiary mt-2 text-end text-xs">
+                                {formatCurrency(Number(field.value) * (solPrice?.price ?? 0))}
+                              </p>
+                              {(touchedFields.amount || isSubmitted) && <FormMessage />}
+                            </div>
                           </div>
                         </section>
                       </FormItem>
