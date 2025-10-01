@@ -1,3 +1,5 @@
+"use client"
+
 import React, { useMemo, useState } from "react"
 import { BookmarkX, Trash } from "lucide-react"
 import { BLACKLIST_LIMIT } from "node_modules/@shotgun/zustand/src/useBlacklistStore"

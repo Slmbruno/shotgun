@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 
-import TopMover from "~/app/trenches/_components/TopMover"
+import TopMover from "~/app/top-movers/_components/TopMover"
 
 import { MarketCapTier } from "@shotgun/types/top-movers"
 import { cn } from "@shotgun/utils"

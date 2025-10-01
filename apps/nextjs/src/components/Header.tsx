@@ -4,11 +4,9 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
-  Activity,
   AlignHorizontalDistributeCenter,
   CircleDollarSign,
   Coins,
-  Flag,
   Gift,
   Layers2,
   Link2,
@@ -170,36 +168,17 @@ const Header = () => {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <Link href="/trenches">
-                  <NavigationMenuTrigger
-                    className={cn(navigationMenuTriggerStyle(), {
-                      "text-primary!": startPath === "trenches",
-                    })}
-                  >
-                    Trenches
-                  </NavigationMenuTrigger>
-                </Link>
-                <FeatureEnabled featureFlag="QA_TESTING">
-                  <NavigationMenuContent>
-                    <ul className="grid w-[190px] gap-4">
-                      <li>
-                        <NavigationMenuLink asChild>
-                          <Link href="/trenches">
-                            Trenches <Activity size={16} />
-                          </Link>
-                        </NavigationMenuLink>
-                        <NavigationMenuLink asChild>
-                          <Link href="/trenches?view=Top+Movers">
-                            Top Movers <Flag size={16} />
-                          </Link>
-                        </NavigationMenuLink>
-                      </li>
-                    </ul>
-                  </NavigationMenuContent>
-                </FeatureEnabled>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(navigationMenuTriggerStyle(), {
+                    "text-primary!": startPath === "trenches",
+                  })}
+                >
+                  <Link href="/trenches">Trenches</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
 
-              <NavigationMenuItem>
+              {/* <NavigationMenuItem>
                 <NavigationMenuLink
                   asChild
                   className={cn(navigationMenuTriggerStyle(), {
@@ -207,6 +186,17 @@ const Header = () => {
                   })}
                 >
                   <Link href="/trending">Trending</Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem> */}
+
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(navigationMenuTriggerStyle(), {
+                    "text-primary!": startPath === "top-movers",
+                  })}
+                >
+                  <Link href="/top-movers">Top Movers</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
 

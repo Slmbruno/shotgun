@@ -8,7 +8,7 @@ import XIcon from "public/socials/XIcon"
 
 import { useDateFormatter } from "@shotgun/hooks"
 
-import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
+import TradePresetsDialog from "~/app/_trending/_components/TradePresetsDialog"
 
 import { TimezoneId, timezoneMapping } from "@shotgun/constants"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"

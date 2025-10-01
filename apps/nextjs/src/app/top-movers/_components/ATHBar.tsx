@@ -41,6 +41,7 @@ const ATHBar = ({ athPercent, athMarketCap }: ATHBarProps) => {
         </Tooltip>
         {isNearAllTimeHigh && <ATHSparkler percent={percent} />}
       </div>
+
       <span className="flex min-w-[80px] items-center justify-end text-xs">
         <span className="text-foreground-tertiary">ATH&nbsp;</span>
         <span className="font-bold">

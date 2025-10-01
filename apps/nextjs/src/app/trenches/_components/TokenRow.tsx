@@ -3,9 +3,9 @@ import React, { useEffect, useMemo } from "react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
+import BuyCell from "~/app/_trending/_components/TrendingTokensTable/BuyCell"
+import ATHBar from "~/app/top-movers/_components/ATHBar"
 import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
-import ATHBar from "~/app/trenches/_components/ATHBar"
-import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 
 import { TopMoverData } from "@shotgun/types/top-movers"
 import { TrenchData } from "@shotgun/types/trenches"

@@ -1,3 +1,5 @@
+"use client"
+
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react"
 import * as Ably from "ably"
 import { useAbly } from "ably/react"

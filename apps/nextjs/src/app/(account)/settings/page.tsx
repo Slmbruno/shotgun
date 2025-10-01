@@ -9,7 +9,7 @@ import { useUpdateUserSettingsMutation } from "@shotgun/hooks/account"
 import { useAffiliateQuery } from "@shotgun/hooks/affiliates"
 
 import CurrenciesDialog from "./_components/CurrenciesDialog"
-import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
+import TradePresetsDialog from "~/app/_trending/_components/TradePresetsDialog"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button, Image, Separator, Switch, TabSwitch } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"

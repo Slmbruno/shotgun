@@ -2,10 +2,10 @@
 
 import React, { useMemo } from "react"
 
+import TradeBar from "~/app/_trending/_components/TradeBar"
 import TokenList from "~/app/trenches/_components/TokenList"
 import TokenRow from "~/app/trenches/_components/TokenRow"
 import TrenchFiltersDialog from "~/app/trenches/_components/TrenchFiltersDialog"
-import TradeBar from "~/app/trending/_components/TradeBar"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"

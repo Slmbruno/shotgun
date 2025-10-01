@@ -13,10 +13,10 @@ import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/fav
 import useWalletTradesQuery from "~/app/traders/spot/[address]/_hooks/useWalletTradesQuery"
 
 import { validateTradeKind } from "../../spot/[address]/_components/TraderActivityTable"
+import BuyCell from "~/app/_trending/_components/TrendingTokensTable/BuyCell"
 import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
 import AmountCell from "~/app/trade/spot/_components/TradesPanel/AmountCell"
 import AmountHeader from "~/app/trade/spot/_components/TradesPanel/AmountHeader"
-import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import { Cell } from "~/components/tableCells"
 import { Image, Skeleton } from "~/components/ui"
 import {

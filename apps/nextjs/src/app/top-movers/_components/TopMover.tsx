@@ -2,15 +2,15 @@
 
 import React from "react"
 
-import TradeBar from "~/app/trending/_components/TradeBar"
+import useTopMoversStore from "../_hooks/useTopMoversStore"
+import useTopMoversWebSocket from "../_hooks/useTopMoversWebSocket"
+
+import TokenList from "../../trenches/_components/TokenList"
+import TokenRow from "../../trenches/_components/TokenRow"
+import TradeBar from "~/app/_trending/_components/TradeBar"
 
 import { MarketCapTier } from "@shotgun/types/top-movers"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
-
-import useTopMoversStore from "~/app/trenches/useTopMoversStore"
-import useTopMoversWebSocket from "~/app/trenches/useTopMoversWebSocket"
-import TokenList from "./TokenList"
-import TokenRow from "./TokenRow"
 
 type Props = {
   title: string

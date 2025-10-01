@@ -4,8 +4,8 @@ import React from "react"
 import Image from "next/image"
 import { Zap } from "lucide-react"
 
+import TradePresetsDialog from "~/app/_trending/_components/TradePresetsDialog"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
-import TradePresetsDialog from "~/app/trending/_components/TradePresetsDialog"
 import { Button, Input } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 

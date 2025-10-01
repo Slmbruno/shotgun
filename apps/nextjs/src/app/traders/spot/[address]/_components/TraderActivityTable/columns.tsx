@@ -1,8 +1,8 @@
 import { createColumnHelper } from "@tanstack/react-table"
 
+import BuyCell from "~/app/_trending/_components/TrendingTokensTable/BuyCell"
 import AmountCell from "~/app/trade/spot/_components/TradesPanel/AmountCell"
 import AmountHeader from "~/app/trade/spot/_components/TradesPanel/AmountHeader"
-import BuyCell from "~/app/trending/_components/TrendingTokensTable/BuyCell"
 import { AgeCell, AgeHeader } from "~/components/AgeCell"
 import Identicon from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
