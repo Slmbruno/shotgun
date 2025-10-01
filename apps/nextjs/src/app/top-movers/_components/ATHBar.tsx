@@ -15,7 +15,6 @@ type ATHBarProps = {
 
 const ATHBar = ({ athPercent, athMarketCap }: ATHBarProps) => {
   const { formatCurrency } = useCurrencyFormatter()
-
   const percent = Math.min(100, Math.max(0, athPercent))
   const isGoldenZone = percent > 90
   const isNearAllTimeHigh = percent > 99
@@ -26,12 +25,16 @@ const ATHBar = ({ athPercent, athMarketCap }: ATHBarProps) => {
         <Tooltip>
           <TooltipTrigger asChild>
             <div
-              className={cn("relative h-full overflow-hidden rounded-full", {
-                "bg-primary-green": !isGoldenZone,
-                "bg-[repeating-linear-gradient(45deg,#E2AC4B_0px,#E2AC4B_4px,#E1BA86_4px,#E1BA86_8px,#B27520_8px,#B27520_12px,#E2AC4B_12px)] bg-[length:12px_12px]":
-                  isGoldenZone,
-                "animate-[barber-pole-spin_0.1s_linear_infinite]": isNearAllTimeHigh,
-              })}
+              className={cn(
+                "relative h-full overflow-hidden rounded-full",
+                "motion-safe:transition-[width] motion-safe:duration-700 motion-safe:ease-out",
+                {
+                  "bg-primary-green": !isGoldenZone,
+                  "bg-[repeating-linear-gradient(45deg,#E2AC4B_0px,#E2AC4B_4px,#E1BA86_4px,#E1BA86_8px,#B27520_8px,#B27520_12px,#E2AC4B_12px)] bg-[length:12px_12px]":
+                    isGoldenZone,
+                  "animate-[barber-pole-spin_0.1s_linear_infinite]": isNearAllTimeHigh,
+                }
+              )}
               style={{ width: `${percent}%` }}
             ></div>
           </TooltipTrigger>

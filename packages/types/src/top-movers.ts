@@ -11,6 +11,7 @@ export type TopMoverData = TrenchData & {
   ath_price: number
   ath_market_cap: number
   lastUpdate?: number // timestamp, updated on backend update
+  originalScore?: number // to keep track of the original score before decay
 }
 
 export type TokensByTier = Record<MarketCapTier, TopMoverData[]>

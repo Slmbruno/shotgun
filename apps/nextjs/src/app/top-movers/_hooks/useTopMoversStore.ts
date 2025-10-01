@@ -80,11 +80,17 @@ const mapTokensByTier = (
   }
 }
 
-function sortTierArray(tokens: TopMoverData[]): TopMoverData[] {
-  return tokens.sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 50)
-}
-
 const DECAY_RATE = 10
+const SCORE_FLOOR_MULTIPLIER = 0.5
+const LAST_UPDATE_THRESHOLD = 60 * 5 // backend removes stale tokens after 3 minutes, we use 5 minutes here to be safe
+
+function sortTierArray(tokens: TopMoverData[]): TopMoverData[] {
+  const sortedTokens = tokens.sort((a, b) => Number(b.score) - Number(a.score))
+  const filteredTokens = sortedTokens.filter((token) =>
+    token.lastUpdate ? token.lastUpdate > Date.now() / 1000 - LAST_UPDATE_THRESHOLD : false
+  )
+  return filteredTokens
+}
 
 const useTopMoversStore = create<TopMoversStoreState>()(
   devtools(
@@ -116,6 +122,7 @@ const useTopMoversStore = create<TopMoversStoreState>()(
                 Object.values(data).forEach((tokens) => {
                   tokens.forEach((token) => {
                     token.lastUpdate = Math.floor(Date.now() / 1000)
+                    token.originalScore = Number(token.score)
                   })
                 })
                 state.tokensByTier = data
@@ -142,6 +149,7 @@ const useTopMoversStore = create<TopMoversStoreState>()(
               return {
                 ...updatedToken,
                 lastUpdate: Math.floor(Date.now() / 1000),
+                originalScore: Number(updatedToken.score),
               }
             })
           })
@@ -176,6 +184,7 @@ const useTopMoversStore = create<TopMoversStoreState>()(
                 state.tokensByTier[newTier].push({
                   ...token,
                   lastUpdate: Math.floor(Date.now() / 1000),
+                  originalScore: Number(token.score),
                 })
                 continue
               }
@@ -187,6 +196,7 @@ const useTopMoversStore = create<TopMoversStoreState>()(
               state.tokensByTier[newTier][tierIndex] = {
                 ...token,
                 lastUpdate: Math.floor(Date.now() / 1000),
+                originalScore: Number(token.score),
               }
             }
 
@@ -208,7 +218,10 @@ const useTopMoversStore = create<TopMoversStoreState>()(
               if (secondsElapsed <= 0) return token
               return {
                 ...token,
-                score: (token.score || 0) - DECAY_RATE * secondsElapsed,
+                score: Math.max(
+                  Number(token.originalScore) * SCORE_FLOOR_MULTIPLIER,
+                  Number(token.score) - DECAY_RATE * secondsElapsed
+                ),
                 lastUpdate: now,
               }
             })

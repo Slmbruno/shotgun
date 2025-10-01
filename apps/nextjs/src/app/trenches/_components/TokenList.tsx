@@ -60,18 +60,20 @@ const TokenListInner = <T extends TrenchData | TopMoverData>({
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">
       <div className="bg-card flex flex-shrink-0 items-center justify-between border-b py-3 pr-2 pl-4">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2 pr-2">
           {titleTooltip ? (
             <Tooltip>
               <TooltipTrigger asChild>
-                <h1 className="cursor-help font-medium lg:text-base">{title}</h1>
+                <h1 className="min-w-0 flex-1 cursor-help truncate font-medium lg:text-base">
+                  {title}
+                </h1>
               </TooltipTrigger>
               <TooltipContent sideOffset={4} className="w-xs">
                 {titleTooltip}
               </TooltipContent>
             </Tooltip>
           ) : (
-            <h1 className="font-medium lg:text-base">{title}</h1>
+            <h1 className="min-w-0 flex-1 truncate font-medium lg:text-base">{title}</h1>
           )}
           <WebsocketStatusButton isPaused={isPausedFlag} />
         </div>
