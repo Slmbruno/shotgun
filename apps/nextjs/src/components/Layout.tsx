@@ -1,5 +1,7 @@
 import React from "react"
 
+import { TopMoversWidget } from "../app/top-movers/_components/TopMoversWidget"
+import { TrenchesWidget } from "../app/trenches/_components/TrenchesWidget"
 import { WatchlistBar } from "~/app/trade/spot/_components/WatchlistBar"
 
 import AuthenticationOverlay from "./AuthenticationOverlay"
@@ -22,6 +24,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <div className="relative mt-[calc(var(--spacing-mobile-header)+var(--spacing-watchlist-bar))] h-[calc(100vh-(var(--spacing-mobile-header))] overflow-auto lg:mt-[calc(var(--spacing-header)+var(--spacing-watchlist-bar))] lg:h-[calc(100vh-(var(--spacing-footer))-var(--spacing-header)-var(--spacing-watchlist-bar)))]">
           <PnlTrackerWidget />
           <WalletTrackerWidget />
+          <TrenchesWidget />
+          <TopMoversWidget />
 
           <PanelsWrapper>{children}</PanelsWrapper>
         </div>

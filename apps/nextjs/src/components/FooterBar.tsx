@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { useAbly, useConnectionStateListener } from "ably/react"
-import { LineChart, Settings2, Wallet } from "lucide-react"
+import { Activity, ChartBar, LineChart, Settings2, Wallet } from "lucide-react"
 import DiscordIcon from "public/socials/DiscordIcon"
 import XIcon from "public/socials/XIcon"
 
@@ -44,6 +44,12 @@ const FooterBar = () => {
 
   const showWalletTracker = useSettingsStore((s) => s.walletTracker)
   const setShowWalletTracker = useSettingsStore((s) => s.actions.setShowWalletTracker)
+
+  const showTrenches = useSettingsStore((s) => s.trenches)
+  const setShowTrenches = useSettingsStore((s) => s.actions.setShowTrenches)
+
+  const showTopMovers = useSettingsStore((s) => s.topMovers)
+  const setShowTopMovers = useSettingsStore((s) => s.actions.setShowTopMovers)
 
   const { timeZone, setTimeZone } = useDateFormatter()
 
@@ -94,6 +100,26 @@ const FooterBar = () => {
         >
           <Wallet size={12} />
           Wallet Tracker
+        </Button>
+
+        <Button
+          size="sm"
+          variant="ghost"
+          className={cn({ "text-foreground": showTrenches })}
+          onClick={() => setShowTrenches(!showTrenches)}
+        >
+          <Activity size={12} />
+          Trenches
+        </Button>
+
+        <Button
+          size="sm"
+          variant="ghost"
+          className={cn({ "text-foreground": showTopMovers })}
+          onClick={() => setShowTopMovers(!showTopMovers)}
+        >
+          <ChartBar size={12} />
+          Top Movers
         </Button>
       </div>
 

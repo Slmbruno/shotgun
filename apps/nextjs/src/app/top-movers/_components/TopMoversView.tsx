@@ -14,21 +14,19 @@ interface TopMoversViewProps {
   className?: string
 }
 
-function getTooltipText(marketCap: string) {
+export function getTooltipText(marketCap: string) {
   return `Tokens ${marketCap} market cap are ranked according to Shotgun's algorithm to improve your chances of buying the next moonshots.`
 }
 
 const TopMoversView = ({ className }: TopMoversViewProps) => {
-  const [topMoversMobileView, setTopMoversMobileView] = useState<"small" | "medium" | "large">(
-    "small"
-  )
+  const [topMoversMobileView, setTopMoversMobileView] = useState<MarketCapTier>(MarketCapTier.SMALL)
 
   const isDesktop = useIsDesktop()
 
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
       <div className="flex min-h-0 flex-1 gap-5">
-        {(isDesktop || topMoversMobileView === "small") && (
+        {(isDesktop || topMoversMobileView === MarketCapTier.SMALL) && (
           <TopMover
             title="Small Cap <$50k"
             titleTooltip={getTooltipText("below $50k")}
@@ -37,7 +35,7 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
           />
         )}
 
-        {(isDesktop || topMoversMobileView === "medium") && (
+        {(isDesktop || topMoversMobileView === MarketCapTier.MEDIUM) && (
           <TopMover
             title="Medium Cap $50k-$500k"
             titleTooltip={getTooltipText("between $50k and $500k")}
@@ -46,7 +44,7 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
           />
         )}
 
-        {(isDesktop || topMoversMobileView === "large") && (
+        {(isDesktop || topMoversMobileView === MarketCapTier.LARGE) && (
           <TopMover
             title="Large Cap >$500k"
             titleTooltip={getTooltipText("above $500k")}
@@ -60,9 +58,9 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            topMoversMobileView === "small" && "text-primary"
+            topMoversMobileView === MarketCapTier.SMALL && "text-primary"
           )}
-          onClick={() => setTopMoversMobileView("small")}
+          onClick={() => setTopMoversMobileView(MarketCapTier.SMALL)}
         >
           Small
         </button>
@@ -70,9 +68,9 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            topMoversMobileView === "medium" && "text-primary"
+            topMoversMobileView === MarketCapTier.MEDIUM && "text-primary"
           )}
-          onClick={() => setTopMoversMobileView("medium")}
+          onClick={() => setTopMoversMobileView(MarketCapTier.MEDIUM)}
         >
           Medium
         </button>
@@ -80,9 +78,9 @@ const TopMoversView = ({ className }: TopMoversViewProps) => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            topMoversMobileView === "large" && "text-primary"
+            topMoversMobileView === MarketCapTier.LARGE && "text-primary"
           )}
-          onClick={() => setTopMoversMobileView("large")}
+          onClick={() => setTopMoversMobileView(MarketCapTier.LARGE)}
         >
           Large
         </button>

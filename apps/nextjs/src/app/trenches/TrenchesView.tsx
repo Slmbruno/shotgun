@@ -15,16 +15,14 @@ interface TrenchesViewProps {
 }
 
 const TrenchesView = ({ className }: TrenchesViewProps) => {
-  const [trenchesMobileView, setTrenchesMobileView] = useState<"new" | "graduating" | "graduated">(
-    "new"
-  )
+  const [trenchesMobileView, setTrenchesMobileView] = useState<CurveStatus>(CurveStatus.LATEST)
 
   const isDesktop = useIsDesktop()
 
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
       <div className="flex min-h-0 flex-1 gap-5">
-        {(isDesktop || trenchesMobileView === "new") && (
+        {(isDesktop || trenchesMobileView === CurveStatus.LATEST) && (
           <Trench
             title="New Pairs"
             pageKey={TPageKey.TRENCHES_NEW}
@@ -32,7 +30,7 @@ const TrenchesView = ({ className }: TrenchesViewProps) => {
           />
         )}
 
-        {(isDesktop || trenchesMobileView === "graduating") && (
+        {(isDesktop || trenchesMobileView === CurveStatus.GRADUATING) && (
           <Trench
             title="Graduating"
             pageKey={TPageKey.TRENCHES_GRADUATING}
@@ -40,7 +38,7 @@ const TrenchesView = ({ className }: TrenchesViewProps) => {
           />
         )}
 
-        {(isDesktop || trenchesMobileView === "graduated") && (
+        {(isDesktop || trenchesMobileView === CurveStatus.GRADUATED) && (
           <Trench
             title="Graduated"
             pageKey={TPageKey.TRENCHES_GRADUATED}
@@ -53,9 +51,9 @@ const TrenchesView = ({ className }: TrenchesViewProps) => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            trenchesMobileView === "new" && "text-primary"
+            trenchesMobileView === CurveStatus.LATEST && "text-primary"
           )}
-          onClick={() => setTrenchesMobileView("new")}
+          onClick={() => setTrenchesMobileView(CurveStatus.LATEST)}
         >
           New Pairs
         </button>
@@ -63,9 +61,9 @@ const TrenchesView = ({ className }: TrenchesViewProps) => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            trenchesMobileView === "graduating" && "text-primary"
+            trenchesMobileView === CurveStatus.GRADUATING && "text-primary"
           )}
-          onClick={() => setTrenchesMobileView("graduating")}
+          onClick={() => setTrenchesMobileView(CurveStatus.GRADUATING)}
         >
           Graduating
         </button>
@@ -73,9 +71,9 @@ const TrenchesView = ({ className }: TrenchesViewProps) => {
         <button
           className={cn(
             "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            trenchesMobileView === "graduated" && "text-primary"
+            trenchesMobileView === CurveStatus.GRADUATED && "text-primary"
           )}
-          onClick={() => setTrenchesMobileView("graduated")}
+          onClick={() => setTrenchesMobileView(CurveStatus.GRADUATED)}
         >
           Graduated
         </button>

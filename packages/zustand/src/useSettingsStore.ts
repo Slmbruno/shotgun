@@ -28,6 +28,10 @@ interface Actions {
   setShowPnLTracker: (value: boolean) => void
   setShowWalletTracker: (value: boolean) => void
   setWalletTrackerLayoutMode: (mode: "draggable" | "left" | "right") => void
+  setShowTrenches: (value: boolean) => void
+  setTrenchesLayoutMode: (mode: "draggable" | "left" | "right") => void
+  setShowTopMovers: (value: boolean) => void
+  setTopMoversLayoutMode: (mode: "draggable" | "left" | "right") => void
 }
 
 export type TradingPreset = {
@@ -103,8 +107,12 @@ export interface SettingsStoreState {
   isInitialized: boolean
   actions: Actions
   pnlTracker: boolean
+  trenches: boolean
+  topMovers: boolean
   walletTracker: boolean
   walletTrackerLayoutMode: "draggable" | "left" | "right"
+  trenchesLayoutMode: "draggable" | "left" | "right"
+  topMoversLayoutMode: "draggable" | "left" | "right"
 }
 
 export const DEFAULT_PRESET: TradingPresetSettings = {
@@ -142,7 +150,11 @@ const initialState: Omit<
   tradesPanel: true,
   pnlTracker: false,
   walletTracker: false,
+  trenches: false,
+  topMovers: false,
   walletTrackerLayoutMode: "draggable",
+  trenchesLayoutMode: "draggable",
+  topMoversLayoutMode: "draggable",
   showInstantTradingPanel: false,
   isMarketCap: true,
   tradeMode: "percent",
@@ -209,7 +221,11 @@ const useSettingsStore = create<SettingsStoreState>()(
               tradeMode?: "fixed" | "percent"
               pnlTracker?: boolean
               walletTracker?: boolean
+              trenches?: boolean
+              topMovers?: boolean
               walletTrackerLayoutMode?: "draggable" | "left" | "right"
+              trenchesLayoutMode?: "draggable" | "left" | "right"
+              topMoversLayoutMode?: "draggable" | "left" | "right"
             }
 
             set((state) => {
@@ -248,8 +264,20 @@ const useSettingsStore = create<SettingsStoreState>()(
               if (typeof parsedSettings.walletTracker === "boolean") {
                 state.walletTracker = parsedSettings.walletTracker
               }
+              if (typeof parsedSettings.trenches === "boolean") {
+                state.trenches = parsedSettings.trenches
+              }
+              if (typeof parsedSettings.topMovers === "boolean") {
+                state.topMovers = parsedSettings.topMovers
+              }
               if (parsedSettings.walletTrackerLayoutMode) {
                 state.walletTrackerLayoutMode = parsedSettings.walletTrackerLayoutMode
+              }
+              if (parsedSettings.trenchesLayoutMode) {
+                state.trenchesLayoutMode = parsedSettings.trenchesLayoutMode
+              }
+              if (parsedSettings.topMoversLayoutMode) {
+                state.topMoversLayoutMode = parsedSettings.topMoversLayoutMode
               }
               state.isLoading = false
               state.isInitialized = true
@@ -293,7 +321,11 @@ const useSettingsStore = create<SettingsStoreState>()(
             tradeMode: state.tradeMode,
             pnlTracker: state.pnlTracker,
             walletTracker: state.walletTracker,
+            trenches: state.trenches,
+            topMovers: state.topMovers,
             walletTrackerLayoutMode: state.walletTrackerLayoutMode,
+            trenchesLayoutMode: state.trenchesLayoutMode,
+            topMoversLayoutMode: state.topMoversLayoutMode,
           }
 
           set((state) => {
@@ -463,9 +495,33 @@ const useSettingsStore = create<SettingsStoreState>()(
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
+        setShowTrenches: (value: boolean) => {
+          set((state) => {
+            state.trenches = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setShowTopMovers: (value: boolean) => {
+          set((state) => {
+            state.topMovers = value
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
         setWalletTrackerLayoutMode: (mode: "draggable" | "left" | "right") => {
           set((state) => {
             state.walletTrackerLayoutMode = mode
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setTrenchesLayoutMode: (mode: "draggable" | "left" | "right") => {
+          set((state) => {
+            state.trenchesLayoutMode = mode
+          })
+          setTimeout(() => void get().actions.saveSettings(), 0)
+        },
+        setTopMoversLayoutMode: (mode: "draggable" | "left" | "right") => {
+          set((state) => {
+            state.topMoversLayoutMode = mode
           })
           setTimeout(() => void get().actions.saveSettings(), 0)
         },
