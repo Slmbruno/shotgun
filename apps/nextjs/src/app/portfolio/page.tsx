@@ -35,6 +35,10 @@ const PortfolioPage = () => {
         : spotWallets.map((w) => w.address)
   )
 
+  console.log("wallet", wallet)
+  console.log("selectedWallets", selectedWallets)
+  console.log("portfolioWallets", portfolioWallets)
+  console.log("spotWallets", spotWallets)
   return (
     <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col gap-5 pt-4 lg:p-5">
       <div className="flex items-center justify-between px-4 lg:px-0">
