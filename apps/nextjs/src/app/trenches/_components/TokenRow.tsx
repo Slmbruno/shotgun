@@ -107,11 +107,17 @@ const TokenRow = ({
       const buysDiff = Math.max(0, (data.buys || 0) - (prev.buys || 0))
       const sellsDiff = Math.max(0, (data.sells || 0) - (prev.sells || 0))
 
+      const timeouts = [0, 100, 200, 300, 400, 600, 900, 1500]
+
       if (buysDiff > 0 || sellsDiff > 0) {
-        txBatch([
-          { side: "buy", count: Math.min(buysDiff, 4) },
-          { side: "sell", count: Math.min(sellsDiff, 4) },
-        ])
+        for (const timeout of timeouts) {
+          setTimeout(() => {
+            txBatch([
+              { side: "buy", count: Math.min(buysDiff, 4) },
+              { side: "sell", count: Math.min(sellsDiff, 4) },
+            ])
+          }, timeout)
+        }
       }
     }
     prevDataRef.current = data
