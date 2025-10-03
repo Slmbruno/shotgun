@@ -25,7 +25,6 @@ export const columns = [
     cell: ({ row }) => <p>{row.original.trade_count}</p>,
   }),
   columnHelper.accessor("last_closed_trade", {
-    id: "Last Trade",
     header: "Last Trade",
     cell: ({ row }) => (
       <p>
