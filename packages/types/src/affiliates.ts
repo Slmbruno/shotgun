@@ -31,7 +31,7 @@ export type AffiliateInfo = {
 
 export type UserReferralStats = {
   address: string | null
-  user_registered: number
+  users_registered: number
   total_orders: number
   total_volume: number
   total_fees: number

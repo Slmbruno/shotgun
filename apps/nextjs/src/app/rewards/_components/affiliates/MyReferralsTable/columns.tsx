@@ -24,7 +24,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Users",
-    cell: ({ row }) => <p>{formatAmount(row.original.user_registered, { decimals: 0 })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.users_registered, { decimals: 0 })}</p>,
   }),
 
   columnHelper.display({
