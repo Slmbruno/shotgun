@@ -1,18 +1,17 @@
 import { useQueries } from "@tanstack/react-query"
 
 import { UserTradeForChart } from "@shotgun/types/account"
-import { SpotTransaction } from "@shotgun/types/spot"
+import { WalletTrade } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { queryKeys } from "./queryKeys"
 
-export type APIWalletTrade = SpotTransaction & {
-  pools: string[]
+export type APIWalletTradeWithTokenAddress = WalletTrade & {
+  tokenAddress: string
 }
 
-export type APIWalletTradeWithTokenAddress = APIWalletTrade & { tokenAddress: string }
 export type WalletTradesResponse = {
-  trades: APIWalletTrade[]
+  trades: WalletTrade[]
   next_cursor: string | null
   has_next_page: boolean
 }

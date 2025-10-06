@@ -94,6 +94,10 @@ export type SpotTransaction = {
   program: string
 }
 
+export type WalletTrade = SpotTransaction & {
+  pools: string[]
+}
+
 type IntervalStats = {
   vb: number // volume buy
   vs: number // volume sell

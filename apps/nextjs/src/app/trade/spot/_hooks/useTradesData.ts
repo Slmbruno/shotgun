@@ -3,14 +3,13 @@ import { useQuery } from "@tanstack/react-query"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import useMultipleUserTokenTransactionsQuery, {
-  APIWalletTrade,
   WalletTradesResponse,
 } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import { TradesFilter } from "../_components/AllTradesTable"
 
 import { TraderType } from "@shotgun/types"
-import { SpotTransaction } from "@shotgun/types/spot"
+import { SpotTransaction, WalletTrade } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -92,7 +91,7 @@ export const useTradesData = (filter: TradesFilter) => {
   const yourTrades = useMemo<SpotTradingTradeWithMaxValue[]>(() => {
     if (!currentTokenAddress) return []
 
-    const txs: APIWalletTrade[] = []
+    const txs: WalletTrade[] = []
 
     for (const wallet of activeWallets) {
       const walletTxs = userTransactions[wallet]?.[currentTokenAddress]
