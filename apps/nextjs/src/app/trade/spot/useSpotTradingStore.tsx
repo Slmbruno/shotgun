@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
-import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
+import { SpotTradesResponse } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import { PoolStats, PoolStatsTimeframe, SpotTransaction } from "@shotgun/types/spot"
 import {
@@ -39,10 +39,7 @@ type PoolVolumeStats = {
 type WalletAddress = string
 type TokenAddress = string
 
-type UserTransactions = Record<
-  WalletAddress,
-  Record<TokenAddress, APIWalletTradeWithTokenAddress[]>
->
+type UserTransactions = Record<WalletAddress, Record<TokenAddress, SpotTransaction[]>>
 
 interface SpotTradingState {
   currentTokenAddress: string | null
@@ -101,7 +98,7 @@ interface SpotTradingState {
     updatePrice: (tokenAddress: string, price: number) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
 
-    addUserTransactions: (txs: APIWalletTradeWithTokenAddress[]) => void
+    addUserTransactions: (txs: SpotTransaction[]) => void
     updateTokenFees: (tokenAddress: string, fees: TokenFees) => void
     updateVolumeInsights: (tokenAddress: string, volumeInsights: PoolStats) => void
 
@@ -383,10 +380,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           try {
             const url = new URL(`${solanaApiBaseUrl}/tokens/${tokenAddress}/trades/main-pool`)
             const res = await fetch(url.toString())
-            const data = await handleApiResponse<{
-              trades: SpotTransaction[]
-              cursor: number | null
-            } | null>(res)
+            const data = await handleApiResponse<SpotTradesResponse | null>(res)
 
             set((state) => {
               state.transactions = data?.trades ?? []
@@ -623,7 +617,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           set((state) => {
             txs.forEach((tx) => {
               const wallet = tx.wallet
-              const token = tx.tokenAddress
+              const token = tx.token_address
 
               if (!state.userTransactions[wallet]) {
                 state.userTransactions[wallet] = {}

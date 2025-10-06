@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import { useMultipleUserTokenTransactionsQuery } from "@shotgun/hooks/account"
-import { APIWalletTradeWithTokenAddress } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import { Wallet } from "@shotgun/types/account"
+import { SpotTransaction } from "@shotgun/types/spot"
 
 type WalletPaginationState = {
   cursor?: string
@@ -25,7 +25,7 @@ const usePaginatedUserTokenTransactions = (
   wallets: Wallet[],
   tokenAddress: string,
   timeframe: Timeframe | null,
-  addUserTransactions: (txs: APIWalletTradeWithTokenAddress[]) => void
+  addUserTransactions: (txs: SpotTransaction[]) => void
 ) => {
   const [hasInitialized, setHasInitialized] = useState(false)
   const [paginationState, setPaginationState] = useState<Map<string, WalletPaginationState>>(
@@ -93,7 +93,7 @@ const usePaginatedUserTokenTransactions = (
   useEffect(() => {
     if (!timeframe || Object.keys(queryResults).length === 0) return
 
-    const newTransactions: APIWalletTradeWithTokenAddress[] = []
+    const newTransactions: SpotTransaction[] = []
     const paginationUpdates = new Map<string, WalletPaginationState>()
 
     Object.entries(queryResults).forEach(([walletAddress, result]) => {

@@ -12,7 +12,6 @@ import { useSolPrice } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 import useWalletTradesQuery from "~/app/traders/spot/[address]/_hooks/useWalletTradesQuery"
 
-import { validateTradeKind } from "../../spot/[address]/_components/TraderActivityTable"
 import BuyCell from "~/app/_trending/_components/TrendingTokensTable/BuyCell"
 import { TimeAgo } from "~/app/trade/spot/_components/AllTradesTable/columns"
 import AmountCell from "~/app/trade/spot/_components/TradesPanel/AmountCell"
@@ -30,9 +29,8 @@ import {
 } from "~/components/ui/Table"
 
 import { TraderType } from "@shotgun/types"
-import { ChainKeys } from "@shotgun/types/chains"
 import { Favorite } from "@shotgun/types/favorites"
-import { SpotToken, SpotTransaction } from "@shotgun/types/spot"
+import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
@@ -42,7 +40,6 @@ import FavoriteTraderCell from "./FavoriteTraderCell"
 const TWELVE_HOURS_IN_SECONDS = 12 * 60 * 60
 
 type LiveTradeData = SpotTransaction & {
-  token: SpotToken
   favorite: Favorite
 }
 const columnHelper = createColumnHelper<LiveTradeData>()
@@ -81,8 +78,11 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
         header: "Token",
         cell: ({ row }) => (
           <div className="flex items-center gap-1 text-xs">
-            <Image src={row.original.token.image ?? undefined} className="size-5 rounded-full" />
-            <p className="group-hover:underline">{row.original.token.denom}</p>
+            <Image
+              src={row.original.token_info?.image ?? undefined}
+              className="size-5 rounded-full"
+            />
+            <p className="group-hover:underline">{row.original.token_info?.symbol}</p>
           </div>
         ),
       }),
@@ -111,9 +111,9 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
               size="sm"
               pageKey={TPageKey.WALLET_TRACKER}
               token={{
-                address: row.original.token.token_address,
-                symbol: row.original.token.denom ?? "",
-                decimals: row.original.token.decimals,
+                address: row.original.token_address,
+                symbol: row.original.token_info?.symbol ?? "",
+                decimals: row.original.token_info?.decimals ?? 0,
               }}
             />
           </>
@@ -175,7 +175,6 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
     () => isFavoritesTradesLoading || isFavoritesLoading || isSolPriceLoading || isListsLoading,
     [isFavoritesTradesLoading, isFavoritesLoading, isSolPriceLoading, isListsLoading]
   )
-
   const tableData = useMemo(() => {
     if (isLoading) return Array(30).fill({}) as LiveTradeData[]
 
@@ -186,43 +185,16 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
       .filter((trade) => trade.time > twelveHoursAgo)
       .sort((a, b) => b.time - a.time)
       .map((trade) => {
-        const isBuy = validateTradeKind(trade) === "BUY"
-
-        const relevantData = isBuy ? trade.to : trade.from
-
         const favorite = favoritesData?.[trade.wallet]
 
-        const solPriceValue = solPrice?.price ?? 0
-        const tokenPriceInSol = relevantData.price_usd / solPriceValue
-
         return {
-          tx: trade.tx,
-          kind: isBuy ? "buy" : "sell",
-          amount: relevantData.amount,
-          price: {
-            usd: relevantData.price_usd,
-            sol: tokenPriceInSol,
-          },
-          volume: {
-            usd: relevantData.amount * relevantData.price_usd,
-            sol: relevantData.amount * tokenPriceInSol,
-          },
-          wallet: trade.wallet,
-          time: trade.time,
-          program: trade.program,
-          token: {
-            denom: relevantData.token.symbol,
-            chain: ChainKeys.SOLANA,
-            token_address: relevantData.address,
-            decimals: relevantData.token.decimals,
-            image: relevantData.token.image,
-          },
+          ...trade,
           favorite: favorite!,
         }
       })
 
     return formattedTrades
-  }, [favoritesData, favoritesTrades, isLoading, solPrice])
+  }, [favoritesData, favoritesTrades, isLoading, solPrice?.price])
 
   const columnsData = useMemo(
     () =>
@@ -280,9 +252,7 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
                 return (
                   <TableRow
                     key={row.id}
-                    onClick={() =>
-                      router.push(`/trade/spot?token=${row.original.token.token_address}`)
-                    }
+                    onClick={() => router.push(`/trade/spot?token=${row.original.token_address}`)}
                     data-index={virtualRow.index}
                     ref={(node) => rowVirtualizer.measureElement(node)}
                     style={{

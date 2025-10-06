@@ -3,7 +3,7 @@ import { useParams, useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
-import useWalletTradesQuery, { Trade } from "../../_hooks/useWalletTradesQuery"
+import useWalletTradesQuery from "../../_hooks/useWalletTradesQuery"
 import { useColumnVisibility } from "~/hooks"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
@@ -20,7 +20,6 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
-import { SOL_ADDRESS, USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
@@ -35,22 +34,6 @@ type Props = {
   trader?: boolean
   traderAddresses?: string[]
   search?: string
-}
-
-const addressesByPriority = [USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS, SOL_ADDRESS]
-
-export function validateTradeKind(trade: Trade): "BUY" | "SELL" {
-  for (const address of addressesByPriority) {
-    if (trade.to.address === address) {
-      return "SELL"
-    }
-
-    if (trade.from.address === address) {
-      return "BUY"
-    }
-  }
-
-  return "BUY"
 }
 
 const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props) => {
@@ -82,26 +65,22 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
     }
 
     const formattedTrades: TradeActivity[] = data.map((trade) => {
-      const isBuy = validateTradeKind(trade) === "BUY"
-
-      const relevantData = isBuy ? trade.to : trade.from
-
       return {
         chain: ChainKeys.SOLANA,
         wallet_address: trade.wallet,
         token: {
-          denom: relevantData.token.symbol,
+          denom: trade.token_info?.symbol ?? null,
           chain: ChainKeys.SOLANA,
-          token_address: relevantData.address,
-          decimals: relevantData.token.decimals,
-          image: relevantData.token.image,
+          token_address: trade.token_address,
+          decimals: trade.token_info?.decimals ?? null,
+          image: trade.token_info?.image ?? "",
         },
         transaction_id: trade.tx,
         block_number: 0,
         block_time: trade.time,
-        action_type: isBuy ? "BUY" : "SELL",
-        amount: relevantData.amount,
-        price: relevantData.price_usd,
+        action_type: trade.kind === "buy" ? "BUY" : "SELL",
+        amount: trade.amount,
+        price: trade.price.usd,
       }
     })
 

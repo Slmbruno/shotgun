@@ -80,21 +80,27 @@ export const spotFilterMap: Record<SpotFilterKey, string> = {
 
 type UsdSol = {
   usd: number
-  sol?: number | null
+  sol: number | null
+}
+
+type TradeTokenInfo = {
+  name: string | null
+  symbol: string | null
+  image: string | null
+  decimals: number | null
 }
 
 export type SpotTransaction = {
   tx: string
   kind: "sell" | "buy"
+  token_address: string
+  token_info: TradeTokenInfo | null
   amount: number
   price: UsdSol
   volume: UsdSol
   wallet: string
   time: number
   program: string
-}
-
-export type WalletTrade = SpotTransaction & {
   pools: string[]
 }
 

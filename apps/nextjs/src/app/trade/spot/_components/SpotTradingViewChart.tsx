@@ -192,6 +192,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         type: trade.kind,
         price_usd: trade.price.usd,
         volume_usd: trade.volume.usd,
+        tokenAddress: trade.token_address,
       }))
 
       if (mappedTxs && mappedTxs.length > 0) {

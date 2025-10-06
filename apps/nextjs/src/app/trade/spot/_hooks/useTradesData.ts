@@ -3,13 +3,13 @@ import { useQuery } from "@tanstack/react-query"
 
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import useMultipleUserTokenTransactionsQuery, {
-  WalletTradesResponse,
+  SpotTradesResponse,
 } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import { TradesFilter } from "../_components/AllTradesTable"
 
 import { TraderType } from "@shotgun/types"
-import { SpotTransaction, WalletTrade } from "@shotgun/types/spot"
+import { SpotTransaction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -38,8 +38,8 @@ export const useTradesData = (filter: TradesFilter) => {
       const res = await fetch(
         `${solanaApiBaseUrl}/wallet/${tokenInfo?.metadata.dev_address}/trades/${currentTokenAddress}`
       )
-      const data = await handleApiResponse<WalletTradesResponse>(res)
-      return data
+
+      return await handleApiResponse<SpotTradesResponse>(res)
     },
     enabled: !!currentTokenAddress && !!tokenInfo?.metadata.dev_address && filter === "dev",
   })
@@ -91,7 +91,7 @@ export const useTradesData = (filter: TradesFilter) => {
   const yourTrades = useMemo<SpotTradingTradeWithMaxValue[]>(() => {
     if (!currentTokenAddress) return []
 
-    const txs: WalletTrade[] = []
+    const txs: SpotTransaction[] = []
 
     for (const wallet of activeWallets) {
       const walletTxs = userTransactions[wallet]?.[currentTokenAddress]

@@ -6,6 +6,7 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 import { useVirtualizer } from "@tanstack/react-virtual"
 
 import { useColumnVisibility } from "~/hooks"
+import { SpotTradesResponse } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
@@ -26,7 +27,6 @@ import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { validateTradeKind } from "../TraderActivityTable"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 20
@@ -34,29 +34,7 @@ const ESTIMATED_ROW_HEIGHT = 40
 
 const getWalletTokenTrades = async (walletAddress: string, tokenAddress: string) => {
   const res = await fetch(`${solanaApiBaseUrl}/wallet/${walletAddress}/trades/${tokenAddress}`)
-  return handleApiResponse<{
-    cursor: string
-    trades: {
-      from: {
-        address: string
-        amount: number
-        price_usd: number
-        token: { name: string; image: string; symbol: string; decimals: number }
-      }
-      price: { usd: number; sol: number }
-      program: string
-      time: number
-      to: {
-        address: string
-        amount: number
-        price_usd: number
-        token: { name: string; image: string; symbol: string; decimals: number }
-      }
-      tx: string
-      volume: { usd: number; sol: number }
-      wallet: string
-    }[]
-  }>(res)
+  return handleApiResponse<SpotTradesResponse>(res)
 }
 
 const useWalletTokenTradesQuery = (walletAddress: string, tokenAddress: string) => {
@@ -100,25 +78,22 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
     }
 
     const formattedTrades: TradeActivity[] = (data?.trades ?? []).map((trade) => {
-      const isBuy = validateTradeKind(trade) === "BUY"
-      const relevantData = isBuy ? trade.to : trade.from
-
       return {
         chain: ChainKeys.SOLANA,
         wallet_address: trade.wallet,
         token: {
-          denom: relevantData.token.symbol,
+          denom: trade.token_info?.symbol ?? null,
           chain: ChainKeys.SOLANA,
-          token_address: relevantData.address,
-          decimals: relevantData.token.decimals,
-          image: relevantData.token.image,
+          token_address: trade.token_address,
+          decimals: trade.token_info?.decimals ?? null,
+          image: trade.token_info?.image ?? "",
         },
         transaction_id: trade.tx,
         block_number: 0,
         block_time: trade.time,
-        action_type: isBuy ? "BUY" : "SELL",
-        amount: relevantData.amount,
-        price: relevantData.price_usd,
+        action_type: trade.kind === "buy" ? "BUY" : "SELL",
+        amount: trade.amount,
+        price: trade.price.usd,
       }
     })
 

@@ -1,29 +1,11 @@
 import { useQueries } from "@tanstack/react-query"
 
+import { SpotTradesResponse } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
+
+import { SpotTransaction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
 import { solanaApiBaseUrl } from "~/constants"
-
-export type Trade = {
-  from: {
-    address: string
-    amount: number
-    price_usd: number
-    token: { name: string; image: string; symbol: string; decimals: number }
-  }
-  price: { usd: number; sol: number }
-  program: string
-  time: number
-  to: {
-    address: string
-    amount: number
-    price_usd: number
-    token: { name: string; image: string; symbol: string; decimals: number }
-  }
-  tx: string
-  volume: { usd: number; sol: number }
-  wallet: string
-}
 
 const useWalletTradesQuery = (walletAddresses: string[]) => {
   return useQueries({
@@ -32,14 +14,11 @@ const useWalletTradesQuery = (walletAddresses: string[]) => {
       queryFn: async () => {
         const res = await fetch(`${solanaApiBaseUrl}/wallet/${walletAddress}/trades`)
 
-        return handleApiResponse<{
-          cursor: string
-          trades: Trade[]
-        }>(res)
+        return handleApiResponse<SpotTradesResponse>(res)
       },
     })),
     combine: (results) => {
-      const allTrades = [] as Trade[]
+      const allTrades = [] as SpotTransaction[]
 
       for (const result of results) {
         if (result.data) {
