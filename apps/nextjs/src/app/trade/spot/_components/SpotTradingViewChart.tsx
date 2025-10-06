@@ -31,6 +31,7 @@ import type {
   Timezone,
 } from "../../../../../public/static/charting_library/charting_library"
 import type { Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
+import ChartLineManager from "~/app/trade/ChartLineManager"
 import { Candle } from "~/app/trade/spot/CandleBuilder"
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { SHOTGUN_RESOLUTIONS } from "~/app/trade/spot/utils"
@@ -67,6 +68,10 @@ const fetchChartData = async (params: {
     events: data.events,
     noData: data.candles.length === 0 /*  || data.candles.length < Number(params.count_back) */,
   }
+}
+
+const generateIdFromEvent = (entry: Event): string | number => {
+  return `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`
 }
 
 const RESOLUTIONS_MAP = {
@@ -141,6 +146,17 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const chartContainerRef = useRef<HTMLDivElement>(null)
   const tvWidgetRef = useRef<IChartingLibraryWidget | null>(null)
   const marksRef = useRef<Event[]>([])
+  const lineManagerRef = useRef<ChartLineManager | null>(null)
+
+  const isMarketCapRef = useRef(isMarketCap)
+  useEffect(() => {
+    isMarketCapRef.current = isMarketCap
+  }, [isMarketCap])
+
+  const supplyRef = useRef<number | undefined>(tokenInfo.pool.supply)
+  useEffect(() => {
+    supplyRef.current = tokenInfo.pool.supply
+  }, [tokenInfo.pool.supply])
 
   const timeframe = useMemo(() => {
     if (!currentTimeframe) return null
@@ -450,7 +466,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           const price = "$" + formatSmartNumber(entry.price || 0)
 
           return {
-            id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+            id: generateIdFromEvent(entry),
             time: entry.time,
             text: `${user} ${action} ${volume} at ${price} USD`,
             color,
@@ -474,7 +490,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
           if (kol) {
             return {
-              id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+              id: generateIdFromEvent(entry),
               time: entry.time,
               text: `${kol.name} ${action} ${volume} at ${price} USD`,
               color,
@@ -487,7 +503,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           }
 
           return {
-            id: `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`,
+            id: generateIdFromEvent(entry),
             time: entry.time,
             text: `${name ?? formatAddress(address, 1)} ${action} ${volume} at ${price} USD`,
             color,
@@ -685,6 +701,16 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
     tvWidgetRef.current.onChartReady(() => {
       setIsChartReady(true)
+      if (!lineManagerRef.current) {
+        lineManagerRef.current = new ChartLineManager({
+          tvWidgetRef,
+          marksRef,
+          lastCandles,
+          getIsMarketCap: () => isMarketCapRef.current,
+          getSupply: () => supplyRef.current || 1,
+          generateIdFromEvent,
+        })
+      }
       tvWidgetRef.current?.activeChart().executeActionById("timeScaleReset")
       tvWidgetRef.current?.activeChart().zoomOut()
 
@@ -759,6 +785,18 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
             : "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
         }
       })
+
+      tvWidgetRef.current?.subscribe("onMarkHover", (markId: string | number) => {
+        lineManagerRef.current?.handleMarkHover(markId)
+      })
+
+      tvWidgetRef.current?.subscribe("onMarkClick", (markId: string | number) => {
+        lineManagerRef.current?.handleMarkClick(markId)
+      })
+
+      tvWidgetRef.current?.subscribe("onMarkOut", () => {
+        lineManagerRef.current?.handleMarkOut()
+      })
     })
 
     return () => {
@@ -771,18 +809,20 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
       setIsChartReady(false)
       if (tvWidgetRef.current) {
+        lineManagerRef.current?.destroy()
         tvWidget.remove()
         // tvWidgetRef.current = null
       }
     }
   }, [
-    datafeed,
-    isMarketCap,
-    setTimeZone,
     theme,
+    datafeed,
+    isDesktop,
+    isMarketCap,
+    tokenInfo.pool.supply,
     tokenInfo.metadata.symbol,
     tokenInfo.metadata.address,
-    isDesktop,
+    setTimeZone,
     setIsMarketCap,
   ])
 

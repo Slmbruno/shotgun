@@ -24825,6 +24825,16 @@ export interface SubscribeEventsMap {
 	 * @param  {Mark['id']} markId - ID of the clicked mark
 	 */
 	onMarkClick: (markId: Mark["id"]) => void;
+    /**
+	 * User has hovered on a 'mark on a bar'.
+	 * @param  {Mark['id']} markId - ID of the hovered mark
+	 */
+    onMarkHover: (markId: Mark["id"]) => void;
+    /**
+	 * User has hovered away from a 'mark on a bar'.
+	 * @param  {Mark['id']} markId - ID of the non-hovered mark
+	 */
+    onMarkOut: (markId: Mark["id"]) => void;
 	/**
 	 * User clicked the "plus" button on the price scale.
 	 * @param  {PlusClickParams} params - coordinates, price and symbol information
