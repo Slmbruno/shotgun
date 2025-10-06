@@ -98,7 +98,7 @@ const MyReferralsTable = () => {
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[1] }}>
-                    <Text>{item.user_registered}</Text>
+                    <Text>{item.users_registered}</Text>
                   </TableCell>
 
                   <TableCell style={{ width: columnWidths[2] }}>
