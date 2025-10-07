@@ -117,11 +117,6 @@ class ChartLineManager {
   handleMarkOut = () => {
     this.clearHoverLine()
   }
-
-  destroy = () => {
-    this.clearPermanentLine()
-    this.clearHoverLine()
-  }
 }
 
 export default ChartLineManager

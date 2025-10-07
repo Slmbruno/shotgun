@@ -810,7 +810,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
       setIsChartReady(false)
       if (tvWidgetRef.current) {
-        lineManagerRef.current?.destroy()
         tvWidget.remove()
         // tvWidgetRef.current = null
       }
