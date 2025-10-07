@@ -20,6 +20,8 @@ import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 export const TrenchesWidget = () => {
+  return null
+
   const showTrenches = useSettingsStore((s) => s.trenches)
   const setShowTrenches = useSettingsStore((s) => s.actions.setShowTrenches)
 

@@ -137,8 +137,53 @@ const mapFiltersToApi = (filters: TrenchFilters) => {
   }
 }
 
+const fetchTrenchesByStatus = async (
+  curveStatus: CurveStatus,
+  filters: TrenchFilters
+): Promise<Record<string, TrenchData> | null> => {
+  const endpointMap: Record<CurveStatus, string> = {
+    [CurveStatus.LATEST]: "latest",
+    [CurveStatus.GRADUATING]: "graduating",
+    [CurveStatus.GRADUATED]: "graduated",
+  }
+
+  try {
+    const url = new URL(
+      `${trenchesApiBaseUrl}/tokens/trenches/${endpointMap[curveStatus]}`,
+      window.location.origin
+    )
+
+    const reqInit = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(mapFiltersToApi(filters)),
+    }
+
+    const res = await fetch(url.toString(), reqInit)
+
+    if (!res.ok) throw new Error(`Failed to fetch ${curveStatus} trenches`)
+
+    const data = (await res.json()) as TrenchData[]
+
+    return data.reduce(
+      (acc, trench) => {
+        acc[trench.token_address] = trench
+        return acc
+      },
+      {} as Record<string, TrenchData>
+    )
+  } catch (error) {
+    console.error(`Error fetching ${curveStatus} trenches:`, error)
+    return null
+  }
+}
+
 interface Actions {
   initializeStore: (baseUrl: string, authToken: string | null) => Promise<void>
+  resetInitialization: () => void
   fetchLatestTrenches: () => Promise<Record<string, TrenchData> | null>
   fetchGraduatingTrenches: () => Promise<Record<string, TrenchData> | null>
   fetchGraduatedTrenches: () => Promise<Record<string, TrenchData> | null>
@@ -242,7 +287,7 @@ const useTrenchesStore = create<TrenchesStoreState>()(
         initializeStore: async (baseUrl, authToken) => {
           const currentState = get()
 
-          if (currentState.isInitialized || currentState.isInitializing) {
+          if (currentState.isInitializing) {
             return
           }
 
@@ -328,113 +373,22 @@ const useTrenchesStore = create<TrenchesStoreState>()(
             })
           }
         },
+        resetInitialization: () => {
+          set((state) => {
+            state.isInitialized = false
+          })
+        },
         fetchLatestTrenches: async (): Promise<Record<string, TrenchData> | null> => {
           const filters = get().filters[CurveStatus.LATEST]
-
-          try {
-            const url = new URL(
-              `${trenchesApiBaseUrl}/tokens/trenches/latest`,
-              window.location.origin
-            )
-
-            const reqInit = {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-              },
-              body: JSON.stringify(mapFiltersToApi(filters)),
-            }
-
-            const res = await fetch(url.toString(), reqInit)
-
-            if (!res.ok) throw new Error("Failed to fetch latest trenches")
-
-            const data = (await res.json()) as TrenchData[]
-
-            return data.reduce(
-              (acc, trench) => {
-                acc[trench.token_address] = trench
-                return acc
-              },
-              {} as Record<string, TrenchData>
-            )
-          } catch (error) {
-            console.error("Error fetching latest trenches:", error)
-            return null
-          }
+          return fetchTrenchesByStatus(CurveStatus.LATEST, filters)
         },
         fetchGraduatingTrenches: async (): Promise<Record<string, TrenchData> | null> => {
           const filters = get().filters[CurveStatus.GRADUATING]
-
-          try {
-            const url = new URL(
-              `${trenchesApiBaseUrl}/tokens/trenches/graduating`,
-              window.location.origin
-            )
-
-            const reqInit = {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-              },
-              body: JSON.stringify(mapFiltersToApi(filters)),
-            }
-
-            const res = await fetch(url.toString(), reqInit)
-
-            if (!res.ok) throw new Error("Failed to fetch graduating trenches")
-
-            const data = (await res.json()) as TrenchData[]
-
-            return data.reduce(
-              (acc, trench) => {
-                acc[trench.token_address] = trench
-                return acc
-              },
-              {} as Record<string, TrenchData>
-            )
-          } catch (error) {
-            console.error("Error fetching graduating trenches:", error)
-            return null
-          }
+          return fetchTrenchesByStatus(CurveStatus.GRADUATING, filters)
         },
         fetchGraduatedTrenches: async (): Promise<Record<string, TrenchData> | null> => {
           const filters = get().filters[CurveStatus.GRADUATED]
-
-          try {
-            const url = new URL(
-              `${trenchesApiBaseUrl}/tokens/trenches/graduated`,
-              window.location.origin
-            )
-
-            const reqInit = {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-              },
-              body: JSON.stringify(mapFiltersToApi(filters)),
-            }
-
-            const res = await fetch(url.toString(), reqInit)
-
-            if (!res.ok) throw new Error("Failed to fetch graduated trenches")
-
-            const data = (await res.json()) as TrenchData[]
-
-            return data.reduce(
-              (acc, trench) => {
-                acc[trench.token_address] = trench
-                return acc
-              },
-              {} as Record<string, TrenchData>
-            )
-          } catch (error) {
-            console.error("Error fetching graduated trenches:", error)
-            return null
-          }
+          return fetchTrenchesByStatus(CurveStatus.GRADUATED, filters)
         },
         updateTrenches: (trenches) => {
           set((state) => {

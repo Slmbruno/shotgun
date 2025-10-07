@@ -36,6 +36,7 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   const updateTokensByTier = useTopMoversStore((s) => s.actions.updateTokensByTier)
   const updateTokensInPlace = useTopMoversStore((s) => s.actions.updateTokensInPlace)
   const initializeStore = useTopMoversStore((s) => s.actions.initializeStore)
+  const resetInitialization = useTopMoversStore((s) => s.actions.resetInitialization)
   const sortTier = useTopMoversStore((s) => s.actions.sortTier)
 
   const isPausedRef = useRef(isPaused)
@@ -77,6 +78,12 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
       void initializeStore()
     }
   }, [isInitialized, isInitializing, initializeStore, authToken])
+
+  useEffect(() => {
+    return () => {
+      resetInitialization()
+    }
+  }, [resetInitialization])
 
   const pause = (tier: MarketCapTier) => {
     isPausedRef.current = tier

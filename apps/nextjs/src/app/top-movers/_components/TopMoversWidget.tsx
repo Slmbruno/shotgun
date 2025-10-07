@@ -21,6 +21,8 @@ import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 export const TopMoversWidget = () => {
+  return null
+
   const showTopMovers = useSettingsStore((s) => s.topMovers)
   const setShowTopMovers = useSettingsStore((s) => s.actions.setShowTopMovers)
 

@@ -15,6 +15,7 @@ export const initialTokensState = (): TokensByTier => ({
 
 interface Actions {
   initializeStore: () => Promise<void>
+  resetInitialization: () => void
   updateTokensByTier: (tokens: TopMoverData[], pausedTier?: MarketCapTier | null) => void
   updateTokensInPlace: (tokensByAddress: Record<string, TopMoverData>) => void
   clearTokens: () => void
@@ -139,6 +140,11 @@ const useTopMoversStore = create<TopMoversStoreState>()(
               state.isInitialized = true // Still mark as initialized even if failed
             })
           }
+        },
+        resetInitialization: () => {
+          set((state) => {
+            state.isInitialized = false
+          })
         },
         updateTokensInPlace: (tokensByAddress: Record<string, TopMoverData>) => {
           if (Object.keys(tokensByAddress).length === 0) return
