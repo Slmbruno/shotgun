@@ -4,7 +4,7 @@ import { createContext, ReactNode, useCallback, useContext, useRef } from "react
 import { useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { BatchToast } from "~/app/swap/_components/SwapToaster"
+import { BatchToast, invalidTransactionToaster } from "~/app/swap/_components/SwapToaster"
 import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { InvalidWallet } from "~/app/trade/spot/_components/useValidateTradeAmount"
 
@@ -95,10 +95,12 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const checkIfBatchIsComplete = useCallback(
     (batchId: string) => {
       const batch = batchesRef.current.find((b) => b.id === batchId)
+      console.log("checkIfBatchIsComplete", batch)
       if (!batch || batch.txs.some((tx) => tx.status === TxStatus.PENDING)) return
       if (isActive && batch.txs.some((tx) => tx.status === TxStatus.SUCCESS)) {
         completeFirstTrade()
       }
+      console.log("clearing batch", batch)
       setTimeout(() => dismissBatch(batch.id), DISMISS_DELAY)
     },
     [isActive, completeFirstTrade, dismissBatch]
@@ -162,6 +164,11 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const sendTxBatch = useCallback(
     (props: SendTxBatchProps) => {
       const { txs, type, solAmount, inTokenInfo, outTokenInfo, invalidWallets } = props
+
+      if (txs.length === 0) {
+        invalidTransactionToaster(invalidWallets)
+        return
+      }
 
       const id = `tx-batch-${crypto.randomUUID()}`
 
