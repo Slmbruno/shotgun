@@ -21,7 +21,7 @@ const columnHelper = createColumnHelper<PortfolioHoldings>()
 
 const TokenCell = ({ row }: { row: PortfolioHoldings }) => {
   return (
-    <div className="flex shrink-0 items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
+    <div className="flex shrink-0 items-center gap-2.5">
       <Image
         alt=""
         src={decodeURIComponent(row.token?.image || "") || undefined}
