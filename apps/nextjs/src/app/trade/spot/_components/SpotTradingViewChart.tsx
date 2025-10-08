@@ -317,12 +317,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
         // Update current timeframe
         setCurrentTimeframe({ from, to, resolution })
-        console.log("Chart timeframe updated:", {
-          from: new Date(from * 1000).toISOString(),
-          to: new Date(to * 1000).toISOString(),
-          resolution,
-          range: `${((to - from) / 3600).toFixed(1)} hours`,
-        })
 
         const interval = RESOLUTIONS_MAP[resolution]
 
