@@ -14,7 +14,7 @@ export type SwapResult = {
 }
 
 function toBigInt(value: string) {
-  return BigInt(Math.floor(Number(value) * 10 ** SOLANA_DECIMALS))
+  return Math.floor(Number(value) * 10 ** SOLANA_DECIMALS)
 }
 
 export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<SwapResult> {
@@ -38,12 +38,12 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<S
     prio_fee: {
       auto_fee: config.autoFee,
       fee: toBigInt(config.prioFee),
-      max_fee: toBigInt(config.maxFee) * BigInt(prioFeeMult),
+      max_fee: toBigInt(String(Number(config.maxFee))) * prioFeeMult,
     },
     bribe: {
       auto_fee: config.autoFee,
       fee: toBigInt(config.bribe),
-      max_fee: toBigInt(config.maxFee) * BigInt(bribeFeeMult),
+      max_fee: toBigInt(String(Number(config.maxFee))) * bribeFeeMult,
     },
   }
 

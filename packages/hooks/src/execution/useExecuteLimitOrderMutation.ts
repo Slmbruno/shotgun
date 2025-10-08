@@ -14,7 +14,7 @@ type CreateLimitOrdersArgs = {
 }
 
 function toBigInt(value: string) {
-  return BigInt(Math.floor(Number(value) * 10 ** SOLANA_DECIMALS))
+  return Math.floor(Number(value) * 10 ** SOLANA_DECIMALS)
 }
 
 const useExecuteLimitOrderMutation = (baseUrl: string) => {
@@ -32,12 +32,12 @@ const useExecuteLimitOrderMutation = (baseUrl: string) => {
         prio_fee: {
           auto_fee: swapArgs.preset.autoFee,
           fee: toBigInt(swapArgs.preset.prioFee),
-          max_fee: toBigInt(swapArgs.preset.maxFee) * BigInt(prioFeeMult),
+          max_fee: toBigInt(swapArgs.preset.maxFee) * prioFeeMult,
         },
         bribe: {
           auto_fee: swapArgs.preset.autoFee,
           fee: toBigInt(swapArgs.preset.bribe),
-          max_fee: toBigInt(swapArgs.preset.maxFee) * BigInt(bribeFeeMult),
+          max_fee: toBigInt(swapArgs.preset.maxFee) * bribeFeeMult,
         },
       }
 

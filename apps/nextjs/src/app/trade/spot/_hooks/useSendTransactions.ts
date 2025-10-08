@@ -41,6 +41,7 @@ const useSendTransactions = () => {
 
       try {
         const res = await batchSwapMutation.mutateAsync(validArgs)
+        console.log("res", res)
 
         const invalidResWallets: InvalidWallet[] = []
 

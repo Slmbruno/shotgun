@@ -65,8 +65,8 @@ const BuyCell = React.memo(
         outTokenInfo: tokenInfo,
         wallets: activeWallets,
       })
-
       if (!res.success) return
+      console.log("res", res)
 
       await sendSwapTransactions({
         validArgs: res.validArgs,
