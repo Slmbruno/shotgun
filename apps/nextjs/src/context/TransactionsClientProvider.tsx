@@ -1,143 +1,210 @@
 "use client"
 
-import { createContext, ReactNode, useContext, useEffect, useState } from "react"
+import { createContext, ReactNode, useCallback, useContext, useRef } from "react"
 import { useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 
-import { txToaster, TxToasterData } from "~/app/swap/_components/SwapToaster"
+import { BatchToast } from "~/app/swap/_components/SwapToaster"
 import { checkTransactionStatus } from "~/app/trade/spot/_components/BuySellWidget/transactions"
+import { InvalidWallet } from "~/app/trade/spot/_components/useValidateTradeAmount"
+
+import { OrderType } from "@shotgun/types/execution"
 
 import { useCountdownTimerContext } from "./CountdownTimerContext"
 
-const TimeoutError = (tx: TxInfo) =>
-  new Error(
-    JSON.stringify({
-      hash: tx.hash,
-      status: "failed",
-      error: "TransactionTimeout",
-      message: "Transaction timed out after 10 seconds.",
-    })
-  )
+export enum TxStatus {
+  PENDING = "pending",
+  FAILED = "failed",
+  SUCCESS = "success",
+}
 
-type TxInfo = {
+type TokenInfo = {
+  address: string
+  symbol: string | null
+  image?: string | null
+}
+
+export type TxInfo = {
   hash: string
-  type: "buy" | "sell"
+  type: OrderType
   wallet_address: string
-  inToken: {
-    address: string
-    decimals: number
-    symbol: string
-  }
-  outToken: {
-    decimals: number
-    symbol: string
-  }
+  inToken: TokenInfo
+  outToken: TokenInfo
+  status: TxStatus
+  error?: string
+  name?: string
+}
+
+export type Batch = {
+  id: string
+  txs: TxInfo[]
+  solAmount: number
+  createdAt: number
+  invalidWallets: InvalidWallet[]
+}
+
+type SendTxBatchProps = {
+  txs: TxInfo[]
+  type: OrderType
+  solAmount: number
+  inTokenInfo: TokenInfo
+  outTokenInfo: TokenInfo
+  invalidWallets: InvalidWallet[]
 }
 
 const TxClientContext = createContext<{
-  sendTx: (txInfo: TxInfo) => void
+  sendTxBatch: (props: SendTxBatchProps) => void
 } | null>(null)
 
-export const TxClientProvider = ({ children }: { children: ReactNode }) => {
-  const [txs, setTxs] = useState<TxInfo[]>([])
+const POLL_INTERVAL = 500
+const TX_TIMEOUT = 10_000
+const DISMISS_DELAY = 3_000
 
-  const { completeFirstTrade, isActive } = useCountdownTimerContext()
+export const TxClientProvider = ({ children }: { children: ReactNode }) => {
+  const batchesRef = useRef<Batch[]>([])
 
   const queryClient = useQueryClient()
+  const { completeFirstTrade, isActive } = useCountdownTimerContext()
 
-  useEffect(() => {
-    if (txs.length === 0) return
+  const timersRef = useRef<
+    Record<
+      string,
+      { intervals: Record<string, NodeJS.Timeout>; timeouts: Record<string, NodeJS.Timeout> }
+    >
+  >({})
 
-    txs.forEach((tx) => {
-      // Check if this transaction already has an active promise/toaster instance
-      // This prevents creating multiple toasters for the same pending transaction
-      const existingPromise = queryClient.getQueryData(["txToaster", tx.hash])
-
-      if (existingPromise) return
-
-      const txPromise = new Promise<TxToasterData>((resolve, reject) => {
-        const startTime = Date.now()
-
-        let intervalId: NodeJS.Timeout | null = null
-        let timeoutId: NodeJS.Timeout | null = null
-
-        const cleanUp = (hash: string) => {
-          if (intervalId) {
-            clearInterval(intervalId)
-            intervalId = null
-          }
-
-          if (timeoutId) {
-            clearTimeout(timeoutId)
-            timeoutId = null
-          }
-
-          setTxs((prevTxs) => prevTxs.filter((t) => t.hash !== hash))
-
-          void queryClient.invalidateQueries({ queryKey: ["txToaster", hash], exact: true })
-        }
-
-        const checkStatus = async () => {
-          const res = await checkTransactionStatus(tx.hash, tx.inToken.address)
-
-          if (!res || res.status === "pending") {
-            // Check for timeout if still pending
-            if (Date.now() - startTime >= 10000) {
-              reject(TimeoutError(tx))
-              cleanUp(tx.hash)
-              return
-            }
-            return // Still pending, continue checking
-          }
-
-          if (res.status === "failed") {
-            reject(new Error(JSON.stringify({ hash: tx.hash, ...res })))
-            cleanUp(tx.hash)
-            return
-          }
-
-          resolve({
-            type: tx.type,
-            hash: tx.hash,
-            status: "success" as const,
-            inAmount: Number(res.inAmount) / 10 ** tx.inToken.decimals,
-            outAmount: Number(res.outAmount) / 10 ** tx.outToken.decimals,
-            inTokenSymbol: tx.inToken.symbol,
-            outTokenSymbol: tx.outToken.symbol,
-          })
-
-          if (isActive) completeFirstTrade()
-
-          cleanUp(tx.hash)
-        }
-
-        void checkStatus()
-
-        intervalId = setInterval(() => void checkStatus(), 500)
-
-        timeoutId = setTimeout(() => {
-          if (intervalId) {
-            reject(TimeoutError(tx))
-            cleanUp(tx.hash)
-          }
-        }, 10_000)
-      })
-
-      queryClient.setQueryData(["txToaster", tx.hash], txPromise)
-
-      txToaster(txPromise, tx.hash, txs.indexOf(tx), txs.length)
+  const updateToast = useCallback((batch: Batch) => {
+    toast.custom(() => <BatchToast batch={batch} />, {
+      id: batch.id,
+      duration: Infinity,
+      position: "top-center",
     })
-  }, [queryClient, txs])
+  }, [])
 
-  const sendTx = (txInfo: TxInfo) => {
-    setTxs((prevTxs) => [...prevTxs, txInfo])
-  }
+  const dismissBatch = useCallback((id: string) => {
+    toast.dismiss(id)
+    const timers = timersRef.current[id]
+    if (timers) {
+      Object.values(timers.intervals).forEach(clearInterval)
+      Object.values(timers.timeouts).forEach(clearTimeout)
+      delete timersRef.current[id]
+    }
+    batchesRef.current = batchesRef.current.filter((b) => b.id !== id)
+  }, [])
 
-  return <TxClientContext.Provider value={{ sendTx }}>{children}</TxClientContext.Provider>
+  const checkIfBatchIsComplete = useCallback(
+    (batchId: string) => {
+      const batch = batchesRef.current.find((b) => b.id === batchId)
+
+      if (!batch || batch.txs.every((tx) => tx.status !== TxStatus.PENDING)) return
+
+      if (isActive && batch.txs.some((tx) => tx.status === TxStatus.SUCCESS)) {
+        completeFirstTrade()
+      }
+      setTimeout(() => dismissBatch(batch.id), DISMISS_DELAY)
+    },
+    [isActive, completeFirstTrade, dismissBatch]
+  )
+
+  const updateTxStatus = useCallback(
+    (batchId: string, txHash: string, status: TxStatus, error?: string) => {
+      const batch = batchesRef.current.find((b) => b.id === batchId)
+      if (!batch) return
+
+      const tx = batch.txs.find((t) => t.hash === txHash)
+      if (!tx || tx.status !== TxStatus.PENDING) return
+
+      tx.status = status
+      if (error) tx.error = error
+
+      updateToast(batch)
+      checkIfBatchIsComplete(batchId)
+
+      if (status === TxStatus.SUCCESS) {
+        void queryClient.invalidateQueries({ queryKey: ["tx", txHash] })
+      }
+    },
+    [updateToast, checkIfBatchIsComplete, queryClient]
+  )
+
+  const startPolling = useCallback(
+    (batchId: string, tx: TxInfo) => {
+      const timers = timersRef.current[batchId]
+      if (!timers || timers.intervals[tx.hash]) return
+
+      const clearTxTimers = () => {
+        if (timers.intervals[tx.hash]) {
+          clearInterval(timers.intervals[tx.hash])
+          delete timers.intervals[tx.hash]
+        }
+        if (timers.timeouts[tx.hash]) {
+          clearTimeout(timers.timeouts[tx.hash])
+          delete timers.timeouts[tx.hash]
+        }
+      }
+
+      const checkStatus = async () => {
+        const res = await checkTransactionStatus(tx.hash, tx.inToken.address)
+        if (!res || res.status === TxStatus.PENDING) return
+
+        clearTxTimers()
+        updateTxStatus(batchId, tx.hash, res.status, "error" in res ? res.error : undefined)
+      }
+
+      void checkStatus()
+      timers.intervals[tx.hash] = setInterval(() => void checkStatus(), POLL_INTERVAL)
+      timers.timeouts[tx.hash] = setTimeout(() => {
+        clearTxTimers()
+        updateTxStatus(batchId, tx.hash, TxStatus.FAILED, "TransactionTimeout")
+      }, TX_TIMEOUT)
+    },
+    [updateTxStatus]
+  )
+
+  const sendTxBatch = useCallback(
+    (props: SendTxBatchProps) => {
+      const { txs, type, solAmount, inTokenInfo, outTokenInfo, invalidWallets } = props
+
+      const id = `tx-batch-${crypto.randomUUID()}`
+
+      const allTxs: TxInfo[] = [
+        ...txs,
+        ...invalidWallets.map((w) => ({
+          hash: w.address,
+          type,
+          wallet_address: w.address,
+          inToken: inTokenInfo,
+          outToken: outTokenInfo,
+          status: TxStatus.FAILED as const,
+          error: w.error,
+        })),
+      ]
+
+      const batch: Batch = {
+        id,
+        txs: allTxs,
+        solAmount,
+        invalidWallets,
+        createdAt: Date.now(),
+      }
+
+      batchesRef.current = [...batchesRef.current, batch]
+      timersRef.current[id] = { intervals: {}, timeouts: {} }
+
+      updateToast(batch)
+
+      batch.txs.forEach((tx) => {
+        if (tx.status === TxStatus.PENDING) startPolling(id, tx)
+      })
+    },
+    [updateToast, startPolling]
+  )
+
+  return <TxClientContext.Provider value={{ sendTxBatch }}>{children}</TxClientContext.Provider>
 }
 
 const useTxClient = () => {
   const context = useContext(TxClientContext)
-
   if (!context) {
     throw new Error("useTxClient must be used within TxClientProvider")
   }

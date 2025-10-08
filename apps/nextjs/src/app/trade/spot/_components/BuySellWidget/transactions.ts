@@ -1,11 +1,10 @@
 import { Connection, ParsedInnerInstruction } from "@solana/web3.js"
 import { toast } from "sonner"
 
-import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
+import { SwapArgs, TradingPresetSettings } from "@shotgun/types/execution"
+import { SOL_ADDRESS, SOLANA_DECIMALS, WSOL_ADDRESS } from "@shotgun/types/solana"
 
-import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
-import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
-
+import { TxStatus } from "~/context/TransactionsClientProvider"
 import { env } from "~/env"
 
 const connection = new Connection(env.NEXT_PUBLIC_SOLANA_RPC_URL, "confirmed")
@@ -152,9 +151,9 @@ const txErrorMap = {
 }
 
 type TxStatusCheckResult =
-  | { status: "pending" }
-  | { status: "failed"; error: string; message: string }
-  | { status: "success"; inAmount: string; outAmount: string }
+  | { status: TxStatus.PENDING }
+  | { status: TxStatus.FAILED; error: string; message: string }
+  | { status: TxStatus.SUCCESS; inAmount: string; outAmount: string }
   | null
 
 export const checkTransactionStatus = async (
@@ -169,7 +168,7 @@ export const checkTransactionStatus = async (
 
     console.log("tx", tx)
 
-    if (!tx) return { status: "pending" }
+    if (!tx) return { status: TxStatus.PENDING }
 
     if (tx.meta?.err) {
       return handleTxError(tx.meta.err as TxError)
@@ -179,7 +178,7 @@ export const checkTransactionStatus = async (
 
     if (!innerInstructions)
       return {
-        status: "failed",
+        status: TxStatus.FAILED,
         error: "Missing Inner Instructions",
         message: "Missing Inner Instructions",
       }
@@ -187,7 +186,11 @@ export const checkTransactionStatus = async (
     const instructions = processTxInstructions(innerInstructions)
 
     if (!instructions)
-      return { status: "failed", error: "Missing Instruction", message: "Missing Instruction" }
+      return {
+        status: TxStatus.FAILED,
+        error: "Missing Instruction",
+        message: "Missing Instruction",
+      }
 
     const first = instructions.first
     const last = instructions.last
@@ -212,9 +215,9 @@ export const checkTransactionStatus = async (
         ? outInstruction.info.tokenAmount.amount
         : outInstruction.info.amount
 
-    return { status: "success", inAmount, outAmount }
+    return { status: TxStatus.SUCCESS, inAmount, outAmount }
   } catch (error) {
-    return { status: "failed", error: "Transaction Failed", message: JSON.stringify(error) }
+    return { status: TxStatus.FAILED, error: "Transaction Failed", message: JSON.stringify(error) }
   }
 }
 
@@ -248,35 +251,29 @@ export function hasEnoughSolanaForTx(args: ArgsBase & Args): {
   useWSol: boolean | null
 } {
   const { solBalance, wSolBalance, priorityFee, bribe, outputTokenBalance, priceSol } = args
-  console.log("IN_DEBUG", 0)
+
   let solExpected = priorityFee + bribe
-  console.log("IN_DEBUG", 1)
 
   if (wSolBalance === 0n) {
     solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
   }
-  console.log("IN_DEBUG", 2)
+
   if (outputTokenBalance === 0n) {
     solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
   }
-  console.log("IN_DEBUG", 3)
+
   if (args.isInTokenSol) {
     solExpected += args.solAmount
     solExpected += BigInt(Math.floor(Number(args.solAmount) * FEE_PERCENT))
   } else {
-    console.log("IN_DEBUG", 4)
     const tokenAmount = args.tokenAmount / BigInt(Math.floor(10 ** args.tokenDecimals))
-
-    console.log("tokenAmount", tokenAmount)
-    console.log("args.tokenPrice", args.tokenPrice)
 
     const costInUSD = BigInt(Math.floor(Number(tokenAmount) * args.tokenPrice))
     const costInSol = costInUSD / BigInt(Math.floor(priceSol))
 
     solExpected += BigInt(Math.floor(Number(costInSol) * FEE_PERCENT))
   }
-  console.log("IN_DEBUG", 5)
-  console.log("solExpected", solExpected)
+
   if (solBalance > solExpected) {
     return { result: true, useWSol: false }
   }
@@ -295,16 +292,6 @@ type WalletBalance = Record<
 >
 
 type WalletBalances = Record<string, WalletBalance>
-
-type ValidateWalletsParams = {
-  swapArgs: SwapArgs[]
-  walletBalances: WalletBalances
-  amount: string
-  isBuy: boolean
-  inDecimals?: number | null
-  outDecimals?: number | null
-  currentPreset: TradingPresetSettings
-}
 
 function getDecimals(
   isBuy: boolean,
@@ -330,7 +317,20 @@ function getDecimals(
   return { in: inDecimals, out: outTokenDecimals }
 }
 
-export const validateWallets = ({
+type ValidateWalletsParams = {
+  swapArgs: SwapArgs[]
+  walletBalances: WalletBalances
+  amount: string
+  isBuy: boolean
+  isInTokenSol: boolean
+  inDecimals?: number | null
+  outDecimals?: number | null
+  currentPreset: TradingPresetSettings
+}
+
+type ValidateWalletsResult = { valid: SwapArgs[]; invalid: { address: string; error: string }[] }
+
+export const validateWithSolFees = ({
   swapArgs,
   walletBalances,
   amount,
@@ -338,7 +338,8 @@ export const validateWallets = ({
   outDecimals,
   currentPreset,
   isBuy,
-}: ValidateWalletsParams): { valid: SwapArgs[]; invalid: { address: string; error: string }[] } => {
+  isInTokenSol,
+}: ValidateWalletsParams): ValidateWalletsResult => {
   const invalidWallets: { address: string; error: string }[] = []
 
   const decimals = getDecimals(isBuy, inDecimals, outDecimals)
@@ -348,42 +349,30 @@ export const validateWallets = ({
     return { valid: [], invalid: [] }
   }
 
-  const solMult = 10 ** 9
+  const solMult = 10 ** SOLANA_DECIMALS
   const inMult = 10 ** decimals.in
   const outMult = 10 ** decimals.out
 
   try {
     const validatedArgs = swapArgs.reduce((acc, arg) => {
-      console.log("Wallet Balances", walletBalances)
+      const { wallet_address: address } = arg
+
       const inToken =
-        walletBalances[arg.wallet_address]?.[
+        walletBalances[address]?.[
           arg.from_token.includes("So1111111111") ? SOL_ADDRESS : arg.from_token
         ]
       const outToken =
-        walletBalances[arg.wallet_address]?.[
+        walletBalances[address]?.[
           arg.to_token.includes("So1111111111") ? SOL_ADDRESS : arg.to_token
         ]
-      const solToken = walletBalances[arg.wallet_address]?.[SOL_ADDRESS]
-      const wSolToken = walletBalances[arg.wallet_address]?.[WSOL_ADDRESS]
-
-      console.log("DEBUG", 1)
+      const solToken = walletBalances[address]?.[SOL_ADDRESS]
+      const wSolToken = walletBalances[address]?.[WSOL_ADDRESS]
       const solBalance = BigInt(Math.floor(Number(solToken?.balance ?? 0) * solMult))
-      console.log("DEBUG", 2)
       const wSolBalance = BigInt(Math.floor(Number(wSolToken?.balance ?? 0) * solMult))
-      console.log("DEBUG", 3)
-
-      console.log("outToken", outToken)
-      console.log("outMult", outMult)
-      console.log("outToken?.balance", outToken?.balance)
       const outputTokenBalance = BigInt(Math.floor(Number(outToken?.balance ?? 0) * outMult))
-      console.log("DEBUG", 4)
-
       const solPrice = Number(solToken?.price)
       const inTokenPrice = Number(inToken?.price)
 
-      console.log("DEBUG", 5)
-      console.log("inToken", inToken)
-      console.log("inTokenPrice", inTokenPrice)
       const { result, useWSol } = hasEnoughSolanaForTx({
         solBalance,
         wSolBalance,
@@ -391,19 +380,17 @@ export const validateWallets = ({
         bribe: BigInt(Math.floor(Number(currentPreset.bribe) * solMult)),
         outputTokenBalance,
         priceSol: solPrice,
-        isInTokenSol: isBuy,
+        isInTokenSol,
         solAmount: BigInt(Math.floor(Number(amount) * solMult)),
         tokenAmount: BigInt(Math.floor(Number(amount) * inMult)),
         tokenDecimals: decimals.in,
         tokenPrice: inTokenPrice,
       })
 
-      console.log("DEBUG", 6)
-      console.log("result", result)
       if (!result) {
         invalidWallets.push({
-          address: arg.wallet_address,
-          error: "Not enough SOL to complete the transaction with expected fees",
+          address,
+          error: "Low SOL balance to complete the Tx with expected fees",
         })
         return acc
       }
@@ -422,9 +409,14 @@ function handleTxError(err: TxError): TxStatusCheckResult | null {
   const errorCode = err.InstructionError.find((e) => typeof e === "object" && "Custom" in e)
     ?.Custom as keyof typeof txErrorMap | undefined
 
-  if (!errorCode) return { status: "failed", error: "Unknown Error", message: "Unknown Error" }
+  if (!errorCode)
+    return { status: TxStatus.FAILED, error: "Unknown Error", message: "Unknown Error" }
 
-  return { status: "failed", error: txErrorMap[errorCode].name, message: txErrorMap[errorCode].msg }
+  return {
+    status: TxStatus.FAILED,
+    error: txErrorMap[errorCode].name,
+    message: txErrorMap[errorCode].msg,
+  }
 }
 
 function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {

@@ -8,6 +8,7 @@ import { getMigratedTxHash } from "~/app/trade/spot/_components/getMigratedTxHas
 import { Badge } from "~/components/ui/Badge"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { OrderType } from "@shotgun/types/execution"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -87,9 +88,9 @@ export const columns = [
     cell: ({ row }) => (
       <Badge
         className="font-bold"
-        variant={row.original.kind === "buy" ? "positive" : "destructive"}
+        variant={row.original.kind === OrderType.BUY ? "positive" : "destructive"}
       >
-        {row.original.kind === "buy" ? "Buy" : "Sell"}
+        {row.original.kind === OrderType.BUY ? "Buy" : "Sell"}
       </Badge>
     ),
   }),
@@ -108,7 +109,7 @@ export const columns = [
           }}
           className={cn(
             "absolute top-0 left-0 h-full bg-gradient-to-r",
-            row.original.kind === "buy"
+            row.original.kind === OrderType.BUY
               ? "from-positive/[0.01] to-positive/10"
               : "from-destructive/[0.01] to-destructive/10"
           )}

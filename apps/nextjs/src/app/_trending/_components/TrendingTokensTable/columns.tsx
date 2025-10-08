@@ -175,6 +175,8 @@ export const columns = [
           address: row.original.metadata.address,
           symbol: row.original.metadata.symbol ?? "",
           decimals: row.original.metadata.decimals,
+          price: row.original.pool.price,
+          image: row.original.metadata.image ?? undefined,
         }}
       />
     ),

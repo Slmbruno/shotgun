@@ -5,7 +5,7 @@ import { SOL_ADDRESS, USDC_SOL_ADDRESS, USDT_ADDRESS, WSOL_ADDRESS } from "@shot
 import { PortfolioHoldings } from "."
 
 // Recursive function to split sell amount between wallets
-export const splitSellAmount = (
+export const splitSellAmountRecursive = (
   wallets: { wallet: string; amount: number }[],
   remainingAmount: number
 ): { wallet: string; amount: number; sellAmount: number }[] => {
@@ -27,7 +27,7 @@ export const splitSellAmount = (
   const cappedResult = [{ ...lowestBalanceWallet, sellAmount: lowestBalanceWallet.amount }]
 
   // Recursively split the remaining amount
-  const remainingResults = splitSellAmount(
+  const remainingResults = splitSellAmountRecursive(
     wallets.filter((w) => w.wallet !== lowestBalanceWallet.wallet),
     remainingAmount - lowestBalanceWallet.amount
   )

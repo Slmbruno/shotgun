@@ -12,6 +12,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "~/component
 
 import { ChainKeys } from "@shotgun/types/chains"
 import { CopyBuySellOptionKeys, CopyTrade } from "@shotgun/types/copy-trade"
+import { OrderType } from "@shotgun/types/execution"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 import { CTPresetKey } from "@shotgun/zustand/useSettingsStore"
 
@@ -192,7 +193,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
             />
 
             <TradeOptions
-              type="buy"
+              type={OrderType.BUY}
               options={buyOptions}
               onOptionsChange={setBuyOptions}
               totalSolAmount={totalSolAmount}
@@ -201,7 +202,7 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
 
             {activeTab === "Copy Buy/Sells" && (
               <TradeOptions
-                type="sell"
+                type={OrderType.SELL}
                 options={sellOptions}
                 onOptionsChange={setSellOptions}
                 totalSolAmount={totalSolAmount}

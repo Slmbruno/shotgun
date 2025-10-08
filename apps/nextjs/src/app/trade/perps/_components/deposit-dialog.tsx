@@ -69,13 +69,13 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
   const [countdown, setCountdown] = useState<number | null>(null)
   const [open, setOpen] = useState(false)
 
-  const { spotWallets, perpsWallet, balancesByWallet, walletBalances } = useWalletDataClient()
+  const { spotWallets, perpsWallet, balancesByWallet } = useWalletDataClient()
   const [selectedWallet, setSelectedWallet] = useState<string | undefined>(
     spotWallets[0]?.address ?? undefined
   )
   const solPrice = useSolPrice(solanaApiBaseUrl)
 
-  const authToken = useAccountStore((state) => state.authToken ?? "")
+  const authToken = useAccountStore((s) => s.authToken ?? "")
 
   const fromUSD = useMemo(() => {
     if (quotes.length === 0) return (Number(fromAmount) * (solPrice.data?.price ?? 0)).toFixed(2)
@@ -102,10 +102,10 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
   const usdcBalance = webData2?.clearinghouseState.withdrawable
 
   const solBalance = useMemo(() => {
-    if (!selectedWallet || !walletBalances) return 0
+    if (!selectedWallet) return 0
 
     return balancesByWallet[selectedWallet]?.solAmount ?? 0
-  }, [balancesByWallet, selectedWallet, walletBalances])
+  }, [balancesByWallet, selectedWallet])
 
   useEffect(() => {
     if (countdown === null) return

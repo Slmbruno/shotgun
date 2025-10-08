@@ -10,10 +10,11 @@ import { useKolsDataQuery } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { SpotTradesResponse } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
+import WalletTradeToast from "~/app/swap/_components/SwapToaster"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
-import WalletTradeToast from "~/app/traders/favorites/_components/WalletTradeToast"
 
 import { TraderType } from "@shotgun/types"
+import { OrderType } from "@shotgun/types/execution"
 import { SpotTransaction } from "@shotgun/types/spot"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
@@ -86,7 +87,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
           const favoriteTrader = favorites?.find((fav) => fav.wallet === data.wallet)
 
           const mark: Event = {
-            kind: data.kind === "buy" ? "FAV_BOUGHT" : "FAV_SOLD",
+            kind: data.kind === OrderType.BUY ? "FAV_BOUGHT" : "FAV_SOLD",
             price: data.price.usd,
             time: data.time,
             volume: data.volume.usd,
@@ -118,7 +119,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
               toastId={t}
             />
           ),
-          { position: "bottom-left" }
+          { position: "top-center" }
         )
       }
 

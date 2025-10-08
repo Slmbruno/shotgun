@@ -6,7 +6,6 @@ import { useGetUserWalletsQuery } from "@shotgun/hooks/execution"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
-import { WalletBalances } from "@shotgun/types/pulsar"
 import { SOL_ADDRESS, USDC_SOL_ADDRESS } from "@shotgun/types/solana"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -17,7 +16,6 @@ const WalletDataContext = createContext<{
   wallets: Wallet[]
   spotWallets: Wallet[]
   perpsWallet: Wallet | undefined
-  walletBalances: WalletBalances | undefined
   isLoadingWallets: boolean
   isLoadingBalances: boolean
   totalWalletBalances: { totalSolAmount: number; totalSolValue: number }
@@ -108,7 +106,6 @@ export const WalletDataProvider = ({ children }: { children: ReactNode }) => {
         wallets,
         spotWallets,
         perpsWallet,
-        walletBalances: balances,
         isLoadingWallets,
         totalWalletBalances,
         balancesByWallet,

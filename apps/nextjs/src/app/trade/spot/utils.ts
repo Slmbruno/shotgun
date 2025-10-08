@@ -1,5 +1,7 @@
+import { OrderType } from "@shotgun/types/execution"
 import { PortfolioToken } from "@shotgun/types/portfolio"
 import { SpotTransaction } from "@shotgun/types/spot"
+import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
 import { TokenInfo, TokenStats, TopTrader } from "@shotgun/types/trending"
 
 export type SHOTGUN_RESOLUTIONS =
@@ -52,13 +54,13 @@ export function createNewTrader(
   holder: boolean
 ): TopTrader | null {
   // If initial tx is Sell when creating a new trader, the trader is not a Holder (remaining = 0)
-  if (tx.kind === "sell" && !holder) return null
+  if (tx.kind === OrderType.SELL && !holder) return null
 
   if (!realTimeTokenInfo) {
     throw new Error("realTimeTokenInfo is null")
   }
 
-  const isBuy = tx.kind === "buy"
+  const isBuy = tx.kind === OrderType.BUY
   const pool = realTimeTokenInfo.pool
   const pnl = isBuy ? tx.amount * tx.price.usd : -tx.amount * tx.price.usd
 
@@ -95,6 +97,19 @@ export function createNewTrader(
   }
 }
 
+export const getMarketData = (market: Market | undefined): MarketInfo => {
+  if (!market) {
+    return marketInfoMap[Market.UNKNOWN]
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  if (!marketInfoMap[market]) {
+    return marketInfoMap[Market.UNKNOWN]
+  }
+
+  return marketInfoMap[market]
+}
+
 export function formatTokenAmount(amount: number, decimals: number): number {
   return Number(amount.toFixed(decimals))
 }
@@ -102,7 +117,7 @@ export function formatTokenAmount(amount: number, decimals: number): number {
 export function updateHolderWithTransaction(trader: TopTrader, tx: SpotTransaction): TopTrader {
   const decimals = trader.tokenInfo?.metadata.decimals ?? 0
 
-  if (tx.kind === "buy") {
+  if (tx.kind === OrderType.BUY) {
     const newPnl = trader.pnl + tx.volume.usd
     const newRoi = (newPnl / trader.bought_usd) * 100
     const newRemaining = formatTokenAmount(trader.remaining + tx.amount, decimals)
@@ -143,7 +158,7 @@ export function updateHolderWithTransaction(trader: TopTrader, tx: SpotTransacti
 }
 
 export function updateVolumeInsightsWithTx(stats: TokenStats, tx: SpotTransaction): TokenStats {
-  const isBuy = tx.kind === "buy"
+  const isBuy = tx.kind === OrderType.BUY
 
   return {
     txns: stats.txns + 1,
@@ -162,7 +177,7 @@ export const updateTokenStatsWithTx = (
   tx: SpotTransaction,
   stats?: PortfolioToken
 ): PortfolioToken => {
-  const isBuy = tx.kind === "buy"
+  const isBuy = tx.kind === OrderType.BUY
 
   if (!stats) {
     if (isBuy) {

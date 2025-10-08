@@ -1,4 +1,5 @@
 import { ChainKeys } from "../chains"
+import { OrderType } from "../execution"
 
 export type SpotToken = {
   denom: string | null
@@ -92,7 +93,7 @@ type TradeTokenInfo = {
 
 export type SpotTransaction = {
   tx: string
-  kind: "sell" | "buy"
+  kind: OrderType
   token_address: string
   token_info: TradeTokenInfo | null
   amount: number

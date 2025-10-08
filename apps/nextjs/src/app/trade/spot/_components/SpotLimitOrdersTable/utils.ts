@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { TokenMetadata } from "@shotgun/types/execution"
+import { LimitOrder, OrderStatus, TokenMetadata } from "@shotgun/types/execution"
 import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { LimitOrder, OrderStatus, OrderType } from "~/app/orders/types"
 import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { LimitOrderRowData, TokenMetadataResponse } from "./types"
 
@@ -55,7 +54,7 @@ export function useUserPendingLimitOrders() {
         },
       })
       return (await handleApiResponse<LimitOrder[]>(res)).filter(
-        (order) => order.order_status === (OrderStatus.PENDING as string)
+        (order) => order.order_status === OrderStatus.PENDING
       )
     },
     enabled: true,
@@ -102,7 +101,7 @@ export function limitOrdersToTableData(
       created_timestamp: order.created_timestamp,
       wallet_address: order.wallet_address,
       asset: tokenMetadata,
-      type: order.action as OrderType,
+      type: order.action,
       amount: order.amount,
       price: order.triggers[0]?.value ?? "",
     }

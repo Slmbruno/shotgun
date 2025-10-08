@@ -1,6 +1,7 @@
-import React, { useId, useState } from "react"
+import React, { useId, useMemo, useState } from "react"
 import { ChevronDown, Search, User2, X } from "lucide-react"
 
+import useBuySellTokens from "../_hooks/useBuySellTokens"
 import { useCurrencyFormatter, useDebounce, useSearchQuery } from "@shotgun/hooks"
 
 import Loader from "~/components/Loader"
@@ -34,21 +35,19 @@ export type BuyToken = {
 type Props = {
   type: "sell" | "buy"
   token: SwapToken | null
-  tokens: SwapToken[]
   pairToken: SwapToken | null
+  swapWallet: string
   switchTokens: () => void
   onSubmit: (token: SwapToken) => void
-  isLoading: boolean
 }
 
 const TokenSelectDialog = ({
   type,
   token,
-  tokens,
+  swapWallet,
   pairToken,
   onSubmit,
   switchTokens,
-  isLoading,
 }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState("")
@@ -61,6 +60,16 @@ const TokenSelectDialog = ({
   const { data: searchResults } = useSearchQuery(apiBaseUrl, {
     query: debouncedInput,
   })
+
+  const { buyTokens, sellTokens, isBuyTokensLoading, isSellTokensLoading } =
+    useBuySellTokens(swapWallet)
+
+  const { tokens, isLoading } = useMemo(() => {
+    return {
+      tokens: type === "sell" ? sellTokens : buyTokens,
+      isLoading: type === "sell" ? isSellTokensLoading : isBuyTokensLoading,
+    }
+  }, [type, sellTokens, buyTokens, isSellTokensLoading, isBuyTokensLoading])
 
   const { formatCurrency } = useCurrencyFormatter()
 

@@ -1,4 +1,5 @@
 import { ChainKeys } from "./chains"
+import { OrderType } from "./execution"
 
 export type Wallet = {
   chain: ChainKeys
@@ -18,7 +19,7 @@ export type UserProfile = {
 }
 
 export type UserTradeForChart = {
-  type: "buy" | "sell"
+  type: OrderType
   price_usd: number
   volume_usd: number
   time: number

@@ -219,6 +219,7 @@ export const columns = [
             symbol: row.original.token?.symbol ?? "",
             decimals: row.original.decimals,
             image: row.original.token?.image ?? "",
+            price: row.original.price ?? 0,
           }}
           walletAddresses={
             Array.isArray(row.original.wallet_address)

@@ -1,6 +1,4 @@
-import { TokenMetadata } from "@shotgun/types/execution"
-
-import { OrderType } from "~/app/orders/types"
+import { OrderType, TokenMetadata } from "@shotgun/types/execution"
 
 export type LimitOrderRowData = {
   order_id: string // Not displayed but used for cancelling

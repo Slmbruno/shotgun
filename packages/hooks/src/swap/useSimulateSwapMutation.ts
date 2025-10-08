@@ -48,8 +48,6 @@ const useSimulateSwapMutation = (baseUrl: string) => {
       if (!res.ok) {
         const error = (await res.json()) as { error: string; error_type: string }
 
-        console.log("error", error)
-
         return {
           error: error.error,
           error_type: error.error_type,

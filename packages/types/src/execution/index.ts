@@ -20,6 +20,16 @@ export type BlockchainRes = {
   }
 }
 
+export enum OrderType {
+  BUY = "buy",
+  SELL = "sell",
+}
+
+export enum OrderStatus {
+  PENDING = "PENDING",
+  EXECUTED = "EXECUTED",
+}
+
 export type TokenMetadata = {
   address: string
   decimals: number | null
@@ -49,4 +59,45 @@ export type ExecutionSettings = {
   blockhash: string | null
   use_jito: boolean
   bribe: number | null
+}
+
+export type TradingPresetSettings = {
+  antiMEV: boolean
+  slippage: string
+  prioFee: string
+  bribe: string
+  autoFee: boolean
+  maxFee: string
+}
+
+export type SwapArgs = {
+  wallet_address: string
+  from_token: string
+  to_token: string
+  amountWithDecimals: bigint
+  useWSol: boolean | null
+  preset: TradingPresetSettings
+}
+
+export type Trigger = {
+  type: string
+  value: string
+  condition: string
+}
+
+export type LimitOrder = {
+  order_id: string
+  wallet_address: string
+  token_address: string
+  amount: string
+  action: OrderType
+  expire_at: number | null
+  triggers: Trigger[]
+  order_status: OrderStatus
+  auto_bribe: boolean
+  auto_fee: boolean
+  max_slippage_decimal: number
+  action_settings: ExecutionSettings
+  created_timestamp: number
+  executed_tx_hash?: string
 }

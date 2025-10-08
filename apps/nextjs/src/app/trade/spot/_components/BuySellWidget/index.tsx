@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 
+import { OrderType } from "@shotgun/types/execution"
+
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../../useSpotTradingStore"
 import BuySellFormMobile from "../BuySellMobileForm"
@@ -8,13 +10,13 @@ import BuySellForm from "./BuySellForm"
 import PresetSettings from "./PresetSettings"
 
 const BuySellWidget = () => {
-  const [tradeType, setTradeType] = useState<"buy" | "sell">("buy")
+  const [tradeType, setTradeType] = useState<OrderType>(OrderType.BUY)
 
   const tokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
 
   useEffect(() => {
     if (tokenAddress) {
-      setTradeType("buy")
+      setTradeType(OrderType.BUY)
     }
   }, [tokenAddress])
 
@@ -30,8 +32,8 @@ const BuySellWidget = () => {
             onChange={(value) => setTradeType(value)}
             className="font-semibold"
             tabs={[
-              { label: "Buy", value: "buy" },
-              { label: "Sell", value: "sell" },
+              { label: "Buy", value: OrderType.BUY },
+              { label: "Sell", value: OrderType.SELL },
             ]}
           />
         </div>
@@ -51,8 +53,8 @@ const BuySellWidget = () => {
           onChange={(value) => setTradeType(value)}
           className="font-semibold"
           tabs={[
-            { label: "Buy", value: "buy" },
-            { label: "Sell", value: "sell" },
+            { label: "Buy", value: OrderType.BUY },
+            { label: "Sell", value: OrderType.SELL },
           ]}
         />
       </div>

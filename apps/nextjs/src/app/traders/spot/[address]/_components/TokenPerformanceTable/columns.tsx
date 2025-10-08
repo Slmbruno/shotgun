@@ -209,6 +209,8 @@ export const columns = [
                 address: row.original.token_address,
                 symbol: row.original.token?.symbol ?? "",
                 decimals: row.original.decimals,
+                price: row.original.price ?? 0,
+                image: row.original.token?.image ?? undefined,
               }}
             />
           )}

@@ -1,13 +1,14 @@
 import React, { useMemo } from "react"
 import { useRouter } from "next/navigation"
 
-import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 import { formatPercentage } from "@shotgun/utils/format"
+
+import { getMarketData } from "~/app/trade/spot/utils"
 
 type TokenRowContainerProps = {
   data: TrenchData

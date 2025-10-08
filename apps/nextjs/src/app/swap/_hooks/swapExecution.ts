@@ -1,24 +1,20 @@
 import { fetchRecommendedBribe } from "node_modules/@shotgun/hooks/src/swap/useGetRecommendedBribeQuery"
 import { fetchRecommendedFee } from "node_modules/@shotgun/hooks/src/swap/useGetRecommendedFeeQuery"
 
-import { txFailedToaster } from "../_components/SwapToaster"
-
-import { ExecutionSettings } from "@shotgun/types/execution"
-import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
-
-export type SwapArgs = {
-  wallet_address: string
-  from_token: string
-  to_token: string
-  amountWithDecimals: bigint
-  useWSol: boolean | null
-  preset: TradingPresetSettings
-}
+import { ExecutionSettings, SwapArgs, TradingPresetSettings } from "@shotgun/types/execution"
+import { WSOL_ADDRESS } from "@shotgun/types/solana"
 
 export type SwapConfig = {
   baseUrl: string
   authToken: string
 } & TradingPresetSettings
+
+export type SwapResult = {
+  result: "success" | "failed"
+  hash: string | null
+  wallet_address: string
+  error?: string
+}
 
 const SOL_TOKEN_DECIMALS = 10 ** 9
 
@@ -35,7 +31,6 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: bigint
   const bribeData = (await bribeRes.json()) as { recommended_medium_bribe: number }
 
   const maxFee = config.maxFee ? Number(config.maxFee) * SOL_TOKEN_DECIMALS : undefined
-
   if (!maxFee) return { prioFee, bribe }
 
   const totalFee = feeData.recommended_optimal_fee + bribeData.recommended_medium_bribe
@@ -47,7 +42,6 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: bigint
     }
   }
 
-  // Split maxFee proportionally between prioFee and bribe
   const prioFeeRatio = feeData.recommended_optimal_fee / totalFee
   const bribeRatio = bribeData.recommended_medium_bribe / totalFee
 
@@ -57,15 +51,15 @@ export async function getAutoFees(config: SwapConfig): Promise<{ prioFee: bigint
   }
 }
 
-export async function executeSwap(
-  args: SwapArgs,
-  config: SwapConfig
-): Promise<{ hash: string | null; wallet_address: string }> {
+export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<SwapResult> {
   const url = new URL(`${config.baseUrl}/users/me/swap`)
 
+  const toToken = args.to_token.includes("So1111111111") ? WSOL_ADDRESS : args.to_token
+  const fromToken = args.from_token.includes("So1111111111") ? WSOL_ADDRESS : args.from_token
+
   url.searchParams.set("wallet_address", args.wallet_address)
-  url.searchParams.set("from_token", args.from_token)
-  url.searchParams.set("to_token", args.to_token)
+  url.searchParams.set("from_token", fromToken)
+  url.searchParams.set("to_token", toToken)
   url.searchParams.set("amount", args.amountWithDecimals.toString())
   url.searchParams.set("max_slippage_decimal", (Number(config.slippage) / 100).toString())
   url.searchParams.set("close_wsol_account_before_swap", args.useWSol ? "true" : "false")
@@ -80,52 +74,48 @@ export async function executeSwap(
     blockhash: null,
   }
 
-  const res = await fetch(url.toString(), {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${config.authToken}`,
-    },
-    body: JSON.stringify(executionSettings),
-  })
-
-  if (!res.ok) {
-    const errorData = (await res.json()) as { error?: string }
-
-    throw new Error(errorData.error || "Swap failed")
-  }
-
-  if (!res.body) {
-    throw new Error("No response body")
-  }
-
-  const reader = res.body.getReader()
-  const decoder = new TextDecoder()
-
-  let buffer = ""
   let txHash: string | null = null
+  let lastError: string | undefined
 
   try {
-    while (true) {
-      const { done, value } = await reader.read()
+    const res = await fetch(url.toString(), {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${config.authToken}`,
+      },
+      body: JSON.stringify(executionSettings),
+    })
 
-      if (done) break
+    if (!res.ok) {
+      const errorData = (await res.json()) as { error?: string }
 
-      buffer += decoder.decode(value, { stream: true })
+      throw new Error(errorData.error || "Swap failed")
     }
 
-    console.log("buffer", buffer)
-    if (buffer.trim()) {
-      try {
-        const jsonObjects = buffer
-          .split("\n")
-          .filter((line) => line.trim())
-          .map((line) => line.trim())
+    if (!res.body) {
+      throw new Error("No response body")
+    }
 
-        console.log("jsonObjects", jsonObjects)
-        jsonObjects.forEach((jsonStr) => {
-          console.log("jsonStr", jsonStr)
+    const reader = res.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ""
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+      }
+
+      if (buffer.trim()) {
+        const lines = buffer
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean)
+
+        for (const jsonStr of lines) {
           try {
             const data = JSON.parse(jsonStr) as
               | { message: string }
@@ -134,42 +124,43 @@ export async function executeSwap(
               | { error_type: string }
 
             if ("error" in data) {
-              txFailedToaster(txHash!, data.error)
+              lastError = data.error
               txHash = null
-              return
+              continue
             }
 
             if ("tx_hash" in data) {
               txHash = data.tx_hash
-              console.log("isValid")
-              return
+              continue
             }
 
-            if (!("message" in data)) {
-              throw new Error("Invalid JSON in response")
+            if ("message" in data) {
+              const message = data.message
+              if (!message.includes("submitted")) {
+                lastError = message
+                txHash = null
+                continue
+              }
             }
-
-            const message = data.message
-
-            if (!message.includes("submitted")) {
-              txFailedToaster(txHash!, message)
-              txHash = null
-              return
-            }
-          } catch (parseError) {
-            console.log("Failed to parse JSON object:", jsonStr, parseError)
+          } catch {
+            throw new Error("Invalid message")
           }
-        })
-      } catch {
-        alert("Invalid JSON in response")
-        throw new Error("Invalid JSON in response")
+        }
       }
+    } finally {
+      reader.releaseLock()
     }
-  } catch (error) {
-    console.log("error", error)
-  } finally {
-    reader.releaseLock()
+  } catch (e) {
+    lastError = e instanceof Error ? e.message : "Unexpected error"
+    return { result: "failed", hash: null, wallet_address: args.wallet_address, error: lastError }
   }
 
-  return { hash: txHash, wallet_address: args.wallet_address }
+  if (txHash) return { result: "success", hash: txHash, wallet_address: args.wallet_address }
+
+  return {
+    result: "failed",
+    hash: null,
+    wallet_address: args.wallet_address,
+    error: lastError ?? "Swap failed",
+  }
 }

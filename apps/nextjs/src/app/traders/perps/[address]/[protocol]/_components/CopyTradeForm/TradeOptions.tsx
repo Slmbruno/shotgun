@@ -7,12 +7,13 @@ import { Button, Input, Switch, TabSwitch } from "~/components/ui"
 import { FormControl, FormField, FormItem, FormMessage } from "~/components/ui/Form"
 
 import { CopyBuySellOptionKeys } from "@shotgun/types/copy-trade"
+import { OrderType } from "@shotgun/types/execution"
 
 const AMOUNT_DEFAULTS = [0.1, 0.5, 1]
 const PERCENTAGE_DEFAULTS = [0.5, 1, 5]
 
 type Props = {
-  type: "buy" | "sell"
+  type: OrderType
   options: CopyBuySellOptionKeys
   onOptionsChange: (option: CopyBuySellOptionKeys) => void
   totalSolAmount: number
@@ -24,11 +25,13 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
 
   const form = useFormContext()
 
-  const amountField = type === "buy" ? "buyAmount" : "sellAmount"
+  const amountField = type === OrderType.BUY ? "buyAmount" : "sellAmount"
 
   return (
     <div className="space-y-3">
-      <p className="pt-4 text-base font-medium">{type === "buy" ? "Buy" : "Sell"} Options</p>
+      <p className="pt-4 text-base font-medium">
+        {type === OrderType.BUY ? "Buy" : "Sell"} Options
+      </p>
 
       <TabSwitch
         role={`${type}Tab`}
@@ -36,14 +39,14 @@ const TradeOptions = ({ type, options, onOptionsChange, totalSolAmount, totalSol
         onChange={onOptionsChange}
         tabs={[
           {
-            label: `${type === "buy" ? "Buy" : "Sell"} Amount`,
+            label: `${type === OrderType.BUY ? "Buy" : "Sell"} Amount`,
             value: CopyBuySellOptionKeys.FIXED,
           },
           {
-            label: `${type === "buy" ? "Buy" : "Sell"} Percentage`,
+            label: `${type === OrderType.BUY ? "Buy" : "Sell"} Percentage`,
             value: CopyBuySellOptionKeys.PERCENT,
           },
-          ...(type === "buy"
+          ...(type === OrderType.BUY
             ? [
                 {
                   label: "Exact",

@@ -16,19 +16,16 @@ import {
 } from "~/components/ui/Dialog"
 import { Label } from "~/components/ui/Label"
 
+import { OrderType, TradingPresetSettings } from "@shotgun/types/execution"
 import { useSettingsStore } from "@shotgun/zustand"
-import {
-  DEFAULT_PRESET,
-  TPresetKey,
-  TradingPresetSettings,
-} from "@shotgun/zustand/useSettingsStore"
+import { DEFAULT_PRESET, TPresetKey } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
 
 // TODO: this is beeng used in multiple places, so we should try to refactor it (buysellwidget, swap, etc)
 const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
   const [open, setOpen] = useState(false)
-  const [presetType, setPresetType] = useState<"buy" | "sell">("buy")
+  const [presetType, setPresetType] = useState<OrderType>(OrderType.BUY)
 
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const presets = useSettingsStore((s) => s.trading.presets)
@@ -114,8 +111,8 @@ const TradePresetsDialog = ({ children }: { children: React.ReactNode }) => {
             variant="buy-sell"
             onChange={setPresetType}
             tabs={[
-              { label: "Buy", value: "buy" },
-              { label: "Sell", value: "sell" },
+              { label: "Buy", value: OrderType.BUY },
+              { label: "Sell", value: OrderType.SELL },
             ]}
           />
 

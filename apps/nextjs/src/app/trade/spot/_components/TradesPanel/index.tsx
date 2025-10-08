@@ -21,6 +21,7 @@ import {
 } from "~/components/ui/Table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
+import { OrderType } from "@shotgun/types/execution"
 import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -232,7 +233,7 @@ const TradesPanel = () => {
                                 }}
                                 className={cn(
                                   "pointer-events-none absolute top-0 left-0 h-full bg-gradient-to-r",
-                                  row.original.kind === "buy"
+                                  row.original.kind === OrderType.BUY
                                     ? "from-positive/[0.01] to-positive/10"
                                     : "from-destructive/[0.01] to-destructive/10"
                                 )}

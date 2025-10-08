@@ -1,17 +1,4 @@
-import { toast } from "sonner"
-
-import { SwapArgs } from "~/app/swap/_hooks/swapExecution"
-
-import { ExecutionSettings } from "@shotgun/types/execution"
-import { WalletBalances } from "@shotgun/types/pulsar"
-import { SOLANA_DECIMALS } from "@shotgun/types/solana"
 import { TokenInfo } from "@shotgun/types/trending"
-import handleApiResponse from "@shotgun/utils/api"
-import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
-
-import { LimitOrder } from "~/app/orders/types"
-import { executionApiBaseUrl } from "~/constants"
-import { validateWallets } from "./transactions"
 
 export function parseInputValue(value: string, maxDecimals?: number): string {
   // Convert commas to dots and only allow numbers and dots
@@ -43,120 +30,10 @@ export function parseInputValue(value: string, maxDecimals?: number): string {
   return result
 }
 
-type CreateLimitOrdersArgs = {
-  swapArgs: SwapArgs
-  targetPrice: number
-  startPrice: number
-  orderType: "buy" | "sell"
-  tokenDecimals: number
-}
-
 export const computeTargetPrice = (
   tokenInfo: TokenInfo,
   currentMktCap: number,
   limitMktCap: number
 ): number => {
   return (limitMktCap * tokenInfo.pool.price) / currentMktCap
-}
-
-export async function execLimitOrder(
-  authToken: string,
-  orderArgs: CreateLimitOrdersArgs
-): Promise<LimitOrder> {
-  const { swapArgs, targetPrice, startPrice, orderType, tokenDecimals } = orderArgs
-
-  const executionSettings: ExecutionSettings = {
-    prio_fee: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
-    use_jito: swapArgs.preset.antiMEV,
-    bribe: Number(swapArgs.preset.bribe) * 10 ** SOLANA_DECIMALS,
-    compute_units_budget: null,
-    blockhash: null,
-  }
-
-  const res = await fetch(`${executionApiBaseUrl}/users/me/limit_order`, {
-    method: "POST",
-    headers: {
-      accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${authToken}`,
-    },
-    body: JSON.stringify({
-      wallet_address: swapArgs.wallet_address,
-      token_address: orderType === "buy" ? swapArgs.to_token : swapArgs.from_token,
-      token_decimals: tokenDecimals,
-      amount: swapArgs.amountWithDecimals.toString(),
-      action: orderType.toUpperCase(),
-      expire_at: null, // TODO: add expire at
-      triggers: [
-        {
-          type: "PRICE",
-          value: targetPrice.toString(),
-          condition: startPrice > targetPrice ? "LTE" : "GTE",
-        },
-      ],
-      auto_fee: swapArgs.preset.autoFee,
-      auto_bribe: swapArgs.preset.autoFee,
-      max_slippage_decimal: Number(swapArgs.preset.slippage) / 100,
-      action_settings: executionSettings,
-    }),
-  })
-
-  return handleApiResponse<LimitOrder>(res)
-}
-
-export async function createLimitOrders(
-  authToken: string,
-  ordersArgs: CreateLimitOrdersArgs[]
-): Promise<LimitOrder[]> {
-  const promises = ordersArgs.map(async (orderArgs) => {
-    const order = await execLimitOrder(authToken, orderArgs)
-    if ("error" in order) return
-    toast.success("Limit order created")
-    return order
-  })
-  const orders = await Promise.all(promises)
-  return orders.filter((order) => order !== undefined)
-}
-
-export const onLimitOrder = async (
-  limitMktCap: string,
-  currentMktCap: number,
-  swapArgs: React.RefObject<SwapArgs[] | null>,
-  tokenInfo: TokenInfo | undefined,
-  tradeType: "buy" | "sell",
-  buyAmount: string,
-  sellAmount: string,
-  currentPreset: TradingPresetSettings,
-  walletBalances: WalletBalances | undefined,
-  authToken: string | null
-) => {
-  if (!swapArgs.current || !tokenInfo) {
-    console.log("no valid args or token", swapArgs.current, tokenInfo)
-    return
-  }
-  const isBuy = tradeType === "buy"
-  const tokenDecimals = tokenInfo.metadata.decimals
-
-  const { valid } = validateWallets({
-    swapArgs: swapArgs.current,
-    walletBalances: walletBalances ?? {},
-    amount: isBuy ? buyAmount : sellAmount,
-    inDecimals: isBuy ? SOLANA_DECIMALS : tokenDecimals,
-    outDecimals: isBuy ? tokenDecimals : SOLANA_DECIMALS,
-    currentPreset,
-    isBuy: isBuy,
-  })
-  const validWallets = valid
-
-  if (!validWallets.length || !authToken) return
-  await createLimitOrders(
-    authToken,
-    validWallets.map((swapArgs) => ({
-      swapArgs: swapArgs,
-      targetPrice: computeTargetPrice(tokenInfo, currentMktCap, Number(limitMktCap)),
-      startPrice: tokenInfo.pool.price,
-      orderType: tradeType,
-      tokenDecimals: tokenInfo.metadata.decimals!,
-    }))
-  )
 }

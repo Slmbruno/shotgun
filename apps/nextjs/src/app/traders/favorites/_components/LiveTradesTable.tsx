@@ -114,6 +114,8 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
                 address: row.original.token_address,
                 symbol: row.original.token_info?.symbol ?? "",
                 decimals: row.original.token_info?.decimals ?? 0,
+                price: row.original.price.usd,
+                image: row.original.token_info?.image ?? undefined,
               }}
             />
           </>

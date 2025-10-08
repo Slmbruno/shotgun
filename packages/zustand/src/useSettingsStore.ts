@@ -2,6 +2,7 @@ import { create } from "zustand"
 import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import { TradingPresetSettings } from "@shotgun/types/execution"
 import { CurveStatus } from "@shotgun/types/trending"
 
 import { createOrUpdateUserStorage, getUserStorageByKey } from "./userStorageApi"
@@ -37,15 +38,6 @@ interface Actions {
 export type TradingPreset = {
   buy: TradingPresetSettings
   sell: TradingPresetSettings
-}
-
-export type TradingPresetSettings = {
-  antiMEV: boolean
-  slippage: string
-  prioFee: string
-  bribe: string
-  autoFee: boolean
-  maxFee: string
 }
 
 export type InstantTradingAmounts = {

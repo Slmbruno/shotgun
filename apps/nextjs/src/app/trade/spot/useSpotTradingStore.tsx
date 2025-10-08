@@ -4,6 +4,7 @@ import { immer } from "zustand/middleware/immer"
 
 import { SpotTradesResponse } from "node_modules/@shotgun/hooks/src/account/useMultipleUserTokenTransactionsQuery"
 
+import { OrderType } from "@shotgun/types/execution"
 import { PoolStats, PoolStatsTimeframe, SpotTransaction } from "@shotgun/types/spot"
 import {
   DevInfo,
@@ -550,11 +551,12 @@ const useSpotTradingStore = create<SpotTradingState>()(
                 market_cap: tx.price.usd * tokenInfo.pool.supply,
                 volume: tx.volume.usd,
                 liquidity:
-                  tokenInfo.pool.liquidity + (tx.kind === "buy" ? tx.volume.usd : -tx.volume.usd),
+                  tokenInfo.pool.liquidity +
+                  (tx.kind === OrderType.BUY ? tx.volume.usd : -tx.volume.usd),
                 supply: tokenInfo.pool.supply,
                 txns: tokenInfo.pool.txns + 1,
-                buys: tokenInfo.pool.buys + (tx.kind === "buy" ? 1 : 0),
-                sells: tokenInfo.pool.sells + (tx.kind === "sell" ? 1 : 0),
+                buys: tokenInfo.pool.buys + (tx.kind === OrderType.BUY ? 1 : 0),
+                sells: tokenInfo.pool.sells + (tx.kind === OrderType.SELL ? 1 : 0),
               },
             }
           })

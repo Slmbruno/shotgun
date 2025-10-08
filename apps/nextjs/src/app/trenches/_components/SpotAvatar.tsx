@@ -3,7 +3,6 @@ import { ChefHat, Eye, EyeOff } from "lucide-react"
 import { createPortal } from "react-dom"
 import { toast } from "sonner"
 
-import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import { GoogleLens } from "~/components/icons"
 import { generateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
@@ -12,6 +11,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { Market } from "@shotgun/types/trenches"
 import { useBlacklistStore } from "@shotgun/zustand"
 
+import { getMarketData } from "~/app/trade/spot/utils"
 import CurveIndicator from "./CurveIndicator"
 import { GRADUATED_COLORS } from "./TokenRow"
 

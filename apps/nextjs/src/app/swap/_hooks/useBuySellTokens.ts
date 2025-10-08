@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 
 import { JupToken } from "../_components/jup"
+import { useWalletBalancesStore } from "~/app/trade/spot/_components/useWalletBalancesStore"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { SwapToken } from "@shotgun/types/swap"
@@ -9,12 +10,12 @@ const useBuySellTokens = (swapWallet: string) => {
   const [buyTokens, setBuyTokens] = useState<SwapToken[]>([])
   const [isBuyTokensLoading, setIsBuyTokensLoading] = useState(true)
 
-  const { walletBalances: tokenBalances, isLoadingBalances: isSellTokensLoading } =
-    useWalletDataClient()
+  const walletBalances = useWalletBalancesStore((s) => s.balances)
+  const { isLoadingBalances: isSellTokensLoading } = useWalletDataClient()
 
   const sellTokens: SwapToken[] = useMemo(
     () =>
-      Object.entries(tokenBalances?.[swapWallet] ?? {}).map(([address, token]) => ({
+      Object.entries(walletBalances[swapWallet] ?? {}).map(([address, token]) => ({
         address,
         name: token.metadata?.name ?? "",
         denom: token.metadata?.symbol ?? "",
@@ -25,7 +26,7 @@ const useBuySellTokens = (swapWallet: string) => {
         decimals: token.decimals ?? 0,
         holders: null,
       })),
-    [swapWallet, tokenBalances]
+    [swapWallet, walletBalances]
   )
 
   useEffect(() => {

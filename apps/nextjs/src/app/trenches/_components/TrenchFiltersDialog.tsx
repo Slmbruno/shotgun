@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { Filter, RefreshCcw } from "lucide-react"
 
-import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 import MainTab from "~/components/MainTab"
 import { Button, Checkbox, Input, Separator } from "~/components/ui"
 import {
@@ -18,6 +17,7 @@ import { marketGroups } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
+import { getMarketData } from "~/app/trade/spot/utils"
 import useTrenchesStore, { TRENCHES_FILTERS_DEFAULT, TrenchFilters } from "../useTrenchesStore"
 
 interface MinMaxInputProps {

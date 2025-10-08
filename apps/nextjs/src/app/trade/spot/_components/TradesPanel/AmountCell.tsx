@@ -7,6 +7,7 @@ import { useSolPrice } from "@shotgun/hooks"
 
 import { Cell } from "~/components/tableCells"
 
+import { OrderType } from "@shotgun/types/execution"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -26,7 +27,7 @@ type Props = {
   amount: number
   value: number
   tableId: string
-  type: "buy" | "sell"
+  type: OrderType
 } & (SolArgs | TokenArgs)
 
 const AmountCell = (props: Props) => {
@@ -51,7 +52,7 @@ const AmountCell = (props: Props) => {
       <Cell
         value={value}
         precision={4}
-        className={cn(type === "buy" ? "text-positive" : "text-destructive")}
+        className={cn(type === OrderType.BUY ? "text-positive" : "text-destructive")}
       />
     )
   }
@@ -60,7 +61,7 @@ const AmountCell = (props: Props) => {
     <div className="flex items-center gap-1">
       <Image src="/Solana.svg" alt="solana" width={12} height={12} className="size-3 opacity-60" />
 
-      <p className={cn(type === "buy" ? "text-positive" : "text-destructive")}>
+      <p className={cn(type === OrderType.BUY ? "text-positive" : "text-destructive")}>
         {formatAmount(solAmount, {
           precision: 3,
           abbreviate: true,

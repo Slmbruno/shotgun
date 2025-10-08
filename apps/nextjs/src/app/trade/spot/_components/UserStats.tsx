@@ -12,11 +12,12 @@ import { useWalletDataClient } from "./useWalletData"
 
 const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: boolean }) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
-  const { walletBalances, isLoadingBalances } = useWalletDataClient()
+  const { isLoadingBalances } = useWalletDataClient()
 
   const portfolioData = useWalletBalancesStore((s) => s.portfolioData)
   const isPortfolioLoading = useWalletBalancesStore((s) => s.isPortfolioLoading)
   const realtimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
+  const walletBalances = useWalletBalancesStore((s) => s.balances)
 
   const walletStats = useMemo(() => {
     const stats = {
@@ -46,7 +47,7 @@ const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: 
         stats.realizedPnL += tokenStats.realized
       }
 
-      const walletBalance = walletBalances?.[walletAddress]?.[tokenAddress]
+      const walletBalance = walletBalances[walletAddress]?.[tokenAddress]
 
       if (walletBalance) {
         const currentPrice = realtimeTokenInfo?.pool.price || 0

@@ -55,6 +55,7 @@ const SellActionsCell = ({ row }: Props) => {
               symbol: row.token?.symbol ?? "",
               decimals: row.decimals,
               image: row.token?.image ?? "",
+              price: row.price ?? 0,
             }}
             walletAddresses={walletAddresses}
           />

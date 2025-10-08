@@ -20,6 +20,7 @@ import {
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
+import { OrderType } from "@shotgun/types/execution"
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 
@@ -78,7 +79,7 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
         transaction_id: trade.tx,
         block_number: 0,
         block_time: trade.time,
-        action_type: trade.kind === "buy" ? "BUY" : "SELL",
+        action_type: trade.kind === OrderType.BUY ? "BUY" : "SELL",
         amount: trade.amount,
         price: trade.price.usd,
       }

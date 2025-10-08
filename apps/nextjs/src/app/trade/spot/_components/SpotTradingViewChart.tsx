@@ -11,6 +11,7 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
 import { TraderType } from "@shotgun/types"
 import { UserTradeForChart } from "@shotgun/types/account"
+import { OrderType } from "@shotgun/types/execution"
 import { TokenInfo } from "@shotgun/types/trending"
 import {
   formartSmartNumberWithPrecisionCallback,
@@ -203,7 +204,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     const txMarks: Event[] = tokenTransactions.map(
       (tx) =>
         ({
-          kind: tx.type === "buy" ? "USER_BOUGHT" : "USER_SOLD",
+          kind: tx.type === OrderType.BUY ? "USER_BOUGHT" : "USER_SOLD",
           price: tx.price_usd,
           time: tx.time,
           volume: tx.volume_usd,
@@ -229,7 +230,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         const favoriteTrader = favorites?.find((fav) => fav.wallet === trade.wallet)
 
         const mark: Event = {
-          kind: trade.kind === "buy" ? "FAV_BOUGHT" : "FAV_SOLD",
+          kind: trade.kind === OrderType.BUY ? "FAV_BOUGHT" : "FAV_SOLD",
           price: trade.price.usd,
           time: trade.time,
           volume: trade.volume.usd,

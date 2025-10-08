@@ -39,6 +39,7 @@ const SpotLimitOrdersTable = () => {
 
   const tableData = useMemo(() => {
     if (!data) return Array(10).fill({}) as LimitOrderRowData[]
+
     return limitOrdersToTableData(data, tokenMetadataMap)
   }, [data, tokenMetadataMap])
 
@@ -48,6 +49,7 @@ const SpotLimitOrdersTable = () => {
   // Effect to fetch missing token metadata whenever a new order includes a new token
   useEffect(() => {
     if (!data) return
+
     void fetchAndSetMissingTokenMetadata(authToken, data, tokenMetadataMapRef, setTokenMetadataMap)
   }, [data, authToken])
 
@@ -64,13 +66,16 @@ const SpotLimitOrdersTable = () => {
 
   const handleRowClick = (event: React.MouseEvent, row: LimitOrderRowData) => {
     if (isLoading || isFetching || !row.asset) return
+
     const url = `/trade/spot?token=${row.asset.address}`
+
     if (event.ctrlKey || event.metaKey) {
       window.open(url, "_blank")
     } else {
       router.push(url)
     }
   }
+
   const getFlex = (col: ColumnWithMeta) => col.columnDef.meta?.flex ?? 1
   const isEnd = (col: ColumnWithMeta) => (col.columnDef.meta?.align ?? "center") === "center"
 

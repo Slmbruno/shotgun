@@ -2,36 +2,32 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { usePreserveInputCaretPosition } from "@react-awesome/use-preserve-input-caret-position"
-import { useMutation } from "@tanstack/react-query"
 import { ArrowRightLeft, ArrowUpDown, RefreshCcw, Rocket, Settings, Wallet } from "lucide-react"
 import { toast } from "sonner"
 
-import { executeSwap, SwapArgs } from "../_hooks/swapExecution"
-import useBuySellTokens from "../_hooks/useBuySellTokens"
+import { useSwapSimulation } from "../_hooks/useSwapSimulation"
 import { useCurrencyFormatter, useDebounce, useSolPrice } from "@shotgun/hooks"
-import { useSimulateSwapMutation } from "@shotgun/hooks/swap"
+import useSendTransactions from "~/app/trade/spot/_hooks/useSendTransactions"
 
 import TokenSelectDialog from "~/app/swap/_components/TokenSelectDialog"
-import { validateWallets } from "~/app/trade/spot/_components/BuySellWidget/transactions"
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
-import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+import useValidateTradeAmount from "~/app/trade/spot/_components/useValidateTradeAmount"
+import { useWalletBalancesStore } from "~/app/trade/spot/_components/useWalletBalancesStore"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
 import { Button, Input, Skeleton } from "~/components/ui"
 import { Drawer, DrawerContent, DrawerTrigger } from "~/components/ui/Drawer"
 
-import { SOL_ADDRESS, WSOL_ADDRESS } from "@shotgun/types/solana"
+import { OrderType } from "@shotgun/types/execution"
 import { SwapToken } from "@shotgun/types/swap"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
 
 import { WebSocketClientProvider } from "~/app/trade/spot/WebsocketClient"
-import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import useTxClient from "~/context/TransactionsClientProvider"
 import SwapSettingsCard from "./SwapSettingsCard"
-import { txSendFailedToaster } from "./SwapToaster"
 import TokenPricesCard from "./TokenPricesCard"
 import WalletSelectDropdown from "./WalletSelectDropdown"
 
@@ -71,51 +67,37 @@ const SwitchButton = ({ onClick }: { onClick: () => void }) => (
   </div>
 )
 
-const useSwapMutation = () => {
-  const authToken = useAccountStore((s) => s.authToken) ?? ""
-
-  const swapPreset = useSettingsStore((s) => s.swap)
-
-  return useMutation<{ hash: string | null; wallet_address: string }, Error, SwapArgs>({
-    mutationFn: async (args) =>
-      executeSwap(args, { baseUrl: executionApiBaseUrl, authToken, ...swapPreset }),
-  })
-}
-
 const Swap = () => {
-  const [args, setArgs] = useState<SwapArgs | null>(null)
   const [tab, setTab] = useState<"auto" | "manual">("auto")
   const [inToken, setInToken] = useState<SwapToken>(USDC_TOKEN)
   const [outToken, setOutToken] = useState<SwapToken>(SOL_TOKEN)
   const [outAmount, setOutAmount] = useState(0)
   const [inAmount, setInAmount] = useState<string>("")
-  const [isSimulating, setIsSimulating] = useState(false)
   const [isRateInverted, setIsRateInverted] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [isSwapLoading, setIsSwapLoading] = useState(false)
   const [message, setMessage] = useState("Enter an amount")
 
-  const { sendTx } = useTxClient()
-
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const [swapWallet, setSwapWallet] = useState<string>(primaryWallet ?? "")
 
-  const activeWallets = useAccountStore((s) => s.activeWallets)
   const swapPreset = useSettingsStore((s) => s.swap)
+  const activeWallets = useAccountStore((s) => s.activeWallets)
+  const walletBalances = useWalletBalancesStore((s) => s.balances)
 
   const [debouncedInAmount] = useDebounce(inAmount, 500)
 
   const inputRef = useRef<HTMLInputElement>(null)
-  // eslint-disable-next-line react-compiler/react-compiler
   usePreserveInputCaretPosition(inputRef.current, { delimiters: ["."] })
 
+  const { data: solPrice } = useSolPrice(solanaApiBaseUrl)
+
   const isDesktop = useIsDesktop()
-  const { walletBalances } = useWalletDataClient()
   const { formatCurrency } = useCurrencyFormatter()
 
-  const { data: solPrice } = useSolPrice(solanaApiBaseUrl)
-  const swapMutation = useSwapMutation()
-  const { mutateAsync: simulateSwapMutation } = useSimulateSwapMutation(executionApiBaseUrl)
+  const validate = useValidateTradeAmount()
+  const sendSwapTransactions = useSendTransactions()
+  const { runSimulation, isSimulating } = useSwapSimulation()
 
   // Update SOL price of initial outToken
   useEffect(() => {
@@ -123,16 +105,10 @@ const Swap = () => {
 
     setOutToken((prev) =>
       prev.denom === "SOL" && prev.price !== solPrice.price
-        ? {
-            ...prev,
-            price: solPrice.price,
-          }
+        ? { ...prev, price: solPrice.price }
         : prev
     )
   }, [solPrice?.price])
-
-  const { buyTokens, sellTokens, isBuyTokensLoading, isSellTokensLoading } =
-    useBuySellTokens(swapWallet)
 
   const displayRate = useMemo(() => {
     const rate = inAmount ? Number(inAmount) / outAmount : 0
@@ -142,8 +118,8 @@ const Swap = () => {
 
   const { inTokenBalance, outTokenBalance } = useMemo(() => {
     return {
-      inTokenBalance: Number(walletBalances?.[swapWallet]?.[inToken.address]?.balance ?? 0),
-      outTokenBalance: Number(walletBalances?.[swapWallet]?.[outToken.address]?.balance ?? 0),
+      inTokenBalance: Number(walletBalances[swapWallet]?.[inToken.address]?.balance ?? 0),
+      outTokenBalance: Number(walletBalances[swapWallet]?.[outToken.address]?.balance ?? 0),
     }
   }, [inToken, outToken, walletBalances, swapWallet])
 
@@ -156,170 +132,102 @@ const Swap = () => {
     return (buyAmountUSD / sellAmountUSD - 1) * 100
   }, [outAmount, inAmount, inToken, outToken])
 
+  const runSimulationCore = useCallback(
+    async (amount: string, onError?: (error: string) => void): Promise<boolean> => {
+      const result = await runSimulation({
+        amount,
+        fromToken: inToken,
+        toToken: outToken,
+        walletAddress: swapWallet,
+        slippage: Number(swapPreset.slippage),
+        onError,
+      })
+
+      if (result === null) return false
+
+      setOutAmount(result)
+
+      return true
+    },
+    [runSimulation, inToken, outToken, swapWallet, swapPreset.slippage]
+  )
+
+  const manualSimulation = useCallback(async () => {
+    const success = await runSimulationCore(inAmount, (error: string) => {
+      setMessage(error)
+    })
+
+    if (success) setMessage("valid")
+  }, [inAmount, runSimulationCore])
+
   useEffect(() => {
     if (!Number(inAmount)) {
       setMessage("Enter an amount")
-      setArgs(null)
       return
     }
 
     if (!inToken.decimals) {
       toast.error("No token decimals found for this token")
-      setArgs(null)
       return
     }
 
     if (Number(inAmount) > inTokenBalance) {
       setMessage(`Insufficent ${inToken.denom} funds`)
-      setArgs(null)
       return
     }
 
-    setArgs({
-      wallet_address: swapWallet,
-      amountWithDecimals: BigInt(Math.floor(Number(inAmount) * 10 ** inToken.decimals)),
-      from_token: inToken.address === SOL_ADDRESS ? WSOL_ADDRESS : inToken.address,
-      to_token: outToken.address === SOL_ADDRESS ? WSOL_ADDRESS : outToken.address,
-      preset: swapPreset,
-      useWSol: null,
-    })
     setMessage("valid")
   }, [inToken, outToken, inAmount, inTokenBalance, swapWallet, swapPreset])
-
-  const runSimulationCore = useCallback(
-    async (amount: string, onError?: () => void): Promise<boolean> => {
-      if (!inToken.decimals || !outToken.decimals) {
-        toast.error("No token decimals found for this token")
-        return false
-      }
-
-      setIsSimulating(true)
-
-      try {
-        const res = await simulateSwapMutation({
-          wallet_address: swapWallet,
-          amountWithDecimals: BigInt(Math.floor(Number(amount) * 10 ** inToken.decimals)),
-          from_token: inToken.address === SOL_ADDRESS ? WSOL_ADDRESS : inToken.address,
-          to_token: outToken.address === SOL_ADDRESS ? WSOL_ADDRESS : outToken.address,
-          slippage: Number(swapPreset.slippage),
-        })
-
-        if ("error" in res) {
-          if (res.error_type === "LowSolAmountForSwapException")
-            setMessage(`Value being swapped too low, increase ${inToken.denom} amount`)
-          else if (res.error_type === "LOW_SOL_AMOUNT_FOR_SWAP") {
-            setMessage("Low SOL amount for swap")
-          } else if (res.error.includes("not tradable")) {
-            const errorAddress = res.error.split(" ")[2]
-            const errorDenom = inToken.address === errorAddress ? inToken.denom : outToken.denom
-            setMessage(`${errorDenom} is not tradable`)
-          } else {
-            setMessage(res.error)
-          }
-
-          onError?.()
-          setIsSimulating(false)
-          return false
-        }
-
-        const newOutAmount = res.amount_out / 10 ** outToken.decimals
-        setOutAmount(newOutAmount)
-        setIsSimulating(false)
-        return true
-      } catch (error) {
-        console.log("Error:", error)
-        setMessage("Route not available")
-        onError?.()
-        setIsSimulating(false)
-        return false
-      }
-    },
-    [
-      inToken.decimals,
-      inToken.address,
-      inToken.denom,
-      outToken.decimals,
-      outToken.address,
-      outToken.denom,
-      simulateSwapMutation,
-      swapWallet,
-      swapPreset.slippage,
-    ]
-  )
 
   useEffect(() => {
     if (!swapWallet) return
 
     if (!Number(debouncedInAmount)) {
       setOutAmount(0)
-      setIsSimulating(false)
       return
+    }
+
+    function handleError(error: string) {
+      setMessage(error)
+      clearInterval(interval)
     }
 
     const interval = setInterval(() => {
       if (debouncedInAmount) {
-        void runSimulationCore(debouncedInAmount, () => clearInterval(interval))
+        void runSimulationCore(debouncedInAmount, handleError)
       }
-    }, 5000)
+    }, 5_000)
 
-    void runSimulationCore(debouncedInAmount, () => clearInterval(interval))
+    void runSimulationCore(debouncedInAmount, handleError)
 
     return () => {
       clearInterval(interval)
     }
   }, [debouncedInAmount, swapWallet, runSimulationCore])
 
-  const manualSimulation = useCallback(async () => {
-    const success = await runSimulationCore(inAmount)
-
-    // On successful manual simulation, set message to valid
-    if (success) {
-      setMessage("valid")
-    }
-  }, [inAmount, runSimulationCore])
-
   const onSwap = async () => {
-    if (!args) {
-      console.log(args)
-      alert("No args or tokens")
-      return
-    }
+    const res = validate({
+      value: inAmount,
+      tradeType: OrderType.BUY,
+      tradeMode: "fixed",
+      inTokenInfo: { ...inToken, symbol: inToken.denom },
+      outTokenInfo: { ...outToken, symbol: outToken.denom },
+      useSwapPreset: true,
+      wallets: [swapWallet],
+    })
+
+    if (!res.success) return
 
     try {
-      const { valid, invalid } = validateWallets({
-        swapArgs: [args],
-        walletBalances: walletBalances ?? {},
-        amount: inAmount,
-        inDecimals: inToken.decimals,
-        outDecimals: outToken.decimals,
-        currentPreset: swapPreset,
-        isBuy: inToken.address === WSOL_ADDRESS || inToken.address === SOL_ADDRESS, // TODO: CHECK
-      })
-
-      invalid.forEach((wallet) => {
-        txSendFailedToaster([{ address: wallet.address, error: wallet.error }])
-      })
-
-      if (!valid.length) return
-
       setIsSwapLoading(true)
-      const res = await swapMutation.mutateAsync(valid[0]!)
 
-      if (!res.hash) return
-
-      sendTx({
-        type: "buy",
-        hash: res.hash,
-        inToken: {
-          address: inToken.address,
-          decimals: inToken.decimals,
-          symbol: inToken.denom ?? inToken.address,
-        },
-        outToken: {
-          decimals: outToken.decimals,
-          symbol: outToken.denom ?? outToken.address,
-        },
-        wallet_address: res.wallet_address,
+      await sendSwapTransactions({
+        validArgs: res.validArgs,
+        invalidWallets: res.invalidWallets,
+        orderType: OrderType.BUY,
+        txSolAmount: Number(inAmount),
+        inTokenInfo: { ...inToken, symbol: inToken.denom },
+        outTokenInfo: { ...outToken, symbol: outToken.denom },
       })
     } catch (error) {
       console.log("Error:", error)
@@ -418,10 +326,9 @@ const Swap = () => {
               <TokenSelectDialog
                 type="sell"
                 pairToken={outToken}
+                swapWallet={swapWallet}
                 switchTokens={switchTokens}
-                tokens={sellTokens}
                 token={inToken}
-                isLoading={isSellTokensLoading}
                 onSubmit={(token) => setInToken(token)}
               />
 
@@ -461,10 +368,9 @@ const Swap = () => {
               <TokenSelectDialog
                 type="buy"
                 pairToken={inToken}
-                tokens={buyTokens}
                 switchTokens={switchTokens}
                 token={outToken}
-                isLoading={isBuyTokensLoading}
+                swapWallet={swapWallet}
                 onSubmit={(token) => setOutToken(token)}
               />
 

@@ -11,6 +11,7 @@ import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import CopyButton from "~/components/ui/CopyButton"
 
+import { OrderType } from "@shotgun/types/execution"
 import { TradeActivity } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
@@ -106,7 +107,7 @@ export const columns = [
           />
           <AmountCell
             tableId="trader-activity-table-amount"
-            type={row.original.action_type === "BUY" ? "buy" : "sell"}
+            type={row.original.action_type === "BUY" ? OrderType.BUY : OrderType.SELL}
             amount={row.original.amount}
             value={usdValue}
             tokenPrice={row.original.price}
@@ -132,6 +133,8 @@ export const columns = [
           address: row.original.token.token_address,
           symbol: row.original.token.denom ?? "",
           decimals: row.original.token.decimals,
+          price: row.original.price,
+          image: row.original.token.image ?? undefined,
         }}
       />
     ),

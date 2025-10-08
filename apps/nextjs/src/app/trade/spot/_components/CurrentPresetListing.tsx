@@ -3,9 +3,9 @@ import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
 import { Separator } from "~/components/ui"
 
+import { TradingPresetSettings } from "@shotgun/types/execution"
 import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
-import { TradingPresetSettings } from "@shotgun/zustand/useSettingsStore"
 
 type Props = {
   currentPreset: TradingPresetSettings

@@ -5,13 +5,14 @@ import { useGetUserAccountQuery } from "@shotgun/hooks/account"
 
 import BuyCell from "~/app/_trending/_components/TrendingTokensTable/BuyCell"
 import ATHBar from "~/app/top-movers/_components/ATHBar"
-import { getMarketData } from "~/app/trade/spot/_components/BuySellWidget/BuySellForm"
 
+import { OrderType } from "@shotgun/types/execution"
 import { TopMoverData } from "@shotgun/types/top-movers"
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { getMarketData } from "~/app/trade/spot/utils"
 import { apiBaseUrl } from "~/constants"
 import Migrating from "./Migrating"
 import { SpotAvatar } from "./SpotAvatar"
@@ -40,6 +41,8 @@ const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
         address: data.token_address,
         symbol: data.symbol ?? "",
         decimals: data.decimals,
+        price: data.price,
+        image: data.image_url,
       }}
     />
   )
@@ -70,7 +73,7 @@ const TokenRow = ({
   const containerRef = React.useRef<HTMLDivElement>(null)
   const prevDataRef = React.useRef<TokenType | null>(null)
 
-  const txBatch = React.useCallback((orders: { side: "buy" | "sell"; count: number }[]) => {
+  const txBatch = React.useCallback((orders: { side: OrderType; count: number }[]) => {
     const container = containerRef.current
 
     if (!container || !Array.isArray(orders)) return
@@ -113,8 +116,8 @@ const TokenRow = ({
         for (const timeout of timeouts) {
           setTimeout(() => {
             txBatch([
-              { side: "buy", count: Math.min(buysDiff, 4) },
-              { side: "sell", count: Math.min(sellsDiff, 4) },
+              { side: OrderType.BUY, count: Math.min(buysDiff, 4) },
+              { side: OrderType.SELL, count: Math.min(sellsDiff, 4) },
             ])
           }, timeout)
         }

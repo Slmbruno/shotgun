@@ -9,20 +9,16 @@ import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun
 import { Checkbox, Input, Switch, TabSwitch } from "~/components/ui"
 import { Label } from "~/components/ui/Label"
 
+import { OrderType, TradingPresetSettings } from "@shotgun/types/execution"
 import { useSettingsStore } from "@shotgun/zustand"
-import {
-  DEFAULT_PRESET,
-  TPresetKey,
-  TradingPreset,
-  TradingPresetSettings,
-} from "@shotgun/zustand/useSettingsStore"
+import { DEFAULT_PRESET, TPresetKey, TradingPreset } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
 import CurrentPresetListing from "../CurrentPresetListing"
 import { parseInputValue } from "./utils"
 
-const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
-  const [presetType, setPresetType] = useState<"buy" | "sell">(tradeType)
+const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
+  const [presetType, setPresetType] = useState<OrderType>(tradeType)
 
   const presets = useSettingsStore((s) => s.trading.presets)
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
@@ -118,8 +114,8 @@ const PresetSettings = ({ tradeType }: { tradeType: "buy" | "sell" }) => {
               className="bg-border-secondary/20 border-none"
               onChange={setPresetType}
               tabs={[
-                { label: "Buy", value: "buy" },
-                { label: "Sell", value: "sell" },
+                { label: "Buy", value: OrderType.BUY },
+                { label: "Sell", value: OrderType.SELL },
               ]}
             />
           </div>
