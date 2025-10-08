@@ -100,7 +100,7 @@ const DepositDialog = ({ address, title }: Props) => {
 
         <DialogBody>
           <div className="flex flex-col items-center gap-1">
-            <p className="text-foreground-tertiary">You Wallet SOL Balances</p>
+            <p className="text-foreground-tertiary">Your Wallet SOL Balances</p>
             <div className="flex items-center gap-1">
               <Image alt="" src="/Solana.svg" width={12} height={12} className="my-0.5" />
 
