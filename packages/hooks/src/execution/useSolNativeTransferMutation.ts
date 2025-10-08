@@ -5,11 +5,17 @@ import handleApiResponse, { ApiError } from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
 const executionSettings: ExecutionSettings = {
-  prio_fee: 5_000,
   use_jito: false,
-  bribe: 0,
-  compute_units_budget: null,
-  blockhash: null,
+  prio_fee: {
+    auto_fee: false,
+    fee: 5_000,
+    max_fee: null,
+  },
+  bribe: {
+    auto_fee: false,
+    fee: 0,
+    max_fee: null,
+  },
 }
 
 type Res = {

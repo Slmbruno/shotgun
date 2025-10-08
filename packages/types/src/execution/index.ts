@@ -53,12 +53,16 @@ export type ExecutionToken = {
   socials: null
 }
 
+type FeeSettings = {
+  auto_fee: boolean
+  fee: number | null
+  max_fee: number | null
+}
+
 export type ExecutionSettings = {
-  prio_fee: number | null
-  compute_units_budget: number | null
-  blockhash: string | null
   use_jito: boolean
-  bribe: number | null
+  bribe: FeeSettings
+  prio_fee: FeeSettings
 }
 
 export type TradingPresetSettings = {

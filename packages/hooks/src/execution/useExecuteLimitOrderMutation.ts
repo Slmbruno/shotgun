@@ -20,12 +20,21 @@ const useExecuteLimitOrderMutation = (baseUrl: string) => {
     mutationFn: async (orderArgs) => {
       const { swapArgs, targetPrice, startPrice, orderType, tokenDecimals } = orderArgs
 
+      const prioFeeMult = swapArgs.preset.autoFee ? 0.8 : 1
+      const bribeFeeMult = swapArgs.preset.autoFee ? 0.2 : 1
+
       const executionSettings: ExecutionSettings = {
-        prio_fee: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
         use_jito: swapArgs.preset.antiMEV,
-        bribe: Number(swapArgs.preset.bribe) * 10 ** SOLANA_DECIMALS,
-        compute_units_budget: null,
-        blockhash: null,
+        prio_fee: {
+          auto_fee: swapArgs.preset.autoFee,
+          fee: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
+          max_fee: Number(swapArgs.preset.maxFee) * prioFeeMult,
+        },
+        bribe: {
+          auto_fee: swapArgs.preset.autoFee,
+          fee: Number(swapArgs.preset.bribe) * 10 ** SOLANA_DECIMALS,
+          max_fee: Number(swapArgs.preset.maxFee) * bribeFeeMult,
+        },
       }
 
       const res = await fetch(`${baseUrl}/users/me/limit_order`, {

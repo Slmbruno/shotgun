@@ -7,11 +7,17 @@ import { useAccountStore } from "@shotgun/zustand"
 import { executionApiBaseUrl } from "~/constants"
 
 const executionSettings: ExecutionSettings = {
-  prio_fee: 50_000,
-  bribe: 0,
   use_jito: false,
-  compute_units_budget: null,
-  blockhash: null,
+  prio_fee: {
+    auto_fee: false,
+    fee: 50_000,
+    max_fee: null,
+  },
+  bribe: {
+    auto_fee: false,
+    fee: 0,
+    max_fee: null,
+  },
 }
 
 type BurnTokensArgs = {
