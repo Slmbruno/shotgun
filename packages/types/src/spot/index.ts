@@ -85,10 +85,10 @@ type UsdSol = {
 }
 
 type TradeTokenInfo = {
-  name: string | null
-  symbol: string | null
+  name: string
+  symbol: string
+  decimals: number
   image: string | null
-  decimals: number | null
 }
 
 export type SpotTransaction = {

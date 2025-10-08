@@ -237,44 +237,67 @@ type DevFunding = {
   a: number // sol_amount
 }
 
+type Risks = {
+  score: number
+  risks: Risk[]
+  rugged: boolean
+  dev_percent: number
+  top_10_percent: number
+  snipers_percent: number
+  insiders_percent: number
+  snipers: string[]
+  insiders: string[]
+}
+
+type TokenKOLStats = {
+  bought: number
+  sold: number
+  buys: number
+  sells: number
+  total: number
+  holders: number
+}
+
+type PumpfunLivestream = {
+  is_live: boolean
+  viewers: number
+  stream_start_ts: number | null
+  avatar: string | null
+}
+
 export type TrenchData = {
   buys: number
   created_time: number
   curve_percent: number | null
-  dev_percent: number
-  discord: string | null
-  holders: number
-  dex_paid: boolean
-  insiders_percent: number
+  curve_status: CurveStatus
+  decimals: number | null
   dev_address: string | null
-  image_url: string
-  global_fees: TokenFees
-  liquidity: number
-  market: Market
+  dev_funding: DevFunding | null
   dev_migrations: number
+  dev_percent: number
+  dex_paid: boolean
+  discord: string | null
+  global_fees: TokenFees
+  holders: number
+  image_url: string
+  insiders_percent: number
+  kol_stats: TokenKOLStats | null
+  liquidity: number
+  livestream: PumpfunLivestream | null
   market_cap: number
+  market: Market
   migrated_time: number | null
   name: string
   pool_address: string
-  risk: {
-    snipers_percent: number
-    risks: Risk[]
-    insiders_percent: number
-    top_10_percent: number
-    score: number
-    rugged: boolean
-  }
-  dev_funding: DevFunding | null
-  price: number
-  decimals: number | null
   price_sol: number
+  price: number
+  risk: Risks
   sells: number
+  snipers_percent: number
   symbol: string | null
   telegram: string | null
-  snipers_percent: number
   token_address: string
   top_10_percent: number
-  curve_status: CurveStatus
   twitter: string
   txns: number
   volume: number

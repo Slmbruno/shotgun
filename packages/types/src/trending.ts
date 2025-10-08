@@ -94,6 +94,7 @@ export type Pool = {
   burnt: number
   curve_percent: number
   txns: number
+  last_updated: number
 }
 
 export type PoolPrice = {

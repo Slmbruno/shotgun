@@ -16,7 +16,14 @@ import { useFavoriteAssets } from "./hooks"
 import { useWalletBalancesStore } from "./_components/useWalletBalancesStore"
 
 import { PoolStats, SpotTransaction } from "@shotgun/types/spot"
-import { HoldersInfo, Pool, PoolPrice, TokenFees, TokenMetadata } from "@shotgun/types/trending"
+import {
+  HoldersInfo,
+  Pool,
+  PoolPrice,
+  TokenFees,
+  TokenInfo,
+  TokenMetadata,
+} from "@shotgun/types/trending"
 import { useAblyConnectionStore } from "@shotgun/zustand"
 
 import { Candle, CandleBuilder } from "~/app/trade/spot/CandleBuilder"
@@ -64,47 +71,50 @@ export type Event =
 type TokenRoom = `token:${string}`
 type PriceRoom = `price:${string}`
 type PoolRoom = `pool:${string}`
+type EventRoom = `events:${string}`
 type Room = TokenRoom | PriceRoom | PoolRoom
 
-type DataRecord =
-  | (Pool & { type: "pool" })
-  | (TokenFees & { type: "fees" })
-  | { price: number; type: "price" }
-  | (HoldersInfo & { type: "holders" })
-  | (TokenMetadata & { type: "metadata" })
+type TokenUpdate = {
+  token: Partial<TokenMetadata> | undefined
+  pool: Partial<Pool> | undefined
+  holders: Partial<HoldersInfo> | undefined
+  fees: Partial<TokenFees> | undefined
+  holdings: Record<string, number> | undefined
+}
 
-type PoolItem =
-  | { type: "pool"; pool: Pool }
-  | { type: "stats"; stats: PoolStats }
-  | { type: "event"; event: Event }
-  | { type: "tx"; tx: SpotTransaction }
-  | { type: "price"; price: PoolPrice }
+type PoolUpdate = {
+  pool: Partial<Pool> | undefined
+  stats: Partial<PoolStats> | undefined
+  prices: PoolPrice[] | undefined
+  txs: SpotTransaction[] | undefined
+  events: Event[] | undefined
+}
 
-type DataMessage = {
+type TokenMessage = {
   room: TokenRoom
   type: WSMessageType
-  data: DataRecord[] | null
+  data: TokenUpdate | null
 }
 
 type PriceMessage = {
-  room: `price:${string}`
-  type: "data"
+  room: PriceRoom
+  type: WSMessageType
   data: PriceUpdate | null
 }
 
 type PoolMessage = {
   room: PoolRoom
-  type: "data"
-  data: PoolItem[] | null
+  type: WSMessageType
+  data: PoolUpdate | null
 }
 
 type EventMessage = {
-  room: `events:${string}`
-  type: "data"
+  room: EventRoom
+  type: WSMessageType
   data: Event | null
 }
 
-type WebSocketMessage = DataMessage | PriceMessage | PoolMessage | EventMessage
+type WebSocketMessage = TokenMessage | PriceMessage | PoolMessage | EventMessage
 
 function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
   return data.room.startsWith("price:")
@@ -113,8 +123,8 @@ function isPriceMessage(data: WebSocketMessage): data is PriceMessage {
 function isPoolMessage(data: WebSocketMessage): data is PoolMessage {
   return data.room.startsWith("pool:")
 }
-function isDataMessage(data: WebSocketMessage): data is DataMessage {
-  return !data.room.startsWith("price:") && !data.room.startsWith("pool:")
+function isTokenMessage(data: WebSocketMessage): data is TokenMessage {
+  return data.room.startsWith("token:")
 }
 
 export interface SpotSubscription {
@@ -291,86 +301,57 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             },
           })
         }
-      } else if (isDataMessage(message)) {
-        const { data, type } = message
+      } else if (isTokenMessage(message)) {
+        const { data } = message
 
-        data.forEach((item) => {
-          switch (type) {
-            case "data": {
-              switch (item.type) {
-                case "pool":
-                  actions.updateTokenPool(tokenAddress, {
-                    // TODO: check if all fields are needed
-                    market: item.market,
-                    volume: item.volume,
-                    no_mint: item.no_mint,
-                    blacklist: item.blacklist,
-                    burnt: item.burnt,
-                    curve_percent: item.curve_percent,
-                  })
-                  break
-                // case "price":
-                // Price updates are being done with transaction WS messages
-                //   if (tokenAddress === currentTokenAddress) {
-                //     actions.updatePrice(tokenAddress, item.price)
-                //   }
-                //   break
-                case "metadata":
-                  actions.updateTokenInfo(tokenAddress, { metadata: item })
-                  break
-                case "holders":
-                  actions.updateHolders(tokenAddress, item)
-                  break
-                case "fees":
-                  actions.updateTokenFees(tokenAddress, item)
-                  break
-              }
-              break
-            }
-            default:
-              console.error("Unknown message type:", type)
-              break
-          }
-        })
+        if (data.token) {
+          actions.updateTokenInfo(tokenAddress, { metadata: data.token } as Partial<TokenInfo>)
+        }
+
+        if (data.pool) {
+          actions.updateTokenPool(tokenAddress, data.pool)
+        }
+
+        if (data.holders) {
+          actions.updateHolders(tokenAddress, data.holders)
+        }
+
+        if (data.fees) {
+          actions.updateTokenFees(tokenAddress, data.fees)
+        }
       } else if (isPoolMessage(message)) {
         const { data } = message
         const builder = candleBuilderRef.current
         const intervalSec = candleIntervalSecRef.current
-        if (!builder || !intervalSec || !Array.isArray(data) || data.length === 0) return
+        if (!builder || !intervalSec) return
 
         let updated = false
         const pausedTxs: SpotTransaction[] = []
 
-        for (const item of data) {
-          switch (item.type) {
-            case "stats": {
-              actions.updateVolumeInsights(tokenAddress, item.stats)
-              break
-            }
-            case "event": {
-              actions.addMarks([item.event])
-              break
-            }
-            case "price": {
-              const price = item.price
-              updated = builder.updatePrice(price.time, Number(price.price)) || updated
-              break
-            }
-            case "tx": {
-              const tx = item.tx
-              updated = builder.updateVolume(tx.time, tx.volume.usd) || updated
+        if (data.stats) {
+          actions.updateVolumeInsights(tokenAddress, data.stats)
+        }
 
-              if (isPausedRef.current) {
-                pausedTxs.push(tx)
-                break
-              }
+        for (const price of data.prices ?? []) {
+          builder.updatePrice(price.time, Number(price.price))
+        }
 
-              actions.addTransaction(tx)
+        for (const tx of data.txs ?? []) {
+          updated = builder.updateVolume(tx.time, tx.volume.usd) || updated
 
-              updatePortfolioDataWithTx(tx, currentTokenAddress)
-              break
-            }
+          if (isPausedRef.current) {
+            pausedTxs.push(tx)
+            break
           }
+
+          actions.addTransaction(tx)
+
+          updatePortfolioDataWithTx(tx, currentTokenAddress)
+          break
+        }
+
+        if (data.events) {
+          actions.addMarks(data.events)
         }
 
         if (pausedTxs.length > 0) {
@@ -416,13 +397,13 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
             wsMessage = {
               room: room as PoolRoom,
               type: "data",
-              data: ablyMessage.data as PoolItem[],
+              data: ablyMessage.data as PoolUpdate,
             }
           } else {
             wsMessage = {
               room: room as TokenRoom,
               type: "data",
-              data: ablyMessage.data as DataRecord[],
+              data: ablyMessage.data as TokenUpdate,
             }
           }
 

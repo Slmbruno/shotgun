@@ -9,6 +9,7 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
+import updateDeep from "../utils/updateDeep"
 import useTrenchesStore from "./useTrenchesStore"
 
 type WebSocketMessage = {
@@ -91,18 +92,10 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
       const currentToken = trenchesRef.current[updatedToken.token_address]
 
       function addToPausedItems(token: Partial<TrenchData> | TrenchData) {
-        if (currentToken) {
-          pausedItems[token.token_address!] = { ...currentToken, ...token }
-        } else {
-          pausedItems[token.token_address!] = token as TrenchData
-        }
+        pausedItems[token.token_address!] = updateDeep<TrenchData>(currentToken, token)
       }
       function addToRegularItems(token: Partial<TrenchData> | TrenchData) {
-        if (currentToken) {
-          regularItems[token.token_address!] = { ...currentToken, ...token }
-        } else {
-          regularItems[token.token_address!] = token as TrenchData
-        }
+        regularItems[token.token_address!] = updateDeep<TrenchData>(currentToken, token)
       }
 
       // no previous token state existed

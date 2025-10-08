@@ -16,6 +16,7 @@ import {
 } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
 
+import updateDeep from "~/app/utils/updateDeep"
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { createNewTrader, updateHolderWithTransaction } from "./utils"
@@ -95,13 +96,13 @@ interface SpotTradingState {
 
     updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
-    updateHolders: (tokenAddress: string, data: HoldersInfo) => void
+    updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
     updatePrice: (tokenAddress: string, price: number) => void
     updateWatchlist: (watchlist: SpotWatchlist) => void
 
     addUserTransactions: (txs: SpotTransaction[]) => void
-    updateTokenFees: (tokenAddress: string, fees: TokenFees) => void
-    updateVolumeInsights: (tokenAddress: string, volumeInsights: PoolStats) => void
+    updateTokenFees: (tokenAddress: string, fees: Partial<TokenFees>) => void
+    updateVolumeInsights: (tokenAddress: string, volumeInsights: Partial<PoolStats>) => void
 
     addTransaction: (tx: SpotTransaction) => void
     updateTokenInfoWithTx: (tx: SpotTransaction) => void
@@ -397,21 +398,16 @@ const useSpotTradingStore = create<SpotTradingState>()(
           if (tokenAddress !== get().currentTokenAddress) return
 
           set((state) => {
-            state.realTimeTokenInfo = state.realTimeTokenInfo
-              ? {
-                  ...state.realTimeTokenInfo,
-                  pool: { ...state.realTimeTokenInfo.pool, ...pool },
-                }
-              : null
+            state.realTimeTokenInfo = updateDeep(state.realTimeTokenInfo, {
+              pool,
+            } as Partial<TokenInfo>)
           })
         },
         updateTokenInfo: (tokenAddress, data) => {
           if (tokenAddress !== get().currentTokenAddress) return
 
           set((state) => {
-            state.realTimeTokenInfo = state.realTimeTokenInfo
-              ? { ...state.realTimeTokenInfo, ...data }
-              : null
+            state.realTimeTokenInfo = updateDeep(state.realTimeTokenInfo, data)
           })
         },
         updateHolders: (tokenAddress, data) => {
@@ -429,9 +425,9 @@ const useSpotTradingStore = create<SpotTradingState>()(
           if (get().currentTokenAddress !== tokenAddress) return
 
           set((state) => {
-            state.realTimeTokenInfo = state.realTimeTokenInfo
-              ? { ...state.realTimeTokenInfo, pool: { ...state.realTimeTokenInfo.pool, price } }
-              : null
+            state.realTimeTokenInfo = updateDeep(state.realTimeTokenInfo, {
+              pool: { price },
+            } as Partial<TokenInfo>)
             state.topHolders = state.topHolders
               ? state.topHolders.map((holder) => ({ ...holder, price }))
               : null
@@ -442,7 +438,10 @@ const useSpotTradingStore = create<SpotTradingState>()(
 
           set((state) => {
             state.realTimeTokenInfo = state.realTimeTokenInfo
-              ? { ...state.realTimeTokenInfo, global_fees: fees }
+              ? {
+                  ...state.realTimeTokenInfo,
+                  global_fees: { ...state.realTimeTokenInfo.global_fees, ...fees },
+                }
               : null
           })
         },
@@ -450,7 +449,10 @@ const useSpotTradingStore = create<SpotTradingState>()(
           if (get().currentTokenAddress !== tokenAddress) return
 
           set((state) => {
-            state.poolVolumeStats.statsByTimeframe = poolStats
+            state.poolVolumeStats.statsByTimeframe = updateDeep(
+              state.poolVolumeStats.statsByTimeframe,
+              poolStats
+            )
           })
         },
         updateTopHoldersWithTx: (tx: SpotTransaction) => {
