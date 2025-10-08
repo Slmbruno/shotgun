@@ -8,12 +8,12 @@ const executionSettings: ExecutionSettings = {
   use_jito: false,
   prio_fee: {
     auto_fee: false,
-    fee: 5_000,
+    fee: BigInt(5_000),
     max_fee: null,
   },
   bribe: {
     auto_fee: false,
-    fee: 0,
+    fee: BigInt(0),
     max_fee: null,
   },
 }
