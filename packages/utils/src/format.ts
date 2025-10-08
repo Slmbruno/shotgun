@@ -36,6 +36,8 @@ export const formatAmount = (value?: number | string | null, options?: FormatOpt
           : "+"
         : ""
 
+  // return prefix + formatSmartNumber(numberValue)
+
   if (options?.abbreviate && absValue >= 1_000) {
     return prefix + abbreviate(absValue, options)
   }
