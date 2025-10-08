@@ -24,6 +24,6 @@ export default function updateDeep<T>(original: T | undefined, patch: Partial<T>
     return result as T
   }
 
-  // Fallback: patch is defined and not an object/array merge scenario -> replace.
+  // Fallback: patch is defined and its not an object merge scenario -> replace.
   return patch as T
 }
