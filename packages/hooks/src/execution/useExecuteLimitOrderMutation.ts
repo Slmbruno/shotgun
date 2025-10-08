@@ -13,6 +13,10 @@ type CreateLimitOrdersArgs = {
   tokenDecimals: number
 }
 
+function toBigInt(value: string) {
+  return BigInt(Math.floor(Number(value) * 10 ** SOLANA_DECIMALS))
+}
+
 const useExecuteLimitOrderMutation = (baseUrl: string) => {
   const authToken = useAccountStore((s) => s.authToken)
 
@@ -27,13 +31,13 @@ const useExecuteLimitOrderMutation = (baseUrl: string) => {
         use_jito: swapArgs.preset.antiMEV,
         prio_fee: {
           auto_fee: swapArgs.preset.autoFee,
-          fee: Number(swapArgs.preset.prioFee) * 10 ** SOLANA_DECIMALS,
-          max_fee: Number(swapArgs.preset.maxFee) * prioFeeMult,
+          fee: toBigInt(swapArgs.preset.prioFee),
+          max_fee: toBigInt(swapArgs.preset.maxFee) * BigInt(prioFeeMult),
         },
         bribe: {
           auto_fee: swapArgs.preset.autoFee,
-          fee: Number(swapArgs.preset.bribe) * 10 ** SOLANA_DECIMALS,
-          max_fee: Number(swapArgs.preset.maxFee) * bribeFeeMult,
+          fee: toBigInt(swapArgs.preset.bribe),
+          max_fee: toBigInt(swapArgs.preset.maxFee) * BigInt(bribeFeeMult),
         },
       }
 

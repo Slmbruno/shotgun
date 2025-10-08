@@ -55,8 +55,8 @@ export type ExecutionToken = {
 
 type FeeSettings = {
   auto_fee: boolean
-  fee: number | null
-  max_fee: number | null
+  fee: bigint | null
+  max_fee: bigint | null
 }
 
 export type ExecutionSettings = {

@@ -1,5 +1,5 @@
 import { ExecutionSettings, SwapArgs, TradingPresetSettings } from "@shotgun/types/execution"
-import { WSOL_ADDRESS } from "@shotgun/types/solana"
+import { SOLANA_DECIMALS, WSOL_ADDRESS } from "@shotgun/types/solana"
 
 export type SwapConfig = {
   baseUrl: string
@@ -11,6 +11,10 @@ export type SwapResult = {
   hash: string | null
   wallet_address: string
   error?: string
+}
+
+function toBigInt(value: string) {
+  return BigInt(Math.floor(Number(value) * 10 ** SOLANA_DECIMALS))
 }
 
 export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<SwapResult> {
@@ -33,13 +37,13 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<S
     use_jito: config.antiMEV,
     prio_fee: {
       auto_fee: config.autoFee,
-      fee: Number(config.prioFee),
-      max_fee: Number(config.maxFee) * prioFeeMult,
+      fee: toBigInt(config.prioFee),
+      max_fee: toBigInt(config.maxFee) * BigInt(prioFeeMult),
     },
     bribe: {
       auto_fee: config.autoFee,
-      fee: Number(config.bribe),
-      max_fee: Number(config.maxFee) * bribeFeeMult,
+      fee: toBigInt(config.bribe),
+      max_fee: toBigInt(config.maxFee) * BigInt(bribeFeeMult),
     },
   }
 
