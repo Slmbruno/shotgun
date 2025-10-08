@@ -95,9 +95,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const checkIfBatchIsComplete = useCallback(
     (batchId: string) => {
       const batch = batchesRef.current.find((b) => b.id === batchId)
-
-      if (!batch || batch.txs.every((tx) => tx.status !== TxStatus.PENDING)) return
-
+      if (!batch || batch.txs.some((tx) => tx.status === TxStatus.PENDING)) return
       if (isActive && batch.txs.some((tx) => tx.status === TxStatus.SUCCESS)) {
         completeFirstTrade()
       }
@@ -148,7 +146,7 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
         if (!res || res.status === TxStatus.PENDING) return
 
         clearTxTimers()
-        updateTxStatus(batchId, tx.hash, res.status, "error" in res ? res.error : undefined)
+        updateTxStatus(batchId, tx.hash, res.status, "error" in res ? res.message : undefined)
       }
 
       void checkStatus()
