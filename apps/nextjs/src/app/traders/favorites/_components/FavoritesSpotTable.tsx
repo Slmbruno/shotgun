@@ -357,6 +357,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
                 : `Enable All ${selectedList ? `${selectedList.name} ` : ""}Notifications`}
             </TooltipContent>
           </Tooltip>
+
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
@@ -376,15 +377,24 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
             </TooltipContent>
           </Tooltip>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            className={cn({ "text-primary": isAllFeedActive })}
-            onClick={() => togleAll("feed", !isAllFeedActive)}
-          >
-            <RadioTower className="size-3" />
-            <p>Feed</p>
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className={cn({ "text-primary": isAllFeedActive })}
+                onClick={() => togleAll("feed", !isAllFeedActive)}
+              >
+                <RadioTower className="size-3" />
+                <p>Feed</p>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              {isAllFeedActive
+                ? `Hide All ${selectedList ? `${selectedList.name} ` : ""}Feeds`
+                : `Show All ${selectedList ? `${selectedList.name} ` : ""}Feeds`}
+            </TooltipContent>
+          </Tooltip>
 
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
