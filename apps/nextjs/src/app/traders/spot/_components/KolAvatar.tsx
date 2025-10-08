@@ -59,13 +59,13 @@ const KolAvatar = ({ address, size = 16 }: Props) => {
   }
 
   return (
-    <div ref={avatarRef} onMouseEnter={enterHover} onMouseLeave={leaveHover}>
+    <div ref={avatarRef} onMouseEnter={enterHover} onMouseLeave={leaveHover} className="shrink-0">
       <Image
         src={kols[address].avatar}
         alt={kols[address].name}
         width={size}
         height={size}
-        className="rounded-full"
+        className="shrink-0 rounded-full"
       />
       {createPortal(
         isHovered && hoverPosition && kols[address].avatar ? (

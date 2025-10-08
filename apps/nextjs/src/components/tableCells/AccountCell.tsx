@@ -34,7 +34,7 @@ const AccountCell = ({ data, size }: Props) => {
       />
 
       <div
-        className={cn("flex flex-col gap-0.5", {
+        className={cn("flex flex-col gap-0.5 truncate", {
           // "opacity-60": seenTraders.data?.wallets.includes(data.wallet_address),
         })}
       >
