@@ -19,6 +19,7 @@ import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
 
 import { AblyClientProvider } from "~/context/AblyClientProvider"
+import { AblyConnectionMonitor } from "~/context/AblyConnectionMonitor"
 import { AuthProvider } from "~/context/AuthContext"
 import { CountdownTimerProvider } from "~/context/CountdownTimerContext"
 import PrivyClientProvider from "~/context/PrivyClientProvider"
@@ -137,6 +138,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Analytics />
             <PrivyClientProvider>
               <AblyClientProvider>
+                <AblyConnectionMonitor />
                 <WalletDataProvider>
                   <WebsocketProviders>
                     <HyperliquidSubscriptions />

@@ -6,7 +6,7 @@ import { useAbly } from "ably/react"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
-import { useAccountStore } from "@shotgun/zustand"
+import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
 import useTrenchesStore from "./useTrenchesStore"
@@ -55,6 +55,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }, [updateTrenches])
 
   const client = useAbly()
+  const connectionState = useAblyConnectionStore((s) => s.connectionState)
 
   const authToken = useAccountStore((s) => s.authToken)
 
@@ -164,10 +165,11 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   }, [client, onWSMessage])
 
   useEffect(() => {
-    if (client.connection.state === "connected" && isInitialized) {
-      joinChannel()
-    }
-  }, [client.connection.state, isInitialized, joinChannel])
+    if (connectionState !== "connected") return
+    if (!isInitialized) return
+
+    joinChannel()
+  }, [connectionState, isInitialized, joinChannel])
 
   useEffect(() => {
     return () => {

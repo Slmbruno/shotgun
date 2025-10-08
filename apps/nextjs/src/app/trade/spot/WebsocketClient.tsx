@@ -17,6 +17,7 @@ import { useWalletBalancesStore } from "./_components/useWalletBalancesStore"
 
 import { PoolStats, SpotTransaction } from "@shotgun/types/spot"
 import { HoldersInfo, Pool, PoolPrice, TokenFees, TokenMetadata } from "@shotgun/types/trending"
+import { useAblyConnectionStore } from "@shotgun/zustand"
 
 import { Candle, CandleBuilder } from "~/app/trade/spot/CandleBuilder"
 import {
@@ -224,6 +225,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const { updatePortfolioDataWithTx } = useWalletBalancesStore((s) => s.actions)
 
   const client = useAbly()
+  const connectionState = useAblyConnectionStore((s) => s.connectionState)
 
   // Track subscribed channels and their handlers
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
@@ -468,10 +470,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   }, [sendJsonMessage])
 
   useEffect(() => {
-    if (client.connection.state === "connected") {
+    if (connectionState === "connected") {
       processQueueOnWebsocketStateChange()
     }
-  }, [client.connection.state, processQueueOnWebsocketStateChange])
+  }, [connectionState, processQueueOnWebsocketStateChange])
 
   const removeFromQueue = useCallback((type: "join" | "leave", room: Room) => {
     const index = messageQueue.current.findIndex((msg) => msg.type === type && msg.room === room)
@@ -484,7 +486,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const subscribe = useCallback(
     (room: Room) => {
-      if (client.connection.state === "connected") {
+      if (connectionState === "connected") {
         return sendJsonMessage({ type: "join", room })
       }
 
@@ -493,29 +495,29 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       removeFromQueue("leave", room)
       messageQueue.current.push({ type: "join", room })
     },
-    [client.connection.state, sendJsonMessage, existsInQueue, removeFromQueue]
+    [connectionState, sendJsonMessage, existsInQueue, removeFromQueue]
   )
 
   const unsubscribe = useCallback(
     (room: Room) => {
-      if (client.connection.state === "connected") {
+      if (connectionState === "connected") {
         return sendJsonMessage({ type: "leave", room })
       }
 
       removeFromQueue("join", room)
     },
-    [client.connection.state, sendJsonMessage, removeFromQueue]
+    [connectionState, sendJsonMessage, removeFromQueue]
   )
 
   useEffect(() => {
-    if (client.connection.state === "connected") {
+    if (connectionState === "connected") {
       favoriteAssets.forEach((asset) => subscribe(`price:${asset.address}`))
     }
 
     return () => {
       favoriteAssets.forEach((asset) => unsubscribe(`price:${asset.address}`))
     }
-  }, [client.connection.state, favoriteAssets, subscribe, unsubscribe])
+  }, [connectionState, favoriteAssets, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({

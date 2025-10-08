@@ -5,7 +5,7 @@ import * as Ably from "ably"
 import { useAbly } from "ably/react"
 
 import { MarketCapTier, TokensByTier, TopMoverData } from "@shotgun/types/top-movers"
-import { useAccountStore } from "@shotgun/zustand"
+import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 
 import { getMarketCapTier } from "~/app/trenches/utils"
 import useTopMoversStore from "./useTopMoversStore"
@@ -70,6 +70,7 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   }, [decayTokenScores])
 
   const client = useAbly()
+  const connectionState = useAblyConnectionStore((s) => s.connectionState)
 
   const authToken = useAccountStore((s) => s.authToken)
 
@@ -146,10 +147,10 @@ export const TopMoversWebSocketProvider = ({ children }: { children: React.React
   }, [client, onWSMessage])
 
   useEffect(() => {
-    if (client.connection.state === "connected" && isInitialized) {
+    if (connectionState === "connected" && isInitialized) {
       joinChannel()
     }
-  }, [client.connection.state, isInitialized, joinChannel])
+  }, [connectionState, isInitialized, joinChannel])
 
   useEffect(() => {
     return () => {

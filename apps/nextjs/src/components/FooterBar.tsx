@@ -1,7 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
-import { useAbly, useConnectionStateListener } from "ably/react"
+import React from "react"
 import { Activity, ChartBar, LineChart, Settings2, Wallet } from "lucide-react"
 import DiscordIcon from "public/socials/DiscordIcon"
 import XIcon from "public/socials/XIcon"
@@ -13,7 +12,7 @@ import TradePresetsDialog from "~/app/_trending/_components/TradePresetsDialog"
 import { TimezoneId, timezoneMapping } from "@shotgun/constants"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
-import { useSettingsStore } from "@shotgun/zustand"
+import { useAblyConnectionStore, useSettingsStore } from "@shotgun/zustand"
 
 import FeesPopover from "./FeesPopover"
 import { Button, Separator } from "./ui"
@@ -63,13 +62,7 @@ const FooterBar = () => {
     return tz
   })()
 
-  const ably = useAbly()
-
-  const [connectionState, setConnectionState] = useState(ably.connection.state)
-
-  useConnectionStateListener((stateChange) => {
-    setConnectionState(stateChange.current)
-  })
+  const connectionState = useAblyConnectionStore((s) => s.connectionState)
 
   return (
     <div className="bg-background fixed right-0 bottom-0 left-0 hidden h-[var(--spacing-footer)] items-center justify-between border-t px-6 py-1.5 lg:flex">

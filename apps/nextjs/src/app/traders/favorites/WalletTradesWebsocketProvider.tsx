@@ -17,7 +17,7 @@ import { TraderType } from "@shotgun/types"
 import { OrderType } from "@shotgun/types/execution"
 import { SpotTransaction } from "@shotgun/types/spot"
 import { formatAddress } from "@shotgun/utils/format"
-import { useAccountStore } from "@shotgun/zustand"
+import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { Event } from "~/app/trade/spot/WebsocketClient"
@@ -38,6 +38,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
 
   const client = useAbly()
+  const connectionState = useAblyConnectionStore((s) => s.connectionState)
   const { spotWallets } = useWalletDataClient()
 
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
@@ -150,7 +151,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   )
 
   useEffect(() => {
-    if (!favorites || !profile || client.connection.state !== "connected") return
+    if (!favorites || !profile || connectionState !== "connected") return
 
     const favoriteWallets = favorites.map((account) => account.wallet)
     const spotWalletAddresses = spotWallets.map((wallet) => wallet.address)
@@ -171,7 +172,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
       })
 
     prevWalletsRef.current = allWallets
-  }, [client, favorites, profile, spotWallets, subscribe, unsubscribe])
+  }, [connectionState, favorites, profile, spotWallets, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({
