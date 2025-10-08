@@ -44,7 +44,12 @@ const useMultipleUserTokenTransactionsQuery = (
 
           const data = await handleApiResponse<SpotTradesResponse>(res)
 
-          return { ...data, trades: data.trades.map((trade) => ({ ...trade, tokenAddress })) }
+          const mappedTrades: SpotTransaction[] = data.trades.map((trade) => ({
+            ...trade,
+            token_address: tokenAddress,
+          }))
+
+          return { ...data, trades: mappedTrades }
         },
         enabled: !!address && !!tokenAddress,
         retry: false,

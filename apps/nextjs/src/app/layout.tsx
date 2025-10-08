@@ -140,9 +140,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <AblyClientProvider>
                 <AblyConnectionMonitor />
                 <WalletDataProvider>
-                  <WebsocketProviders>
-                    <HyperliquidSubscriptions />
-                    <SettingsInitializer>
+                  <SettingsInitializer>
+                    <WebsocketProviders>
+                      <HyperliquidSubscriptions />
                       <Suspense //TODO: CHECK
                         fallback={
                           <div className="grid h-screen w-screen place-content-center">
@@ -163,8 +163,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                           </CountdownTimerProvider>
                         </ScreenWidthProvider>
                       </Suspense>
-                    </SettingsInitializer>
-                  </WebsocketProviders>
+                    </WebsocketProviders>
+                  </SettingsInitializer>
                 </WalletDataProvider>
               </AblyClientProvider>
             </PrivyClientProvider>

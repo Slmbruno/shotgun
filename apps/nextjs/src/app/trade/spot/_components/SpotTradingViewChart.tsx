@@ -132,7 +132,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const userTransactions = useSpotTradingStore((s) => s.userTransactions)
   const { addMarks, removeMarks } = useSpotTradingStore((s) => s.actions)
   const { setIsMarketCap } = useSettingsStore((s) => s.actions)
-  const addUserTransactions = useSpotTradingStore((s) => s.actions.addUserTransactions)
 
   const [currentTimeframe, setCurrentTimeframe] = useState<{
     from: number
@@ -167,13 +166,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     }
   }, [currentTimeframe])
 
-  usePaginatedUserTokenTransactions(
-    solanaApiBaseUrl,
-    spotWallets,
-    tokenInfo.metadata.address,
-    timeframe,
-    addUserTransactions
-  )
+  usePaginatedUserTokenTransactions(tokenInfo.metadata.address, timeframe)
 
   const { favoritesTrades } = useTradesData(null)
   const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {

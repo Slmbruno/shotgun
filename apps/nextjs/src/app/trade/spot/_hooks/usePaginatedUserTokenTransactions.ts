@@ -2,8 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react"
 
 import { useMultipleUserTokenTransactionsQuery } from "@shotgun/hooks/account"
 
-import { Wallet } from "@shotgun/types/account"
+import useWalletDataClient from "../_components/useWalletData"
+
 import { SpotTransaction } from "@shotgun/types/spot"
+
+import { solanaApiBaseUrl } from "~/constants"
+import useSpotTradingStore from "../useSpotTradingStore"
 
 type WalletPaginationState = {
   cursor?: string
@@ -20,28 +24,24 @@ type Timeframe = {
 
 const FETCH_LIMIT = 4
 
-const usePaginatedUserTokenTransactions = (
-  baseUrl: string,
-  wallets: Wallet[],
-  tokenAddress: string,
-  timeframe: Timeframe | null,
-  addUserTransactions: (txs: SpotTransaction[]) => void
-) => {
+const usePaginatedUserTokenTransactions = (tokenAddress: string, timeframe: Timeframe | null) => {
   const [hasInitialized, setHasInitialized] = useState(false)
   const [paginationState, setPaginationState] = useState<Map<string, WalletPaginationState>>(
     new Map()
   )
+  const { spotWallets } = useWalletDataClient()
+  const { addUserTransactions } = useSpotTradingStore((s) => s.actions)
 
   const currentTimeframeRef = useRef<Timeframe | null>(null)
 
   const allWalletsComplete = useMemo(
-    () => wallets.every((wallet) => paginationState.get(wallet.address)?.isComplete === true),
-    [wallets, paginationState]
+    () => spotWallets.every((wallet) => paginationState.get(wallet.address)?.isComplete === true),
+    [spotWallets, paginationState]
   )
 
   const activeQueries = useMemo(
     () =>
-      wallets
+      spotWallets
         .filter((wallet) => {
           const state = paginationState.get(wallet.address)
 
@@ -58,21 +58,21 @@ const usePaginatedUserTokenTransactions = (
           tokenAddress,
           cursor: paginationState.get(wallet.address)?.cursor,
         })),
-    [wallets, tokenAddress, paginationState]
+    [spotWallets, tokenAddress, paginationState]
   )
 
   const shouldRunQueries = activeQueries.length > 0 && timeframe !== null
 
   const { data: queryResults, pending } = useMultipleUserTokenTransactionsQuery(
-    baseUrl,
+    solanaApiBaseUrl,
     shouldRunQueries ? activeQueries : []
   )
 
   useEffect(() => {
-    if (wallets.length > 0) {
+    if (spotWallets.length > 0) {
       const newPaginationState = new Map<string, WalletPaginationState>()
 
-      wallets.forEach((wallet) => {
+      spotWallets.forEach((wallet) => {
         newPaginationState.set(wallet.address, {
           hasNextPage: true,
           reachedTimeframe: false,
@@ -84,7 +84,7 @@ const usePaginatedUserTokenTransactions = (
       setPaginationState(newPaginationState)
       setHasInitialized(false)
     }
-  }, [wallets, tokenAddress])
+  }, [spotWallets, tokenAddress])
 
   useEffect(() => {
     currentTimeframeRef.current = timeframe

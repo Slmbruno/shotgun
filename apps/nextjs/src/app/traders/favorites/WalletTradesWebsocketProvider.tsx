@@ -34,21 +34,21 @@ const WalletTradesWebsocketContext = createContext<WalletTradesWebsocketContextT
 
 export const WalletTradesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
   const profile = useAccountStore((s) => s.profile)
-  const { addUserTransactions, addMarks } = useSpotTradingStore((s) => s.actions)
+  const isInitialized = useSpotTradingStore((s) => s.isInitialized)
+  const transactions = useSpotTradingStore((s) => s.transactions)
+  const { addUserTransactions, addMarks, addTransaction } = useSpotTradingStore((s) => s.actions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
 
   const client = useAbly()
-  const connectionState = useAblyConnectionStore((s) => s.connectionState)
+  const queryClient = useQueryClient()
   const { spotWallets } = useWalletDataClient()
-
-  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
+  const connectionState = useAblyConnectionStore((s) => s.connectionState)
 
   const { kols } = useKolsDataQuery(apiBaseUrl)
+  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
 
   const prevWalletsRef = useRef<string[]>([])
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
-
-  const queryClient = useQueryClient()
 
   const subscribe = useCallback(
     (room: WalletRoom, isUserWallet = false) => {
@@ -61,6 +61,12 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
 
         if (isUserWallet) {
           addUserTransactions([formattedData])
+
+          if (currentTokenAddress === data.token_address) {
+            const existingTx = transactions.find((tx) => tx.tx === data.tx)
+
+            if (!existingTx) addTransaction(data)
+          }
           return
         }
 
@@ -130,11 +136,13 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
     [
       client.channels,
       queryClient,
-      favorites,
-      addUserTransactions,
-      addMarks,
       currentTokenAddress,
+      favorites,
       kols,
+      addUserTransactions,
+      transactions,
+      addTransaction,
+      addMarks,
     ]
   )
 
@@ -151,7 +159,8 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   )
 
   useEffect(() => {
-    if (!favorites || !profile || connectionState !== "connected") return
+    // need to wait for spot trading store to be initialized
+    if (!favorites || !profile || connectionState !== "connected" || !isInitialized) return
 
     const favoriteWallets = favorites.map((account) => account.wallet)
     const spotWalletAddresses = spotWallets.map((wallet) => wallet.address)
@@ -170,9 +179,8 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
       .forEach((wallet) => {
         unsubscribe(`txs:${wallet}`)
       })
-
     prevWalletsRef.current = allWallets
-  }, [connectionState, favorites, profile, spotWallets, subscribe, unsubscribe])
+  }, [connectionState, favorites, profile, spotWallets, subscribe, unsubscribe, isInitialized])
 
   const contextValue = useMemo(
     () => ({
