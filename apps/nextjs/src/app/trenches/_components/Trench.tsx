@@ -70,7 +70,7 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
       onHoverResume={resume}
       data={data}
       isLoading={isLoading}
-      estimateSize={(isLarge: boolean) => (isLarge ? 102 : 140)}
+      estimateSize={(isLarge: boolean) => (isLarge ? 105 : 143)}
       getKey={(t) => t.token_address}
       renderRow={(t) => <TokenRow key={t.token_address} data={t} pageKey={pageKey} />}
       renderHeaderRight={() => (
