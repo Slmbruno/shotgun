@@ -44,7 +44,7 @@ const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
       ...presets[activePreset],
       [presetType]: {
         ...presets[activePreset][presetType],
-        [key]: typeof value === "string" ? parseInputValue(value) : value,
+        [key]: typeof value === "string" ? (value === "" ? "" : parseInputValue(value)) : value,
       },
     }
 

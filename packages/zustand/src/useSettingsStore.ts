@@ -392,18 +392,18 @@ const useSettingsStore = create<SettingsStoreState>()(
               buy: {
                 antiMEV: preset.buy.antiMEV,
                 autoFee: preset.buy.autoFee,
-                prioFee: preset.buy.prioFee || DEFAULT_PRESET.prioFee,
-                bribe: preset.buy.bribe || DEFAULT_PRESET.bribe,
-                slippage: preset.buy.slippage || DEFAULT_PRESET.slippage,
-                maxFee: preset.buy.maxFee || DEFAULT_PRESET.maxFee,
+                prioFee: preset.buy.prioFee,
+                bribe: preset.buy.bribe,
+                slippage: preset.buy.slippage,
+                maxFee: preset.buy.maxFee,
               },
               sell: {
                 antiMEV: preset.sell.antiMEV,
                 autoFee: preset.sell.autoFee,
-                prioFee: preset.sell.prioFee || DEFAULT_PRESET.prioFee,
-                bribe: preset.sell.bribe || DEFAULT_PRESET.bribe,
-                slippage: preset.sell.slippage || DEFAULT_PRESET.slippage,
-                maxFee: preset.sell.maxFee || DEFAULT_PRESET.maxFee,
+                prioFee: preset.sell.prioFee,
+                bribe: preset.sell.bribe,
+                slippage: preset.sell.slippage,
+                maxFee: preset.sell.maxFee,
               },
             }
           })
