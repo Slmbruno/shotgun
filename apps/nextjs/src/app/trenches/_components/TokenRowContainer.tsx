@@ -24,11 +24,25 @@ const TokenRowContainer = React.forwardRef<HTMLDivElement, TokenRowContainerProp
     const marketData = useMemo(() => getMarketData(data.market), [data.market])
 
     const riskOpacity = useMemo(() => {
-      const riskScore = data.risk.score
-      if (riskScore === 0) return 0
-      if (riskScore < 3) return 0.03
-      if (riskScore < 6) return 0.06
-      return 0.1
+      try {
+        const riskScore = data.risk.score
+        if (riskScore === 0) return 0
+        if (riskScore < 3) return 0.03
+        if (riskScore < 6) return 0.06
+        return 0.1
+      } catch {
+        console.log("GONNA BREAK CUZ OF THIS TOKEN")
+        console.log("GONNA BREAK CUZ OF THIS TOKEN")
+        console.log("GONNA BREAK CUZ OF THIS TOKEN")
+        console.log(data)
+        console.log("")
+        console.log("")
+        console.log("")
+        console.log("")
+        console.log("")
+        console.log("")
+        return 0
+      }
     }, [data.risk.score])
 
     const onMouseUp = (event: React.MouseEvent) => {
@@ -57,7 +71,7 @@ const TokenRowContainer = React.forwardRef<HTMLDivElement, TokenRowContainerProp
             )}
             style={{
               backgroundColor:
-                data.risk.score > 0 && data.curve_status === CurveStatus.LATEST
+                data && data.risk && data.risk.score > 0 && data.curve_status === CurveStatus.LATEST
                   ? `rgba(220, 38, 127, ${riskOpacity})`
                   : undefined,
             }}
