@@ -12,7 +12,6 @@ type Props = { username: string }
 
 const USERNAME_RE = /^(?!.*(?:twitter|admin|search))[A-Za-z0-9_]{1,15}$/i
 function isValidTwitterUsername(value: string): boolean {
-  console.log(`Validating "${value}"`)
   if (typeof value !== "string") return false
   const v = value.startsWith("@") ? value.slice(1) : value
   return USERNAME_RE.test(v)
