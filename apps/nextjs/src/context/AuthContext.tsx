@@ -154,8 +154,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           return null
         })
 
-        console.log("[FETCHED USER]", user)
-
         if (user === undefined) {
           // Server is down or network issue - don't logout, just redirect
           isDev && alert("Unexpected error during auth initialization 1")
