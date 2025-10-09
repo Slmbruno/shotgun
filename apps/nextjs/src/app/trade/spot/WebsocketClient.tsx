@@ -325,7 +325,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         const intervalSec = candleIntervalSecRef.current
         if (!builder || !intervalSec) return
 
-        let updated = false
+        let candleUpdated = false
         const pausedTxs: SpotTransaction[] = []
 
         if (data.stats) {
@@ -333,11 +333,11 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         }
 
         for (const price of data.prices ?? []) {
-          builder.updatePrice(price.time, Number(price.price))
+          candleUpdated = builder.updatePrice(price.time, Number(price.price)) || candleUpdated
         }
 
         for (const tx of data.txs ?? []) {
-          updated = builder.updateVolume(tx.time, tx.volume.usd) || updated
+          candleUpdated = builder.updateVolume(tx.time, tx.volume.usd) || candleUpdated
 
           if (isPausedRef.current) {
             pausedTxs.push(tx)
@@ -358,7 +358,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           setTempTransactions((old) => [...pausedTxs, ...old])
         }
 
-        if (updated) {
+        if (candleUpdated) {
           const intervalString = INTERVAL_SEC_TO_STRING[intervalSec]
           if (!intervalString) return
           const latestCandle = builder.getCurrentCandle()
