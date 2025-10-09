@@ -220,8 +220,17 @@ const useSettingsStore = create<SettingsStoreState>()(
               topMoversLayoutMode?: "draggable" | "left" | "right"
             }
 
+            console.log("parsedSettings", parsedSettings)
+
             set((state) => {
               if (parsedSettings.trading) {
+                console.log(
+                  Object.values(TPageKey).forEach((key) => {
+                    if (!(key in state.trading.amount)) {
+                      state.trading.amount[key] = "0.2"
+                    }
+                  })
+                )
                 state.trading = { ...state.trading, ...parsedSettings.trading }
                 Object.values(TPageKey).forEach((key) => {
                   if (!(key in state.trading.amount)) {

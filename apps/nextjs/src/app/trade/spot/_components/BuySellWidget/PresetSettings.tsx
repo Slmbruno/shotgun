@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
@@ -27,10 +27,17 @@ const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
   const [selectedPreset, setSelectedPreset] = useState<TPresetKey>(activePreset)
   const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>(presets)
 
-  const currentPreset = presetStates[selectedPreset][presetType]
+  const currentPreset = useMemo(
+    () => presetStates[selectedPreset][presetType],
+    [presetStates, selectedPreset, presetType]
+  )
 
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
   const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
+
+  useEffect(() => {
+    console.log("currentPreset", currentPreset)
+  }, [currentPreset])
 
   // update tab without re-rendering the component
   useEffect(() => {
