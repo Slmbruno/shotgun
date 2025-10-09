@@ -53,6 +53,7 @@ function SpotTradingPageInner() {
   const [showRuggedWarning, setShowRuggedWarning] = useState(tokenInfo?.risk.rugged === true)
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
   const { setShowTradesPanel } = useSettingsStore((s) => s.actions)
+  const isInitialized = useSpotTradingStore((s) => s.isInitialized)
 
   const { subscribe, unsubscribe } = useWebsocketClient()
 
@@ -82,12 +83,14 @@ function SpotTradingPageInner() {
   }, [tokenAddress, initializeStore, resetStore])
 
   useEffect(() => {
+    if (!isInitialized) return
+
     subscribe(`token:${tokenAddress}`)
 
     return () => {
       unsubscribe(`token:${tokenAddress}`)
     }
-  }, [subscribe, tokenAddress, unsubscribe])
+  }, [subscribe, tokenAddress, unsubscribe, isInitialized])
 
   // next head doesn't work with app router
   // this seems to be the best way to set the title dynamically
@@ -105,7 +108,7 @@ function SpotTradingPageInner() {
 
   useEffect(() => {
     setShowTradesPanel(isDesktop)
-  }, [isDesktop])
+  }, [isDesktop, setShowTradesPanel])
 
   return (
     <>

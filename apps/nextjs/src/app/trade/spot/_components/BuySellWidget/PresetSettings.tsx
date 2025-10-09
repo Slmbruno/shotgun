@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
@@ -11,7 +11,7 @@ import { Label } from "~/components/ui/Label"
 
 import { OrderType, TradingPresetSettings } from "@shotgun/types/execution"
 import { useSettingsStore } from "@shotgun/zustand"
-import { DEFAULT_PRESET, TPresetKey, TradingPreset } from "@shotgun/zustand/useSettingsStore"
+import { DEFAULT_PRESET, TPresetKey } from "@shotgun/zustand/useSettingsStore"
 
 import { executionApiBaseUrl } from "~/constants"
 import CurrentPresetListing from "../CurrentPresetListing"
@@ -19,18 +19,13 @@ import { parseInputValue } from "./utils"
 
 const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
   const [presetType, setPresetType] = useState<OrderType>(tradeType)
+  const [showPresetSettings, setShowPresetSettings] = useState(true)
 
   const presets = useSettingsStore((s) => s.trading.presets)
   const activePreset = useSettingsStore((s) => s.trading.selectedPreset)
   const { updateTPreset, setTPreset } = useSettingsStore((s) => s.actions)
-  const [showPresetSettings, setShowPresetSettings] = useState(true)
-  const [selectedPreset, setSelectedPreset] = useState<TPresetKey>(activePreset)
-  const [presetStates, setPresetStates] = useState<Record<TPresetKey, TradingPreset>>(presets)
 
-  const currentPreset = useMemo(
-    () => presetStates[selectedPreset][presetType],
-    [presetStates, selectedPreset, presetType]
-  )
+  const currentPreset = presets[activePreset][presetType]
 
   const { data: recommendedFee } = useGetRecommendedFeeQuery(executionApiBaseUrl)
   const { data: recommendedBribe } = useGetRecommendedBribeQuery(executionApiBaseUrl)
@@ -45,36 +40,24 @@ const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
   }, [tradeType])
 
   const handleValueChange = (key: keyof TradingPresetSettings, value: string | boolean) => {
-    let newPreset = presetStates[selectedPreset]
-
-    if (typeof value === "boolean") {
-      newPreset = {
-        ...newPreset,
-        [presetType]: { ...newPreset[presetType], [key]: value },
-      }
-    } else {
-      const sanitizedValue = parseInputValue(value)
-
-      newPreset = {
-        ...newPreset,
-        [presetType]: { ...newPreset[presetType], [key]: sanitizedValue },
-      }
+    const newPreset = {
+      ...presets[activePreset],
+      [presetType]: {
+        ...presets[activePreset][presetType],
+        [key]: typeof value === "string" ? parseInputValue(value) : value,
+      },
     }
 
-    setPresetStates((prev) => ({ ...prev, [selectedPreset]: newPreset }))
-    updateTPreset(selectedPreset, newPreset)
+    updateTPreset(activePreset, newPreset)
   }
 
   const handleMultipleValueChange = (updates: Partial<TradingPresetSettings>) => {
-    let newPreset = presetStates[selectedPreset]
-
-    newPreset = {
-      ...newPreset,
-      [presetType]: { ...newPreset[presetType], ...updates },
+    const newPreset = {
+      ...presets[activePreset],
+      [presetType]: { ...presets[activePreset][presetType], ...updates },
     }
 
-    setPresetStates((prev) => ({ ...prev, [selectedPreset]: newPreset }))
-    updateTPreset(selectedPreset, newPreset)
+    updateTPreset(activePreset, newPreset)
   }
 
   return (
@@ -93,7 +76,6 @@ const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
           className="bg-border-secondary/20 border-none"
           onChange={(value) => {
             setTPreset(value)
-            setSelectedPreset(value)
 
             setShowPresetSettings((prev) => {
               if (!prev) return true
