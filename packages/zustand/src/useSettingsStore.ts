@@ -129,9 +129,9 @@ const initialCopyTradingState: Record<CTPresetKey, TradingPreset> = {
 }
 
 const DEFAULT_INSTANT_TRADING_AMOUNTS: InstantTradingAmounts = {
-  buyAmounts: ["0.001", "0.1", "0.2", "0.5", "1", "2", "5", "10"],
-  sellAmounts: ["0.001", "0.1", "0.2", "0.5", "1", "2", "5", "10"],
-  sellPercentages: ["1", "2", "5", "10", "25", "50", "75", "100"],
+  buyAmounts: ["0.1", "0.5", "1", "5", "0.2", "2", "4", "10"],
+  sellAmounts: ["0.1", "0.5", "1", "5", "0.2", "2", "4", "10"],
+  sellPercentages: ["10", "25", "50", "100", "1", "5", "30", "75"],
 }
 
 const initialState: Omit<
