@@ -1,6 +1,7 @@
 import React from "react"
 import Image from "next/image"
 import { Wallet } from "lucide-react"
+import { useTheme } from "next-themes"
 
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 
@@ -9,14 +10,29 @@ import { formatAddress } from "@shotgun/utils/format"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/Tooltip"
 
-export function generateColorFromText(text: string): string {
+function generateColorFromTextInternal(text: string, isDark: boolean): string {
   let hash = 0
 
   for (let i = 0; i < text.length; i++) {
     hash = text.charCodeAt(i) + ((hash << 5) - hash)
   }
 
-  return `#${(hash & 0x00ffffff).toString(16).padStart(6, "0")}`
+  const hue = hash % 360
+  const saturation = 65 + (hash % 20)
+  const lightness = isDark ? 75 + (hash % 15) : 25 + (hash % 15)
+
+  return `hsl(${hue}, ${saturation}%, ${lightness}%)`
+}
+
+export function useGenerateColorFromText(text: string): string {
+  const { theme, systemTheme } = useTheme()
+
+  let activeTheme = theme === "system" ? systemTheme : theme
+  activeTheme = activeTheme ? activeTheme : "dark"
+
+  const isDark = ["dark", "acl-blue"].includes(activeTheme)
+
+  return generateColorFromTextInternal(text, isDark)
 }
 
 type Props = {
@@ -34,7 +50,7 @@ const Identicon = ({
   simple = false,
   hyperliquid = false,
 }: Props) => {
-  const color = generateColorFromText(string)
+  const color = useGenerateColorFromText(string)
 
   const { spotWallets } = useWalletDataClient()
 

@@ -4,7 +4,7 @@ import { createPortal } from "react-dom"
 import { toast } from "sonner"
 
 import { GoogleLens } from "~/components/icons"
-import { generateColorFromText } from "~/components/Identicon"
+import { useGenerateColorFromText } from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
@@ -48,6 +48,7 @@ export const SpotAvatar = ({
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   const marketData = useMemo(() => getMarketData(market), [market])
+  const backgroundColor = useGenerateColorFromText(address)
 
   const isHidden = useMemo(
     () => items.some((item) => item.type === "token" && item.value === address),
@@ -201,7 +202,7 @@ export const SpotAvatar = ({
           style={{
             width: size - BORDER_SIZE,
             height: size - BORDER_SIZE,
-            backgroundColor: generateColorFromText(address),
+            backgroundColor: backgroundColor,
           }}
           className="absolute-center border-background rounded-full border-2"
         >

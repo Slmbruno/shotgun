@@ -2,6 +2,10 @@ import { View } from "react-native"
 
 import { cn } from "@shotgun/utils"
 
+/**
+this function seems replicated, this should be in a package
+comment in case its picked in the future
+ */
 function generateColorFromText(text: string): string {
   let hash = 0
 

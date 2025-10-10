@@ -1,13 +1,11 @@
 import { createColumnHelper, Row, Table } from "@tanstack/react-table"
-import { Wallet } from "lucide-react"
 
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
-import Identicon, { generateColorFromText } from "~/components/Identicon"
 import MinMaxPopver from "~/components/MinMaxPopver"
 import { Cell } from "~/components/tableCells"
 import { Checkbox, Image } from "~/components/ui"
 import CopyButton from "~/components/ui/CopyButton"
-import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
+import WalletCell from "~/components/WalletCell"
 
 import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
@@ -45,37 +43,7 @@ export const columns = [
   columnHelper.display({
     id: "Icon",
     enableSorting: false,
-    cell: ({ row }) => {
-      const walletAddresses = Array.isArray(row.original.wallet_address)
-        ? row.original.wallet_address
-        : [row.original.wallet_address]
-      const firstWalletAddress = walletAddresses[0] ?? ""
-
-      if (walletAddresses.length === 1) {
-        return <Identicon string={firstWalletAddress} size={24} />
-      }
-
-      return (
-        <Tooltip>
-          <TooltipTrigger>
-            <div className="flex shrink-0 items-center gap-1">
-              <Wallet size={16} className="stroke-foreground-tertiary" />
-              <p className="text-foreground-tertiary">{walletAddresses.length}</p>
-            </div>
-          </TooltipTrigger>
-          <TooltipContent className="px-3! py-1.5!">
-            <div className="flex flex-col gap-2">
-              {walletAddresses.map((address) => (
-                <div key={address} className="flex items-center gap-2">
-                  <Wallet size={12} style={{ stroke: generateColorFromText(address) }} />
-                  <p className="text-xs">{formatAddress(address, 3)}</p>
-                </div>
-              ))}
-            </div>
-          </TooltipContent>
-        </Tooltip>
-      )
-    },
+    cell: ({ row }) => <WalletCell walletAddress={row.original.wallet_address} size={24} />,
   }),
   columnHelper.display({
     id: "Token",
