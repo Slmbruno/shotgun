@@ -50,7 +50,7 @@ function SpotTradingPageInner() {
   const realTimeTokenInfo = useSpotTradingStore((s) => s.realTimeTokenInfo)
   const { initializeStore, resetStore } = useSpotTradingStore((s) => s.actions)
 
-  const [showRuggedWarning, setShowRuggedWarning] = useState(tokenInfo?.risk.rugged === true)
+  const [showRuggedWarning, setShowRuggedWarning] = useState(false)
   const showTradesPanel = useSettingsStore((s) => s.tradesPanel)
   const { setShowTradesPanel } = useSettingsStore((s) => s.actions)
   const isInitialized = useSpotTradingStore((s) => s.isInitialized)
@@ -103,8 +103,9 @@ function SpotTradingPageInner() {
   }, [realTimeTokenInfo])
 
   useEffect(() => {
-    setShowRuggedWarning(realTimeTokenInfo?.risk.rugged === true)
-  }, [realTimeTokenInfo?.risk.rugged])
+    if (!realTimeTokenInfo) return
+    setShowRuggedWarning(realTimeTokenInfo.risk.rugged === true)
+  }, [realTimeTokenInfo])
 
   useEffect(() => {
     setShowTradesPanel(isDesktop)

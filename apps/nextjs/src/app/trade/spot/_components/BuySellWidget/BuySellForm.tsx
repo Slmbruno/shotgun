@@ -292,9 +292,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
     const orders = await Promise.all(promises)
 
-    return orders.filter((order) => order !== undefined)
-
     await refetchUserLimitOrders()
+
+    return orders.filter((order) => order !== undefined)
   }, [
     tokenInfo,
     validateTradeAmount,
