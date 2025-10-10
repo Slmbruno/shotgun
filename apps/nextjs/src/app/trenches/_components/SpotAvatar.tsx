@@ -219,7 +219,7 @@ export const SpotAvatar = ({
       {createPortal(
         isHovered && hoverPosition && image ? (
           <div
-            className="bg-background group fixed cursor-pointer"
+            className="bg-background group fixed z-[9999] cursor-pointer"
             style={{
               left: hoverPosition.left,
               top: hoverPosition.top,
