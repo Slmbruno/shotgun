@@ -143,6 +143,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const tvWidgetRef = useRef<IChartingLibraryWidget | null>(null)
   const marksRef = useRef<Event[]>([])
   const lineManagerRef = useRef<ChartLineManager | null>(null)
+  const preservedMarksRef = useRef<Event[]>([])
 
   const isMarketCapRef = useRef(isMarketCap)
   useEffect(() => {
@@ -405,7 +406,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
           // }
 
-          if (isMarketCap) {
+          if (isMarketCapRef.current) {
             const supply = tokenInfo.pool.supply
 
             for (const bar of bars) {
@@ -550,13 +551,13 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         onDataCallback(marks as Mark[])
       },
       subscribeBars: (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
-        const mCapMultiplier = isMarketCap ? tokenInfo.pool.supply : 1
+        const mCapMultiplier = isMarketCapRef.current ? tokenInfo.pool.supply : 1
         const tradingViewKey = `${tokenInfo.metadata.address}:${RESOLUTIONS_MAP[resolution]}`
 
         const sendAndStoreCandle = (candle: Bar, key: string) => {
           lastCandles.current.set(key, candle)
 
-          if (isMarketCap && tokenInfo.pool.supply) {
+          if (isMarketCapRef.current && tokenInfo.pool.supply) {
             const newCandle: Bar = {
               time: candle.time,
               open: candle.open * mCapMultiplier,
@@ -630,7 +631,6 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       tokenInfo.metadata.address,
       tokenInfo.pool.market,
       tokenInfo.pool.supply,
-      isMarketCap,
       addMarks, // Keep addMarks here because getBars calls it directly
       setCurrentTimeframe, // Add setCurrentTimeframe for getBars function
       timeZone,
@@ -688,6 +688,13 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
     tvWidgetRef.current.onChartReady(() => {
       setIsChartReady(true)
+
+      // Restore preserved marks
+      if (preservedMarksRef.current.length > 0) {
+        marksRef.current = preservedMarksRef.current
+        preservedMarksRef.current = []
+      }
+
       if (!lineManagerRef.current) {
         lineManagerRef.current = new ChartLineManager({
           tvWidgetRef,
@@ -789,6 +796,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     return () => {
       hasNoData.current = false
       lastCandles.current = new Map<string, Bar>()
+      // Preserve marks before cleanup
+      preservedMarksRef.current = marksRef.current
       marksRef.current = []
       processedEventsRef.current = new Set<string>()
 
