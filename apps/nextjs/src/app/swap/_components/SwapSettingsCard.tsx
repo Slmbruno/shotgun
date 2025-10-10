@@ -1,7 +1,7 @@
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { Info } from "lucide-react"
 
-import { useCurrencyFormatter } from "@shotgun/hooks"
+import { useCurrencyFormatter, useSolPrice } from "@shotgun/hooks"
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
 import { parseInputValue } from "~/app/trade/spot/_components/BuySellWidget/utils"
@@ -9,11 +9,9 @@ import { Button, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TradingPresetSettings } from "@shotgun/types/execution"
-import { WSOL_ADDRESS } from "@shotgun/types/solana"
 import { useSettingsStore } from "@shotgun/zustand"
 
-import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
-import { executionApiBaseUrl } from "~/constants"
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }) => {
@@ -24,9 +22,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
   const [preset, setPreset] = useState<TradingPresetSettings>(swapPreset)
   const { antiMEV, autoFee, bribe, maxFee, prioFee, slippage } = preset
 
-  const watchlist = useSpotTradingStore((s) => s.watchlist)
-
-  const solPrice = useMemo(() => watchlist[WSOL_ADDRESS]?.price ?? 0, [watchlist])
+  const { data: solPrice } = useSolPrice(solanaApiBaseUrl)
 
   const { updateSwapPreset } = useSettingsStore((s) => s.actions)
 
@@ -198,7 +194,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
                 />
               </div>
               <p className="text-foreground-tertiary mt-1 text-xs">
-                ≈{formatCurrency(prioFee ? Number(prioFee) * solPrice : 0)}
+                ≈{formatCurrency(prioFee ? Number(prioFee) * (solPrice?.price ?? 0) : 0)}
               </p>
             </div>
           </div>
@@ -219,7 +215,7 @@ const SwapSettingsCard = ({ onClose }: { solPrice: number; onClose: () => void }
               onChange={(e) => setPreset({ ...preset, bribe: parseInputValue(e.target.value) })}
             />
             <p className="text-foreground-tertiary mt-1 text-xs">
-              ≈{formatCurrency(bribe ? Number(bribe) * solPrice : 0)}
+              ≈{formatCurrency(bribe ? Number(bribe) * (solPrice?.price ?? 0) : 0)}
             </p>
           </div>
         </div>

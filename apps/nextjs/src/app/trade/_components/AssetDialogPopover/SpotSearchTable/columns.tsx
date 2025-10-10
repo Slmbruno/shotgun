@@ -84,7 +84,7 @@ export const columns = [
       if (row.original.stats.price_change?.["24h"])
         return (
           <Cell
-            value={row.original.stats.price_change["24h"] * 100}
+            value={row.original.stats.price_change["24h"]}
             percentage
             precision={2}
             decimals={2}

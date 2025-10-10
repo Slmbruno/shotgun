@@ -3,7 +3,6 @@ import { ChevronDown, Crown, Info, Settings2, Share, Share2Icon, Star } from "lu
 import { parseAsString, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
-import { useFavoriteAssets } from "../hooks"
 import { useCurrencyFormatter, useSolPrice } from "@shotgun/hooks"
 
 import AssetDialogPopover from "../../_components/AssetDialogPopover"
@@ -28,6 +27,7 @@ import { Market } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
+import { useWatchlistStore } from "@shotgun/zustand"
 
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -46,34 +46,37 @@ const SpotTradeHeader = () => {
     realTimeTokenInfo: s.realTimeTokenInfo,
   }))
 
+  const watchlistTokens = useWatchlistStore((s) => s.tokens)
+  const { addToken, removeToken } = useWatchlistStore((s) => s.actions)
   const { formatCurrency } = useCurrencyFormatter()
   const devInfo = useSpotTradingStore((s) => s.devInfo)
   const isDevInfoLoading = useSpotTradingStore((s) => s.isDevInfoLoading)
 
   const isDesktop = useIsDesktop()
-  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
-  const isFavorite = useMemo(
-    () => favoriteAssets.some((asset) => asset.address === tokenAddress),
-    [favoriteAssets, tokenAddress]
+
+  const isWatchlisted = useMemo(
+    () => watchlistTokens.some((token) => token.address === tokenAddress),
+    [watchlistTokens, tokenAddress]
   )
 
   const solPrice = useSolPrice(solanaApiBaseUrl)
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
 
-    if (isFavorite) {
-      setFavoriteAssets((prev) => prev.filter((asset) => asset.address !== tokenAddress))
-    } else {
-      setFavoriteAssets((prev) => [
-        ...prev,
-        {
-          address: tokenAddress,
-          denom: tokenInfo?.metadata.symbol ?? "",
-          poolAddress: tokenInfo?.pool.address ?? "",
-        },
-      ])
+    if (isWatchlisted) {
+      removeToken(tokenAddress)
+      return
     }
+
+    await addToken(
+      {
+        address: tokenAddress,
+        denom: tokenInfo?.metadata.symbol ?? "",
+        poolAddress: tokenInfo?.pool.address ?? "",
+      },
+      solanaApiBaseUrl
+    )
   }
 
   if (isDesktop) {
@@ -286,7 +289,7 @@ const SpotTradeHeader = () => {
                 <Star
                   className={cn(
                     "size-6",
-                    isFavorite
+                    isWatchlisted
                       ? "stroke-primary-yellow fill-primary-yellow"
                       : "stroke-foreground-secondary hover:stroke-primary-yellow"
                   )}
@@ -294,7 +297,7 @@ const SpotTradeHeader = () => {
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              <p>{isFavorite ? "Remove from watchlist" : "Add to watchlist"}</p>
+              <p>{isWatchlisted ? "Remove from watchlist" : "Add to watchlist"}</p>
             </TooltipContent>
           </Tooltip>
 
@@ -383,7 +386,9 @@ const SpotTradeHeader = () => {
             <Star
               className={cn(
                 "size-6",
-                isFavorite ? "stroke-primary" : "stroke-foreground-tertiary hover:stroke-foreground"
+                isWatchlisted
+                  ? "stroke-primary"
+                  : "stroke-foreground-tertiary hover:stroke-foreground"
               )}
             />
           </Button>

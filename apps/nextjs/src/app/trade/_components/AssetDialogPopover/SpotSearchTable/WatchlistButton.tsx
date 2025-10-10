@@ -1,31 +1,41 @@
-import React from "react"
+import React, { useMemo } from "react"
 import { StarIcon } from "lucide-react"
-
-import { useFavoriteAssets } from "~/app/trade/spot/hooks"
 
 import { TokenInfo } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
+import { useWatchlistStore } from "@shotgun/zustand"
 
-const WatchlistButton = ({ data }: { data: TokenInfo }) => {
-  const [favoriteAssets, setFavoriteAssets] = useFavoriteAssets()
+import { solanaApiBaseUrl } from "~/constants"
 
-  const isFavorite = favoriteAssets.some((asset) => asset.address === data.metadata.address)
+type Props = {
+  data: TokenInfo
+}
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+const WatchlistButton = ({ data }: Props) => {
+  const tokens = useWatchlistStore((s) => s.tokens)
+  const { addToken, removeToken } = useWatchlistStore((s) => s.actions)
+
+  const isWatchlisted = useMemo(
+    () => tokens.some((token) => token.address === data.metadata.address),
+    [tokens, data.metadata.address]
+  )
+
+  const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
 
-    if (isFavorite) {
-      setFavoriteAssets((prev) => prev.filter((asset) => asset.address !== data.metadata.address))
-    } else {
-      setFavoriteAssets((prev) => [
-        ...prev,
-        {
-          address: data.metadata.address,
-          denom: data.metadata.symbol ?? "",
-          poolAddress: data.pool.address,
-        },
-      ])
+    if (isWatchlisted) {
+      removeToken(data.metadata.address)
+      return
     }
+
+    await addToken(
+      {
+        address: data.metadata.address,
+        denom: data.metadata.symbol ?? "",
+        poolAddress: data.pool.address,
+      },
+      solanaApiBaseUrl
+    )
   }
 
   return (
@@ -33,7 +43,7 @@ const WatchlistButton = ({ data }: { data: TokenInfo }) => {
       <StarIcon
         className={cn(
           "size-3",
-          isFavorite
+          isWatchlisted
             ? "stroke-primary-yellow fill-primary-yellow hover:fill-primary-yellow/20"
             : "fill-border-secondary stroke-border-secondary hover:stroke-primary-yellow"
         )}

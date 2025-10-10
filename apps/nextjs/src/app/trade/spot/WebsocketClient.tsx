@@ -11,8 +11,6 @@ import * as Ably from "ably"
 import { useAbly } from "ably/react"
 import { Bar } from "public/static/charting_library/charting_library"
 
-import { useFavoriteAssets } from "./hooks"
-
 import { useWalletBalancesStore } from "./_components/useWalletBalancesStore"
 
 import { PoolStats, SpotTransaction } from "@shotgun/types/spot"
@@ -24,7 +22,7 @@ import {
   TokenInfo,
   TokenMetadata,
 } from "@shotgun/types/trending"
-import { useAblyConnectionStore } from "@shotgun/zustand"
+import { useAblyConnectionStore, useWatchlistStore } from "@shotgun/zustand"
 
 import { Candle, CandleBuilder } from "~/app/trade/spot/CandleBuilder"
 import {
@@ -35,15 +33,6 @@ import {
 import useSpotTradingStore from "./useSpotTradingStore"
 
 type WSMessageType = "join" | "data" | "leave"
-
-export type SpotWatchlist = Record<
-  string,
-  {
-    denom: string
-    price: number
-    price_change: number
-  }
->
 
 type PriceUpdate = {
   price: number
@@ -228,7 +217,8 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const candleBuilderRef = useRef<CandleBuilder | null>(null)
   const candleIntervalSecRef = useRef<number | null>(null)
 
-  const [favoriteAssets] = useFavoriteAssets()
+  const watchlistTokens = useWatchlistStore((s) => s.tokens)
+  const { updatePrice: updateWatchlistPrice } = useWatchlistStore((s) => s.actions)
 
   const actions = useSpotTradingStore((s) => s.actions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
@@ -290,15 +280,12 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       if (isPriceMessage(message)) {
         const payload = message.data
 
-        const asset = favoriteAssets.find((e) => e.address === tokenAddress)
+        const asset = watchlistTokens.find((e) => e.address === tokenAddress)
 
         if (tokenAddress && asset) {
-          actions.updateWatchlist({
-            [tokenAddress]: {
-              denom: asset.denom,
-              price: payload.price,
-              price_change: payload.price_change_24h,
-            },
+          updateWatchlistPrice(tokenAddress, {
+            price: payload.price,
+            price_change: payload.price_change_24h,
           })
         }
       } else if (isTokenMessage(message)) {
@@ -368,7 +355,14 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         }
       }
     },
-    [actions, currentTokenAddress, favoriteAssets, isLoading, updatePortfolioDataWithTx]
+    [
+      isLoading,
+      watchlistTokens,
+      updateWatchlistPrice,
+      actions,
+      updatePortfolioDataWithTx,
+      currentTokenAddress,
+    ]
   )
 
   const sendJsonMessage = useCallback(
@@ -492,13 +486,13 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (connectionState === "connected") {
-      favoriteAssets.forEach((asset) => subscribe(`price:${asset.address}`))
+      watchlistTokens.forEach((asset) => subscribe(`price:${asset.address}`))
     }
 
     return () => {
-      favoriteAssets.forEach((asset) => unsubscribe(`price:${asset.address}`))
+      watchlistTokens.forEach((asset) => unsubscribe(`price:${asset.address}`))
     }
-  }, [connectionState, favoriteAssets, subscribe, unsubscribe])
+  }, [connectionState, watchlistTokens, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({

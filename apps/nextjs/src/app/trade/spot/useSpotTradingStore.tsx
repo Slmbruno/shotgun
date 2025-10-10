@@ -21,7 +21,7 @@ import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { createNewTrader, updateHolderWithTransaction } from "./utils"
 //import { createNewTrader, updateHolderWithTransaction, updateVolumeInsightsWithTx } from "./utils"
-import { Event, SpotWatchlist } from "./WebsocketClient"
+import { Event } from "./WebsocketClient"
 
 const TOP_HOLDERS_LIMIT = 20
 
@@ -61,8 +61,6 @@ interface SpotTradingState {
   transactions: SpotTransaction[]
   userTransactions: UserTransactions
 
-  watchlist: SpotWatchlist
-
   isInitializing: boolean
   isInitialized: boolean
 
@@ -98,7 +96,6 @@ interface SpotTradingState {
     updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
     updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
     updatePrice: (tokenAddress: string, price: number) => void
-    updateWatchlist: (watchlist: SpotWatchlist) => void
 
     addUserTransactions: (txs: SpotTransaction[]) => void
     updateTokenFees: (tokenAddress: string, fees: Partial<TokenFees>) => void
@@ -139,8 +136,6 @@ const initialState: Omit<SpotTradingState, "actions"> = {
 
   transactions: [],
   userTransactions: {},
-
-  watchlist: {},
 
   isInitializing: false,
   isInitialized: false,
@@ -573,11 +568,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           get().actions.updateTopTradersWithTx(tx)
           get().actions.updateVolumeInsightsWithTx(tx)
         },
-        updateWatchlist: (watchlist) => {
-          set((state) => {
-            state.watchlist = { ...state.watchlist, ...watchlist }
-          })
-        },
+
         setCurrentToken: (tokenAddress) => {
           set((state) => {
             state.currentTokenAddress = tokenAddress
