@@ -19,9 +19,9 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-export const TrenchesWidget = () => {
-  return null
+import { TrenchesWebSocketClientProvider } from "../useTrenchesWebSocket"
 
+export const TrenchesWidget = () => {
   const showTrenches = useSettingsStore((s) => s.trenches)
   const setShowTrenches = useSettingsStore((s) => s.actions.setShowTrenches)
 
@@ -56,7 +56,7 @@ const Panel = ({
   const setLayoutMode = useSettingsStore((s) => s.actions.setTrenchesLayoutMode)
 
   return (
-    <>
+    <TrenchesWebSocketClientProvider>
       <div className="relative flex w-full items-center justify-between gap-2 px-2 py-1.5">
         <div className="flex items-center gap-2">
           <Badge
@@ -155,7 +155,7 @@ const Panel = ({
       {tab === CurveStatus.LATEST && (
         <Trench title="Latest" pageKey={TPageKey.TRENCHES_NEW} trenchType={CurveStatus.LATEST} />
       )}
-    </>
+    </TrenchesWebSocketClientProvider>
   )
 }
 

@@ -8,6 +8,7 @@ import { restrictToWindowEdges } from "@dnd-kit/modifiers"
 import { GripHorizontal, PanelLeft, PanelRight, SquareSquare, X } from "lucide-react"
 import { createPortal } from "react-dom"
 
+import { TopMoversWebSocketProvider } from "../_hooks/useTopMoversWebSocket"
 import { useDraggablePosition } from "~/hooks/useDraggablePosition"
 
 import { Badge } from "../../../components/ui/Badge"
@@ -21,8 +22,6 @@ import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 export const TopMoversWidget = () => {
-  return null
-
   const showTopMovers = useSettingsStore((s) => s.topMovers)
   const setShowTopMovers = useSettingsStore((s) => s.actions.setShowTopMovers)
 
@@ -57,7 +56,7 @@ const Panel = ({
   const setLayoutMode = useSettingsStore((s) => s.actions.setTopMoversLayoutMode)
 
   return (
-    <>
+    <TopMoversWebSocketProvider>
       <div className="relative flex w-full items-center justify-between gap-2 px-2 py-1.5">
         <div className="flex items-center gap-2">
           <Badge
@@ -163,7 +162,7 @@ const Panel = ({
           tier={MarketCapTier.LARGE}
         />
       )}
-    </>
+    </TopMoversWebSocketProvider>
   )
 }
 
