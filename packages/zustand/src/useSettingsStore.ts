@@ -224,16 +224,12 @@ const useSettingsStore = create<SettingsStoreState>()(
 
             set((state) => {
               if (parsedSettings.trading) {
-                console.log(
-                  Object.values(TPageKey).forEach((key) => {
-                    if (!(key in state.trading.amount)) {
-                      state.trading.amount[key] = "0.2"
-                    }
-                  })
-                )
                 state.trading = { ...state.trading, ...parsedSettings.trading }
+
+                console.log("state.trading.amount", state.trading.amount)
                 Object.values(TPageKey).forEach((key) => {
                   if (!(key in state.trading.amount)) {
+                    console.log("UPDATING AMOUNT", key)
                     state.trading.amount[key] = "0.2"
                   }
                 })
