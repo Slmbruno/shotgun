@@ -102,19 +102,6 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
 
       // no previous token state existed
       if (!currentToken) {
-        if (!tokenUpdate.risk)
-          tokenUpdate.risk = {
-            score: 0,
-            risks: [],
-            rugged: false,
-            dev_percent: 0,
-            top_10_percent: 0,
-            snipers_percent: 0,
-            insiders_percent: 0,
-            snipers: [],
-            insiders: [],
-          }
-
         if (isCurvePaused(tokenUpdate.curve_status)) {
           return addToPausedItems(tokenUpdate)
         }
