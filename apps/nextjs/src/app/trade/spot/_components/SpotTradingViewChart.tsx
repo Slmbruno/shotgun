@@ -13,7 +13,11 @@ import { TraderType } from "@shotgun/types"
 import { UserTradeForChart } from "@shotgun/types/account"
 import { OrderType } from "@shotgun/types/execution"
 import { TokenInfo } from "@shotgun/types/trending"
-import { formatAddress, formatSmartNumber } from "@shotgun/utils/format"
+import {
+  formartSmartNumberWithPrecisionCallback,
+  formatAddress,
+  formatSmartNumber,
+} from "@shotgun/utils/format"
 import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import type {
@@ -673,9 +677,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       custom_formatters: {
         priceFormatterFactory: () => {
           return {
-            format: (value) => {
-              return formatSmartNumber(value)
-            },
+            format: formartSmartNumberWithPrecisionCallback(6),
           }
         },
       },

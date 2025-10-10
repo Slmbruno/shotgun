@@ -214,7 +214,8 @@ export function formatSmartNumber(number: number, allowedDigits = 4, useSubscrip
     throw new Error("Allowed digits must be >= 4")
   }
 
-  if (number >= 1 && number < 10) allowedDigits = 3
+  const absNumber = Math.abs(number)
+  if (absNumber >= 0.01 && absNumber < 10) allowedDigits = 3
   if (number >= 100_000 && number < 1_000_000 && allowedDigits == 4) allowedDigits = 5
 
   //const isNegative = number < 0
