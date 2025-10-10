@@ -11,10 +11,11 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
-import { useAccountStore, useSettingsStore } from "@shotgun/zustand"
+import { useSettingsStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { apiBaseUrl } from "~/constants"
+import useWalletDataClient from "../useWalletData"
 
 interface TraderCellProps {
   wallet: string
@@ -24,7 +25,8 @@ interface TraderCellProps {
 
 const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" }) => {
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
-  const userWallets = useAccountStore((s) => s.activeWallets)
+
+  const { spotWallets } = useWalletDataClient()
   const compactMode = useSettingsStore((s) => s.trading.compactMode)
   const topTraders = useSpotTradingStore((s) =>
     s.topTraders ? s.topTraders.map((t) => t.address) : undefined
@@ -47,7 +49,7 @@ const TraderCell: React.FC<TraderCellProps> = ({ wallet, kind, className = "" })
 
   const devAddress = tokenInfo?.metadata.dev_address
   const isDev = devAddress && wallet === devAddress
-  const isUserWallet = userWallets.includes(wallet)
+  const isUserWallet = spotWallets.some((w) => w.address === wallet)
   const isTopTrader = topTraders?.includes(wallet)
   const isTopHolder = topHolders?.includes(wallet)
 

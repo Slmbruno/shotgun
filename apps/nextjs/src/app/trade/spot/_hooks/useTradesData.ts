@@ -84,10 +84,6 @@ export const useTradesData = (filter: TradesFilter) => {
     isTopHoldersLoading ||
     isTransactionsLoading
 
-  const maxUSDValue = useMemo(() => {
-    return Math.max(...tableData.map((trade) => trade.volume.usd))
-  }, [tableData])
-
   const yourTrades = useMemo<SpotTradingTradeWithMaxValue[]>(() => {
     if (!currentTokenAddress) return []
 
@@ -103,8 +99,10 @@ export const useTradesData = (filter: TradesFilter) => {
       }
     }
 
+    const maxUSDValue = Math.max(...txs.map((trade) => trade.volume.usd))
+
     return txs.map((tx) => ({ ...tx, maxValue: maxUSDValue || 0 }))
-  }, [currentTokenAddress, activeWallets, userTransactions, maxUSDValue])
+  }, [currentTokenAddress, activeWallets, userTransactions])
 
   const data = useMemo(() => {
     let selectedData = tableData
@@ -127,6 +125,8 @@ export const useTradesData = (filter: TradesFilter) => {
 
     if (isSelectedDataLoading) return Array(30).fill({}) as SpotTradingTradeWithMaxValue[]
 
+    const maxUSDValue = Math.max(...selectedData.map((trade) => trade.volume.usd))
+
     return selectedData.map((trade) => ({ ...trade, maxValue: maxUSDValue || 0 }))
   }, [
     devTrades?.trades,
@@ -136,10 +136,9 @@ export const useTradesData = (filter: TradesFilter) => {
     isFavoritesTradesLoading,
     isLoading,
     isTransactionsLoading,
-    maxUSDValue,
     tableData,
     yourTrades,
   ])
 
-  return { data, isLoading, maxUSDValue, favoritesTrades }
+  return { data, isLoading, favoritesTrades }
 }

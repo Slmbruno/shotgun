@@ -102,6 +102,7 @@ interface SpotTradingState {
     updateVolumeInsights: (tokenAddress: string, volumeInsights: Partial<PoolStats>) => void
 
     addTransaction: (tx: SpotTransaction) => void
+    addUserTxToTransactions: (tx: SpotTransaction) => void
     updateTokenInfoWithTx: (tx: SpotTransaction) => void
     updateTopHoldersWithTx: (tx: SpotTransaction) => void
     updateTopTradersWithTx: (tx: SpotTransaction) => void
@@ -380,7 +381,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
             const data = await handleApiResponse<SpotTradesResponse | null>(res)
 
             set((state) => {
-              state.transactions = data?.trades ?? []
+              state.transactions = (data?.trades ?? []).sort((a, b) => b.time - a.time)
               state.isTransactionsLoading = false
             })
           } catch {
@@ -454,6 +455,7 @@ const useSpotTradingStore = create<SpotTradingState>()(
           const initialHoldersCount = get().initialHoldersCount
 
           if (initialHoldersCount === 0) {
+            return
             throw new Error("initialHoldersCount is 0")
           }
 
@@ -503,7 +505,10 @@ const useSpotTradingStore = create<SpotTradingState>()(
           })
         },
         updateTopTradersWithTx: (tx: SpotTransaction) => {
-          if (!get().topTraders) throw new Error("topTraders is null")
+          if (!get().topTraders) {
+            return
+            throw new Error("topTraders is null")
+          }
 
           const topTraders = get().topTraders || []
 
@@ -556,6 +561,11 @@ const useSpotTradingStore = create<SpotTradingState>()(
                 sells: tokenInfo.pool.sells + (tx.kind === OrderType.SELL ? 1 : 0),
               },
             }
+          })
+        },
+        addUserTxToTransactions: (tx) => {
+          set((state) => {
+            state.transactions = [tx, ...state.transactions].sort((a, b) => b.time - a.time)
           })
         },
         addTransaction: (tx) => {
@@ -625,7 +635,9 @@ const useSpotTradingStore = create<SpotTradingState>()(
               const existingTxs = state.userTransactions[wallet][token]
               const filteredTxs = existingTxs.filter((existingTx) => existingTx.tx !== tx.tx)
 
-              state.userTransactions[wallet][token] = [...filteredTxs, tx]
+              state.userTransactions[wallet][token] = [...filteredTxs, tx].sort(
+                (a, b) => b.time - a.time
+              )
             })
           })
         },

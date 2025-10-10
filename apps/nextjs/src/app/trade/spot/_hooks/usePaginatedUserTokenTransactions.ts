@@ -29,11 +29,13 @@ const usePaginatedUserTokenTransactions = (tokenAddress: string, timeframe: Time
   const [paginationState, setPaginationState] = useState<Map<string, WalletPaginationState>>(
     new Map()
   )
+
   const { spotWallets } = useWalletDataClient()
-  const { addUserTransactions } = useSpotTradingStore((s) => s.actions)
+  const { addUserTransactions, addUserTxToTransactions } = useSpotTradingStore((s) => s.actions)
 
   const currentTimeframeRef = useRef<Timeframe | null>(null)
 
+  const currentToken = useSpotTradingStore((s) => s.currentTokenAddress)
   const allWalletsComplete = useMemo(
     () => spotWallets.every((wallet) => paginationState.get(wallet.address)?.isComplete === true),
     [spotWallets, paginationState]
@@ -91,7 +93,9 @@ const usePaginatedUserTokenTransactions = (tokenAddress: string, timeframe: Time
   }, [timeframe])
 
   useEffect(() => {
-    if (!timeframe || Object.keys(queryResults).length === 0) return
+    const transactions = useSpotTradingStore.getState().transactions
+
+    if (!timeframe || transactions.length === 0 || Object.keys(queryResults).length === 0) return
 
     const newTransactions: SpotTransaction[] = []
     const paginationUpdates = new Map<string, WalletPaginationState>()
@@ -134,10 +138,31 @@ const usePaginatedUserTokenTransactions = (tokenAddress: string, timeframe: Time
       addUserTransactions(newTransactions)
     }
 
+    const lastTx = transactions[transactions.length - 1]
+    const lastTxTime = lastTx?.time
+
+    for (const tx of newTransactions) {
+      if (tx.token_address === currentToken) {
+        const existingTx = transactions.find((t) => t.tx === tx.tx)
+
+        if (!existingTx && tx.time > (lastTxTime ?? 0)) {
+          addUserTxToTransactions(tx)
+        }
+      }
+    }
+
     if (!hasInitialized) {
       setHasInitialized(true)
     }
-  }, [queryResults, timeframe, addUserTransactions, hasInitialized, paginationState])
+  }, [
+    queryResults,
+    timeframe,
+    addUserTransactions,
+    hasInitialized,
+    paginationState,
+    currentToken,
+    addUserTxToTransactions,
+  ])
 
   return {
     isLoading: pending,

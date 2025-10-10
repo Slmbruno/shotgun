@@ -15,10 +15,10 @@ import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
 import { TopTrader } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
-import { useAccountStore } from "@shotgun/zustand"
 
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
 import { apiBaseUrl } from "~/constants"
+import useWalletDataClient from "../useWalletData"
 
 interface SpotTraderCellProps {
   data: SpotTradingTradeWithMaxValue | TopTrader
@@ -30,7 +30,8 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   const address = "wallet" in data ? data.wallet : data.address
 
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
-  const userWallets = useAccountStore((s) => s.activeWallets)
+
+  const { spotWallets } = useWalletDataClient()
   const topTraders = useSpotTradingStore((s) =>
     s.topTraders ? s.topTraders.map((t) => t.address) : undefined
   )
@@ -49,7 +50,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
   }, [address, favorites])
 
   const isDev = tokenInfo?.metadata.dev_address === address
-  const isUserWallet = userWallets.includes(address)
+  const isUserWallet = spotWallets.some((w) => w.address === address)
   const isTopTrader = topTraders?.includes(address)
   const isTopHolder = topHolders?.includes(address)
 
