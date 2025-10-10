@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useEffect, useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Banana, Fuel, HandCoins, Settings2, Shield, ShieldOff, Zap } from "lucide-react"
@@ -36,6 +36,10 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
   const activePreset = trenchType ? trenchSelectedPreset : selectedPreset
 
   const tabKeys = useMemo(() => Object.keys(tabs), [tabs])
+
+  useEffect(() => {
+    console.log("amount", amount)
+  }, [amount])
 
   return (
     <div className="flex h-7 items-center rounded-md border lg:h-9">
