@@ -291,7 +291,7 @@ export type TrenchData = {
   pool_address: string
   price_sol: number
   price: number
-  risk: Risks
+  risk: Risks | null
   sells: number
   snipers_percent: number
   symbol: string | null

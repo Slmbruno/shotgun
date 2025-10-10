@@ -12,10 +12,12 @@ import { env } from "~/env"
 import updateDeep from "../utils/updateDeep"
 import useTrenchesStore from "./useTrenchesStore"
 
+type PartialTrenchData = Partial<TrenchData> & Pick<TrenchData, "token_address">
+
 type WebSocketMessage = {
   room: string
   type: "trenches"
-  data: TrenchData[]
+  data: (PartialTrenchData | TrenchData)[]
 }
 
 const WebSocketClientContext = createContext<{
@@ -78,7 +80,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     setIsPaused(null)
   }
 
-  const isCurvePaused = (curve_status: CurveStatus): boolean => {
+  const isCurvePaused = (curve_status: CurveStatus | undefined): boolean => {
     return isPausedRef.current === curve_status
   }
 
@@ -88,49 +90,60 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     const pausedItems: Record<string, TrenchData> = {}
     const regularItems: Record<string, TrenchData> = {}
 
-    payload.forEach((updatedToken) => {
-      const currentToken = trenchesRef.current[updatedToken.token_address]
+    payload.forEach((tokenUpdate: PartialTrenchData | TrenchData) => {
+      const currentToken = trenchesRef.current[tokenUpdate.token_address]
 
-      function addToPausedItems(token: Partial<TrenchData> | TrenchData) {
-        pausedItems[token.token_address!] = updateDeep<TrenchData>(currentToken, token)
+      function addToPausedItems(token: PartialTrenchData | TrenchData) {
+        pausedItems[token.token_address] = updateDeep<TrenchData>(currentToken, token)
       }
-      function addToRegularItems(token: Partial<TrenchData> | TrenchData) {
-        regularItems[token.token_address!] = updateDeep<TrenchData>(currentToken, token)
+      function addToRegularItems(token: PartialTrenchData | TrenchData) {
+        regularItems[token.token_address] = updateDeep<TrenchData>(currentToken, token)
       }
 
       // no previous token state existed
       if (!currentToken) {
-        if (!updatedToken.risk) updatedToken.risk = { score: 0 }
+        if (!tokenUpdate.risk)
+          tokenUpdate.risk = {
+            score: 0,
+            risks: [],
+            rugged: false,
+            dev_percent: 0,
+            top_10_percent: 0,
+            snipers_percent: 0,
+            insiders_percent: 0,
+            snipers: [],
+            insiders: [],
+          }
 
-        if (isCurvePaused(updatedToken.curve_status)) {
-          return addToPausedItems(updatedToken)
+        if (isCurvePaused(tokenUpdate.curve_status)) {
+          return addToPausedItems(tokenUpdate)
         }
 
-        return addToRegularItems(updatedToken)
+        return addToRegularItems(tokenUpdate)
       }
 
       // we already have a token
-      if (!isCurvePaused(updatedToken.curve_status) && !isCurvePaused(currentToken.curve_status)) {
-        return addToRegularItems(updatedToken)
+      if (!isCurvePaused(tokenUpdate.curve_status) && !isCurvePaused(currentToken.curve_status)) {
+        return addToRegularItems(tokenUpdate)
       }
 
       // either current or updated token curve is paused
-      if (updatedToken.curve_status !== currentToken.curve_status) {
-        return addToPausedItems(updatedToken)
+      if (tokenUpdate.curve_status !== currentToken.curve_status) {
+        return addToPausedItems(tokenUpdate)
       }
 
       // curve is paused and current curve === updated curve
       if (isPausedRef.current !== CurveStatus.GRADUATING) {
-        return addToRegularItems(updatedToken)
+        return addToRegularItems(tokenUpdate)
       }
 
       // curve is GRADUATING
-      if (currentToken.curve_percent !== updatedToken.curve_percent) {
+      if (currentToken.curve_percent !== tokenUpdate.curve_percent) {
         // this will change order so we have to add to paused items
-        return addToPausedItems(updatedToken)
+        return addToPausedItems(tokenUpdate)
       }
 
-      return addToRegularItems(updatedToken)
+      return addToRegularItems(tokenUpdate)
     })
 
     if (Object.keys(pausedItems).length > 0) {
@@ -152,7 +165,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
       onWSMessage({
         room: "trenches",
         type: "trenches",
-        data: ablyMessage.data as TrenchData[],
+        data: ablyMessage.data as (PartialTrenchData | TrenchData)[],
       })
     })
 

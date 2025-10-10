@@ -11,7 +11,7 @@ type RiskProps = {
 }
 
 const Risk = ({ data }: RiskProps) => {
-  if (!(data.risk.score > 0 && data.curve_status === CurveStatus.LATEST)) {
+  if (!data.risk || !(data.risk.score > 0 && data.curve_status === CurveStatus.LATEST)) {
     return null
   }
   return (
