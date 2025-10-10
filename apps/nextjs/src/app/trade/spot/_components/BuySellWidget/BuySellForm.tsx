@@ -46,7 +46,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const [isEditing, setIsEditing] = useState(false)
   const [outAmount, setOutAmount] = useState("0")
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
-  const [limitMktCapPct, setLimitMktCapPct] = useState("0")
+  const [limitMktCapPct, setLimitMktCapPct] = useState(
+    initialTradeType === OrderType.BUY ? "-10" : "100"
+  )
   const [tradeType, setTradeType] = useState<OrderType>(initialTradeType)
   const [editingBuyValues, setEditingBuyValues] = useState<string[]>([])
   const [editingSellValues, setEditingSellValues] = useState<string[]>([])
@@ -103,6 +105,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   useEffect(() => {
     setTradeType(initialTradeType)
     setInputValue("")
+    setLimitMktCapPct(initialTradeType === OrderType.BUY ? "-10" : "100")
   }, [initialTradeType])
 
   const { inAmountUSD, outSymbol, inAmountToken, inSymbol } = useMemo(() => {
@@ -675,37 +678,46 @@ const BuySellForm = ({ initialTradeType }: Props) => {
             </div>
 
             <div className="mt-3 flex items-center gap-2">
-              <span className="text-foreground-tertiary text-xs">-100%</span>
+              <span className="text-foreground-tertiary text-xs">{isBuy ? "-1%" : "+1%"}</span>
 
               <Slider
                 className=""
-                min={-100}
-                max={100}
+                min={isBuy ? 1 : 1}
+                max={isBuy ? 99 : 100}
                 step={1}
                 onValueChange={(e) => {
                   if (e[0] === undefined) return
 
-                  const pctNum = Number(e[0])
-                  const mktCapPct = pctNum > 100 ? "100" : e[0].toString()
+                  const pctNum = isBuy ? -Number(e[0]) : Number(e[0])
+                  const mktCapPct = pctNum.toString()
                   const mktCap = Math.floor(currentMktCap * (1 + pctNum / 100)).toString()
 
                   setLimitMktCapPct(mktCapPct)
                   setLimitMktCap(mktCap)
                 }}
-                value={[Number(limitMktCapPct) || 0]}
+                value={[Math.abs(Number(limitMktCapPct)) || (isBuy ? 10 : 100)]}
               />
 
-              <span className="text-foreground-tertiary text-xs">+100%</span>
+              <span className="text-foreground-tertiary text-xs">{isBuy ? "-99%" : "+100%"}</span>
 
               <div className="w-[164px]">
                 <Input
                   type="number"
                   suffix="%"
-                  value={Number.isFinite(Number(limitMktCapPct)) ? limitMktCapPct : 0}
+                  value={
+                    Number.isFinite(Number(limitMktCapPct)) ? limitMktCapPct : isBuy ? -10 : 100
+                  }
                   onChange={(e) => {
                     const pct = Number(e.target.value)
-                    const mCapPct = pct < -100 ? "-100" : e.target.value
-                    const mCap = Math.floor(currentMktCap * (1 + pct / 100))
+                    let mCapPct = e.target.value
+
+                    if (isBuy) {
+                      mCapPct = pct < -99 ? "-99" : pct > -1 ? "-1" : e.target.value
+                    } else {
+                      mCapPct = pct < 1 ? "1" : pct > 100 ? "100" : e.target.value
+                    }
+
+                    const mCap = Math.floor(currentMktCap * (1 + Number(mCapPct) / 100))
 
                     setLimitMktCapPct(mCapPct)
                     setLimitMktCap(mCap < 0 ? "0" : mCap.toString())
