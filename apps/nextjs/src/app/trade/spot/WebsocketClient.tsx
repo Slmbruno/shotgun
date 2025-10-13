@@ -66,6 +66,7 @@ type Room = TokenRoom | PriceRoom | PoolRoom
 type TokenUpdate = {
   token: Partial<TokenMetadata> | undefined
   pool: Partial<Pool> | undefined
+  stats: Partial<PoolStats> | undefined
   holders: Partial<HoldersInfo> | undefined
   fees: Partial<TokenFees> | undefined
   holdings: Record<string, number> | undefined
@@ -73,7 +74,6 @@ type TokenUpdate = {
 
 type PoolUpdate = {
   pool: Partial<Pool> | undefined
-  stats: Partial<PoolStats> | undefined
   prices: PoolPrice[] | undefined
   txs: SpotTransaction[] | undefined
   events: Event[] | undefined
@@ -306,6 +306,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         if (data.fees) {
           actions.updateTokenFees(tokenAddress, data.fees)
         }
+
+        if (data.stats) {
+          actions.updateVolumeInsights(tokenAddress, data.stats)
+        }
       } else if (isPoolMessage(message)) {
         const { data } = message
         const builder = candleBuilderRef.current
@@ -314,10 +318,6 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
         let candleUpdated = false
         const pausedTxs: SpotTransaction[] = []
-
-        if (data.stats) {
-          actions.updateVolumeInsights(tokenAddress, data.stats)
-        }
 
         for (const price of data.prices ?? []) {
           candleUpdated = builder.updatePrice(price.time, Number(price.price)) || candleUpdated
