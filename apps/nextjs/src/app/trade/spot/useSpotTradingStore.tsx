@@ -15,8 +15,8 @@ import {
   TopTrader,
 } from "@shotgun/types/trending"
 import handleApiResponse from "@shotgun/utils/api"
+import updateDeep from "@shotgun/utils/updateDeep"
 
-import updateDeep from "~/app/utils/updateDeep"
 import { solanaApiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { createNewTrader, updateHolderWithTransaction } from "./utils"

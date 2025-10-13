@@ -2,6 +2,8 @@ import { create } from "zustand"
 import { devtools, persist } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
+import updateDeep from "@shotgun/utils/updateDeep"
+
 type WatchlistToken = {
   address: string
   denom: string
@@ -19,7 +21,7 @@ type WatchlistState = {
   actions: {
     addToken: (token: WatchlistToken, apiBaseUrl: string) => Promise<void>
     removeToken: (tokenAddress: string) => void
-    updatePrice: (tokenAddress: string, priceData: WatchlistPriceData) => void
+    updatePrice: (tokenAddress: string, priceData: Partial<WatchlistPriceData>) => void
   }
 }
 
@@ -61,7 +63,7 @@ const useWatchlistStore = create<WatchlistState>()(
           },
           updatePrice: (tokenAddress, priceData) => {
             set((state) => {
-              state.priceData[tokenAddress] = priceData
+              state.priceData[tokenAddress] = updateDeep(state.priceData[tokenAddress], priceData)
             })
           },
         },

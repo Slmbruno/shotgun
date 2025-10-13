@@ -88,7 +88,7 @@ type TokenMessage = {
 type PriceMessage = {
   room: PriceRoom
   type: WSMessageType
-  data: PriceUpdate | null
+  data: Partial<PriceUpdate> | null
 }
 
 type PoolMessage = {
@@ -278,14 +278,14 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       if (!tokenAddress) return
 
       if (isPriceMessage(message)) {
-        const payload = message.data
+        const { data } = message
 
         const asset = watchlistTokens.find((e) => e.address === tokenAddress)
 
-        if (tokenAddress && asset) {
+        if (asset) {
           updateWatchlistPrice(tokenAddress, {
-            price: payload.price,
-            price_change: payload.price_change_24h,
+            price: data.price,
+            price_change: data.price_change_24h,
           })
         }
       } else if (isTokenMessage(message)) {

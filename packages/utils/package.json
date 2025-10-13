@@ -10,7 +10,8 @@
     "./api": "./src/api.ts",
     "./format": "./src/format.ts",
     "./timeSeries": "./src/timeSeries.ts",
-    "./wallets": "./src/wallets.ts"
+    "./wallets": "./src/wallets.ts",
+    "./updateDeep": "./src/updateDeep.ts"
   },
   "license": "MIT",
   "scripts": {

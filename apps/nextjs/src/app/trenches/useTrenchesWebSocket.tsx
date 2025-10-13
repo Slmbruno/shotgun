@@ -6,10 +6,10 @@ import { useAbly } from "ably/react"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
+import updateDeep from "@shotgun/utils/updateDeep"
 import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
-import updateDeep from "../utils/updateDeep"
 import useTrenchesStore from "./useTrenchesStore"
 
 type PartialTrenchData = Partial<TrenchData> & Pick<TrenchData, "token_address">
