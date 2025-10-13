@@ -59,11 +59,7 @@ const BurnDialogTable = ({
     if (!walletData?.data?.tokenHoldings) return []
 
     const filtered = walletData.data.tokenHoldings.filter(
-      (t) =>
-        !isStablecoin(t.token_address) &&
-        t.balanceValue &&
-        t.balanceValue > 0 &&
-        t.balanceValue < MAX_BURN_USD_AMOUNT
+      (t) => !isStablecoin(t.token_address) && t.balance > 0 && t.balanceValue < MAX_BURN_USD_AMOUNT
     )
 
     const sorted = filtered.sort((a, b) => {

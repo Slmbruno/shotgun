@@ -56,7 +56,7 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
     return {
       tableData:
         aggregatedWalletData.data?.tokenHoldings
-          .filter((entry) => entry.balanceValue && (!hideLowHoldings || entry.balanceValue > 0.1))
+          .filter((entry) => entry.balance && (!hideLowHoldings || entry.balanceValue > 0.1))
           .sort((a, b) => b.balanceValue - a.balanceValue) ?? [],
       hasHoldings: aggregatedWalletData.data?.hasHoldings,
     }

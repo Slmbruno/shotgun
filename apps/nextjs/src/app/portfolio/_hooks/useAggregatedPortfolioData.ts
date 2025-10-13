@@ -103,7 +103,7 @@ const useAggregatedPortfolioData = (addresses: string[]): AggregatedSpotWalletDa
 
     // Filter and sort in single pass
     const tokenHoldings = Array.from(holdingsMap.values())
-      .filter((t) => t.balanceValue > 0 && !isStablecoin(t.token_address))
+      .filter((t) => t.balance > 0 && !isStablecoin(t.token_address))
       .sort((a, b) => b.balanceValue - a.balanceValue)
 
     const hasHoldings =

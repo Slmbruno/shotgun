@@ -570,6 +570,8 @@ const useSpotTradingStore = create<SpotTradingState>()(
         },
         addTransaction: (tx) => {
           set((state) => {
+            if (state.transactions.find((t) => t.tx === tx.tx)) return
+
             state.transactions = [tx, ...state.transactions]
           })
 

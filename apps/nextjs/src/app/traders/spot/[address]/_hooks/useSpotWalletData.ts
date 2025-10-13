@@ -115,12 +115,12 @@ const useSpotWalletData = (addresses: string[]): SpotWalletData | null => {
     const userWithoutHoldings =
       tokenHoldings.length === 1 &&
       tokenHoldings[0]?.token_address === SOL_ADDRESS &&
-      tokenHoldings[0].balanceValue === 0
+      tokenHoldings[0].balance === 0
 
     return {
       hasHoldings: !userWithoutHoldings,
       tokenHoldings: tokenHoldings
-        .filter((t) => t.balanceValue > 0)
+        .filter((t) => t.balance > 0)
         .sort((a, b) => b.balanceValue - a.balanceValue),
       allTokens,
     }
