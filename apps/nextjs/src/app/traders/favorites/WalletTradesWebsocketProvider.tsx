@@ -62,13 +62,14 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
         const tokenAddress = tx.token_address
 
         if (isUserWallet) {
+          console.log("ADD USER TRANSACTIONS", tx)
           addUserTransactions([tx])
+          updatePortfolioDataWithTx(tx, tokenAddress)
 
           if (currentTokenAddress === tokenAddress) {
             const existingTx = transactions.find((entry) => entry.tx === tx.tx)
             if (!existingTx) {
               addTransaction(tx)
-              updatePortfolioDataWithTx(tx, currentTokenAddress)
             }
           }
           return
