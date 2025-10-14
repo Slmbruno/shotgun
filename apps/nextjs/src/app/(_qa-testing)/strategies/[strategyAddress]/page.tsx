@@ -110,7 +110,7 @@ const StrategyAddressPage = () => {
           <p className="text-foreground-tertiary">TVL</p>
         </Wrapper>
         <Wrapper>
-          <p className="text-lg font-bold">{formatAmount(vault.copiers, { decimals: 0 })}</p>
+          <p className="text-lg font-bold">{formatAmount(vault.copiers)}</p>
           <p className="text-foreground-tertiary">Copiers</p>
         </Wrapper>
       </section>

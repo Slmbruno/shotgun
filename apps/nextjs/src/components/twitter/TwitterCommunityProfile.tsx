@@ -4,14 +4,15 @@ import { useMemo } from "react"
 import Image from "next/image"
 import { BadgeCheck, CalendarIcon } from "lucide-react"
 
-import { useCurrencyFormatter, useTwitterCommunityQuery } from "@shotgun/hooks"
+import { useTwitterCommunityQuery } from "@shotgun/hooks"
+
+import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 
 type Props = { id: string }
 
 export default function TwitterCommunityProfile({ id }: Props) {
-  const { formatDefault } = useCurrencyFormatter()
   const { data, isError } = useTwitterCommunityQuery(apiBaseUrl, id)
 
   const created = useMemo(() => {
@@ -71,7 +72,7 @@ export default function TwitterCommunityProfile({ id }: Props) {
               </div>
               <div className="mt-2 flex items-center gap-4 px-[16px] text-[15px]">
                 <div className="flex items-center gap-1">
-                  <span className="font-bold text-white">{formatDefault(data.member_count)}</span>
+                  <span className="font-bold text-white">{formatAmount(data.member_count)}</span>
                   <span className="text-[#8B98A6]"> Members</span>
                 </div>
               </div>

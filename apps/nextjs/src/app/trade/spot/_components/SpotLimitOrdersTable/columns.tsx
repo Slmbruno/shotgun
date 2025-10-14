@@ -84,7 +84,7 @@ export const columns = [
 
       return (
         <div>
-          {formatAmount(parsed, { precision: 2 })}{" "}
+          {formatAmount(parsed)}{" "}
           {row.original.type === OrderType.BUY ? "SOL" : row.original.asset.denom}
         </div>
       )
@@ -98,7 +98,7 @@ export const columns = [
     cell: ({ row }) => {
       return (
         <div>
-          {formatAmount(row.original.price, { precision: 2 })}
+          {formatAmount(row.original.price)}
           {"$"}
         </div>
       )

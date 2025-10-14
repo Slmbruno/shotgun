@@ -185,7 +185,7 @@ const PortfolioStats = ({ selectedWallets }: Props) => {
               SOL Balance:{" "}
               <span className="text-foreground-secondary flex items-center gap-1 font-medium xl:hidden 2xl:flex">
                 <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
-                {formatAmount(solAssetsValue.amount, { decimals: 2 })}
+                {formatAmount(solAssetsValue.amount)}
               </span>
               ({formatCurrency(solAssetsValue.value, { abbreviate: true })})
             </p>

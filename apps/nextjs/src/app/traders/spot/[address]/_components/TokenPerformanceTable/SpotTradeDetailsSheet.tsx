@@ -139,7 +139,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                     {"  "}
                     <span className="text-xs font-normal">
                       {spotQuery.data &&
-                        `${formatAmount(spotQuery.data.buy_amount, { abbreviate: true })} ${spotQuery.data.token.denom ?? formatAddress(spotQuery.data.token.token_address)}`}
+                        `${formatAmount(spotQuery.data.buy_amount)} ${spotQuery.data.token.denom ?? formatAddress(spotQuery.data.token.token_address)}`}
                     </span>
                   </p>
                 </Wrapper>
@@ -153,7 +153,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                       })}
                       {"  "}
                       <span className="text-xs font-normal">
-                        {formatAmount(spotQuery.data.sell_amount, { abbreviate: true })}{" "}
+                        {formatAmount(spotQuery.data.sell_amount)}{" "}
                         {spotQuery.data.token.denom ??
                           formatAddress(spotQuery.data.token.token_address)}
                       </span>
@@ -202,10 +202,7 @@ const SpotTradeDetailsSheet = ({ tokenAddress, isOpen, onClose }: Props) => {
                         spotQuery.data.first_entry_size * spotQuery.data.first_entry_price
                       )}{" "}
                       <span className="text-foreground-tertiary text-xs font-normal">
-                        {formatAmount(spotQuery.data.first_entry_size, {
-                          abbreviate: true,
-                        })}{" "}
-                        {spotQuery.data.token.denom}
+                        {formatAmount(spotQuery.data.first_entry_size)} {spotQuery.data.token.denom}
                       </span>
                     </p>
                   )}

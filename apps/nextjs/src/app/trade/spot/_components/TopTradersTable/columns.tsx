@@ -27,8 +27,7 @@ export const columns = [
       <div>
         <Cell value={row.original.bought_usd} colorCoded={false} />
         <p className="text-foreground-tertiary">
-          {formatAmount(row.original.bought, { abbreviate: true })}{" "}
-          {row.original.tokenInfo?.metadata.symbol}
+          {formatAmount(row.original.bought)} {row.original.tokenInfo?.metadata.symbol}
         </p>
       </div>
     ),
@@ -39,8 +38,7 @@ export const columns = [
       <div>
         <Cell value={row.original.sold_usd} colorCoded={false} />
         <p className="text-foreground-tertiary">
-          {formatAmount(row.original.sold, { abbreviate: true })}{" "}
-          {row.original.tokenInfo?.metadata.symbol}
+          {formatAmount(row.original.sold)} {row.original.tokenInfo?.metadata.symbol}
         </p>
       </div>
     ),

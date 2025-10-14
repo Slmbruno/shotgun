@@ -21,32 +21,18 @@ export type FormatOptions = {
   precision?: number
 }
 
-export const formatAmount = (value?: number | string | null, options?: FormatOptions): string => {
+export type SignedOption = {
+  signed?: boolean
+}
+
+export const formatAmount = (value?: number | string | null, options?: SignedOption): string => {
   if (value === undefined || value === null) return "--/--"
 
   const numberValue = Number(value)
-  const absValue = Math.abs(numberValue)
 
-  const prefix =
-    numberValue < 0 && !options?.absolute
-      ? "-"
-      : options?.signed
-        ? numberValue === 0
-          ? ""
-          : "+"
-        : ""
+  const sign = numberValue < 0 ? "-" : options?.signed ? "+" : ""
 
-  // return prefix + formatSmartNumber(numberValue)
-
-  if (options?.abbreviate && absValue >= 1_000) {
-    return prefix + abbreviate(absValue, options)
-  }
-
-  if (options?.precision) {
-    return prefix + formatValueWithPrecision(absValue, options.precision)
-  }
-
-  return prefix + formatValue(absValue, options?.decimals ?? 2)
+  return sign + formatSmartNumber(numberValue)
 }
 
 export const formatPercentage = (
@@ -71,7 +57,7 @@ export const formatPercentage = (
   return prefix + formatValue(absValue, options?.decimals ?? 2) + "%"
 }
 
-export function formatValueWithPrecision(value: number, precision: number): string {
+function formatValueWithPrecision(value: number, precision: number): string {
   // Use toPrecision to handle precision, ensuring the result is not in exponential form
   let formattedValue = value.toPrecision(precision)
 
@@ -143,7 +129,7 @@ function formatValue(value: number, decimals: number) {
   return sign + formattedValue
 }
 
-export function abbreviate(num: number, options?: FormatOptions) {
+function abbreviate(num: number, options?: FormatOptions) {
   // Prevent displaying 1.62k, since 1620 has the same character count
   if (num < 1_000) {
     return formatValue(num, options?.decimals ?? 0)
@@ -188,15 +174,7 @@ export function abbreviate(num: number, options?: FormatOptions) {
   return parseFloat(result.toFixed(decimals)).toString() + val.s
 }
 
-export function lamportsToSol(lamports: number): number {
-  return lamports / 1_000_000_000
-}
-
-export function formatSolAmount(value?: number | string | null): string {
-  return Number(value) < 1
-    ? formatAmount(value, { precision: 2 })
-    : formatAmount(value, { decimals: 2 })
-}
+export const lamportsToSol = (lamports: number) => lamports / 1_000_000_000
 
 // NEW VERSION
 

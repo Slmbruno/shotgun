@@ -24,7 +24,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p>{formatAmount(row.original.total_trades, { decimals: 0 })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_trades)}</p>,
   }),
   columnHelper.accessor("last_trade", {
     id: "last_action_timestamp",

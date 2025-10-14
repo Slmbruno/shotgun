@@ -15,10 +15,7 @@ const OrdersSizeCell = ({ data }: Props) => {
     <div className="flex flex-col gap-1">
       <p>{formatCurrency(data.size, { precision: 2 })}</p>
       <p className="text-foreground-tertiary text-xs">
-        {formatAmount(data.size / data.entry_price, {
-          precision: 2,
-        })}{" "}
-        {data.index_token.denom}
+        {formatAmount(data.size / data.entry_price)} {data.index_token.denom}
       </p>
     </div>
   )

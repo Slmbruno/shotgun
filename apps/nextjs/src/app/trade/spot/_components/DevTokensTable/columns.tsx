@@ -81,7 +81,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Txns",
-    cell: ({ row }) => <p>{formatAmount(row.original.pool.txns, { decimals: 0 })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.pool.txns)}</p>,
   }),
   columnHelper.display({
     header: "Volume 24h",

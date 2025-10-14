@@ -53,13 +53,11 @@ const Referral = () => {
             isLoading={userTotalStatsQuery.isLoading}
           />
           <StatsCard
-            format
             title="Total Volume"
             value={userTotalStatsQuery.data?.total_volume}
             isLoading={userTotalStatsQuery.isLoading}
           />
           <StatsCard
-            format
             title="Total Fees"
             value={userTotalStatsQuery.data?.total_fees}
             isLoading={userTotalStatsQuery.isLoading}

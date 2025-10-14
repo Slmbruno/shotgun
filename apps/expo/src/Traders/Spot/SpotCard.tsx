@@ -56,12 +56,7 @@ const SpotCard = ({ data }: Props) => {
 
           <View className="flex-1 gap-0.5">
             <Text className="text-text-secondary">TRADES</Text>
-            <Text>
-              {/* {formatAmount(data.trade_count, {
-                abbreviate: true,
-                precision: 1,
-              })} */}
-            </Text>
+            <Text>{/* {formatAmount(data.trade_count,)} */}</Text>
           </View>
 
           <View className="flex-1 gap-0.5">

@@ -57,9 +57,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
             </div>
             <div className="flex items-center gap-1">
               <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
-              <p className="font-medium">
-                {formatAmount(selectedWalletsBalances, { precision: 2 })}
-              </p>
+              <p className="font-medium">{formatAmount(selectedWalletsBalances)}</p>
             </div>
           </>
         ) : (
@@ -72,9 +70,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
             <div className="flex justify-center gap-2 min-[1090px]:flex! lg:hidden">
               <div className="flex items-center gap-1">
                 <Image src="/Solana.svg" alt="SOL" width={10} height={10} />
-                <p className="font-medium">
-                  {formatAmount(totalWalletBalances.totalSolAmount, { precision: 3 })}
-                </p>
+                <p className="font-medium">{formatAmount(totalWalletBalances.totalSolAmount)}</p>
               </div>
 
               <Separator orientation="vertical" className="h-3" />
@@ -88,9 +84,7 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
                   className="rounded-full border"
                 />
                 <p className="text-xs font-medium">
-                  {formatAmount(webData2?.clearinghouseState.withdrawable, {
-                    precision: 2,
-                  })}
+                  {formatAmount(webData2?.clearinghouseState.withdrawable)}
                 </p>
               </div>
             </div>

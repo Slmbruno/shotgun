@@ -6,7 +6,7 @@ import Image from "next/image"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
 import { cn } from "@shotgun/utils"
-import { formatPercentage, formatSolAmount } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 
 interface Props {
   value?: string | number | null
@@ -40,7 +40,7 @@ const Cell = ({
   const formattedVal = percentage
     ? formatPercentage(numberValue, { decimals, abbreviate: true, signed })
     : currency === "sol"
-      ? formatSolAmount(numberValue)
+      ? formatAmount(numberValue)
       : formatCurrency(numberValue, { decimals, abbreviate: true, precision, signed })
 
   const content =

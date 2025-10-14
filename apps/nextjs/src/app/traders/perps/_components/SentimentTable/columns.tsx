@@ -36,11 +36,7 @@ export const columns = [
     header: "Size",
     cell: ({ row }) => (
       <div>
-        <p>
-          {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
-            abbreviate: true,
-          })}
-        </p>
+        <p>{formatAmount(row.original.long_total_volume + row.original.short_total_volume)}</p>
         <p className="text-foreground-tertiary">
           {row.original.long_total_count + row.original.short_total_count} Traders
         </p>
@@ -50,11 +46,7 @@ export const columns = [
   columnHelper.display({
     header: "Volume",
     cell: ({ row }) => (
-      <p>
-        {formatAmount(row.original.long_total_volume + row.original.short_total_volume, {
-          abbreviate: true,
-        })}
-      </p>
+      <p>{formatAmount(row.original.long_total_volume + row.original.short_total_volume)}</p>
     ),
   }),
   columnHelper.display({

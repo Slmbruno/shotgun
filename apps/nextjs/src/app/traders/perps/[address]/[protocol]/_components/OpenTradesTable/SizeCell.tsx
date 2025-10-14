@@ -25,10 +25,7 @@ export const SizeCell = ({ row }: Props) => {
 
   return (
     <p>
-      {formatAmount(sizeAmount, {
-        precision: 2,
-      })}{" "}
-      {row.original.index_token.denom}
+      {formatAmount(sizeAmount)} {row.original.index_token.denom}
     </p>
   )
 }

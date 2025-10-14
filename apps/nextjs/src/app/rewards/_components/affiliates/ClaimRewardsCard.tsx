@@ -12,7 +12,7 @@ import { Card, CardContent } from "~/components/Card"
 import { Button } from "~/components/ui"
 
 import { ClaimableType } from "@shotgun/types/affiliates"
-import { formatSolAmount, lamportsToSol } from "@shotgun/utils/format"
+import { formatAmount, lamportsToSol } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
@@ -62,7 +62,7 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
 
   const buttonText = useMemo(() => {
     if (isClaimDisabled && claimableLamports < MIN_LAMPORTS) {
-      return `Claimable above ${formatSolAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
+      return `Claimable above ${formatAmount(lamportsToSol(MIN_LAMPORTS))} SOL`
     } else if (claimLoading) {
       return "Claiming..."
     }
@@ -76,7 +76,7 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
         <p className="text-foreground-tertiary">Rewards</p>
         <div className="flex flex-col gap-7">
           <div className="flex items-center gap-2 text-5xl font-semibold">
-            {claimableQuery.isLoading ? "..." : formatSolAmount(lamportsToSol(claimableLamports))}
+            {claimableQuery.isLoading ? "..." : formatAmount(lamportsToSol(claimableLamports))}
             <Image src="/Solana.svg" alt="SOL" width={32} height={32} />
           </div>
 

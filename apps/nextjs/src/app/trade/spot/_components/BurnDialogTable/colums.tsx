@@ -76,8 +76,7 @@ export const columns = [
       <div className="flex flex-col gap-0.5">
         <Cell colorCoded={false} value={row.original.balanceValue} decimals={2} />
         <p className="text-foreground-tertiary text-xs">
-          {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
-          {row.original.token?.symbol}
+          {formatAmount(row.original.balance)} {row.original.token?.symbol}
         </p>
       </div>
     ),

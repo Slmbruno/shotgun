@@ -192,12 +192,7 @@ const SpotTradeHeader = () => {
                 </TooltipTrigger>
                 <TooltipContent className="max-w-[300px]">Total Supply of the token</TooltipContent>
               </Tooltip>
-              <p className="font-medium">
-                {formatAmount(realTimeTokenInfo?.pool.supply, {
-                  abbreviate: true,
-                  precision: 2,
-                })}
-              </p>
+              <p className="font-medium">{formatAmount(realTimeTokenInfo?.pool.supply)}</p>
             </div>
 
             <div className="text-xs">
@@ -214,11 +209,7 @@ const SpotTradeHeader = () => {
                 />
                 {formatAmount(
                   realTimeTokenInfo &&
-                    realTimeTokenInfo.global_fees.t + realTimeTokenInfo.global_fees.p,
-                  {
-                    abbreviate: true,
-                    precision: 2,
-                  }
+                    realTimeTokenInfo.global_fees.t + realTimeTokenInfo.global_fees.p
                 )}
               </div>
             </div>
@@ -445,12 +436,7 @@ const SpotTradeHeader = () => {
             Supply
           </div>
 
-          <p className="font-medium">
-            {formatAmount(realTimeTokenInfo?.pool.supply, {
-              abbreviate: true,
-              precision: 2,
-            })}
-          </p>
+          <p className="font-medium">{formatAmount(realTimeTokenInfo?.pool.supply)}</p>
         </div>
 
         <div className="text-xs">
@@ -467,11 +453,7 @@ const SpotTradeHeader = () => {
               Number(
                 realTimeTokenInfo &&
                   realTimeTokenInfo.global_fees.t + realTimeTokenInfo.global_fees.p
-              ) / Number(solPrice.data?.price),
-              {
-                abbreviate: true,
-                precision: 2,
-              }
+              ) / Number(solPrice.data?.price)
             )}
           </div>
         </div>

@@ -88,7 +88,7 @@ const TradersComparison = ({ data, header = true }: Props) => {
               ? formatPercentage(long)
               : currency
                 ? formatCurrency(long, { abbreviate: true })
-                : formatAmount(long, { abbreviate: true })}
+                : formatAmount(long)}
             {leverage ? "x" : ""}
           </p>
         </div>
@@ -105,7 +105,7 @@ const TradersComparison = ({ data, header = true }: Props) => {
               ? formatPercentage(short)
               : currency
                 ? formatCurrency(short, { abbreviate: true })
-                : formatAmount(short, { abbreviate: true })}
+                : formatAmount(short)}
             {leverage ? "x" : ""}
           </p>
 

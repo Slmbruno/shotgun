@@ -81,8 +81,7 @@ export const columns = [
     header: () => <MinMaxPopver title="Token Amount" />,
     cell: ({ row }) => (
       <p>
-        {formatAmount(row.original.amount, { abbreviate: true, precision: 2 })}{" "}
-        {row.original.token.denom}
+        {formatAmount(row.original.amount)} {row.original.token.denom}
       </p>
     ),
   }),

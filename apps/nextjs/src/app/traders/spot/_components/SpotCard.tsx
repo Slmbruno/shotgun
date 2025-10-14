@@ -89,20 +89,15 @@ const SpotCard = ({ data }: Props) => {
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
           <p className="text-foreground-tertiary text-xs whitespace-nowrap">Avg Order</p>
-          <p>{formatAmount(data.avg_buy_amount, { abbreviate: true })}</p>
+          <p>{formatAmount(data.avg_buy_amount)}</p>
         </div>
 
         <div className="flex items-center gap-2">
           <p className="text-foreground-tertiary text-xs whitespace-nowrap">Win Rate</p>
           <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
           <p className="text-foreground-tertiary text-xs">
-            <span className="text-positive">
-              {formatAmount(data.number_buys, { abbreviate: true, decimals: 0 })}
-            </span>
-            /
-            <span className="text-destructive">
-              {formatAmount(data.number_sells, { abbreviate: true, decimals: 0 })}
-            </span>
+            <span className="text-positive">{formatAmount(data.number_buys)}</span>/
+            <span className="text-destructive">{formatAmount(data.number_sells)}</span>
           </p>
         </div>
       </div>

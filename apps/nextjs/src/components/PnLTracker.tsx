@@ -17,7 +17,7 @@ import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Button } from "~/components/ui"
 
 import { cn } from "@shotgun/utils"
-import { formatAmount, formatPercentage, formatSolAmount } from "@shotgun/utils/format"
+import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/Tooltip"
@@ -182,11 +182,11 @@ const Panel = ({
             >
               {isUsd
                 ? formatCurrency(pnlUsd, { signed: true })
-                : formatAmount(pnlSol, { signed: true, precision: 2 })}
+                : formatAmount(pnlSol, { signed: true })}
             </p>
           </div>
           <p className="text-foreground-secondary text-xs">
-            {isUsd ? formatSolAmount(pnlSol) + " SOL" : formatCurrency(pnlUsd)}
+            {isUsd ? formatAmount(pnlSol) + " SOL" : formatCurrency(pnlUsd)}
           </p>
         </div>
 

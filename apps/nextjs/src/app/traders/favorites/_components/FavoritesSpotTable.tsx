@@ -87,7 +87,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
         header: "Trades",
         cell: ({ row }) => {
           if (!row.original.spotData) return null
-          return <p>{formatAmount(row.original.spotData.total_trades, { decimals: 0 })}</p>
+          return <p>{formatAmount(row.original.spotData.total_trades)}</p>
         },
       }),
       columnHelper.accessor("spotData.last_trade", {

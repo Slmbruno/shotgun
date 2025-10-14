@@ -358,7 +358,7 @@ const OrderbookListing = ({ coin }: { coin: string }) => {
                           "text-positive": entry.side === "B",
                         })}
                       >
-                        {formatAmount(entry.px, { decimals: 0 })}
+                        {formatAmount(entry.px)}
                       </td>
                       <td className="text-foreground-secondary px-3 py-1">{entry.sz}</td>
                       <td className="flex justify-end px-3 py-1">

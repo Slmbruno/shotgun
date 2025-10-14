@@ -101,7 +101,7 @@ const PerpsTradeDetailsSheet = ({ trade, isOpen, onClose }: Props) => {
                   {protocol === PerpsProtocolKeys.HYPERLIQUID ? (
                     <p>Cross</p>
                   ) : (
-                    <p>{formatAmount(trade.leverage, { precision: 4 })}x</p>
+                    <p>{formatAmount(trade.leverage)}x</p>
                   )}
                 </Wrapper>
 

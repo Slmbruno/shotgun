@@ -33,9 +33,7 @@ const AssetCell = ({ trade }: Props) => {
         </Link>
 
         {trade.protocol !== PerpsProtocolKeys.HYPERLIQUID && (
-          <p className="text-foreground-secondary text-xs">
-            {formatAmount(trade.leverage, { precision: 3 })}x
-          </p>
+          <p className="text-foreground-secondary text-xs">{formatAmount(trade.leverage)}x</p>
         )}
       </div>
     </div>

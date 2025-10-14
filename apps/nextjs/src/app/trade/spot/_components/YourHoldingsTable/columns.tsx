@@ -29,7 +29,7 @@ const Holdings = ({ row }: { row: PortfolioHoldings }) => {
     <div className="text-xs">
       <Cell colorCoded={false} value={balanceValue} precision={3} />
       <p className="text-foreground-tertiary text-xs">
-        {formatAmount(row.balance, { abbreviate: true, decimals: 2 })} {row.token?.symbol}
+        {formatAmount(row.balance)} {row.token?.symbol}
       </p>
     </div>
   )
@@ -167,12 +167,10 @@ export const columns = [
         return (
           <div className="text-border-secondary text-xs">
             <span className="text-primary-green">
-              {formatAmount(row.original.buy_transactions, { decimals: 0 })}
+              {formatAmount(row.original.buy_transactions)}
             </span>
             {"/"}
-            <span className="text-primary-red">
-              {formatAmount(row.original.sell_transactions, { decimals: 0 })}
-            </span>
+            <span className="text-primary-red">{formatAmount(row.original.sell_transactions)}</span>
           </div>
         )
       }

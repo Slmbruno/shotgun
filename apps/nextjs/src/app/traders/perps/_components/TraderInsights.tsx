@@ -119,9 +119,7 @@ const TraderInsights = ({ query }: Props) => {
                   <span className="font-bold">
                     {formatPercentage(bullSentiment, { decimals: 0 })}
                   </span>
-                  <span className="text-xs opacity-60">
-                    {formatAmount(bullOrders, { precision: 2, abbreviate: true })} Open Orders
-                  </span>
+                  <span className="text-xs opacity-60">{formatAmount(bullOrders)} Open Orders</span>
                 </>
               )}
             </div>
@@ -131,9 +129,7 @@ const TraderInsights = ({ query }: Props) => {
                 <Skeleton className="h-4 w-12" />
               ) : (
                 <>
-                  <span className="text-xs opacity-60">
-                    {formatAmount(bearOrders, { precision: 2, abbreviate: true })} Open Orders
-                  </span>
+                  <span className="text-xs opacity-60">{formatAmount(bearOrders)} Open Orders</span>
                   <span className="font-bold">
                     {formatPercentage(shortSentiment, { decimals: 0 })}
                   </span>

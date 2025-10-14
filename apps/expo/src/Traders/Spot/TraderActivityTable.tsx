@@ -102,7 +102,7 @@ const TraderActivityTable = () => {
                     />
                   </TableCell>
                   <TableCell style={{ width: columnWidths[4] }}>
-                    <Text>{formatAmount(spot.holdings, { abbreviate: true })}</Text>
+                    <Text>{formatAmount(spot.holdings)}</Text>
                   </TableCell>
                 </TableRow>
               )

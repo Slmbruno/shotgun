@@ -6,7 +6,7 @@ import { useAddVoteMutation, useDeleteVoteMutation } from "../_hooks"
 import { queryKeys } from "../_hooks/queryKeys"
 
 import { cn } from "@shotgun/utils"
-import { abbreviate } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { Proposal } from "../types"
@@ -35,9 +35,7 @@ interface Props {
 
 const VotingIndicator = ({ proposal, small }: Props) => {
   const displayVotes =
-    proposal.vote_count > 1000
-      ? abbreviate(proposal.vote_count, { decimals: 1 })
-      : proposal.vote_count
+    proposal.vote_count > 1000 ? formatAmount(proposal.vote_count) : proposal.vote_count
 
   const queryClient = useQueryClient()
 

@@ -123,7 +123,7 @@ const ReferralsChart = ({ data }: Props) => {
               </div>
 
               <p style="font-size: 0.75rem;">
-               ${formatAmount(Number(point.y), { decimals: 0 })}
+               ${formatAmount(Number(point.y))}
               </p>
             </div>
         `

@@ -88,7 +88,7 @@ const VolumeInsights = () => {
               <VolumeInsightsSkeleton />
             ) : (
               <p className="text-positive">
-                <span>{formatAmount(buys, { abbreviate: true, decimals: 0 })}</span>/
+                <span>{formatAmount(buys)}</span>/
                 <span>{formatCurrency(volumeBought, { abbreviate: true, decimals: 1 })}</span>
               </p>
             )}
@@ -99,7 +99,7 @@ const VolumeInsights = () => {
               <VolumeInsightsSkeleton />
             ) : (
               <p className="text-destructive">
-                <span> {formatAmount(sells, { abbreviate: true, decimals: 0 })}</span>/
+                <span> {formatAmount(sells)}</span>/
                 <span>{formatCurrency(volumeSold, { abbreviate: true, decimals: 1 })}</span>
               </p>
             )}

@@ -41,7 +41,7 @@ const SharePnlImage = ({ data, affiliateCode, formatCurrency }: Props) => {
                       { "text-destructive": data.type === "sell" || data.type === "short" }
                     )}
                   >
-                    {formatAmount(data.leverage, { precision: 3 })}x
+                    {formatAmount(data.leverage)}x
                   </div>
                 ) : (
                   <div className="bg-foreground/10 w-fit rounded-md px-2 py-1 text-sm leading-none font-medium">

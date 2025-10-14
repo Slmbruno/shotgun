@@ -1,13 +1,9 @@
 import { useCallback } from "react"
 
-import { formatAmount, formatSmartNumber } from "@shotgun/utils/format"
+import { formatAmount, formatSmartNumber, SignedOption } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import useCurrenciesApi from "./useCurrenciesApi"
-
-interface SignedOption {
-  signed?: boolean
-}
 
 interface FormatCurrencyOptions {
   abbreviate?: boolean
@@ -46,20 +42,6 @@ const useCurrencyFormatter = () => {
     [currencyId, currencyMultiplier]
   )
 
-  const formatDefault = useCallback(
-    (value?: number | string | null | undefined, signed?: SignedOption) => {
-      if (value === null || value === undefined) return emptyValue
-
-      const numberValue = Number(value)
-      const sign = numberValue < 0 ? "-" : signed?.signed ? "+" : ""
-
-      const formattedValue = formatSmartNumber(numberValue)
-
-      return sign + formattedValue
-    },
-    []
-  )
-
   const formatCurrencyDefault = useCallback(
     (value?: number | string | null | undefined, signed?: SignedOption) => {
       if (value === null || value === undefined) return emptyValue
@@ -89,8 +71,8 @@ const useCurrencyFormatter = () => {
       const sign = numberValue < 0 ? "-" : options?.signed ? "+" : ""
 
       const formattedValue = formatAmount(numberValue, {
-        ...options,
         ...defaultFormatOptions,
+        ...options,
       })
 
       return sign + prefix + formattedValue + suffix
@@ -99,7 +81,6 @@ const useCurrencyFormatter = () => {
   )
 
   return {
-    formatDefault,
     formatCurrencyDefault,
     formatCurrency,
     switchCurrencies,

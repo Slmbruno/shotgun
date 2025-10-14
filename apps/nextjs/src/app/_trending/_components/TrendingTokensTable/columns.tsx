@@ -79,9 +79,7 @@ export const columns = [
   columnHelper.display({
     header: "Holders",
     cell: ({ row }) => (
-      <p className="text-foreground-secondary">
-        {formatAmount(row.original.holders.count, { abbreviate: true, decimals: 2 })}
-      </p>
+      <p className="text-foreground-secondary">{formatAmount(row.original.holders.count)}</p>
     ),
   }),
   columnHelper.display({
@@ -100,9 +98,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "TXNs",
-    cell: ({ row }) => (
-      <p>{formatAmount(row.original.pool.txns, { abbreviate: true, precision: 1 })}</p>
-    ),
+    cell: ({ row }) => <p>{formatAmount(row.original.pool.txns)}</p>,
   }),
   columnHelper.display({
     header: "Volume",

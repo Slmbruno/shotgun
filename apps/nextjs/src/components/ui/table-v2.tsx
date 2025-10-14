@@ -225,7 +225,7 @@ const TableFooter = React.forwardRef<
       >
         {showTotal && (
           <p className="text-foreground-tertiary">
-            {formatAmount(total, { decimals: 0 })} {label}
+            {formatAmount(total)} {label}
           </p>
         )}
 

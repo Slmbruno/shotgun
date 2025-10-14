@@ -131,9 +131,7 @@ const OpenOrdersTable = ({ address }: Props) => {
                     <Cell value={trade.size} colorCoded={false} className="text-right" />
                   </TableCell>
                   <TableCell style={{ width: columnWidths[3] }}>
-                    <Text className="text-right">
-                      {formatAmount(trade.leverage, { precision: 1 })}x
-                    </Text>
+                    <Text className="text-right">{formatAmount(trade.leverage)}x</Text>
                   </TableCell>
                   <TableCell style={{ width: columnWidths[4] }}>
                     <LiquidationBar data={trade} />

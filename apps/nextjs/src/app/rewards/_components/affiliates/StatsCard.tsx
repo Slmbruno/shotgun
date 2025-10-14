@@ -7,10 +7,9 @@ type Props = {
   title: string
   isLoading: boolean
   value?: number
-  format?: boolean
 }
 
-const StatsCard = ({ title, value, isLoading, format }: Props) => (
+const StatsCard = ({ title, value, isLoading }: Props) => (
   <Card>
     <CardContent>
       <p className="text-foreground-tertiary text-xs lg:text-base">{title}</p>
@@ -18,9 +17,7 @@ const StatsCard = ({ title, value, isLoading, format }: Props) => (
       {isLoading ? (
         <Skeleton className="flex h-8 w-20" />
       ) : (
-        <p className="text-sm font-medium lg:text-xl">
-          {formatAmount(value, { decimals: format ? 2 : 0 })}
-        </p>
+        <p className="text-sm font-medium lg:text-xl">{formatAmount(value)}</p>
       )}
     </CardContent>
   </Card>

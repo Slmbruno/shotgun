@@ -78,20 +78,10 @@ const TraderInsights = () => {
 
           <View className="flex-row justify-between">
             <Text className="flex-row items-center gap-1 text-[#777E8C]">
-              {isLoading ? (
-                <Skeleton className="h-4 w-12" />
-              ) : (
-                formatAmount(bullOrders, { decimals: 0 })
-              )}{" "}
-              Open Orders
+              {isLoading ? <Skeleton className="h-4 w-12" /> : formatAmount(bullOrders)} Open Orders
             </Text>
             <Text className="flex-row items-center gap-1 text-[#777E8C]">
-              {isLoading ? (
-                <Skeleton className="h-4 w-12" />
-              ) : (
-                formatAmount(bearOrders, { decimals: 0 })
-              )}{" "}
-              Open Orders
+              {isLoading ? <Skeleton className="h-4 w-12" /> : formatAmount(bearOrders)} Open Orders
             </Text>
           </View>
         </View>

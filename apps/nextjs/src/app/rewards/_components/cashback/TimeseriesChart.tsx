@@ -25,7 +25,7 @@ const TimeseriesChart = ({ data }: Props) => {
     return i === -1 ? 0 : Math.min(s.length - i - 1, 9)
   }
 
-  const { maxDecimals, dailySeries, cumulativeSeries, maxY } = useMemo(() => {
+  const { dailySeries, cumulativeSeries, maxY } = useMemo(() => {
     if (!data) {
       return {
         maxDecimals: 2,
@@ -103,7 +103,7 @@ const TimeseriesChart = ({ data }: Props) => {
               </div>
 
               <p style="font-size: 0.75rem;">
-               ${formatAmount(Number(point.y), { decimals: maxDecimals })} SOL
+               ${formatAmount(Number(point.y))} SOL
               </p>
             </div>
         `

@@ -206,7 +206,7 @@ const TokenSelectDialog = ({
                               <TooltipTrigger>
                                 <div className="text-foreground-tertiary flex items-center gap-1 text-xs">
                                   <User2 className="size-3" />
-                                  {formatAmount(token.holders, { precision: 2, abbreviate: true })}
+                                  {formatAmount(token.holders)}
                                 </div>
                               </TooltipTrigger>
                               <TooltipContent>

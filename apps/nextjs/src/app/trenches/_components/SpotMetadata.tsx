@@ -56,7 +56,7 @@ const SpotMetadata = ({ data }: Props) => {
             <TooltipTrigger>
               <p className="flex items-center gap-1">
                 <User2 className="stroke-foreground-tertiary size-3" />
-                <span> {formatAmount(data.holders, { decimals: 0 })}</span>
+                <span> {formatAmount(data.holders)}</span>
               </p>
             </TooltipTrigger>
             <TooltipContent side="bottom">

@@ -44,15 +44,13 @@ export const columns = [
     id: "Total",
     enableSorting: false,
     header: () => <MinMaxPopver title="Total USD" />,
-    cell: ({ row }) => (
-      <p>{formatAmount(row.original.amount * row.original.price, { abbreviate: true })}</p>
-    ),
+    cell: ({ row }) => <p>{formatAmount(row.original.amount * row.original.price)}</p>,
   }),
   columnHelper.accessor("amount", {
     id: "Amount",
     enableSorting: false,
     header: () => <MinMaxPopver title="Amount" />,
-    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.amount)}</p>,
   }),
   columnHelper.accessor("price", {
     id: "Price",

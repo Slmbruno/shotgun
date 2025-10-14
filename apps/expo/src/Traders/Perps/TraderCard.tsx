@@ -55,7 +55,7 @@ const TraderCard = ({ data }: Props) => {
         <View className="flex-[1.25] px-2 py-2.5">
           <View className="flex-row gap-1">
             <Text className="text-muted-foreground">AVG. VOL</Text>
-            <Text>{formatAmount(data.avg_volume, { abbreviate: true, precision: 1 })}</Text>
+            <Text>{formatAmount(data.avg_volume)}</Text>
           </View>
 
           <View className="flex-row items-center gap-1">

@@ -173,9 +173,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
               {isHoldersLoading ? (
                 <Skeleton className="h-5 w-12" />
               ) : (
-                <p className="font-medium">
-                  {formatAmount(holders.count, { abbreviate: true, decimals: 0 })}
-                </p>
+                <p className="font-medium">{formatAmount(holders.count)}</p>
               )}
             </div>
             <p className="text-foreground-tertiary text-xs">Holders</p>

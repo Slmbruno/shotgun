@@ -90,7 +90,7 @@ const WalletMultiSelectDropdown = ({
             <div className="flex items-center gap-1">
               <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
               <p className="text-muted-foreground text-xs">
-                {formatAmount(balancesByWallet[entry]?.solAmount ?? 0, { precision: 2 })} SOL
+                {formatAmount(balancesByWallet[entry]?.solAmount ?? 0)} SOL
               </p>
             </div>
           </div>

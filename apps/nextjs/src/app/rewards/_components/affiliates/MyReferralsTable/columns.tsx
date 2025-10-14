@@ -24,12 +24,12 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Users",
-    cell: ({ row }) => <p>{formatAmount(row.original.users_registered, { decimals: 0 })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.users_registered)}</p>,
   }),
 
   columnHelper.display({
     header: "Trades",
-    cell: ({ row }) => <p>{formatAmount(row.original.total_orders, { decimals: 0 })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.total_orders)}</p>,
   }),
   columnHelper.display({
     header: "Volume",

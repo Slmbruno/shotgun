@@ -100,7 +100,7 @@ const BuyCell = React.memo(
           <Zap className="fill-background stroke-background size-3 shrink-0 transition-colors" />
         )}
         <p className="text-base font-medium">
-          {formatAmount(amount, { abbreviate: true, precision: 1 })}
+          {formatAmount(amount)}
           {!compact && <span> SOL</span>}
         </p>
       </Button>

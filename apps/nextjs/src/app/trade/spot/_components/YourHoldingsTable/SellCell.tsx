@@ -169,11 +169,7 @@ const SellCell = React.memo(({ token, walletAddresses, isMigrating }: Props) => 
             />
           </div>
           <p className="text-foreground-tertiary text-xs">
-            ≈{" "}
-            {formatAmount((Number(amount) * token.price) / (solPrice.data?.price ?? 0), {
-              precision: 1,
-            })}{" "}
-            SOL
+            ≈ {formatAmount((Number(amount) * token.price) / (solPrice.data?.price ?? 0))} SOL
           </p>
           <div className="relative z-10 mt-4 mb-5 w-full">
             <Slider

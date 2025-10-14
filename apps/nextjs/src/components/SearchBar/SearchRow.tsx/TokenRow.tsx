@@ -65,9 +65,7 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
               <p className="text-foreground-tertiary text-xs">
                 <User2 className="size-3" />
               </p>
-              <span className="font-semibold">
-                {formatAmount(tokenData.holders.count, { precision: 2, abbreviate: true })}
-              </span>
+              <span className="font-semibold">{formatAmount(tokenData.holders.count)}</span>
             </div>
           </TooltipTrigger>
           <TooltipContent>Holders</TooltipContent>

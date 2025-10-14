@@ -9,7 +9,7 @@ import { ToasterCloseButton, ToasterWrapper } from "~/components/ui/Toaster"
 
 import { OrderType } from "@shotgun/types/execution"
 import { cn } from "@shotgun/utils"
-import { formatAddress, formatAmount, formatSolAmount } from "@shotgun/utils/format"
+import { formatAddress, formatAmount } from "@shotgun/utils/format"
 
 import { Batch, TxInfo, TxStatus } from "~/context/TransactionsClientProvider"
 
@@ -235,7 +235,7 @@ export const BatchToast = ({ batch }: { batch: Batch }) => {
           width={12}
           height={12}
         />
-        <p>{formatAmount(batch.solAmount, { precision: 1 })}</p>
+        <p>{formatAmount(batch.solAmount)}</p>
         <span className="text-foreground-tertiary">of</span>
         <Image
           src={outToken?.image ?? undefined}
@@ -289,7 +289,7 @@ export function WalletTradeToast({
 
       <div className="flex items-center gap-1.5">
         <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
-        {formatSolAmount(solAmount)} <span className="text-foreground-tertiary">of</span>
+        {formatAmount(solAmount)} <span className="text-foreground-tertiary">of</span>
         <span className="flex items-center gap-1">
           <Image
             src={tokenImage ?? undefined}

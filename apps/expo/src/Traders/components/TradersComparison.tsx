@@ -84,8 +84,8 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
             {percentage
               ? formatPercentage(long)
               : currency
-                ? formatCurrency(long, { abbreviate: true })
-                : formatAmount(long, { abbreviate: true })}
+                ? formatCurrency(long)
+                : formatAmount(long)}
             {leverage ? "x" : ""}
           </Text>
 
@@ -98,8 +98,8 @@ const TradersComparison = ({ data, header = true, longVolume, shortVolume }: Pro
               {percentage
                 ? formatPercentage(short)
                 : currency
-                  ? formatCurrency(short, { abbreviate: true })
-                  : formatAmount(short, { abbreviate: true })}
+                  ? formatCurrency(short)
+                  : formatAmount(short)}
               {leverage ? "x" : ""}
             </Text>
 

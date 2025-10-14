@@ -17,7 +17,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 
 import { MissionCategory } from "@shotgun/types"
 import { ReferralTier } from "@shotgun/types/affiliates"
-import { formatSolAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -114,14 +114,13 @@ const Cashback = () => {
                   <div className="flex items-center gap-1">
                     <div className="bg-primary size-3 rounded-full" />
                     <p className="text-foreground">
-                      {cashbackQuery.isLoading ? "..." : formatSolAmount(solTraded)}
+                      {cashbackQuery.isLoading ? "..." : formatAmount(solTraded)}
                     </p>
                     <p className="text-foreground">SOL Traded</p>
                   </div>
 
                   <p className="text-foreground">
-                    Trade {formatSolAmount(solNeededForNextTier)} SOL for{" "}
-                    {totalNextTierCashbackRate}%
+                    Trade {formatAmount(solNeededForNextTier)} SOL for {totalNextTierCashbackRate}%
                   </p>
                 </div>
               </div>
@@ -132,10 +131,10 @@ const Cashback = () => {
             <CardContent>
               <p className="text-foreground-tertiary mb-2 font-medium">SOL Earned</p>
               <p className="text-foreground text-xl font-medium">
-                {cashbackQuery.isLoading ? "—" : `${formatSolAmount(unclaimedSol)} SOL`}
+                {cashbackQuery.isLoading ? "—" : `${formatAmount(unclaimedSol)} SOL`}
               </p>
               <p className="text-foreground-tertiary text-xs opacity-60">
-                {cashbackQuery.isLoading ? "—" : `${formatSolAmount(claimedSol)} SOL Claimed`}
+                {cashbackQuery.isLoading ? "—" : `${formatAmount(claimedSol)} SOL Claimed`}
               </p>
             </CardContent>
           </Card>
@@ -249,14 +248,13 @@ const Cashback = () => {
                   <div className="flex items-center gap-1">
                     <div className="bg-primary size-3 rounded-full" />
                     <p className="text-foreground">
-                      {cashbackQuery.isLoading ? "..." : formatSolAmount(solTraded)}
+                      {cashbackQuery.isLoading ? "..." : formatAmount(solTraded)}
                     </p>
                     <p className="text-foreground">SOL Traded</p>
                   </div>
 
                   <p className="text-foreground">
-                    Trade {formatSolAmount(solNeededForNextTier)} SOL for{" "}
-                    {totalNextTierCashbackRate}%
+                    Trade {formatAmount(solNeededForNextTier)} SOL for {totalNextTierCashbackRate}%
                   </p>
                 </div>
               </div>
@@ -267,10 +265,10 @@ const Cashback = () => {
             <CardContent>
               <p className="text-foreground-tertiary mb-2 font-medium">SOL Earned</p>
               <p className="text-foreground text-xl font-medium">
-                {cashbackQuery.isLoading ? "—" : `${formatSolAmount(unclaimedSol)} SOL`}
+                {cashbackQuery.isLoading ? "—" : `${formatAmount(unclaimedSol)} SOL`}
               </p>
               <p className="text-foreground-tertiary text-xs opacity-60">
-                {cashbackQuery.isLoading ? "—" : `${formatSolAmount(claimedSol)} SOL Claimed`}
+                {cashbackQuery.isLoading ? "—" : `${formatAmount(claimedSol)} SOL Claimed`}
               </p>
             </CardContent>
           </Card>

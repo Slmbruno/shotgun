@@ -76,13 +76,13 @@ const SpotWalletDropdownRow = ({ wallet, trading }: Props) => {
         <div className="flex items-center gap-1">
           <Image src="/Solana.svg" alt="SOL" width={12} height={12} />
           <p className="text-foreground-secondary">
-            {formatAmount(balancesByWallet[wallet.address]?.solAmount ?? 0, { precision: 2 })}
+            {formatAmount(balancesByWallet[wallet.address]?.solAmount ?? 0)}
           </p>
         </div>
         <div className="flex items-center gap-1">
           <Image src="/usdc-solana.svg" alt="usdc-solana" width={16} height={16} />
           <p className="text-foreground-secondary">
-            {formatAmount(balancesByWallet[wallet.address]?.usdcAmount ?? 0, { precision: 2 })}
+            {formatAmount(balancesByWallet[wallet.address]?.usdcAmount ?? 0)}
           </p>
         </div>
       </div>

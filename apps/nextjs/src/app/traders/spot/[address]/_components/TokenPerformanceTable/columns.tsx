@@ -101,8 +101,7 @@ export const columns = [
       <div className="flex flex-col gap-0.5">
         <Cell colorCoded={false} value={row.original.balanceValue} decimals={2} />
         <p className="text-foreground-tertiary text-xs">
-          {formatAmount(row.original.balance, { abbreviate: true, decimals: 2 })}{" "}
-          {row.original.token?.symbol}
+          {formatAmount(row.original.balance)} {row.original.token?.symbol}
         </p>
       </div>
     ),
@@ -136,12 +135,10 @@ export const columns = [
         return (
           <div className="text-border-secondary">
             <span className="text-primary-green">
-              {formatAmount(row.original.buy_transactions, { abbreviate: true, decimals: 0 })}
+              {formatAmount(row.original.buy_transactions)}
             </span>
             /
-            <span className="text-primary-red">
-              {formatAmount(row.original.sell_transactions, { abbreviate: true, decimals: 0 })}
-            </span>
+            <span className="text-primary-red">{formatAmount(row.original.sell_transactions)}</span>
           </div>
         )
       }

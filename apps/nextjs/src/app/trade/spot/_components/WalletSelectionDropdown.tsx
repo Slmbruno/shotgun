@@ -57,9 +57,7 @@ const WalletSelectionDropdown = ({ instant }: { instant?: boolean }) => {
           <>
             <div className="hidden items-center whitespace-nowrap lg:flex">
               <p className="text-foreground-tertiary mx-2">·</p>
-              <p className="font-medium">
-                {formatAmount(selectedWalletsBalances, { precision: 3 })} SOL
-              </p>
+              <p className="font-medium">{formatAmount(selectedWalletsBalances)} SOL</p>
             </div>
             <ChevronDown className="stroke-foreground-tertiary size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
           </>
@@ -105,7 +103,7 @@ const WalletSelectionDropdown = ({ instant }: { instant?: boolean }) => {
             </div>
 
             <p className="text-foreground-tertiary text-xs">
-              {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0, { precision: 3 })} SOL
+              {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0)} SOL
             </p>
           </div>
         ))}

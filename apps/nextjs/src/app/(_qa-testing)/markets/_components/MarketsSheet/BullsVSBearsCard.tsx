@@ -27,8 +27,8 @@ const BullsVSBearsCard = ({ data }: Props) => {
       </div>
 
       <div className="text-foreground-tertiary flex w-full items-center justify-between text-xs">
-        <p>{formatAmount(data.long_total_count, { decimals: 0 })} Orders</p>
-        <p>{formatAmount(data.short_total_count, { decimals: 0 })} Orders</p>
+        <p>{formatAmount(data.long_total_count)} Orders</p>
+        <p>{formatAmount(data.short_total_count)} Orders</p>
       </div>
     </div>
   )

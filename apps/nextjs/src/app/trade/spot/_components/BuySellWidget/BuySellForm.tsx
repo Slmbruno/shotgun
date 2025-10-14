@@ -330,7 +330,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       value = Number((pct * aggregatedInTokenBalanceInSol).toFixed(SOLANA_DECIMALS))
     }
 
-    return `${action} ${symbol} · ${formatAmount(value, { abbreviate: true, precision: 1 })} SOL`
+    return `${action} ${symbol} · ${formatAmount(value)} SOL`
   }, [
     aggregatedInTokenBalanceInSol,
     currentMktCap,
@@ -525,14 +525,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
           <div className="text-foreground-tertiary mt-2 flex h-4 items-center justify-between truncate text-xs whitespace-nowrap">
             <p className="max-w-1/2 truncate">
-              ≈{" "}
-              {isBuy
-                ? formatCurrency(inAmountUSD)
-                : formatAmount(inAmountToken, { precision: 1 }) + " " + inSymbol}
+              ≈ {isBuy ? formatCurrency(inAmountUSD) : formatAmount(inAmountToken) + " " + inSymbol}
             </p>
 
             <p className="max-w-1/2 truncate">
-              ≈ {formatAmount(Number(outAmount), { precision: 4 })} {outSymbol}
+              ≈ {formatAmount(Number(outAmount))} {outSymbol}
             </p>
           </div>
 

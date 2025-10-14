@@ -96,7 +96,7 @@ export const columns = [
   }),
   columnHelper.display({
     header: "Token Amount",
-    cell: ({ row }) => <p>{formatAmount(row.original.amount, { abbreviate: true })}</p>,
+    cell: ({ row }) => <p>{formatAmount(row.original.amount)}</p>,
   }),
   columnHelper.display({
     id: "Total USD",

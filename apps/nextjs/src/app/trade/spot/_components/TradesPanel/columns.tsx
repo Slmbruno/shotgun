@@ -23,17 +23,20 @@ export const columns = [
   columnHelper.display({
     id: "Amount",
     header: () => <AmountHeader tableId="trades-panel-amount" />,
-    cell: ({ row }) => (
-      <CompactModeSetter>
-        <AmountCell
-          isSol
-          tableId="trades-panel-amount"
-          type={row.original.kind}
-          amount={row.original.volume.sol ?? 0}
-          value={row.original.volume.usd}
-        />
-      </CompactModeSetter>
-    ),
+    cell: ({ row }) => {
+      return (
+        <CompactModeSetter>
+          <AmountCell
+            isSol
+            tableId="trades-panel-amount"
+            type={row.original.kind}
+            amount={row.original.volume.sol ?? 0}
+            value={row.original.volume.usd}
+            tx={row.original.tx}
+          />
+        </CompactModeSetter>
+      )
+    },
   }),
   columnHelper.display({
     id: "Price",

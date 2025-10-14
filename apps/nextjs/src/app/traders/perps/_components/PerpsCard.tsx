@@ -85,7 +85,7 @@ const PerpsCard = ({ data }: Props) => {
       <div className="flex flex-[1.5] flex-col gap-0.5 truncate px-2 py-2.5">
         <div className="flex items-center gap-2">
           <p className="text-foreground-tertiary text-xs whitespace-nowrap">Avg Vol</p>
-          <div className="flex gap-1">{formatAmount(data.avg_volume, { abbreviate: true })}</div>
+          <div className="flex gap-1">{formatAmount(data.avg_volume)}</div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -94,13 +94,8 @@ const PerpsCard = ({ data }: Props) => {
           <div className="flex items-center gap-1">
             <Cell value={data.win_rate} percentage decimals={0} colorCoded={false} />
             <p className="text-foreground-tertiary text-xs">
-              <span className="text-positive">
-                {formatAmount(data.wins, { abbreviate: true, decimals: 0 })}
-              </span>
-              /
-              <span className="text-destructive">
-                {formatAmount(data.losses, { abbreviate: true, decimals: 0 })}
-              </span>
+              <span className="text-positive">{formatAmount(data.wins)}</span>/
+              <span className="text-destructive">{formatAmount(data.losses)}</span>
             </p>
           </div>
         </div>

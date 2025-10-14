@@ -4,7 +4,9 @@ import { useMemo } from "react"
 import Image from "next/image"
 import { BadgeCheck, CalendarIcon } from "lucide-react"
 
-import { useCurrencyFormatter, useTwitterProfileQuery } from "@shotgun/hooks"
+import { useTwitterProfileQuery } from "@shotgun/hooks"
+
+import { formatAmount } from "@shotgun/utils/format"
 
 import { apiBaseUrl } from "~/constants"
 
@@ -19,7 +21,6 @@ function isValidTwitterUsername(value: string): boolean {
 
 export default function TwitterUserProfile({ username }: Props) {
   const validUsername = isValidTwitterUsername(username) ? username : null
-  const { formatDefault } = useCurrencyFormatter()
   const { data, isError } = useTwitterProfileQuery(apiBaseUrl, username, {
     enabled: !!validUsername,
   })
@@ -117,13 +118,13 @@ export default function TwitterUserProfile({ username }: Props) {
               <div className="mt-2 flex items-center gap-4 px-[16px] text-[15px]">
                 <div>
                   <span className="font-bold text-white">
-                    {formatDefault(data.public_metrics.following_count)}
+                    {formatAmount(data.public_metrics.following_count)}
                   </span>
                   <span className="text-[#8B98A6]"> Following</span>
                 </div>
                 <div>
                   <span className="font-bold text-white">
-                    {formatDefault(data.public_metrics.followers_count)}
+                    {formatAmount(data.public_metrics.followers_count)}
                   </span>
                   <span className="text-[#8B98A6]"> Followers</span>
                 </div>

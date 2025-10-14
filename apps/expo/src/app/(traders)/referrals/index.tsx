@@ -48,7 +48,6 @@ const StatsCard = ({
   title,
   value,
   isLoading,
-  format,
 }: {
   title: string
   isLoading: boolean
@@ -61,9 +60,7 @@ const StatsCard = ({
     {isLoading ? (
       <Skeleton className="h-8 w-20 flex-row" />
     ) : (
-      <Text className="text-primary text-sm font-semibold">
-        {formatAmount(value, { decimals: format ? 2 : 0 })}
-      </Text>
+      <Text className="text-primary text-sm font-semibold">{formatAmount(value)}</Text>
     )}
   </View>
 )

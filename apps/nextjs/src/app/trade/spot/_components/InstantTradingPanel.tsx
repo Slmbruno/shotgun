@@ -332,7 +332,7 @@ const Panel = ({
           <p>Buy</p>
           <div className="flex items-center gap-1">
             <Image src="/Solana.svg" width={12} height={12} alt="SOL" />
-            {formatAmount(aggregatedSolBalance, { precision: 2 })}
+            {formatAmount(aggregatedSolBalance)}
           </div>
         </div>
 
@@ -382,8 +382,7 @@ const Panel = ({
           </div>
 
           <p className="text-foreground-tertiary text-xs">
-            {formatAmount(aggregatedInTokenBalance, { abbreviate: true })}{" "}
-            {tokenInfo?.metadata.symbol}
+            {formatAmount(aggregatedInTokenBalance)} {tokenInfo?.metadata.symbol}
             {" • "}
             {formatCurrency(
               Number(aggregatedInTokenBalance) * (realtimeTokenInfo?.pool.price ?? 0),

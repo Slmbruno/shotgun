@@ -29,7 +29,7 @@ import {
 } from "~/components/ui/Select"
 
 import { ReferralTier, referralTierLabelMap } from "@shotgun/types/affiliates"
-import { formatSolAmount } from "@shotgun/utils/format"
+import { formatAmount } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
@@ -133,7 +133,7 @@ const Affiliates = () => {
                     <p className="text-foreground-tertiary">Total Volume</p>
                     <p className="text-2xl font-semibold">
                       <span className="flex items-center gap-2">
-                        {formatSolAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
+                        {formatAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
                         <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
                       </span>
                     </p>
@@ -145,7 +145,7 @@ const Affiliates = () => {
                     <p className="text-foreground-tertiary">Total Fees</p>
                     <p className="text-2xl font-semibold">
                       <span className="flex items-center gap-2">
-                        {formatSolAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
+                        {formatAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
                         <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
                       </span>
                     </p>
@@ -276,7 +276,7 @@ const Affiliates = () => {
                 <p className="text-foreground-tertiary">Total Volume</p>
                 <p className="text-2xl font-semibold">
                   <span className="flex items-center gap-2">
-                    {formatSolAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
+                    {formatAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
                     <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
                   </span>
                 </p>
@@ -288,7 +288,7 @@ const Affiliates = () => {
                 <p className="text-foreground-tertiary">Total Fees</p>
                 <p className="text-2xl font-semibold">
                   <span className="flex items-center gap-2">
-                    {formatSolAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
+                    {formatAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
                     <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
                   </span>
                 </p>

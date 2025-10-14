@@ -83,10 +83,7 @@ const WalletSelectDropdown = ({
 
             <div className="flex items-center gap-1">
               <p className="text-foreground-tertiary text-xs">
-                {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0, {
-                  precision: 3,
-                })}{" "}
-                SOL
+                {formatAmount(balancesByWallet[entry.address]?.solAmount ?? 0)} SOL
               </p>
             </div>
           </div>

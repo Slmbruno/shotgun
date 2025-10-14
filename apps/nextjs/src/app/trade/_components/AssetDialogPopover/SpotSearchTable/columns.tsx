@@ -107,9 +107,7 @@ export const columns = [
   columnHelper.display({
     header: "Holders",
     cell: ({ row }) => (
-      <p className="text-foreground-secondary">
-        {formatAmount(row.original.holders.count, { abbreviate: true, precision: 2 })}
-      </p>
+      <p className="text-foreground-secondary">{formatAmount(row.original.holders.count)}</p>
     ),
   }),
 ]

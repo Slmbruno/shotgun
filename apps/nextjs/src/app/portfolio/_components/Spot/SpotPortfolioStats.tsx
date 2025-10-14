@@ -137,7 +137,7 @@ const SpotPortfolioStats = ({
               isLoading={isLoading}
               value={
                 <p className="text-foreground-secondary">
-                  {formatAmount(summary?.total_tokens_traded, { abbreviate: true, decimals: 0 })}
+                  {formatAmount(summary?.total_tokens_traded)}
                 </p>
               }
             />

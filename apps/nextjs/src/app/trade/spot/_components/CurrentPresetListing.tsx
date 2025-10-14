@@ -22,12 +22,12 @@ const CurrentPresetListing = ({ currentPreset, className, ...props }: Props) => 
       <Separator orientation="vertical" />
       <div className="text-foreground-secondary flex items-center gap-1">
         <Fuel className="text-foreground-tertiary size-3" />
-        {formatAmount(currentPreset.prioFee, { precision: 2 })}
+        {formatAmount(currentPreset.prioFee)}
       </div>
       <Separator orientation="vertical" />
       <div className="text-foreground-secondary flex items-center gap-1">
         <HandCoins className="text-foreground-tertiary size-3" />
-        {formatAmount(currentPreset.bribe, { precision: 2 })}
+        {formatAmount(currentPreset.bribe)}
       </div>
       <Separator orientation="vertical" />
       <div className="text-foreground-secondary flex items-center gap-1">

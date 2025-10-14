@@ -424,8 +424,7 @@ const Swap = () => {
               <div className="flex items-center gap-1 px-2">
                 <p className="text-foreground-tertiary">Rate</p>
                 <p>
-                  1 {isRateInverted ? outToken.denom : inToken.denom} ≈{" "}
-                  {formatAmount(displayRate, { precision: 12 })}{" "}
+                  1 {isRateInverted ? outToken.denom : inToken.denom} ≈ {formatAmount(displayRate)}{" "}
                   {isRateInverted ? inToken.denom : outToken.denom}
                 </p>
                 <Button
