@@ -199,8 +199,6 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
 
             currentBalances[wallet] = walletBalances
 
-            console.log("[NEW BALANCE]: ", balance)
-
             set((state) => {
               state.balances = currentBalances
               state.tokensWithoutMetadata.add(balance.token)
@@ -225,8 +223,6 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
               balance: String(balance.amount),
             }
           }
-
-          console.log("[UPDATE BALANCE]: ", balance)
 
           set((state) => {
             state.balances = {
