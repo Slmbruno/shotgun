@@ -95,8 +95,8 @@ export function formatValueWithPrecision(value: number, precision: number): stri
   // Recombine the integer and decimal parts (if the decimal part exists)
   formattedValue = decimalPart ? `${formattedIntegerPart}.${decimalPart}` : formattedIntegerPart
 
-  // // Remove any unnecessary trailing zeros after the decimal point
-  // formattedValue = formattedValue.replace(/0*$/, "")
+  // Remove any unnecessary trailing zeros after the decimal point
+  formattedValue = formattedValue.replace(/(.+?)\.?0+$/, "")
 
   // Handle very small numbers with subscript notation
   if (Math.abs(value) < 0.01 && value !== 0) {
