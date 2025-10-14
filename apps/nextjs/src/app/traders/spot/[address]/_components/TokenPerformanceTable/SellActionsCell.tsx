@@ -14,7 +14,7 @@ type Props = {
 const SellActionsCell = ({ row }: Props) => {
   const [isBurnDialogOpen, setIsBurnDialogOpen] = useState<boolean>(false)
 
-  const hasBallance = row.balanceValue > 0
+  const hasBallance = row.balance > 0
 
   const walletAddresses = Array.isArray(row.wallet_address)
     ? row.wallet_address
