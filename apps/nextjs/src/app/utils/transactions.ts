@@ -27,12 +27,10 @@ export const checkTransactionStatus = async (
   signature: string
 ): Promise<TxStatusCheckResult | null> => {
   try {
-    console.log("checking transaction status", signature)
     const tx = await connection.getParsedTransaction(signature, {
       commitment: "confirmed",
       maxSupportedTransactionVersion: 0,
     })
-    console.log("tx", tx)
 
     if (!tx) return { status: "pending" }
 
