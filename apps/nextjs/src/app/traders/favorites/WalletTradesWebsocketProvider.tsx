@@ -35,7 +35,6 @@ const WalletTradesWebsocketContext = createContext<WalletTradesWebsocketContextT
 
 export const WalletTradesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
   const profile = useAccountStore((s) => s.profile)
-  const isInitialized = useSpotTradingStore((s) => s.isInitialized)
   const transactions = useSpotTradingStore((s) => s.transactions)
   const { addUserTransactions, addMarks, addTransaction } = useSpotTradingStore((s) => s.actions)
   const currentTokenAddress = useSpotTradingStore((s) => s.currentTokenAddress)
@@ -159,8 +158,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   )
 
   useEffect(() => {
-    // need to wait for spot trading store to be initialized
-    if (!favorites || !profile || connectionState !== "connected" || !isInitialized) return
+    if (!favorites || !profile || connectionState !== "connected") return
 
     const favoriteWallets = favorites.map((account) => account.wallet)
     const spotWalletAddresses = spotWallets.map((wallet) => wallet.address)
@@ -180,7 +178,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
         unsubscribe(`txs:${wallet}`)
       })
     prevWalletsRef.current = allWallets
-  }, [connectionState, favorites, profile, spotWallets, subscribe, unsubscribe, isInitialized])
+  }, [connectionState, favorites, profile, spotWallets, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({
