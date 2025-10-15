@@ -5,7 +5,7 @@ import { devtools } from "zustand/middleware"
 import { immer } from "zustand/middleware/immer"
 
 import { WalletPortfolio } from "@shotgun/types/portfolio"
-import { TokenBalances, WalletBalances } from "@shotgun/types/pulsar"
+import { PulsarTokenData, TokenBalances, WalletBalances } from "@shotgun/types/pulsar"
 import { SpotTransaction } from "@shotgun/types/spot"
 import handleApiResponse from "@shotgun/utils/api"
 
@@ -107,32 +107,31 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
           }
         },
         burnWalletTokens: (wallet: string, tokenAddresses: string[]) => {
-          set((state) => {
-            if (state.balances[wallet]) {
-              const balanceEntries = Object.entries(state.balances[wallet])
+          const currentBalances = get().balances
 
-              state.balances[wallet] = Object.fromEntries(
-                balanceEntries.filter(([tokenAddress]) => !tokenAddresses.includes(tokenAddress))
-              )
+          const walletBalances = currentBalances[wallet]
+
+          if (!walletBalances) return
+
+          const updatedWalletBalances = Object.entries(walletBalances).reduce(
+            (acc, [tokenAddress, token]) => {
+              if (tokenAddresses.includes(tokenAddress)) return acc
+
+              return { ...acc, [tokenAddress]: token }
+            },
+            {} as Record<string, PulsarTokenData>
+          )
+
+          set((state) => {
+            state.balances = {
+              ...currentBalances,
+              [wallet]: updatedWalletBalances,
             }
 
+            // Remove burned tokens from pending metadata fetch
             tokenAddresses.forEach((tokenAddress) => {
               state.tokensWithoutMetadata.delete(tokenAddress)
             })
-
-            if (state.portfolioData?.[wallet]) {
-              const portfolioTokens = state.portfolioData[wallet].tokens
-
-              const filteredTokens = Object.fromEntries(
-                Object.entries(portfolioTokens).filter(
-                  ([tokenAddress]) => !tokenAddresses.includes(tokenAddress)
-                )
-              )
-              state.portfolioData[wallet] = {
-                ...state.portfolioData[wallet],
-                tokens: filteredTokens,
-              }
-            }
           })
         },
         fetchPortfolioData: async (wallets: string[]) => {

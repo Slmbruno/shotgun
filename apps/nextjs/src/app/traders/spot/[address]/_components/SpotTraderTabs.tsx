@@ -46,10 +46,13 @@ const SpotTraderTabs = ({
   const pathname = usePathname()
 
   const isPortfolio = pathname.includes("portfolio")
+
   const walletData = useSpotWalletData(walletAddresses)
   const aggregatedWalletData = useAggregatedPortfolioData(walletAddresses)
 
-  const dataToUse = isPortfolio && walletAddresses.length > 1 ? aggregatedWalletData : walletData
+  const dataToUse = useMemo(() => {
+    return isPortfolio ? aggregatedWalletData : walletData
+  }, [isPortfolio, aggregatedWalletData, walletData])
 
   const tableComponents = useMemo(
     () => ({
