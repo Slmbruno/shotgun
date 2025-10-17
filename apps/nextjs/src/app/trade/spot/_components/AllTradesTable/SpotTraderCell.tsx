@@ -115,7 +115,7 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
             protocol={SpotProtocolKeys.SOLANA}
           />
 
-          {kols[address] && (
+          {kols[address] ? (
             <Image
               src={kols[address].avatar}
               alt={kols[address].name}
@@ -123,10 +123,10 @@ const SpotTraderCell = ({ data, className, kind }: SpotTraderCellProps) => {
               height={16}
               className="rounded-full"
             />
-          )}
-
-          {favoriteUser?.extra.emoji && (
+          ) : favoriteUser?.extra.emoji ? (
             <span className="text-foreground-tertiary text-sm">{favoriteUser.extra.emoji}</span>
+          ) : (
+            <></>
           )}
 
           <TraderName address={address} type={TraderType.SPOT} />
