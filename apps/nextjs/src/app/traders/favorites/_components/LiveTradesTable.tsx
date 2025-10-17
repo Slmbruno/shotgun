@@ -8,7 +8,6 @@ import {
 } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
 
-import { useSolPrice } from "@shotgun/hooks"
 import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
 import useWalletTradesQuery from "~/app/traders/spot/[address]/_hooks/useWalletTradesQuery"
 
@@ -34,7 +33,7 @@ import { SpotTransaction } from "@shotgun/types/spot"
 import { cn } from "@shotgun/utils"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
-import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import FavoriteTraderCell from "./FavoriteTraderCell"
 
 const TWELVE_HOURS_IN_SECONDS = 12 * 60 * 60
@@ -171,11 +170,9 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
     )
   }, [favorites])
 
-  const { data: solPrice, isLoading: isSolPriceLoading } = useSolPrice(solanaApiBaseUrl)
-
   const isLoading = useMemo(
-    () => isFavoritesTradesLoading || isFavoritesLoading || isSolPriceLoading || isListsLoading,
-    [isFavoritesTradesLoading, isFavoritesLoading, isSolPriceLoading, isListsLoading]
+    () => isFavoritesTradesLoading || isFavoritesLoading || isListsLoading,
+    [isFavoritesTradesLoading, isFavoritesLoading, isListsLoading]
   )
   const tableData = useMemo(() => {
     if (isLoading) return Array(30).fill({}) as LiveTradeData[]
@@ -196,7 +193,7 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
       })
 
     return formattedTrades
-  }, [favoritesData, favoritesTrades, isLoading, solPrice?.price])
+  }, [favoritesData, favoritesTrades, isLoading])
 
   const columnsData = useMemo(
     () =>
