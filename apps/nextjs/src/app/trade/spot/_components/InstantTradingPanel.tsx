@@ -280,7 +280,7 @@ const Panel = ({
 
           <PresetsDialogV2 open={showPresetModal} onOpenChange={setShowPresetModal} />
 
-          <div>
+          <div className="flex items-center gap-1">
             {isEditing ? (
               <>
                 <Tooltip>
