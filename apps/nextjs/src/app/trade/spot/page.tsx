@@ -107,10 +107,6 @@ function SpotTradingPageInner() {
     setShowRuggedWarning(realTimeTokenInfo.risk.rugged === true)
   }, [realTimeTokenInfo])
 
-  useEffect(() => {
-    setShowTradesPanel(isDesktop)
-  }, [isDesktop, setShowTradesPanel])
-
   return (
     <>
       {isDesktop ? (

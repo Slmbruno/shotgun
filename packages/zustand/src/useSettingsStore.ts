@@ -331,6 +331,7 @@ const useSettingsStore = create<SettingsStoreState>()(
           })
 
           try {
+            console.trace("updating settings")
             await createOrUpdateUserStorage(
               apiConfig.baseUrl,
               apiConfig.authToken,
