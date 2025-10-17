@@ -144,6 +144,7 @@ const useAccountStore = create<AccountStoreState>()(
               wallets: Object.fromEntries(
                 Object.entries(state.wallets).filter(([key]) => key !== address)
               ),
+              portfolioWallets: state.portfolioWallets.filter((w) => w !== address),
             }))
           },
           setWallets(wallets) {

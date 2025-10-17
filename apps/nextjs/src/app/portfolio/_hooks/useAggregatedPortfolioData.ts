@@ -201,14 +201,6 @@ function mapPortfolioHoldings(
     decimals: balanceData.decimals || 0,
     balance,
     balanceValue,
-    buy_transactions: 0,
-    sell_transactions: 0,
-    total_invested: 0,
-    total_sold: 0,
-    realized: 0,
-    unrealized: 0,
-    avgBuy: 0,
-    avgSell: 0,
   }
 }
 

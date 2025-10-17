@@ -9,7 +9,6 @@ import { toast } from "sonner"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import Loader from "~/components/Loader"
 import { Button, Input } from "~/components/ui"
-import { Badge } from "~/components/ui/Badge"
 import {
   Dialog,
   DialogBody,
@@ -146,12 +145,12 @@ const ImportWalletDialog = () => {
             />
           </div>
 
-          <Badge size="lg" variant="alert" className="gap-2">
-            <AlertTriangle size={12} />
+          <div className="bg-alert/10 text-alert-foreground flex items-center gap-2 rounded-md p-2">
+            <AlertTriangle size={16} />
             <p className="text-xs">
               WARNING: Never share your private keys with anyone. Keep them secure and private.
             </p>
-          </Badge>
+          </div>
         </DialogBody>
 
         <DialogFooter>

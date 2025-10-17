@@ -115,7 +115,7 @@ const useValidateTradeAmount = (trenchType?: CurveStatus | null) => {
       const baseArgs = {
         from_token: inTokenData.address,
         to_token: outTokenData.address,
-        useWSol: null,
+        useWSolBalance: null,
       }
 
       if (isBuy) {
@@ -185,7 +185,6 @@ const useValidateTradeAmount = (trenchType?: CurveStatus | null) => {
         outDecimals: outTokenData.decimals,
         currentPreset: useSwapPreset ? swapPreset : presets[activePreset].buy,
         isBuy,
-        isInTokenSol: inTokenData.address.includes("So1111111111"),
       })
 
       const allInvalidWallets = [...invalidWallets, ...invalid]

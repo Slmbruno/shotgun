@@ -28,7 +28,7 @@ export async function executeSwap(args: SwapArgs, config: SwapConfig): Promise<S
   url.searchParams.set("to_token", toToken)
   url.searchParams.set("amount", args.amountWithDecimals.toString())
   url.searchParams.set("max_slippage_decimal", (Number(config.slippage) / 100).toString())
-  url.searchParams.set("close_wsol_account_before_swap", args.useWSol ? "true" : "false")
+  url.searchParams.set("close_wsol_account_before_swap", args.useWSolBalance ? "true" : "false")
 
   const prioFeeMult = config.autoFee ? 0.8 : 1
   const bribeFeeMult = config.autoFee ? 0.2 : 1

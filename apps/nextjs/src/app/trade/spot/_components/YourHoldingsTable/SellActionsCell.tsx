@@ -1,9 +1,9 @@
 import { useState } from "react"
 
-import BurnTokenDialog from "../../../_components/BurnTokenDialog/BurnTokenDialog"
-import SharePnLDialog from "../../../_components/SharePnLDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import SellCell from "~/app/trade/spot/_components/YourHoldingsTable/SellCell"
+import BurnTokenDialog from "~/app/traders/spot/_components/BurnTokenDialog/BurnTokenDialog"
+import SharePnLDialog from "~/app/traders/spot/_components/SharePnLDialog"
 
 import { MAX_BURN_USD_AMOUNT } from "@shotgun/types/solana"
 

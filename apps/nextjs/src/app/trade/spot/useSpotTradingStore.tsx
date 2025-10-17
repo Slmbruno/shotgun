@@ -92,17 +92,17 @@ interface SpotTradingState {
     fetchTransactions: (tokenAddress: string) => Promise<void>
     fetchVolumeInsights: (tokenAddress: string) => Promise<void>
 
-    updateTokenPool: (tokenAddress: string, pool: Partial<Pool>) => void
-    updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo>) => void
-    updateHolders: (tokenAddress: string, data: Partial<HoldersInfo>) => void
     updatePrice: (tokenAddress: string, price: number) => void
-
-    addUserTransactions: (txs: SpotTransaction[]) => void
-    updateTokenFees: (tokenAddress: string, fees: Partial<TokenFees>) => void
-    updateVolumeInsights: (tokenAddress: string, volumeInsights: Partial<PoolStats>) => void
+    updateTokenPool: (tokenAddress: string, pool: Partial<Pool> | undefined) => void
+    updateTokenInfo: (tokenAddress: string, data: Partial<TokenInfo> | undefined) => void
+    updateHolders: (tokenAddress: string, data: Partial<HoldersInfo> | undefined) => void
+    updateTokenFees: (tokenAddress: string, fees: Partial<TokenFees> | undefined) => void
+    updateVolumeInsights: (tokenAddress: string, stats: Partial<PoolStats> | undefined) => void
 
     addTransaction: (tx: SpotTransaction) => void
+    addUserTransactions: (txs: SpotTransaction[]) => void
     addUserTxToTransactions: (tx: SpotTransaction) => void
+
     updateTokenInfoWithTx: (tx: SpotTransaction) => void
     updateTopHoldersWithTx: (tx: SpotTransaction) => void
     updateTopTradersWithTx: (tx: SpotTransaction) => void
@@ -441,13 +441,13 @@ const useSpotTradingStore = create<SpotTradingState>()(
               : null
           })
         },
-        updateVolumeInsights: (tokenAddress, poolStats) => {
+        updateVolumeInsights: (tokenAddress, stats) => {
           if (get().currentTokenAddress !== tokenAddress) return
 
           set((state) => {
             state.poolVolumeStats.statsByTimeframe = updateDeep(
               state.poolVolumeStats.statsByTimeframe,
-              poolStats
+              stats
             )
           })
         },
@@ -564,14 +564,20 @@ const useSpotTradingStore = create<SpotTradingState>()(
           })
         },
         addUserTxToTransactions: (tx) => {
+          const existingTx = [...get().transactions].find((t) => t.tx === tx.tx)
+
+          if (existingTx) return
+
           set((state) => {
             state.transactions = [tx, ...state.transactions].sort((a, b) => b.time - a.time)
           })
         },
         addTransaction: (tx) => {
-          set((state) => {
-            if (state.transactions.find((t) => t.tx === tx.tx)) return
+          const existingTx = [...get().transactions].find((t) => t.tx === tx.tx)
 
+          if (existingTx) return
+
+          set((state) => {
             state.transactions = [tx, ...state.transactions]
           })
 

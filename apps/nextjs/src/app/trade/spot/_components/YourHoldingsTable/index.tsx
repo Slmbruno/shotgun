@@ -1,10 +1,11 @@
 "use client"
 
-import React, { useMemo } from "react"
+import React, { useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import useAggregatedPortfolioData from "~/app/portfolio/_hooks/useAggregatedPortfolioData"
+import { useColumnVisibility } from "~/hooks"
 
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import { Skeleton } from "~/components/ui"
@@ -27,10 +28,17 @@ import { useWalletBalancesStore } from "../useWalletBalancesStore"
 import { columns } from "./columns"
 
 const getClassName = (id: string) =>
-  cn(id === "id" ? "w-14" : id !== "Asset" ? "flex-[0.5]" : "min-w-46 flex-1", {
-    "justify-end": id === "Actions",
-    "shrink-0": id === "Asset",
-  })
+  cn(
+    id === "id"
+      ? "w-14"
+      : id !== "Asset" && id !== "sell-actions" && id !== "buy-actions"
+        ? "flex-[0.5]"
+        : "min-w-46 flex-1",
+    {
+      "justify-end": id === "Actions" || id === "sell-actions" || id === "buy-actions",
+      "shrink-0": id === "Asset",
+    }
+  )
 
 export type PortfolioHoldings =
   | PortfolioTokenConverted
@@ -82,10 +90,16 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
     [aggregatedWalletData.isLoading, isPortfolioLoading]
   )
 
+  const { columnVisibility, setColumnVisibility } = useColumnVisibility(
+    useCallback(() => ({ "buy-actions": false }), [])
+  )
+
   const table = useReactTable({
     data,
     columns: columnsData,
+    state: { columnVisibility },
     getCoreRowModel: getCoreRowModel(),
+    onColumnVisibilityChange: setColumnVisibility,
     manualPagination: true,
   })
 

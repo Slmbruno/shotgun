@@ -138,16 +138,18 @@ const usePaginatedUserTokenTransactions = (tokenAddress: string, timeframe: Time
       addUserTransactions(newTransactions)
     }
 
+    // Inject user transactions into Pool Trades
+
     const lastTx = transactions[transactions.length - 1]
     const lastTxTime = lastTx?.time
 
     for (const tx of newTransactions) {
-      if (tx.token_address === currentToken) {
-        const existingTx = transactions.find((t) => t.tx === tx.tx)
+      if (tx.token_address !== currentToken) continue
 
-        if (!existingTx && tx.time > (lastTxTime ?? 0)) {
-          addUserTxToTransactions(tx)
-        }
+      const existingTx = transactions.find((t) => t.tx === tx.tx)
+
+      if (!existingTx && tx.time > (lastTxTime ?? 0)) {
+        addUserTxToTransactions(tx)
       }
     }
 

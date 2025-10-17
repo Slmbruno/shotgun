@@ -24,6 +24,7 @@ interface Actions {
   fetchPortfolioData: (wallets: string[]) => Promise<void>
 
   updateTokenMetadata: (tokenAddress: string, metadata: TokenMetadata, price: number) => void
+  updateTokenPrice: (tokenAddress: string, price: number) => void
   updatePortfolioDataWithTx: (tx: SpotTransaction, tokenAddress: string | null) => void
 }
 
@@ -38,6 +39,7 @@ interface WalletBalancesState {
   isInitialized: boolean
   isInitializing: boolean
   balances: WalletBalances
+  wsPrices: Record<string, number>
   portfolioData: Record<string, WalletPortfolio> | null
   wallets: string[]
   tokensWithoutMetadata: Set<string>
@@ -50,6 +52,7 @@ const initialState: Omit<WalletBalancesState, "actions"> = {
   isInitialized: false,
   isInitializing: false,
   balances: {},
+  wsPrices: {},
   portfolioData: null,
   wallets: [],
   tokensWithoutMetadata: new Set(),
@@ -94,8 +97,19 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
 
             void get().actions.fetchPortfolioData(wallets)
 
+            // Initialize wsPrices from balances
+            const prices: Record<string, number> = {}
+            Object.values(balances).forEach((walletBalances) => {
+              Object.entries(walletBalances).forEach(([tokenAddress, tokenData]) => {
+                if (tokenData.price !== null && !prices[tokenAddress]) {
+                  prices[tokenAddress] = tokenData.price
+                }
+              })
+            })
+
             set((state) => {
               state.balances = balances
+              state.wsPrices = prices
             })
           } catch (error) {
             console.error("Failed to initialize balances:", error)
@@ -333,6 +347,12 @@ export const useWalletBalancesStore = create<WalletBalancesState>()(
           set((state) => {
             state.tokensWithoutMetadata.delete(tokenAddress)
             state.balances = updatedBalances
+            state.wsPrices[tokenAddress] = price
+          })
+        },
+        updateTokenPrice: (tokenAddress, price) => {
+          set((state) => {
+            state.wsPrices[tokenAddress] = price
           })
         },
       },

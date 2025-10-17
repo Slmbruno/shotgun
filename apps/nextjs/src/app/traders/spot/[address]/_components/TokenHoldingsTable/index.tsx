@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useCallback, useMemo } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs"
@@ -9,10 +10,10 @@ import { SpotWalletData } from "../../_hooks/useSpotWalletData"
 import { AggregatedSpotWalletData } from "~/app/portfolio/_hooks/useAggregatedPortfolioData"
 import { useColumnVisibility } from "~/hooks"
 
-import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
+import { columns } from "~/app/trade/spot/_components/YourHoldingsTable/columns"
 import { isStablecoin } from "~/app/trade/spot/_components/YourHoldingsTable/utils"
-import { Skeleton } from "~/components/ui"
+import { Button, Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -30,7 +31,6 @@ import { cn } from "@shotgun/utils"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import { columns } from "../TokenPerformanceTable/columns"
 
 const getClassName = (id: string) =>
   cn(id === "id" ? "w-14" : "min-w-36 flex-1", {
@@ -188,13 +188,15 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
               ))
             ) : (
               <TableFallback
-                text={
-                  walletData?.data?.hasHoldings === false
-                    ? "This wallet has no balances"
-                    : "No balances found"
-                }
+                text="You have no active positions"
                 colSpan={columns.length}
-                node={walletData?.data?.hasHoldings === false ? <DepositDialog /> : null}
+                node={
+                  <Button asChild>
+                    <Link href="/top-movers" className="text-black!">
+                      Start Trading Now
+                    </Link>
+                  </Button>
+                }
               />
             )}
           </TableBody>
@@ -246,9 +248,15 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
             ))
           ) : (
             <TableFallback
-              text={"This wallet has no balances"}
+              text="You have no active positions"
               colSpan={columns.length}
-              node={<DepositDialog />}
+              node={
+                <Button asChild>
+                  <Link href="/top-movers" className="text-black!">
+                    Start Trading Now
+                  </Link>
+                </Button>
+              }
             />
           )}
         </TableBody>

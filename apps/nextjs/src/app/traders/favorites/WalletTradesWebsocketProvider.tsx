@@ -33,6 +33,10 @@ type WalletTradesWebsocketContextType = {
 
 const WalletTradesWebsocketContext = createContext<WalletTradesWebsocketContextType | null>(null)
 
+/**
+ * This provider is used to subscribe to the trades websocket and update the transactions and portfolio data
+ * It subscribes to the trades of favorite wallets and the spot wallets
+ */
 export const WalletTradesWebsocketProvider = ({ children }: { children: React.ReactNode }) => {
   const profile = useAccountStore((s) => s.profile)
   const transactions = useSpotTradingStore((s) => s.transactions)
@@ -51,6 +55,94 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
   const prevWalletsRef = useRef<string[]>([])
   const channelHandlers = useRef(new Map<string, (ablyMessage: Ably.Message) => void>())
 
+  // Refs to avoid stale closures in websocket handlers
+  const transactionsRef = useRef(transactions)
+  const currentTokenAddressRef = useRef(currentTokenAddress)
+  const favoritesRef = useRef(favorites)
+
+  useEffect(() => {
+    transactionsRef.current = transactions
+    currentTokenAddressRef.current = currentTokenAddress
+    favoritesRef.current = favorites
+  }, [transactions, currentTokenAddress, favorites])
+
+  const onUserWalletTxCallback = useCallback(
+    (tx: SpotTransaction) => {
+      const existingTx = transactionsRef.current.find((entry) => entry.tx === tx.tx)
+
+      addUserTransactions([tx])
+
+      if (existingTx) return
+
+      updatePortfolioDataWithTx(tx, tx.token_address)
+
+      if (currentTokenAddressRef.current === tx.token_address) {
+        addTransaction(tx)
+      }
+    },
+    [addUserTransactions, updatePortfolioDataWithTx, addTransaction]
+  )
+
+  const onFavoriteWalletTxCallback = useCallback(
+    (tx: SpotTransaction) => {
+      // Update the walletTrades query that LiveTradesTable uses
+      queryClient.setQueryData(["walletTrades", tx.wallet], (old: SpotTradesResponse | null) => {
+        const prevTrades = old?.trades || []
+
+        if (prevTrades.length === 0) {
+          return {
+            cursor: "",
+            trades: [tx],
+          }
+        }
+
+        // Add new trade at the beginning (most recent first)
+        return { ...old, trades: [tx, ...prevTrades] }
+      })
+
+      if (currentTokenAddressRef.current === tx.token_address) {
+        const favoriteTrader = favoritesRef.current?.find((fav) => fav.wallet === tx.wallet)
+
+        const mark: Event = {
+          kind: tx.kind === OrderType.BUY ? "FAV_BOUGHT" : "FAV_SOLD",
+          price: tx.price.usd,
+          time: tx.time,
+          volume: tx.volume.usd,
+          emoji: favoriteTrader?.extra.emoji ?? "👤",
+          name: favoriteTrader?.name,
+          address: tx.wallet,
+        }
+        addMarks([mark])
+      }
+
+      const favorite = favoritesRef.current?.find((w) => w.wallet === tx.wallet)
+      const isNotificationsActive = favorite?.extra.notifications.active
+
+      if (!favorite || isNotificationsActive === false) return
+
+      const displayName = favorite.name ?? kols[tx.wallet]?.name ?? formatAddress(tx.wallet, 1)
+      const tokenDetails = tx.token_info
+      const symbol = tokenDetails?.symbol || tokenDetails?.name || "TOKEN"
+
+      toast.custom(
+        (t) => (
+          <WalletTradeToast
+            emoji={favorite.extra.emoji}
+            displayName={displayName}
+            solAmount={Number(tx.volume.sol)}
+            tokenAddress={tx.token_address}
+            symbol={symbol}
+            tokenImage={tokenDetails?.image}
+            type={tx.kind}
+            toastId={t}
+          />
+        ),
+        { position: "top-center" }
+      )
+    },
+    [queryClient, addMarks, kols]
+  )
+
   const subscribe = useCallback(
     (room: WalletRoom, isUserWallet = false) => {
       if (channelHandlers.current.has(room)) return
@@ -58,91 +150,17 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
       const messageHandler = (ablyMessage: Ably.Message) => {
         const tx = ablyMessage.data as SpotTransaction
 
-        const tokenAddress = tx.token_address
-
         if (isUserWallet) {
-          console.log("ADD USER TRANSACTIONS", tx)
-          addUserTransactions([tx])
-          updatePortfolioDataWithTx(tx, tokenAddress)
-
-          if (currentTokenAddress === tokenAddress) {
-            const existingTx = transactions.find((entry) => entry.tx === tx.tx)
-            if (!existingTx) {
-              addTransaction(tx)
-            }
-          }
-          return
+          onUserWalletTxCallback(tx)
+        } else {
+          onFavoriteWalletTxCallback(tx)
         }
-
-        // Update the walletTrades query that LiveTradesTable uses
-        queryClient.setQueryData(["walletTrades", tx.wallet], (old: SpotTradesResponse | null) => {
-          const prevTrades = old?.trades || []
-
-          if (prevTrades.length === 0) {
-            return {
-              cursor: "",
-              trades: [tx],
-            }
-          }
-
-          // Add new trade at the beginning (most recent first)
-          return { ...old, trades: [tx, ...prevTrades] }
-        })
-
-        if (currentTokenAddress === tokenAddress) {
-          const favoriteTrader = favorites?.find((fav) => fav.wallet === tx.wallet)
-
-          const mark: Event = {
-            kind: tx.kind === OrderType.BUY ? "FAV_BOUGHT" : "FAV_SOLD",
-            price: tx.price.usd,
-            time: tx.time,
-            volume: tx.volume.usd,
-            emoji: favoriteTrader?.extra.emoji ?? "👤",
-            name: favoriteTrader?.name,
-            address: tx.wallet,
-          }
-          addMarks([mark])
-        }
-
-        const favorite = favorites?.find((w) => w.wallet === tx.wallet)
-        const displayName = favorite?.name ?? kols[tx.wallet]?.name ?? formatAddress(tx.wallet, 1)
-        const tokenDetails = tx.token_info
-        const symbol = tokenDetails?.symbol || tokenDetails?.name || "TOKEN"
-
-        if (favorite?.extra.notifications.active === false) return
-
-        toast.custom(
-          (t) => (
-            <WalletTradeToast
-              emoji={favorite?.extra.emoji}
-              displayName={displayName}
-              solAmount={Number(tx.volume.sol)}
-              tokenAddress={tx.token_address}
-              symbol={symbol}
-              tokenImage={tokenDetails?.image}
-              type={tx.kind}
-              toastId={t}
-            />
-          ),
-          { position: "top-center" }
-        )
       }
 
       void client.channels.get(room).subscribe(messageHandler)
       channelHandlers.current.set(room, messageHandler)
     },
-    [
-      client.channels,
-      queryClient,
-      currentTokenAddress,
-      favorites,
-      kols,
-      addUserTransactions,
-      transactions,
-      addTransaction,
-      updatePortfolioDataWithTx,
-      addMarks,
-    ]
+    [client.channels, onUserWalletTxCallback, onFavoriteWalletTxCallback]
   )
 
   const unsubscribe = useCallback(
@@ -180,13 +198,7 @@ export const WalletTradesWebsocketProvider = ({ children }: { children: React.Re
     prevWalletsRef.current = allWallets
   }, [connectionState, favorites, profile, spotWallets, subscribe, unsubscribe])
 
-  const contextValue = useMemo(
-    () => ({
-      subscribe,
-      unsubscribe,
-    }),
-    [subscribe, unsubscribe]
-  )
+  const contextValue = useMemo(() => ({ subscribe, unsubscribe }), [subscribe, unsubscribe])
 
   return (
     <WalletTradesWebsocketContext.Provider value={contextValue}>

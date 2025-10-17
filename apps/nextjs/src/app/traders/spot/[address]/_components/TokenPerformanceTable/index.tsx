@@ -13,6 +13,7 @@ import { useColumnVisibility } from "~/hooks"
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
+import { columns } from "~/app/trade/spot/_components/YourHoldingsTable/columns"
 import { Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
@@ -32,7 +33,6 @@ import { cn } from "@shotgun/utils"
 import { solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
-import { columns } from "./columns"
 
 const getClassName = (id: string) =>
   cn(id === "id" ? "w-14" : "min-w-36 flex-1", {

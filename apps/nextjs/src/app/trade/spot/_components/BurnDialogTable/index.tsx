@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from "react"
+import Link from "next/link"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import useSpotWalletData from "~/app/traders/spot/[address]/_hooks/useSpotWalletData"
 
-import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
-import { Skeleton } from "~/components/ui"
+import { Button, Skeleton } from "~/components/ui"
 import {
   HeaderTableRow,
   Table,
@@ -90,8 +90,10 @@ const BurnDialogTable = ({
     getCoreRowModel: getCoreRowModel(),
     state: { rowSelection },
     onRowSelectionChange: setRowSelection,
-    getRowId: (row) =>
-      `${row.token_address}-${Array.isArray(row.wallet_address) ? row.wallet_address.join(",") : row.wallet_address}`,
+    getRowId: (row, index) =>
+      row.token_address && row.wallet_address
+        ? `${row.token_address}-${Array.isArray(row.wallet_address) ? row.wallet_address.join(",") : row.wallet_address}`
+        : `loading-${index}`,
     meta: { isLoading: !!walletData?.isLoading },
     enableRowSelection: true,
   })
@@ -181,13 +183,15 @@ const BurnDialogTable = ({
               ))
             ) : (
               <TableFallback
-                text={
-                  walletData?.data?.hasHoldings === false
-                    ? "This wallet has no balances"
-                    : "No balances found"
-                }
+                text="You have no active positions"
                 colSpan={columns.length}
-                node={walletData?.data?.hasHoldings === false ? <DepositDialog /> : null}
+                node={
+                  <Button asChild>
+                    <Link href="/top-movers" className="text-black!">
+                      Start Trading Now
+                    </Link>
+                  </Button>
+                }
               />
             )}
           </TableBody>
@@ -228,9 +232,15 @@ const BurnDialogTable = ({
             ))
           ) : (
             <TableFallback
-              text="This wallet has no balances"
+              text="You have no active positions"
               colSpan={columns.length}
-              node={<DepositDialog />}
+              node={
+                <Button asChild>
+                  <Link href="/top-movers" className="text-black!">
+                    Start Trading Now
+                  </Link>
+                </Button>
+              }
             />
           )}
         </TableBody>

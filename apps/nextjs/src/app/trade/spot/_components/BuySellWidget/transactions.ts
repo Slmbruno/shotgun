@@ -230,27 +230,48 @@ type ArgsBase = {
   priorityFee: bigint
   bribe: bigint
   outputTokenBalance: bigint
-  priceSol: number
+  solPrice: number
   isInTokenSol: boolean
 }
 
-type Args =
-  | {
-      isInTokenSol: true
-      solAmount: bigint
-    }
-  | {
-      isInTokenSol: false
-      tokenAmount: bigint
-      tokenDecimals: number
-      tokenPrice: number
-    }
+type ArgsWithoutSolInOut = {
+  isInTokenSol: false
+  tokenAmount: bigint
+  tokenDecimals: number
+  tokenPrice: number
+}
 
-export function hasEnoughSolanaForTx(args: ArgsBase & Args): {
+type ArgsWithSolInOut = {
+  isInTokenSol: true
+  solAmount: bigint
+}
+
+type Args = ArgsWithoutSolInOut | ArgsWithSolInOut
+
+export function hasSufficientSolForTokenSwap(args: ArgsBase & ArgsWithoutSolInOut): boolean {
+  const { solBalance, priorityFee, bribe, outputTokenBalance, solPrice } = args
+
+  let solExpected = priorityFee + bribe
+
+  if (outputTokenBalance === 0n) {
+    solExpected += RENT_EXEMPTION_TOKEN_ACCOUNT
+  }
+
+  const tokenAmount = args.tokenAmount / BigInt(Math.floor(10 ** args.tokenDecimals))
+
+  const costInUSD = BigInt(Math.floor(Number(tokenAmount) * args.tokenPrice))
+  const costInSol = costInUSD / BigInt(Math.floor(solPrice))
+
+  solExpected += BigInt(Math.floor(Number(costInSol) * FEE_PERCENT))
+
+  return solBalance > solExpected
+}
+
+export function hasSufficientSolForSolSwap(args: ArgsBase & Args): {
   result: boolean
-  useWSol: boolean | null
+  useWSolBalance: boolean | null
 } {
-  const { solBalance, wSolBalance, priorityFee, bribe, outputTokenBalance, priceSol } = args
+  const { solBalance, wSolBalance, priorityFee, bribe, outputTokenBalance, solPrice } = args
 
   let solExpected = priorityFee + bribe
 
@@ -269,18 +290,19 @@ export function hasEnoughSolanaForTx(args: ArgsBase & Args): {
     const tokenAmount = args.tokenAmount / BigInt(Math.floor(10 ** args.tokenDecimals))
 
     const costInUSD = BigInt(Math.floor(Number(tokenAmount) * args.tokenPrice))
-    const costInSol = costInUSD / BigInt(Math.floor(priceSol))
+    const costInSol = costInUSD / BigInt(Math.floor(solPrice))
 
-    solExpected += BigInt(Math.floor(Number(costInSol) * FEE_PERCENT))
+    solExpected -=
+      BigInt(Math.floor(Number(costInSol) * (1 - FEE_PERCENT))) + RENT_EXEMPTION_TOKEN_ACCOUNT
   }
 
   if (solBalance > solExpected) {
-    return { result: true, useWSol: false }
+    return { result: true, useWSolBalance: false }
   }
 
   const hasEnoughSolana = solBalance + wSolBalance > solExpected
 
-  return { result: hasEnoughSolana, useWSol: hasEnoughSolana ? true : null }
+  return { result: hasEnoughSolana, useWSolBalance: hasEnoughSolana ? true : null }
 }
 
 type WalletBalance = Record<
@@ -322,7 +344,6 @@ type ValidateWalletsParams = {
   walletBalances: WalletBalances
   amount: string
   isBuy: boolean
-  isInTokenSol: boolean
   inDecimals?: number | null
   outDecimals?: number | null
   currentPreset: TradingPresetSettings
@@ -338,7 +359,6 @@ export const validateWithSolFees = ({
   outDecimals,
   currentPreset,
   isBuy,
-  isInTokenSol,
 }: ValidateWalletsParams): ValidateWalletsResult => {
   const invalidWallets: { address: string; error: string }[] = []
 
@@ -353,41 +373,54 @@ export const validateWithSolFees = ({
   const inMult = 10 ** decimals.in
   const outMult = 10 ** decimals.out
 
+  function toBigInt(value: string | undefined, mult: number) {
+    return BigInt(Math.floor(Number(value ?? 0) * mult))
+  }
+
   try {
     const validatedArgs = swapArgs.reduce((acc, arg) => {
       const { wallet_address: address } = arg
 
-      const inToken =
-        walletBalances[address]?.[
-          arg.from_token.includes("So1111111111") ? SOL_ADDRESS : arg.from_token
-        ]
-      const outToken =
-        walletBalances[address]?.[
-          arg.to_token.includes("So1111111111") ? SOL_ADDRESS : arg.to_token
-        ]
-      const solToken = walletBalances[address]?.[SOL_ADDRESS]
-      const wSolToken = walletBalances[address]?.[WSOL_ADDRESS]
-      const solBalance = BigInt(Math.floor(Number(solToken?.balance ?? 0) * solMult))
-      const wSolBalance = BigInt(Math.floor(Number(wSolToken?.balance ?? 0) * solMult))
-      const outputTokenBalance = BigInt(Math.floor(Number(outToken?.balance ?? 0) * outMult))
-      const solPrice = Number(solToken?.price)
-      const inTokenPrice = Number(inToken?.price)
+      const isInTokenSol = arg.from_token.includes("So1111111111")
+      const isOutTokenSol = arg.to_token.includes("So1111111111")
 
-      const { result, useWSol } = hasEnoughSolanaForTx({
+      const addressBalances = walletBalances[address]
+
+      const inToken = addressBalances?.[isInTokenSol ? SOL_ADDRESS : arg.from_token]
+      const outToken = addressBalances?.[isOutTokenSol ? SOL_ADDRESS : arg.to_token]
+      const solToken = addressBalances?.[SOL_ADDRESS]
+      const wSolToken = addressBalances?.[WSOL_ADDRESS]
+
+      const solBalance = toBigInt(solToken?.balance, solMult)
+      const wSolBalance = toBigInt(wSolToken?.balance, solMult)
+      const outputTokenBalance = toBigInt(outToken?.balance, outMult)
+
+      const args = {
         solBalance,
         wSolBalance,
-        priorityFee: BigInt(Math.floor(Number(currentPreset.prioFee) * solMult)),
-        bribe: BigInt(Math.floor(Number(currentPreset.bribe) * solMult)),
+        priorityFee: toBigInt(currentPreset.prioFee, solMult),
+        bribe: toBigInt(currentPreset.bribe, solMult),
         outputTokenBalance,
-        priceSol: solPrice,
+        solPrice: Number(solToken?.price),
         isInTokenSol,
-        solAmount: BigInt(Math.floor(Number(amount) * solMult)),
-        tokenAmount: BigInt(Math.floor(Number(amount) * inMult)),
+        solAmount: toBigInt(amount, solMult),
+        tokenAmount: toBigInt(amount, inMult),
         tokenDecimals: decimals.in,
-        tokenPrice: inTokenPrice,
-      })
+        tokenPrice: Number(inToken?.price),
+      }
 
-      if (!result) {
+      let res = false
+      let useWSol = null
+
+      if (isInTokenSol || isOutTokenSol) {
+        const { result, useWSolBalance } = hasSufficientSolForSolSwap(args)
+        res = result
+        useWSol = useWSolBalance ?? null
+      } else {
+        res = hasSufficientSolForTokenSwap({ ...args, isInTokenSol: false })
+      }
+
+      if (!res) {
         invalidWallets.push({
           address,
           error: "Low SOL balance to complete the Tx with expected fees",
@@ -395,7 +428,7 @@ export const validateWithSolFees = ({
         return acc
       }
 
-      return [...acc, { ...arg, useWSol }]
+      return [...acc, { ...arg, useWSolBalance: useWSol }]
     }, [] as SwapArgs[])
 
     return { valid: validatedArgs, invalid: invalidWallets }

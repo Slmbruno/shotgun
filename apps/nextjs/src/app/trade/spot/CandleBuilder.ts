@@ -65,11 +65,11 @@ export class CandleBuilder {
   }
 
   private initNewCandleInterval(time: number, price: number) {
-    const oldOpen = this.current.open
-    const oldClose = this.current.close
-    console.log(
-      `[SPOT-CHART][DEBUG] New candle interval: oldOpen=${oldOpen}, oldClose=${oldClose}, newPrice=${price}`
-    )
+    // const oldOpen = this.current.open
+    // const oldClose = this.current.close
+    // console.log(
+    //   `[SPOT-CHART][DEBUG] New candle interval: oldOpen=${oldOpen}, oldClose=${oldClose}, newPrice=${price}`
+    // )
     this.current.start = time
     this.current.end = time + this.intervalSec
     this.current.open = this.current.close

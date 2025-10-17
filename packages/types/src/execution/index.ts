@@ -79,7 +79,7 @@ export type SwapArgs = {
   from_token: string
   to_token: string
   amountWithDecimals: bigint
-  useWSol: boolean | null
+  useWSolBalance: boolean | null
   preset: TradingPresetSettings
 }
 
