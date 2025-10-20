@@ -40,12 +40,12 @@ const DrawerContent = React.forwardRef<
     <DrawerPrimitive.Content
       ref={ref}
       className={cn(
-        "bg-background fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border border-white/5",
+        "bg-popover fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border border-white/5",
         className
       )}
       {...props}
     >
-      <div className="bg-input mx-auto mt-4 h-2 w-[120px] rounded-full" />
+      <div className="bg-foreground-tertiary mx-auto mt-4 h-1 w-[120px] rounded-full" />
       {children}
     </DrawerPrimitive.Content>
   </DrawerPortal>

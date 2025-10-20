@@ -104,7 +104,7 @@ const SpotTradeHeader = () => {
                   <CopyButton text={tokenAddress} size={12} />
                 </div>
                 <div className="flex items-center gap-2">
-                  <p className="text-positive">
+                  <p className="text-primary-green font-medium">
                     {getTimeDifference(Number(realTimeTokenInfo?.metadata.created_time))}
                   </p>
 
@@ -303,12 +303,12 @@ const SpotTradeHeader = () => {
   }
 
   return (
-    <div className="border-b pb-1">
-      <div className="flex items-center justify-between gap-2">
+    <>
+      <div className="flex items-center justify-between gap-2 px-2 py-2.5">
         <AssetDialogPopover selectedTab={TraderType.SPOT}>
-          <div className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded px-2 py-1">
+          <div className="group hover:bg-accent flex cursor-pointer items-center gap-2.5 rounded">
             <SpotAvatar
-              size={36}
+              size={40}
               devAddress={tokenInfo?.metadata.dev_address ?? null}
               address={tokenAddress}
               token={tokenInfo?.metadata.symbol ?? ""}
@@ -318,13 +318,13 @@ const SpotTradeHeader = () => {
               image={tokenInfo?.metadata.image ?? undefined}
             />
 
-            <div className="space-y-1">
+            <div>
               <div className="flex items-center gap-1.5 whitespace-nowrap">
                 <p className="text-base font-medium">{realTimeTokenInfo?.metadata.symbol}</p>
                 <CopyButton text={tokenAddress} size={12} />
               </div>
               <div className="flex items-center gap-2">
-                <p className="text-positive">
+                <p className="text-primary-green text-xs font-medium">
                   {getTimeDifference(Number(realTimeTokenInfo?.metadata.created_time))}
                 </p>
 
@@ -345,7 +345,7 @@ const SpotTradeHeader = () => {
           <Drawer>
             <DrawerTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Info className="stroke-foreground-tertiary size-6" />
+                <Info className="stroke-foreground-secondary size-6" />
               </Button>
             </DrawerTrigger>
 
@@ -370,7 +370,7 @@ const SpotTradeHeader = () => {
               toast.success("Copied to clipboard")
             }}
           >
-            <Share2Icon className="stroke-foreground-tertiary size-6" />
+            <Share2Icon className="stroke-foreground-secondary size-6" />
           </Button>
 
           <Button variant="ghost" size="icon" onClick={handleClick}>
@@ -379,26 +379,17 @@ const SpotTradeHeader = () => {
                 "size-6",
                 isWatchlisted
                   ? "stroke-primary"
-                  : "stroke-foreground-tertiary hover:stroke-foreground"
+                  : "stroke-foreground-secondary hover:stroke-foreground"
               )}
             />
           </Button>
         </div>
       </div>
 
-      <div className="scrollbar-hide flex items-center gap-5 overflow-x-auto px-2">
-        <div className="text-xs">
-          <div className="text-foreground-tertiary text-xs whitespace-nowrap underline decoration-dotted opacity-60">
-            MCap
-          </div>
-
-          <p className="font-medium">
-            {formatCurrency(realTimeTokenInfo?.pool.market_cap, {
-              abbreviate: true,
-              precision: 2,
-            })}
-          </p>
-        </div>
+      <div className="scrollbar-hide flex items-center gap-5 overflow-x-auto border-y px-4 py-2">
+        <p className="text-base font-medium">
+          {formatCurrency(realTimeTokenInfo?.pool.market_cap)}
+        </p>
 
         <div className="text-xs">
           <div className="text-foreground-tertiary text-xs whitespace-nowrap opacity-60">Price</div>
@@ -475,7 +466,7 @@ const SpotTradeHeader = () => {
           {isDevInfoLoading ? <Skeleton className="h-4 w-4" /> : <p>{devInfo?.migrated}</p>}
         </div>
       </div>
-    </div>
+    </>
   )
 }
 

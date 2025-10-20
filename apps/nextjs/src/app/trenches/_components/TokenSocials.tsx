@@ -97,7 +97,7 @@ const TokenSocials = ({ data }: Props) => {
           rel="noopener,noreferer"
           href={`https://pump.fun/coin/${data.address}`}
         >
-          <Pill className="fill-foreground-tertiary size-3" />
+          <Pill className="stroke-foreground-tertiary size-3" />
         </a>
       )}
 
@@ -166,7 +166,8 @@ const TokenSocials = ({ data }: Props) => {
             href={`https://x.com/search?q=$${data.symbol}&src=typed_query&f=live`}
             className="text-foreground-tertiary! flex items-center text-xs"
           >
-            <Search className="size-3" /> TT
+            <Search className="size-3" />
+            <span className="hidden lg:block"> TT</span>
           </a>
         </TooltipTrigger>
         <TooltipContent>
@@ -180,10 +181,11 @@ const TokenSocials = ({ data }: Props) => {
             onClick={(e) => e.stopPropagation()}
             target="_blank"
             rel="noopener,noreferer"
-            className="text-foreground-tertiary! flex items-center text-xs"
+            className="text-foreground-tertiary! hidden items-center text-xs lg:flex"
             href={`https://x.com/search?q=${data.address}&src=typed_query&f=live`}
           >
-            <Search className="size-3" /> CA
+            <Search className="size-3" />
+            <span> CA</span>
           </a>
         </TooltipTrigger>
         <TooltipContent>

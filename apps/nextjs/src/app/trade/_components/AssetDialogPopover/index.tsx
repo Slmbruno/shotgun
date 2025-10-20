@@ -6,7 +6,7 @@ import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 
 import MainTab from "~/components/MainTab"
 import { Input } from "~/components/ui"
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/ui/Dialog"
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "~/components/ui/Drawer"
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/Popover"
 
 import { TraderType } from "@shotgun/types"
@@ -103,11 +103,11 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent width="mobile">
-        <DialogTitle className="sr-only">Select Asset</DialogTitle>
-        <div className="px-4 pt-12 pb-2">
+    <Drawer open={isOpen} onOpenChange={setIsOpen}>
+      <DrawerTrigger asChild>{children}</DrawerTrigger>
+      <DrawerContent className="h-[calc(100dvh-15%)]">
+        <DrawerTitle className="sr-only">Select Asset</DrawerTitle>
+        <div className="px-4 pt-5 pb-2">
           <Input
             prefix={<SearchIcon className="size-4" />}
             placeholder="Search for Token or CA"
@@ -141,7 +141,7 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
             onClose={() => setIsOpen(false)}
           />
         )}
-      </DialogContent>
-    </Dialog>
+      </DrawerContent>
+    </Drawer>
   )
 }

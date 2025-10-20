@@ -16,7 +16,7 @@ const TradesPanelToggle = () => {
         <button
           onClick={() => setShowTradesPanel(!showTradesPanel)}
           className={cn(
-            "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1"
+            "hover:bg-accent text-foreground-secondary hover:text-foreground hidden h-5 items-center gap-1 rounded p-1 lg:flex"
           )}
         >
           {showTradesPanel ? <PanelBottom className="size-3" /> : <PanelRight className="size-3" />}

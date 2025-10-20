@@ -91,7 +91,7 @@ const Tables = ({ token }: Props) => {
 
   return (
     <Wrapper className="flex size-full flex-col">
-      {showInstantTradingPanel && (
+      {showInstantTradingPanel && isDesktop && (
         <InstantTradingPanel onClose={() => setShowInstantTradingPanel(false)} />
       )}
 
@@ -127,7 +127,7 @@ const Tables = ({ token }: Props) => {
           }))}
         />
 
-        <div className="flex items-center gap-1 py-1">
+        <div className="hidden items-center gap-1 py-1 lg:flex">
           {activeTableTab === "Pool Trades" && (
             <>
               <button

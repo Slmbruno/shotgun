@@ -1,4 +1,5 @@
 import { useMemo } from "react"
+import { parseAsString, useQueryState } from "nuqs"
 
 import { Cell } from "~/components/tableCells"
 import { Separator } from "~/components/ui"
@@ -6,11 +7,18 @@ import { Separator } from "~/components/ui"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { DEFAULT_TOKEN_ADDRESS } from "../page"
 import useSpotTradingStore from "../useSpotTradingStore"
 import { useWalletBalancesStore } from "./useWalletBalancesStore"
 import { useWalletDataClient } from "./useWalletData"
 
-const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: boolean }) => {
+const UserStats = ({ instant }: { instant?: boolean }) => {
+  // TODO: recheck this logic
+  const [tokenAddress] = useQueryState(
+    "token",
+    parseAsString.withDefault(localStorage.getItem("spot-token-address") ?? DEFAULT_TOKEN_ADDRESS)
+  )
+
   const activeWallets = useAccountStore((s) => s.activeWallets)
   const { isLoadingBalances } = useWalletDataClient()
 
@@ -74,9 +82,9 @@ const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: 
     realtimeTokenInfo?.pool.price,
   ])
 
-  if (instant)
+  if (instant) {
     return (
-      <div className="flex w-full flex-shrink-0 gap-1 px-3 py-2">
+      <div className="flex w-full flex-shrink-0 gap-1 px-3 py-2 text-xs">
         <div className="flex flex-1 flex-col justify-center px-2 text-center">
           <Cell value={walletStats.bought} precision={3} />
         </div>
@@ -110,6 +118,8 @@ const UserStats = ({ tokenAddress, instant }: { tokenAddress: string; instant?: 
         </div>
       </div>
     )
+  }
+
   return (
     <div className="bg-card col-span-4 flex h-[75px] shrink-0 rounded-md border py-2">
       <div className="flex flex-1 flex-col justify-center px-2 text-center">

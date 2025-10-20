@@ -198,7 +198,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
 
       <div className="flex flex-col gap-2 px-3 py-4">
         <div className="space-y-2">
-          <div className="bg-card text-foreground-tertiary flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+          <div className="lg:bg-card text-foreground-tertiary flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
             <div className="text-foreground-secondary flex items-center gap-1">
               <File className="size-3" />
               <Tooltip>
@@ -216,7 +216,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
             <CopyButton text={tokenAddress} />
           </div>
 
-          <div className="bg-card text-foreground-tertiary flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+          <div className="lg:bg-card text-foreground-tertiary flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
             <div className="text-foreground-secondary flex items-center gap-1">
               <File className="size-3" />
               <Tooltip>
@@ -236,7 +236,7 @@ const TokenInformation = ({ tokenAddress }: { tokenAddress: string }) => {
             <CopyButton text={realTimeTokenInfo?.metadata.dev_address ?? ""} />
           </div>
 
-          <div className="bg-card text-foreground-tertiary flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
+          <div className="lg:bg-card text-foreground-tertiary flex items-center justify-between truncate rounded-md border px-2.5 py-1 whitespace-nowrap">
             <div className="text-foreground-secondary flex items-center gap-1">
               <File className="size-3" />
               <Tooltip>

@@ -21,11 +21,12 @@ type Props = {
   trading?: boolean
   perps?: boolean
   selectedWallet?: string
+  chevron?: boolean
   size?: "sm" | "md"
   instant?: boolean
 }
 
-const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
+const WalletsDropdown = ({ trading, perps = false, size = "md", chevron = true }: Props) => {
   const activeWallets = useAccountStore((s) => s.activeWallets)
 
   const { spotWallets, perpsWallet, totalWalletBalances, balancesByWallet } = useWalletDataClient()
@@ -52,7 +53,10 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
         {trading ? (
           <>
             <div className="mr-2 flex items-center gap-1">
-              <Wallet size={size === "sm" ? 12 : 16} className="stroke-foreground-tertiary" />
+              <Wallet
+                size={size === "sm" ? 12 : 16}
+                className={cn("stroke-foreground-tertiary size-3 lg:size-4")}
+              />
               <p className="text-foreground-tertiary font-medium">{activeWallets.length}</p>
             </div>
             <div className="flex items-center gap-1">
@@ -90,7 +94,9 @@ const WalletsDropdown = ({ trading, perps = false, size = "md" }: Props) => {
             </div>
           </>
         )}
-        <ChevronDown size={size === "sm" ? 12 : 16} className="stroke-foreground-secondary" />
+        {chevron && (
+          <ChevronDown size={size === "sm" ? 12 : 16} className="stroke-foreground-secondary" />
+        )}
       </PopoverTrigger>
 
       <PopoverContent

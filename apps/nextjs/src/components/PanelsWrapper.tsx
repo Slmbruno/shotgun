@@ -8,11 +8,13 @@ import { TrenchesWidgetInline } from "../app/trenches/_components/TrenchesWidget
 
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import ResizableVertical from "./ResizableVertical"
 import { WalletTrackerInline } from "./WalletTracker"
 
 const PanelsWrapper = ({ children }: { children: React.ReactNode }) => {
   const pathname = usePathname()
+  const isDesktop = useIsDesktop()
 
   const showTrenches = useSettingsStore((s) => s.trenches)
   const showTopMovers = useSettingsStore((s) => s.topMovers)
@@ -75,9 +77,10 @@ const PanelsWrapper = ({ children }: { children: React.ReactNode }) => {
 
   const panels = useMemo(() => {
     const result = []
-    const shouldShowWalletTrackerPanel = showWalletTracker && pathname !== "/traders/favorites"
-    const shouldShowTrenchesPanel = showTrenches && pathname !== "/trenches"
-    const shouldShowTopMoversPanel = showTopMovers && pathname !== "/top-movers"
+    const shouldShowWalletTrackerPanel =
+      showWalletTracker && pathname !== "/traders/favorites" && isDesktop
+    const shouldShowTrenchesPanel = showTrenches && pathname !== "/trenches" && isDesktop
+    const shouldShowTopMoversPanel = showTopMovers && pathname !== "/top-movers" && isDesktop
 
     if (shouldShowWalletTrackerPanel && walletTrackerLayoutMode === "left") {
       result.push(walletPanel)
@@ -109,10 +112,11 @@ const PanelsWrapper = ({ children }: { children: React.ReactNode }) => {
   }, [
     showWalletTracker,
     pathname,
-    walletTrackerLayoutMode,
+    isDesktop,
     showTrenches,
-    trenchesLayoutMode,
     showTopMovers,
+    walletTrackerLayoutMode,
+    trenchesLayoutMode,
     topMoversLayoutMode,
     children,
     walletPanel,
@@ -120,7 +124,7 @@ const PanelsWrapper = ({ children }: { children: React.ReactNode }) => {
     topMoversPanel,
   ])
 
-  return <div className="relative flex size-full">{panels}</div>
+  return <div className="relative flex size-full min-h-0 min-w-0 flex-1">{panels}</div>
 }
 
 export default PanelsWrapper

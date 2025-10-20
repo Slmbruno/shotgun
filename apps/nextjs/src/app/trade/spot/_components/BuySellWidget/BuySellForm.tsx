@@ -42,20 +42,16 @@ type Props = {
 }
 
 const BuySellForm = ({ initialTradeType }: Props) => {
+  const [outAmount, setOutAmount] = useState("0")
   const [inputValue, setInputValue] = useState("")
   const [isEditing, setIsEditing] = useState(false)
-  const [outAmount, setOutAmount] = useState("0")
+  const [tradeType, setTradeType] = useState(initialTradeType)
   const [filterTab, setFilterTab] = useState<FilterTab>("Market")
-  const [limitMktCapPct, setLimitMktCapPct] = useState(
-    initialTradeType === OrderType.BUY ? "-10" : "100"
-  )
-  const [tradeType, setTradeType] = useState<OrderType>(initialTradeType)
   const [editingBuyValues, setEditingBuyValues] = useState<string[]>([])
+  const [debouncedInputValue, isDebouncing] = useDebounce(inputValue, 500)
   const [editingSellValues, setEditingSellValues] = useState<string[]>([])
   const [editingBuyIndex, setEditingBuyIndex] = useState<number | null>(null)
   const [editingSellIndex, setEditingSellIndex] = useState<number | null>(null)
-
-  const [debouncedInputValue, isDebouncing] = useDebounce(inputValue, 500)
 
   const inputRef = useRef<HTMLInputElement>(null)
   // eslint-disable-next-line react-compiler/react-compiler
@@ -64,7 +60,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const tokenInfo = useSpotTradingStore((s) => s.tokenInfo)
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const activeWallets = useAccountStore((s) => s.activeWallets)
-
   const walletBalances = useWalletBalancesStore((s) => s.balances)
 
   const tradeMode = useSettingsStore((s) => s.tradeMode)
@@ -74,11 +69,12 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const instantTradingAmounts = useSettingsStore((s) => s.instantTrading)
   const { updateInstantTradingAmounts, setTradeMode } = useSettingsStore((s) => s.actions)
 
+  const marketData = useMemo(() => getMarketData(tokenInfo?.pool.market), [tokenInfo])
   const currentMktCap = useMemo(() => tokenInfo?.pool.market_cap ?? 0, [tokenInfo])
   const [limitMktCap, setLimitMktCap] = useState(Math.floor(currentMktCap).toString())
-
-  const marketData = useMemo(() => getMarketData(tokenInfo?.pool.market), [tokenInfo])
-
+  const [limitMktCapPct, setLimitMktCapPct] = useState(
+    initialTradeType === OrderType.BUY ? "-10" : "100"
+  )
   const { formatCurrency } = useCurrencyFormatter()
   const { runSimulation } = useSwapSimulation()
   const sendSwapTransactions = useSendTransactions()
