@@ -6,7 +6,6 @@ import { useCombinedPortfolio } from "../_hooks/useCombinedPortfolio"
 
 import PortfolioStats from "~/app/traders/perps/[address]/[protocol]/_components/PortfolioStats"
 import SpotTraderTabs from "~/app/traders/spot/[address]/_components/SpotTraderTabs"
-import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 
 import { PortfolioToken } from "@shotgun/types/portfolio"
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
@@ -28,15 +27,21 @@ export type PortfolioTokenConverted = {
   price: number | null
 } & PortfolioToken
 
-const SpotPortfolio = ({ selectedWallets }: { selectedWallets: string[] }) => {
+const SpotPortfolio = ({
+  selectedWallets,
+  selectedTab,
+}: {
+  selectedWallets: string[]
+  selectedTab: string
+}) => {
   const combinedPortfolio = useCombinedPortfolio(selectedWallets)
 
   const isDesktop = useIsDesktop()
 
-  if (isDesktop) {
-    return (
-      <>
-        <div className="grid w-full grid-cols-3 gap-2">
+  return (
+    <>
+      {(isDesktop || selectedTab === "Stats") && (
+        <div className="grid w-full grid-cols-1 gap-2 p-2 lg:grid-cols-3 lg:p-0">
           <SpotPortfolioStats
             summary={combinedPortfolio.combined.summary}
             isLoading={combinedPortfolio.isLoading}
@@ -46,47 +51,15 @@ const SpotPortfolio = ({ selectedWallets }: { selectedWallets: string[] }) => {
 
           <PortfolioStats selectedWallets={selectedWallets} />
         </div>
+      )}
 
+      {(isDesktop || selectedTab === "Tables") && (
         <SpotTraderTabs
           walletAddresses={selectedWallets}
           tabs={["Token Holdings", "Token Performance", "Trader Activity"]}
           userHoldings={true}
         />
-      </>
-    )
-  }
-  return (
-    <>
-      <Carousel
-        className="px-3"
-        opts={{ loop: true }}
-        // plugins={[Autoplay({ delay: AUTO_PLAY_DELAY })]}
-      >
-        <CarouselContent>
-          <CarouselItem>
-            <SpotPortfolioStats
-              summary={combinedPortfolio.combined.summary}
-              isLoading={combinedPortfolio.isLoading}
-            />{" "}
-          </CarouselItem>
-
-          <CarouselItem>
-            <PnlChart selectedWallets={selectedWallets} />
-          </CarouselItem>
-
-          <CarouselItem>
-            <PortfolioStats selectedWallets={selectedWallets} />
-          </CarouselItem>
-        </CarouselContent>
-
-        <CarouselFooter />
-      </Carousel>
-
-      <SpotTraderTabs
-        walletAddresses={selectedWallets}
-        tabs={["Token Holdings", "Trader Activity"]}
-        userHoldings={true}
-      />
+      )}
     </>
   )
 }

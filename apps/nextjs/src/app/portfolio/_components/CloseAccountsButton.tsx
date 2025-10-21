@@ -170,7 +170,7 @@ const CloseAccountsButton = ({ selectedWallets }: Props) => {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button disabled={disabled} onClick={onClick}>
+          <Button disabled={disabled} onClick={onClick} className="h-8 lg:h-9">
             {disabled
               ? "Claiming..."
               : `Claim ${formatAmount(numberOfAccounts * TOKEN_ACCOUNT_SOLANA_SIZE)} SOL`}

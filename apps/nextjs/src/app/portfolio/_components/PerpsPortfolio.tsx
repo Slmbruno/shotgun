@@ -9,22 +9,27 @@ import { CalendarIcon, ChevronLeft, ChevronRight } from "lucide-react"
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useHyperliquidAddressWithFallback } from "~/app/trade/perps/_hooks"
 
+import { StatsRow } from "~/app/portfolio/_components/StatsRow"
+import TopTradedAssetsHyperliquid from "~/app/portfolio/_components/TopTradedAssetsHyperliquid"
 import AccountTable from "~/app/trade/perps/_components/account-table"
-import TopTradedAssets from "~/app/traders/perps/[address]/[protocol]/_components/TopTradedAssets"
-import { Card } from "~/components/Card"
+import { Card, CardContent } from "~/components/Card"
+import GreenRedChart from "~/components/GreenRedChart"
+import Loader from "~/components/Loader"
+import NoDataOverlay from "~/components/NoDataOverlay"
+import { Cell } from "~/components/tableCells"
+import { Button, Separator, Skeleton } from "~/components/ui"
+import { Badge } from "~/components/ui/Badge"
 import { Calendar } from "~/components/ui/Calendar"
-import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/ui/Dialog"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
-import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+import { PerpsTier } from "@shotgun/types/hyperliquid"
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { infoClient } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import PnlChart from "./Perps/pnl-chart"
-import TopTradedAssetsHyperliquid from "./TopTradedAssetsHyperliquid"
 
 const parseDate = (date: Date) => {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`
@@ -173,10 +178,7 @@ export const CustomCalendar = ({
   )
 }
 
-export const chartTiers = ["1d", "7d", "30d", "max"] as const
-type Tier = (typeof chartTiers)[number]
-
-const getDateFormatFromTier = (tier: Tier, timestamp: number) => {
+const getDateFormatFromTier = (tier: PerpsTier, timestamp: number) => {
   if (tier === "1d") {
     return formatDate(timestamp, "p")
   }
@@ -188,12 +190,13 @@ const getDateFormatFromTier = (tier: Tier, timestamp: number) => {
   return formatDate(timestamp, "MMM yyyy")
 }
 
-const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
+const Performance = ({ selectedChartTier }: { selectedChartTier: PerpsTier }) => {
   const userAddress = useHyperliquidAddressWithFallback()
   const { formatCurrency } = useCurrencyFormatter()
 
   const userFills = useHyperliquidStore((state) => state.userFills)
   const webData2 = useHyperliquidStore((state) => state.webData2)
+  const authToken = useAccountStore((s) => s.authToken)
 
   const perpsPortfolioQuery = useQuery({
     queryKey: [
@@ -230,7 +233,7 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     return perpsPortfolioQuery.data[7][1]
   }, [selectedChartTier, perpsPortfolioQuery.data])
 
-  const pnl = Number(relevantDataSet?.pnlHistory.at(-1)?.[1] ?? 0)
+  const pnl = !authToken ? 0 : Number(relevantDataSet?.pnlHistory.at(-1)?.[1] ?? 0)
 
   const openPositionsEquity =
     webData2?.clearinghouseState.assetPositions.reduce((acc, entry) => {
@@ -243,82 +246,119 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
   // }, 0) ?? 0
 
   const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + openPositionsEquity
+  const isLoading = !authToken || perpsPortfolioQuery.isLoading
+
+  const roi = isLoading ? 0 : (pnl / (accountValue - pnl)) * 100
+
+  const { longs, shorts } = useMemo(() => {
+    const longs = userFills?.fills.filter((fill) => fill.side === "B").length ?? 0
+    const shorts = userFills?.fills.filter((fill) => fill.side === "A").length ?? 0
+    return { longs, shorts }
+  }, [userFills?.fills])
 
   return (
-    <div className="flex h-full flex-col justify-between">
-      {pnl && (
-        <>
-          <div
-            className={cn("animate-in fade-in absolute -top-px left-6 z-20 h-0.5 w-1/3", {
-              "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.5)_50.5%,rgba(43,129,79,0)_100%)]":
-                pnl > 0,
-              "bg-[linear-gradient(90deg,rgba(255,0,0,0)_0%,rgba(255,0,0,0.5)_50.5%,rgba(255,0,0,0)_100%)]":
-                pnl < 0,
-            })}
-          />
-          <div
-            className={cn(
-              "animate-in fade-in absolute -top-1/3 -left-1/4 h-2/3 w-3/4 blur-[90px]",
-              {
-                "bg-positive/20": pnl > 0,
-                "bg-destructive/20": pnl < 0,
-              }
-            )}
-          />
-        </>
-      )}
-      <h2 className="mb-5 text-sm font-medium">Performance</h2>
-      {pnl && (
-        <div>
-          <div
-            className={cn("text-3xl font-semibold", {
-              "text-destructive": pnl < 0,
-              "text-positive": pnl > 0,
-            })}
-          >
-            {pnl > 0 && "+"}
-            {formatCurrency(pnl)}
-          </div>
-          {/* <div
-                className={cn("text-sm", {
-                  "text-destructive": totalPnl < 0,
-                  "text-primary": totalPnl > 0,
+    <Card className="h-[314px] w-full">
+      <CardContent className="size-full">
+        {isLoading && <NoDataOverlay />}
+        <div
+          className={cn("absolute -top-1/3 -left-1/4 h-2/3 w-3/4 blur-[90px]", {
+            "bg-positive/15": Number(pnl) > 0,
+            "bg-destructive/15": Number(pnl) < 0,
+          })}
+        />
+
+        <div className="flex justify-between">
+          <p className="text-sm font-medium">PNL</p>
+        </div>
+
+        <div className="flex flex-1 justify-between gap-4">
+          <div className="flex w-full flex-col justify-end gap-2">
+            {isLoading ? (
+              <Skeleton className="flex h-6 w-32" />
+            ) : (
+              <div
+                className={cn("text-2xl font-semibold drop-shadow-[0px_0px_6px_#BCFF9E33]", {
+                  "text-destructive": pnl < 0,
+                  "text-positive": pnl > 0,
                 })}
               >
-                ROI: TODO
-              </div> */}
-        </div>
-      )}
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <div className="text-foreground-tertiary text-xs">Volume</div>
-          <div className="text-sm font-semibold">{formatCurrency(relevantDataSet?.vlm)}</div>
-        </div>
-        <div>
-          <Tooltip>
-            <TooltipTrigger>
-              <div className="text-foreground-tertiary text-xs underline decoration-dashed underline-offset-4">
-                Account Equity
+                {pnl > 0 && "+"}
+                {formatCurrency(pnl)}
               </div>
-            </TooltipTrigger>
-            <TooltipContent className="max-w-[300px]">
-              Balance + Unrealized PNL + Margin Used (approximate account value if all positions
-              were closed)
-            </TooltipContent>
-          </Tooltip>
-          <div className="text-sm font-semibold">{formatCurrency(accountValue)}</div>
+            )}
+
+            <Badge
+              size="sm"
+              className="w-fit text-base font-semibold"
+              variant={roi < 0 ? "destructive" : roi > 0 ? "positive" : "secondary"}
+            >
+              ROI: <Cell value={roi} percentage signed decimals={2} />
+            </Badge>
+          </div>
         </div>
-        <div>
-          <div className="text-foreground-tertiary text-xs">Trades</div>
-          <div className="text-sm font-semibold">{userFills?.fills.length}</div>
+
+        <Separator className="my-4" />
+
+        <div className="flex gap-3">
+          <div className="flex flex-1 flex-col gap-2.5">
+            <StatsRow
+              label="Volume"
+              value={
+                <p className="text-foreground-secondary">{formatCurrency(relevantDataSet?.vlm)}</p>
+              }
+              isLoading={isLoading}
+            />
+
+            <StatsRow
+              label="Tokens Traded"
+              value={
+                <div className="flex items-end">
+                  <p className="pr-2">{longs + shorts}</p>
+                  <p className="text-xxs text-border-secondary">
+                    <span className="text-primary-green">{longs}</span>
+                    {" / "}
+                    <span className="text-primary-red">{shorts}</span>
+                  </p>
+                </div>
+              }
+              isLoading={isLoading}
+            />
+          </div>
+
+          <Separator orientation="vertical" />
+
+          <div className="flex flex-1 flex-col gap-2">
+            <StatsRow
+              label={
+                <Tooltip>
+                  <TooltipTrigger>
+                    <span className="underline decoration-dashed underline-offset-4">
+                      Account Equity
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent className="max-w-[300px]">
+                    Balance + Unrealized PNL + Margin Used (approximate account value if all
+                    positions were closed)
+                  </TooltipContent>
+                </Tooltip>
+              }
+              isLoading={isLoading}
+              value={
+                <p className="text-foreground-secondary text-left">
+                  {formatCurrency(accountValue)}
+                </p>
+              }
+            />
+          </div>
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   )
 }
 
-const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
+const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: PerpsTier }) => {
   const userAddress = useHyperliquidAddressWithFallback()
+  const authToken = useAccountStore((s) => s.authToken)
 
   const perpsPortfolioQuery = useQuery({
     queryKey: [
@@ -335,7 +375,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
   })
 
   const relevantDataSet = useMemo(() => {
-    if (!perpsPortfolioQuery.data) {
+    if (!perpsPortfolioQuery.data || !authToken) {
       return
     }
 
@@ -353,7 +393,7 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
     }
 
     return perpsPortfolioQuery.data[7][1]
-  }, [selectedChartTier, perpsPortfolioQuery.data])
+  }, [selectedChartTier, perpsPortfolioQuery.data, authToken])
 
   const formattedData = useMemo(() => {
     return (
@@ -445,105 +485,67 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: Tier }) => {
   }, [perpsPortfolioQuery.data])
 
   return (
-    <div>
-      <div className="mb-5 flex justify-between">
-        <h2 className="text-sm font-medium">PNL Chart</h2>
-        <Dialog>
-          <DialogTrigger asChild>
-            <button className="text-foreground-tertiary hover:text-foreground cursor-pointer">
-              <CalendarIcon className="size-4" />
-            </button>
-          </DialogTrigger>
-          <DialogContent className="max-w-[669px]">
-            <DialogTitle className="sr-only">PnL Calendar</DialogTitle>
-            <CustomCalendar
-              events={dailyPnlMap}
-              monthStreak={monthStreaks}
-              firstMonth={firstMonth}
-              lastMonth={lastMonth}
+    <Card>
+      <CardContent className="flex h-[314px] flex-col gap-5 p-0!">
+        <div className="flex items-center justify-between px-4 pt-4">
+          <p className="font-medium">PnL Chart</p>
+
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-4!">
+                <CalendarIcon size={16} className="stroke-foreground-tertiary" />
+              </Button>
+            </DialogTrigger>
+
+            <DialogContent className="h-[604px] max-w-[669px]">
+              <DialogTitle className="sr-only">PnL Calendar</DialogTitle>
+              <CustomCalendar
+                events={dailyPnlMap}
+                monthStreak={monthStreaks}
+                firstMonth={firstMonth}
+                lastMonth={lastMonth}
+              />
+            </DialogContent>
+          </Dialog>
+        </div>
+        <div className="flex h-full min-h-0 min-w-0 flex-1">
+          {perpsPortfolioQuery.isLoading ? (
+            <Loader contained />
+          ) : (
+            <GreenRedChart
+              data={[{ data: formattedData.map((d) => ({ x: d.timestamp, y: d.value })) }]}
+              axes={false}
+              zoom={false}
             />
-          </DialogContent>
-        </Dialog>
-      </div>
-      <PnlChart data={formattedData} />
-    </div>
+          )}
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 
-const Content = () => {
-  const userAddress = useHyperliquidAddressWithFallback()
+const Content = ({ selectedTab }: { selectedTab?: "Stats" | "Tables" }) => {
   const isDesktop = useIsDesktop()
 
   const userFills = useHyperliquidStore((state) => state.userFills)
 
-  if (isDesktop) {
-    return (
-      <>
-        <div className="grid h-[344px] grid-cols-3 gap-2">
-          {/* <div className="col-span-3 flex justify-end gap-4">
-          {chartTiers.map((tier) => (
-            <button
-              key={tier}
-              className={cn(
-                "text-sm uppercase",
-                selectedChartTier !== tier && "text-foreground-tertiary cursor-pointer"
-              )}
-              onClick={() => setSelectedChartTier(tier)}
-            >
-              {tier}
-            </button>
-          ))}
-          </div> 
-    */}
-          <Card className="relative p-4">
-            <Performance selectedChartTier={"max"} />
-          </Card>
-
-          {/* <PositionBias address={userAddress} /> */}
-
-          <Card className="p-4">
-            <PerpsMetrics selectedChartTier={"max"} />
-          </Card>
-
-          {/* TODO: this should be wrapped in a card for better composition. same for mobile variant bellow */}
-          {/* Performance card composition is also weird due to the gradient and relative positioning */}
-          {/* <Card className="flex flex-col p-4">
-          <h2 className="mb-5 text-sm font-medium">Portfolio</h2>
-        </Card> */}
-          <TopTradedAssetsHyperliquid fills={userFills?.fills ?? []} />
-        </div>
-
-        <AccountTable />
-      </>
-    )
-  }
-
   return (
     <>
-      <Carousel opts={{ loop: true }}>
-        <CarouselContent className="h-[344px] px-3">
-          <CarouselItem>
-            <Card className="relative h-full p-4">
-              <Performance selectedChartTier={"max"} />
-            </Card>
-          </CarouselItem>
-          <CarouselItem>
-            <Card className="h-full p-4">
-              <PerpsMetrics selectedChartTier={"max"} />
-            </Card>
-          </CarouselItem>
-          <CarouselItem>
-            <TopTradedAssets traderAddress={userAddress} protocol={PerpsProtocolKeys.HYPERLIQUID} />
-          </CarouselItem>
-        </CarouselContent>
-        <CarouselFooter />
-      </Carousel>
+      {(isDesktop || selectedTab === "Stats") && (
+        <div className="grid w-full grid-cols-1 gap-2 p-2 lg:grid-cols-3 lg:p-0">
+          <Performance selectedChartTier={"max"} />
 
-      <AccountTable />
+          <PerpsMetrics selectedChartTier={"max"} />
+
+          <TopTradedAssetsHyperliquid fills={userFills?.fills ?? []} />
+        </div>
+      )}
+
+      {(isDesktop || selectedTab === "Tables") && <AccountTable />}
     </>
   )
 }
 
-export default function PerpsPortfolio() {
-  return <Content />
+export default function PerpsPortfolio({ selectedTab }: { selectedTab?: "Stats" | "Tables" }) {
+  return <Content selectedTab={selectedTab} />
 }

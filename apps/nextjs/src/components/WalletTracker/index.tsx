@@ -46,6 +46,7 @@ import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { exportWallets } from "~/app/traders/favorites/utils"
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Badge } from "../ui/Badge"
 import { Dialog, DialogTrigger } from "../ui/Dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/Popover"
@@ -59,7 +60,11 @@ export const WalletTrackerWidget = () => {
   const showWalletTracker = useSettingsStore((s) => s.walletTracker)
   const setShowWalletTracker = useSettingsStore((s) => s.actions.setShowWalletTracker)
 
-  return showWalletTracker ? <WalletTracker onClose={() => setShowWalletTracker(false)} /> : null
+  const isDesktop = useIsDesktop()
+
+  return showWalletTracker && isDesktop ? (
+    <WalletTracker onClose={() => setShowWalletTracker(false)} />
+  ) : null
 }
 
 export const WalletTrackerInline = () => {

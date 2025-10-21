@@ -15,3 +15,6 @@ export const hyperLiquidTierLabelMap = {
   [HyperLiquidTier.PERP_MONTH]: "Month",
   [HyperLiquidTier.PERP_ALL_TIME]: "All Time",
 }
+
+export const chartTiers = ["1d", "7d", "30d", "max"] as const
+export type PerpsTier = (typeof chartTiers)[number]

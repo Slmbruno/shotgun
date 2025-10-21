@@ -25,8 +25,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <div
           className={cn(
-            "relative mt-[calc(var(--spacing-mobile-header))] h-[calc(100vh-(var(--spacing-mobile-header)))] overflow-auto",
-            "lg:mt-[calc(var(--spacing-header)+var(--spacing-watchlist-bar))] lg:h-[calc(100vh-(var(--spacing-footer))-var(--spacing-header)-var(--spacing-watchlist-bar)))]"
+            "relative mt-[calc(var(--spacing-mobile-header))] h-[calc(100dvh-(var(--spacing-mobile-header)))] overflow-auto",
+            "lg:mt-[calc(var(--spacing-header)+var(--spacing-watchlist-bar))] lg:h-[calc(100dvh-(var(--spacing-footer))-var(--spacing-header)-var(--spacing-watchlist-bar)))]"
           )}
         >
           <PnlTrackerWidget />

@@ -17,6 +17,7 @@ import {
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
+import { Image } from "~/components/ui"
 
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 import { cn } from "@shotgun/utils"
@@ -330,84 +331,87 @@ const Header = () => {
   }
 
   return (
-    <div className="bg-background fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-4 py-3">
-      <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetTrigger className="grid place-content-center p-1">
-          <Menu className="size-4" />
-        </SheetTrigger>
+    <div className="bg-background fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-3 py-3">
+      <div className="flex flex-row items-center gap-2">
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger className="grid place-content-center p-1">
+            <Menu className="size-4" />
+          </SheetTrigger>
 
-        <SheetContent side="left" className="flex h-full w-80! flex-col">
-          <SheetHeader>
-            <SheetTitle>
-              <ShotgunLogo />
-            </SheetTitle>
-          </SheetHeader>
+          <SheetContent side="left" className="flex h-full w-80! flex-col">
+            <SheetHeader>
+              <SheetTitle>
+                <ShotgunLogo />
+              </SheetTitle>
+            </SheetHeader>
 
-          <div className="custom-scrollbar flex flex-1 flex-col overflow-auto p-2">
-            <Link
-              href="/trade/spot"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "trade" })}
-            >
-              Trade
-            </Link>
-            <Link
-              href="/traders"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "traders" })}
-            >
-              Top Traders
-            </Link>
-            <Link
-              href="/trenches"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "trenches" })}
-            >
-              Trenches
-            </Link>
-            <Link
-              href="/trending"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "trending" })}
-            >
-              Trending
-            </Link>
-            <Link
-              href="/portfolio"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "portfolio" })}
-            >
-              Portfolio
-            </Link>
-            <Link
-              href="/rewards"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "rewards" })}
-            >
-              Rewards
-            </Link>
-            <Link
-              href="/swap"
-              onClick={() => setIsOpen(false)}
-              className={cn("px-3 py-2", { "text-primary!": startPath === "swap" })}
-            >
-              Swap
-            </Link>
-          </div>
+            <div className="custom-scrollbar flex flex-1 flex-col overflow-auto p-2">
+              <Link
+                href="/trade/spot"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "trade" })}
+              >
+                Trade
+              </Link>
+              <Link
+                href="/traders"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "traders" })}
+              >
+                Top Traders
+              </Link>
+              <Link
+                href="/trenches"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "trenches" })}
+              >
+                Trenches
+              </Link>
+              <Link
+                href="/trending"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "trending" })}
+              >
+                Trending
+              </Link>
+              <Link
+                href="/portfolio"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "portfolio" })}
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="/rewards"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "rewards" })}
+              >
+                Rewards
+              </Link>
+              <Link
+                href="/swap"
+                onClick={() => setIsOpen(false)}
+                className={cn("px-3 py-2", { "text-primary!": startPath === "swap" })}
+              >
+                Swap
+              </Link>
+            </div>
 
-          <div className="custom-scrollbar mt-auto flex flex-col overflow-auto border-t p-2">
-            {bottomNavItems.map((item, idx) => (
-              <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
-            ))}
-          </div>
-        </SheetContent>
-      </Sheet>
+            <div className="custom-scrollbar mt-auto flex flex-col overflow-auto border-t p-2">
+              {bottomNavItems.map((item, idx) => (
+                <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
+              ))}
+            </div>
+          </SheetContent>
+        </Sheet>
+        <Image alt="shotgun.fun-logo" src="brand/logo/green_logo.svg" height={24} width={24} />
+      </div>
 
       <div className="absolute-center text-base">
         <WalletsDropdown perps />
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1">
         <SearchBar />
 
         <CountdownTimer />

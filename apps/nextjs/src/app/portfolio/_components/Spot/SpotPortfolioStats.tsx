@@ -2,7 +2,9 @@ import React from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 
+import { StatsRow } from "~/app/portfolio/_components/StatsRow"
 import { Card, CardContent } from "~/components/Card"
+import NoDataOverlay from "~/components/NoDataOverlay"
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
@@ -10,23 +12,7 @@ import { Badge } from "~/components/ui/Badge"
 import { PortfolioSummary } from "@shotgun/types/portfolio"
 import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
-
-interface StatsRowProps {
-  label: string
-  value: React.ReactNode
-  isLoading: boolean
-}
-
-// TODO: use in similar components
-export const StatsRow = ({ label, value, isLoading }: StatsRowProps) => {
-  return (
-    <div className="flex flex-col gap-1">
-      <p className="text-foreground-tertiary text-xs">{label}</p>
-
-      {isLoading ? <Skeleton className="flex h-4 w-32" /> : value}
-    </div>
-  )
-}
+import { useAccountStore } from "@shotgun/zustand"
 
 const SpotPortfolioStats = ({
   summary,
@@ -35,23 +21,20 @@ const SpotPortfolioStats = ({
   summary?: PortfolioSummary
   isLoading: boolean
 }) => {
+  const authToken = useAccountStore((s) => s.authToken)
   const { formatCurrency } = useCurrencyFormatter()
+  const roi = Number(summary?.roi)
+
+  isLoading = isLoading || !authToken
 
   return (
-    <Card className="size-full">
+    <Card className="h-[306px] w-full lg:h-full">
       <CardContent className="size-full">
-        {/* <div
-          className={cn("absolute -top-px left-6 z-20 h-0.5 w-1/3", {
-            "bg-[linear-gradient(90deg,rgba(43,129,79,0)_0%,rgba(43,129,79,0.5)_50.5%,rgba(43,129,79,0)_100%)]":
-              Number(summary?.roi) > 0,
-            "bg-[linear-gradient(90deg,rgba(255,0,0,0)_0%,rgba(255,0,0,0.5)_50.5%,rgba(255,0,0,0)_100%)]":
-              Number(summary?.roi) < 0,
-          })}
-        /> */}
+        {isLoading && <NoDataOverlay />}
         <div
           className={cn("absolute -top-1/3 -left-1/4 h-2/3 w-3/4 blur-[90px]", {
-            "bg-positive/15": Number(summary?.roi) > 0,
-            "bg-destructive/15": Number(summary?.roi) < 0,
+            "bg-positive/15": roi > 0,
+            "bg-destructive/15": roi < 0,
           })}
         />
 
@@ -74,9 +57,9 @@ const SpotPortfolioStats = ({
             <Badge
               size="sm"
               className="w-fit text-base font-semibold"
-              variant={Number(summary?.roi) < 0 ? "destructive" : "positive"}
+              variant={roi < 0 ? "destructive" : roi > 0 ? "positive" : "secondary"}
             >
-              ROI: <Cell value={summary?.roi} percentage signed decimals={2} />
+              ROI: <Cell value={roi} percentage signed decimals={2} />
             </Badge>
           </div>
         </div>

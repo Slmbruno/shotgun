@@ -20,13 +20,17 @@ import { cn } from "@shotgun/utils"
 import { formatAmount, formatPercentage } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/Tooltip"
 
 export const PnlTrackerWidget = () => {
   const showPnLTracker = useSettingsStore((s) => s.pnlTracker)
   const setShowPnLTracker = useSettingsStore((s) => s.actions.setShowPnLTracker)
 
-  return showPnLTracker ? <PnLTracker onClose={() => setShowPnLTracker(false)} /> : null
+  const isDesktop = useIsDesktop()
+  return showPnLTracker && isDesktop ? (
+    <PnLTracker onClose={() => setShowPnLTracker(false)} />
+  ) : null
 }
 
 const Panel = ({

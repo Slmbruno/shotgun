@@ -5,6 +5,7 @@ import useAggregatedTimeseries from "../../_hooks/useAggregatedTimeseries"
 import usePnlMetrics from "../../_hooks/usePnlMetrics"
 import useSpotPortfolioTimeseriesQuery from "../../_hooks/useSpotPortfolioTimeseriesQuery"
 
+import { CustomCalendar } from "~/app/portfolio/_components/PerpsPortfolio"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Card, CardContent } from "~/components/Card"
 import GreenRedChart from "~/components/GreenRedChart"
@@ -13,8 +14,6 @@ import { Button } from "~/components/ui"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "~/components/ui/Dialog"
 
 import { mapTimeSeriesData } from "@shotgun/utils/timeSeries"
-
-import { CustomCalendar } from "../PerpsPortfolio"
 
 const PnlChart = ({ selectedWallets }: { selectedWallets: string[] }) => {
   const { spotWallets } = useWalletDataClient()
@@ -41,7 +40,7 @@ const PnlChart = ({ selectedWallets }: { selectedWallets: string[] }) => {
 
   return (
     <Card>
-      <CardContent className="flex h-full flex-col gap-5 p-0!">
+      <CardContent className="flex h-[306px] flex-col gap-5 p-0! lg:h-full">
         <div className="flex items-center justify-between px-4 pt-4">
           <p className="font-medium">PnL Chart</p>
 

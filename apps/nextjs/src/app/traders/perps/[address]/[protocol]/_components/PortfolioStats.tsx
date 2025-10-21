@@ -9,8 +9,6 @@ import { useWalletDataClient } from "~/app/trade/spot/_components/useWalletData"
 import { Card, CardContent } from "~/components/Card"
 import { Image, Separator, Skeleton } from "~/components/ui"
 
-import { CHAINS } from "@shotgun/constants/chains"
-import { ChainKeys } from "@shotgun/types/chains"
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
 import { formatAmount } from "@shotgun/utils/format"
 
@@ -146,17 +144,6 @@ const PortfolioStats = ({ selectedWallets }: Props) => {
                 <p>by Pulsar Finance</p>
                 <ArrowUpRight className="size-3" />
               </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <Image
-                alt=""
-                key={ChainKeys.SOLANA}
-                width={16}
-                height={16}
-                src={CHAINS[ChainKeys.SOLANA]?.image}
-                className="size-4 shrink-0 rounded-full"
-              />
             </div>
           </div>
         </div>

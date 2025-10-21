@@ -19,13 +19,18 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { TrenchesWebSocketClientProvider } from "../useTrenchesWebSocket"
 
 export const TrenchesWidget = () => {
   const showTrenches = useSettingsStore((s) => s.trenches)
   const setShowTrenches = useSettingsStore((s) => s.actions.setShowTrenches)
 
-  return showTrenches ? <TrenchesWidgetInner onClose={() => setShowTrenches(false)} /> : null
+  const isDesktop = useIsDesktop()
+
+  return showTrenches && isDesktop ? (
+    <TrenchesWidgetInner onClose={() => setShowTrenches(false)} />
+  ) : null
 }
 
 export const TrenchesWidgetInline = () => {

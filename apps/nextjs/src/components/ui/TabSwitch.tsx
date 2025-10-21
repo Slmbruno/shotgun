@@ -41,7 +41,7 @@ const TabSwitch = <T extends string>({
         "border-input relative flex gap-1 border text-center",
         {
           "h-7 rounded-md": size === "sm",
-          "h-9 rounded-md p-[3px]": size === "md",
+          "h-9 rounded-md p-1": size === "md",
           "h-10 rounded-[10px]": size === "lg",
         },
         className
@@ -58,7 +58,7 @@ const TabSwitch = <T extends string>({
           className={cn(
             "relative grid w-full place-content-center text-xs whitespace-nowrap transition lg:text-sm",
             activeTab === tab.value
-              ? "text-foreground font-semibold"
+              ? "text-background font-semibold"
               : "text-foreground-secondary hover:bg-accent",
             {
               "rounded-md px-1": size === "sm",
@@ -94,15 +94,12 @@ const TabSwitch = <T extends string>({
             <motion.span
               layoutId={`pill-tab-${role}`}
               transition={{ type: "spring", duration: 0.3 }}
-              className={cn(
-                "bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors",
-                {
-                  "bg-positive/10":
-                    variant === "buy-sell" && (activeTab === "buy" || activeTab === "long"),
-                  "bg-destructive/10":
-                    variant === "buy-sell" && (activeTab === "sell" || activeTab === "short"),
-                }
-              )}
+              className={cn("bg-primary absolute inset-0 z-0 rounded-xs transition-colors", {
+                "bg-positive/10":
+                  variant === "buy-sell" && (activeTab === "buy" || activeTab === "long"),
+                "bg-destructive/10":
+                  variant === "buy-sell" && (activeTab === "sell" || activeTab === "short"),
+              })}
             />
           )}
         </button>

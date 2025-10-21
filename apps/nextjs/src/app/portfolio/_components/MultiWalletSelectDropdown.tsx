@@ -39,12 +39,7 @@ const WalletMultiSelectDropdown = ({
         <ChevronDown className="stroke-muted-foreground size-4 transition-transform duration-200 data-[state=open]:rotate-180" />
       </PopoverTrigger>
 
-      <PopoverContent
-        className="ml-[20%] w-72 md:max-w-[280px] lg:ml-0"
-        side="bottom"
-        sideOffset={4}
-        align="end"
-      >
+      <PopoverContent className="w-72 md:max-w-[280px]" side="bottom" align="end">
         {wallets.map((entry) => (
           <div key={entry} className={cn("flex w-full items-center justify-between px-4 py-3")}>
             <div className="flex items-center">

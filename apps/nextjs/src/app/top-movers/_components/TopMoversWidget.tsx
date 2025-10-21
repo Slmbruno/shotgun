@@ -21,11 +21,17 @@ import { MarketCapTier } from "@shotgun/types/top-movers"
 import { useSettingsStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
 export const TopMoversWidget = () => {
   const showTopMovers = useSettingsStore((s) => s.topMovers)
   const setShowTopMovers = useSettingsStore((s) => s.actions.setShowTopMovers)
 
-  return showTopMovers ? <TopMoversWidgetInner onClose={() => setShowTopMovers(false)} /> : null
+  const isDesktop = useIsDesktop()
+
+  return showTopMovers && isDesktop ? (
+    <TopMoversWidgetInner onClose={() => setShowTopMovers(false)} />
+  ) : null
 }
 
 export const TopMoversWidgetInline = () => {

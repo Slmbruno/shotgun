@@ -4,11 +4,19 @@ import * as hl from "@nktkas/hyperliquid"
 import { fetchTokensMetadata } from "node_modules/@shotgun/hooks/src/perps/hyperliquid/useHyperliquidQuery/fetchTokensMetadata"
 
 import { Card, CardContent } from "~/components/Card"
-import Loader from "~/components/Loader"
-import { Image } from "~/components/ui"
+import NoDataOverlay from "~/components/NoDataOverlay"
+import { Image, Skeleton } from "~/components/ui"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "~/components/ui/Select"
 
-import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 
+import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { perpsApiBaseUrl } from "~/constants"
 
 type Props = {
@@ -16,10 +24,14 @@ type Props = {
 }
 
 const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
+  const [sortMode, setSortMode] = useState<"Trades" | "PNL">("Trades")
+  const webData2 = useHyperliquidStore((state) => state.webData2)
+  const authToken = useAccountStore((s) => s.authToken)
   const [data, setData] = useState<
     {
       token_denom: string
       trade_count: number
+      total_pnl: number
       token: {
         name: string
         denom: string
@@ -28,10 +40,17 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
     }[]
   >([])
   const [isLoading, setIsLoading] = useState(true)
+  const [hasInitialDataLoaded, setHasLoadedInitialData] = useState(false)
 
   useEffect(() => {
-    async function getAssetPos() {
+    if (!authToken) {
+      setData([])
       setIsLoading(true)
+      return
+    }
+
+    async function getAssetPos() {
+      if (!hasInitialDataLoaded) setIsLoading(true)
 
       const fillsByCoin: Record<string, hl.Fill[]> = {}
 
@@ -41,16 +60,34 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
 
       const tokensMetadata = await fetchTokensMetadata(perpsApiBaseUrl, Object.keys(fillsByCoin))
 
-      setData(
-        Object.entries(fillsByCoin).map(([coin, fills]) => {
+      const assetData = Object.entries(fillsByCoin)
+        .map(([coin, fills]) => {
+          const total_unrealized_pnl =
+            webData2?.clearinghouseState.assetPositions
+              .filter((p) => p.position.coin === coin)
+              .reduce((sum, p) => sum + Number(p.position.unrealizedPnl), 0) ?? 0
+
           return {
             token_denom: coin,
             trade_count: fills.length,
+            total_pnl:
+              fills.reduce((sum, f) => sum + Number(f.closedPnl), 0) + total_unrealized_pnl,
             token: tokensMetadata[coin] ?? null,
           }
         })
-      )
-      setIsLoading(false)
+        .sort((a, b) => {
+          if (sortMode === "Trades") {
+            return b.trade_count - a.trade_count
+          } else {
+            return b.total_pnl - a.total_pnl
+          }
+        })
+
+      setData(assetData)
+      if (!hasInitialDataLoaded) {
+        setIsLoading(false)
+        setHasLoadedInitialData(true)
+      }
     }
 
     if (fills.length > 0) {
@@ -59,73 +96,111 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
       setData([])
       setIsLoading(false)
     }
-  }, [fills])
+  }, [fills, sortMode, webData2, hasInitialDataLoaded, authToken])
 
   return (
-    <Card className="size-full">
+    <Card className="h-[314px] w-full">
       <CardContent className="flex size-full flex-col">
-        <div className="mb-3 flex items-center justify-between gap-1">
+        <div className="flex items-center justify-between gap-1">
           <h1 className="text-center text-base font-medium">Top Traded Assets</h1>
+          <Select
+            value={sortMode}
+            onValueChange={(value) => setSortMode(value as "Trades" | "PNL")}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Trades">Trades</SelectItem>
+              <SelectItem value="PNL">PNL</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         {isLoading ? (
-          <div className="flex size-full items-center justify-center">
-            <Loader contained />
-          </div>
-        ) : (
-          <div className="flex flex-col gap-5">
-            {data.map((asset, index) => {
-              const widthPercentage = (asset.trade_count / fills.length) * 100
+          <>
+            <NoDataOverlay />
+            <div className="flex flex-col">
+              <div className="mt-12 mb-5 flex flex-col gap-1.5 lg:mt-2 lg:mb-16">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Skeleton className="size-5 rounded-full" />
+                    <Skeleton className="h-6 w-20" />
+                  </div>
+                  <Skeleton className="h-4 w-16" />
+                </div>
+                <Skeleton className="h-0.5 w-full rounded-full" />
+              </div>
 
-              return (
+              <div className="flex flex-col gap-2.5">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <div key={index} className="flex flex-col gap-1.5">
+                    <div className="flex items-center justify-between">
+                      <Skeleton className="h-4 w-16" />
+                      <Skeleton className="h-3 w-12" />
+                    </div>
+                    <Skeleton className="h-0.5 w-full rounded-full" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-col">
+            {data[0] && (
+              <div className="mt-12 mb-5 flex flex-col gap-1.5 lg:mt-2 lg:mb-16">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Image
+                      src={data[0].token?.image ?? undefined}
+                      alt="Bull"
+                      width={20}
+                      height={20}
+                      className="size-5 rounded-full border"
+                    />
+                    <p className="text-xl font-semibold capitalize">{data[0].token_denom}</p>
+                  </div>
+
+                  <p className="text-base font-semibold">
+                    {sortMode === "Trades"
+                      ? `${data[0].trade_count} Trades`
+                      : `$${data[0].total_pnl.toFixed(2)} PNL`}
+                  </p>
+                </div>
+
+                <div className="bg-input flex h-0.5 w-full shrink-0 rounded-full">
+                  <div
+                    className={`h-full rounded-l-full ${sortMode === "PNL" && data[0].total_pnl < 0 ? "bg-destructive" : "bg-primary"} bg-[linear-gradient(270deg,rgba(7,8,8,0.0001)0%,rgba(7,8,8,0.4)100%)]`}
+                    style={{ width: `${(data[0].trade_count / fills.length) * 100}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-col gap-2.5">
+              {data.slice(1, 5).map((asset, index) => (
                 <div key={index} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      {index === 0 && (
-                        <Image
-                          src={asset.token?.image ?? undefined}
-                          alt="Bull"
-                          width={20}
-                          height={20}
-                          className="size-5 rounded-full border"
-                        />
-                      )}
-                      <p
-                        className={cn(
-                          "capitalize",
-                          index === 0
-                            ? "text-xl font-semibold"
-                            : "text-foreground-tertiary font-medium"
-                        )}
-                      >
-                        {asset.token_denom}
-                      </p>
-                    </div>
+                    <p className="text-foreground-tertiary text-sm font-medium capitalize">
+                      {asset.token_denom}
+                    </p>
 
-                    <p
-                      className={cn(
-                        "",
-                        index === 0
-                          ? "text-base font-semibold"
-                          : "text-foreground-tertiary text-xs font-medium"
-                      )}
-                    >
-                      {asset.trade_count} Trades
+                    <p className="text-foreground-tertiary text-xs font-medium">
+                      {sortMode === "Trades"
+                        ? `${asset.trade_count} Trades`
+                        : `$${asset.total_pnl.toFixed(2)} PNL`}
                     </p>
                   </div>
 
                   <div className="bg-input flex h-0.5 w-full shrink-0 rounded-full">
                     <div
-                      className={cn(
-                        "h-full rounded-l-full",
-                        index === 0 ? "bg-primary" : "bg-foreground-tertiary"
-                      )}
-                      style={{ width: `${widthPercentage > 0 ? widthPercentage : 0}%` }}
+                      className="bg-foreground-secondary h-full rounded-l-full"
+                      style={{ width: `${(asset.trade_count / fills.length) * 100}%` }}
                     />
                   </div>
                 </div>
-              )
-            })}
+              ))}
+            </div>
           </div>
         )}
       </CardContent>

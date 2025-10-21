@@ -16,6 +16,7 @@ import MainTab from "~/components/MainTab"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
+import { cn } from "@shotgun/utils"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
 import { subscriptionClient } from "~/app/trade/perps/utils"
@@ -124,7 +125,12 @@ const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void
   if (!accountQuery.data) {
     //todo: check if this is necessary
     return (
-      <div className="mt-6 flex items-center justify-center">
+      <div
+        className={cn(
+          "flex h-full flex-1 items-center justify-center",
+          "lg:mt-6 lg:h-auto lg:flex-initial"
+        )}
+      >
         <div className="text-center">
           <p className="mb-4">Please connect your wallet to start trading</p>
           <LoginDialog />

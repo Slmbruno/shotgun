@@ -11,14 +11,17 @@ import useAggregatedPortfolioData from "~/app/portfolio/_hooks/useAggregatedPort
 import TradeBar from "~/app/_trending/_components/TradeBar"
 import CloseAccountsButton from "~/app/portfolio/_components/CloseAccountsButton"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
+import LoginDialog from "~/components/LoginDialog"
 import MainTab from "~/components/MainTab"
 import { Input } from "~/components/ui"
 import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
+import { useAccountStore } from "@shotgun/zustand"
 import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import TokenHoldingsTable from "./TokenHoldingsTable"
 import TokenPerformanceTable from "./TokenPerformanceTable"
 import TraderActivityTable from "./TraderActivityTable"
@@ -44,10 +47,12 @@ const SpotTraderTabs = ({
   })
 
   const pathname = usePathname()
+  const isDesktop = useIsDesktop()
   const isPortfolio = pathname.includes("portfolio")
 
   const { spotWallets } = useWalletDataClient()
   const walletData = useSpotWalletData(walletAddresses)
+  const authToken = useAccountStore((s) => s.authToken)
   const aggregatedWalletData = useAggregatedPortfolioData(walletAddresses)
 
   const dataToUse = useMemo(() => {
@@ -58,6 +63,22 @@ const SpotTraderTabs = ({
     !pathname.includes("portfolio") &&
     spotWallets.every((wallet) => !walletAddresses.includes(wallet.address))
 
+  if (!authToken) {
+    return (
+      <div
+        className={cn(
+          "flex h-full flex-1 items-center justify-center",
+          "lg:mt-6 lg:h-auto lg:flex-initial"
+        )}
+      >
+        <div className="text-center">
+          <p className="mb-4">Please connect your wallet to start trading</p>
+          <LoginDialog />
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col lg:min-h-[400px]", className)}>
       <div className="flex flex-col items-center justify-between lg:mb-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
@@ -65,7 +86,10 @@ const SpotTraderTabs = ({
           role="spot-trader-tab"
           className="scrollbar-hide w-full overflow-scroll border-b lg:w-fit lg:overflow-hidden lg:border-b-0"
           activeTab={tab}
-          tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
+          tabs={tabs.map((tab) => ({
+            value: tab,
+            label: isDesktop ? tab : tab.split(" ")[1],
+          }))}
           onChange={async (tab) => {
             await setParams({ tab, page: 0, pageSize: 20, sortDir: SortDir.DESC })
           }}

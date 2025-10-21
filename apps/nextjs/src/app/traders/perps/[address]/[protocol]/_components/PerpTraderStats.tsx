@@ -10,7 +10,7 @@ import {
   useHyperliquidTimeSeriesQuery,
 } from "@shotgun/hooks/perps/hyperliquid"
 
-import { StatsRow } from "~/app/portfolio/_components/Spot/SpotPortfolioStats"
+import { StatsRow } from "~/app/portfolio/_components/StatsRow"
 import { Card, CardContent } from "~/components/Card"
 import { Cell } from "~/components/tableCells"
 import { Separator, Skeleton } from "~/components/ui"
