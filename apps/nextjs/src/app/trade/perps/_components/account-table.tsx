@@ -1,6 +1,4 @@
-// we extracted this to a hook just to be able to get the type
-
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useMemo, useState } from "react"
 import * as hl from "@nktkas/hyperliquid"
 
 import { useHyperliquidAddressWithFallback } from "../_hooks"
@@ -18,8 +16,6 @@ import { TableWrapper } from "~/components/ui/Table"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 import { cn } from "@shotgun/utils"
 
-import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { subscriptionClient } from "~/app/trade/perps/utils"
 import { apiBaseUrl } from "~/constants"
 
 // maybe its better to explicity define the type
@@ -87,38 +83,19 @@ const tableTabs = [
 ] as const
 type TableTab = (typeof tableTabs)[number]["key"]
 
-const AccountTable = ({ onAssetClick }: { onAssetClick?: (asset: string) => void }) => {
+type AccountTableProps = {
+  webData2?: hl.WsWebData2 | null
+  userFills?: hl.WsUserFills | null
+  userFundings?: hl.WsUserFundings | null
+  onAssetClick?: (asset: string) => void
+}
+
+const AccountTable = ({ webData2, userFills, userFundings, onAssetClick }: AccountTableProps) => {
   const [activeTableTab, setActiveTableTab] = useState<TableTab>(tableTabs[0].key)
 
-  const userFills = useHyperliquidStore((state) => state.userFills)
-  const userFundings = useHyperliquidStore((state) => state.userFundings)
-  const setUserFills = useHyperliquidStore((state) => state.actions.setUserFills)
-  const setUserFundings = useHyperliquidStore((state) => state.actions.setUserFundings)
-
-  const accountQuery = useGetUserAccountQuery(apiBaseUrl)
   const userAddress = useHyperliquidAddressWithFallback()
 
-  const webData2 = useHyperliquidStore((state) => state.webData2)
-
-  useEffect(() => {
-    const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
-      setUserFills(data)
-    })
-
-    return () => {
-      void sub.then((sub) => sub.unsubscribe())
-    }
-  }, [setUserFills, userAddress])
-
-  useEffect(() => {
-    const sub = subscriptionClient.userFundings({ user: userAddress }, (data) => {
-      setUserFundings(data)
-    })
-
-    return () => {
-      void sub.then((sub) => sub.unsubscribe())
-    }
-  }, [setUserFundings, userAddress])
+  const accountQuery = useGetUserAccountQuery(apiBaseUrl)
 
   const computedPositions = useComputePositions(webData2)
 

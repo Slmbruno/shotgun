@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import { useQuery } from "@tanstack/react-query"
 import { format, formatDate, isToday } from "date-fns"
@@ -28,7 +28,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useHyperliquidStore } from "~/app/trade/perps/hyperliquid-store"
-import { infoClient } from "~/app/trade/perps/utils"
+import { infoClient, subscriptionClient } from "~/app/trade/perps/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const parseDate = (date: Date) => {
@@ -235,20 +235,26 @@ const Performance = ({ selectedChartTier }: { selectedChartTier: PerpsTier }) =>
 
   const pnl = !authToken ? 0 : Number(relevantDataSet?.pnlHistory.at(-1)?.[1] ?? 0)
 
-  const openPositionsEquity =
-    webData2?.clearinghouseState.assetPositions.reduce((acc, entry) => {
-      return acc + Number(entry.position.unrealizedPnl) + Number(entry.position.marginUsed)
-    }, 0) ?? 0
+  const { sumUnrealizedPNL, sumMarginUsed } = useMemo(() => {
+    const positions = webData2?.clearinghouseState.assetPositions ?? []
+    const unrealizedPNL = positions.reduce((acc, entry) => {
+      return acc + Number(entry.position.unrealizedPnl)
+    }, 0)
+    const marginUsed = positions.reduce((acc, entry) => {
+      return acc + Number(entry.position.marginUsed)
+    }, 0)
+    return { sumUnrealizedPNL: unrealizedPNL, sumMarginUsed: marginUsed }
+  }, [webData2?.clearinghouseState.assetPositions])
 
   // const limitOrdersEquity =
   // webData2?.openOrders.reduce((acc, entry) => {
   //   return acc + (entry.side === "B" ? Number(entry.sz) / Number(entry.limitPx) : 0)
   // }, 0) ?? 0
 
-  const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + openPositionsEquity
+  const accountValue = Number(webData2?.clearinghouseState.withdrawable ?? 0) + sumUnrealizedPNL
   const isLoading = !authToken || perpsPortfolioQuery.isLoading
 
-  const roi = isLoading ? 0 : (pnl / (accountValue - pnl)) * 100
+  const roi = isLoading || sumMarginUsed === 0 ? 0 : (sumUnrealizedPNL / sumMarginUsed) * 100
 
   const { longs, shorts } = useMemo(() => {
     const longs = userFills?.fills.filter((fill) => fill.side === "B").length ?? 0
@@ -527,7 +533,32 @@ const PerpsMetrics = ({ selectedChartTier }: { selectedChartTier: PerpsTier }) =
 const Content = ({ selectedTab }: { selectedTab?: "Stats" | "Tables" }) => {
   const isDesktop = useIsDesktop()
 
+  const webData2 = useHyperliquidStore((state) => state.webData2)
   const userFills = useHyperliquidStore((state) => state.userFills)
+  const userFundings = useHyperliquidStore((state) => state.userFundings)
+  const setUserFills = useHyperliquidStore((state) => state.actions.setUserFills)
+  const setUserFundings = useHyperliquidStore((state) => state.actions.setUserFundings)
+
+  const userAddress = useHyperliquidAddressWithFallback()
+  useEffect(() => {
+    const sub = subscriptionClient.userFills({ user: userAddress }, (data) => {
+      setUserFills(data)
+    })
+
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
+    }
+  }, [setUserFills, userAddress])
+
+  useEffect(() => {
+    const sub = subscriptionClient.userFundings({ user: userAddress }, (data) => {
+      setUserFundings(data)
+    })
+
+    return () => {
+      void sub.then((sub) => sub.unsubscribe())
+    }
+  }, [setUserFundings, userAddress])
 
   return (
     <>
@@ -541,7 +572,9 @@ const Content = ({ selectedTab }: { selectedTab?: "Stats" | "Tables" }) => {
         </div>
       )}
 
-      {(isDesktop || selectedTab === "Tables") && <AccountTable />}
+      {(isDesktop || selectedTab === "Tables") && (
+        <AccountTable webData2={webData2} userFills={userFills} userFundings={userFundings} />
+      )}
     </>
   )
 }

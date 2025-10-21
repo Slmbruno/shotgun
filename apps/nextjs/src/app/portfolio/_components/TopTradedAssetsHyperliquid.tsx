@@ -164,7 +164,7 @@ const TopTradedAssetsHyperliquid = ({ fills }: Props) => {
                   <p className="text-base font-semibold">
                     {sortMode === "Trades"
                       ? `${data[0].trade_count} Trades`
-                      : `$${data[0].total_pnl.toFixed(2)} PNL`}
+                      : `${data[0].total_pnl < 0 ? "-" : ""}$${Math.abs(data[0].total_pnl).toFixed(2)}`}
                   </p>
                 </div>
 
