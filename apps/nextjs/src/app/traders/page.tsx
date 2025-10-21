@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import { BarChartBig, LocateFixed } from "lucide-react"
 import { parseAsStringLiteral, useQueryStates } from "nuqs"
 
 import PerpsTraders from "./_components/PerpsTraders"
@@ -8,8 +9,7 @@ import SpotTraders from "./_components/SpotTraders"
 import FlashBuySheet from "./perps/_components/FlashBuySheet"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import MainTab from "~/components/MainTab"
-
-import { cn } from "@shotgun/utils"
+import BottomNavigation from "~/components/ui/BottomNavigation"
 
 const tabs = ["Spot", "Perps"]
 
@@ -35,27 +35,21 @@ const TradersPage = () => {
 
       {traderType === "Perps" ? <PerpsTraders /> : <SpotTraders />}
 
-      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            traderType === "Spot" && "text-primary"
-          )}
-          onClick={() => setParams({ traderType: "Spot" })}
-        >
-          Spot Traders
-        </button>
-
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            traderType === "Perps" && "text-primary"
-          )}
-          onClick={() => setParams({ traderType: "Perps" })}
-        >
-          Perps Traders
-        </button>
-      </div>
+      <BottomNavigation
+        activeItem={traderType === "Spot" ? "Spot Traders" : "Perps Traders"}
+        items={[
+          {
+            Icon: LocateFixed,
+            label: "Spot Traders",
+            onClick: () => void setParams({ traderType: "Spot" }),
+          },
+          {
+            Icon: BarChartBig,
+            label: "Perps Traders",
+            onClick: () => void setParams({ traderType: "Perps" }),
+          },
+        ]}
+      />
     </div>
   )
 }

@@ -81,7 +81,7 @@ const FiltersMenu = <T extends PerpsFilterKey | SpotFilterKey>({
   )
 
   return (
-    <Card title="Filters" className="flex min-h-0 flex-1 flex-col">
+    <Card title="Filters" className="lg:bg-card flex min-h-0 flex-1 flex-col bg-transparent">
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
           <div className="flex items-center gap-2">

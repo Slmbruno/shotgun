@@ -42,7 +42,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
   }, [amount])
 
   return (
-    <div className="flex h-7 items-center rounded-md border lg:h-9">
+    <div className="flex h-8 items-center rounded-md border lg:h-9">
       <div className="flex items-center gap-1 pl-2.5">
         <Zap size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
         <Tooltip>
@@ -67,7 +67,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
       </div>
 
       <>
-        <Separator orientation="vertical" className="bg-input h-7 lg:h-9" />
+        <Separator orientation="vertical" className="h-8 lg:h-9" />
 
         <div className="relative flex gap-0.5 p-px text-center lg:gap-px">
           {tabKeys.map((key, index) => (
@@ -82,7 +82,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                       : setTPreset(key as TPresetKey)
                   }}
                   className={cn(
-                    "relative grid size-6 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-8 lg:text-sm",
+                    "relative grid size-7 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-8 lg:text-sm",
                     activePreset === (key as TPresetKey)
                       ? "text-primary font-semibold"
                       : "text-foreground-tertiary hover:bg-accent"
@@ -94,7 +94,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                     <motion.span
                       layoutId={`pill-tab-${key}-${trenchType ?? "default"}`}
                       transition={{ type: "spring", duration: 0.3 }}
-                      className="bg-border-secondary absolute inset-0 z-0 rounded-xs transition-colors"
+                      className="bg-border-secondary absolute inset-0 z-0 rounded-sm transition-colors"
                     />
                   )}
                 </button>
@@ -132,7 +132,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
 
       {settings && (
         <>
-          <Separator orientation="vertical" className="bg-input h-7 lg:h-9" />
+          <Separator orientation="vertical" className="h-8 lg:h-9" />
 
           <TradePresetsDialog>
             <div className="grid size-[34px] place-content-center">

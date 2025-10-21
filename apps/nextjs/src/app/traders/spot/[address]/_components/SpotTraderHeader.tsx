@@ -1,25 +1,23 @@
 "use client"
 
 import React from "react"
-import { useParams, usePathname, useRouter } from "next/navigation"
-import { ArrowLeft, Edit, Share2 } from "lucide-react"
+import Link from "next/link"
+import { useParams, useRouter } from "next/navigation"
+import { ArrowLeft, Share2 } from "lucide-react"
 import XIcon from "public/socials/XIcon"
 
 import { useKolsDataQuery } from "@shotgun/hooks"
 import { useSpotPortfolioQuery } from "@shotgun/hooks/portfolio"
 
-import TradeBar from "~/app/_trending/_components/TradeBar"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import TraderHeader from "~/app/traders/_components/TraderHeader"
 import TraderOptions from "~/app/traders/_components/TraderOptions"
 import { FavoritesButton } from "~/app/traders/favorites/_components"
-import { FeatureEnabled } from "~/components/FeatureEnabled"
-import { Separator } from "~/components/ui"
+import { Button, Separator } from "~/components/ui"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TraderType } from "@shotgun/types"
 import { SpotProtocolKeys } from "@shotgun/types/protocols"
-import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -29,7 +27,6 @@ const SpotTraderHeader = () => {
   const { address } = useParams<{ address: string }>()
 
   const router = useRouter()
-  const pathname = usePathname()
   const isDesktop = useIsDesktop()
 
   const { spotWallets } = useWalletDataClient()
@@ -39,9 +36,6 @@ const SpotTraderHeader = () => {
     address,
     spotWallets.some((w) => w.address === address)
   )
-
-  const showTradeBar =
-    !pathname.includes("portfolio") && spotWallets.every((wallet) => wallet.address !== address)
 
   const { kols } = useKolsDataQuery(apiBaseUrl)
 
@@ -93,20 +87,6 @@ const SpotTraderHeader = () => {
             </TooltipContent>
           </Tooltip>
 
-          <FeatureEnabled featureFlag="DEV_ENV">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button>
-                  <Edit size={16} className="group-hover:stroke-text stroke-white/30" />
-                </button>
-              </TooltipTrigger>
-
-              <TooltipContent>
-                <p>Edit</p>
-              </TooltipContent>
-            </Tooltip>
-          </FeatureEnabled>
-
           {/* <TraderOptions /> */}
         </div>
 
@@ -122,8 +102,14 @@ const SpotTraderHeader = () => {
   }
 
   return (
-    <div className="flex justify-between px-3">
+    <div className="flex justify-between border-b p-3">
       <div className="flex items-center">
+        <Button variant="ghost" size="icon" asChild>
+          <Link href="/traders">
+            <ArrowLeft className="stroke-foreground-tertiary size-4" />
+          </Link>
+        </Button>
+
         <TraderHeader
           address={address}
           protocol={SpotProtocolKeys.SOLANA}
@@ -133,16 +119,41 @@ const SpotTraderHeader = () => {
 
         <TraderOptions />
       </div>
-      {showTradeBar && <TradeBar amountPresetKey={TPageKey.SPOT_ADDRESS} />}
 
-      {/* 
-      <FeatureEnabled featureFlag="QA_TESTING">
-        <CopyTradeSheet data={spotAddressStatsQuery.data}>
-          <button className="rounded-md border border-[#7C95F0] bg-[#7C95F0]/5 px-2 py-[5px] text-[#7C95F0] hover:bg-[#7C95F0]/10">
-            Copy Trader
-          </button>
-        </CopyTradeSheet>
-      </FeatureEnabled> */}
+      <div className="flex items-center">
+        <div className="grid size-8 place-content-center">
+          <FavoritesButton
+            size={16}
+            tableType="spot"
+            traderAddress={address}
+            type={TraderType.SPOT}
+            protocol={SpotProtocolKeys.SOLANA}
+          />
+        </div>
+
+        {kol && (
+          <a
+            href={`https://x.com/${kol.twitter}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grid size-8 place-content-center"
+          >
+            <XIcon className="fill-foreground-tertiary hover:fill-foreground size-4 rounded-full" />
+          </a>
+        )}
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="ghost" size="icon" onClick={() => copyClipboard(window.location.href)}>
+              <Share2 size={16} className="stroke-foreground-tertiary group-hover:stroke-text" />
+            </Button>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>Share</p>
+          </TooltipContent>
+        </Tooltip>
+      </div>
     </div>
   )
 }

@@ -27,10 +27,12 @@ const SpotTraderTabs = ({
   walletAddresses,
   tabs = ["Token Performance", "Trader Activity"],
   userHoldings = false,
+  className = "",
 }: {
   walletAddresses: string[]
   tabs?: readonly string[]
   userHoldings?: boolean
+  className?: string
 }) => {
   const [search, setSearch] = useState("")
 
@@ -41,12 +43,10 @@ const SpotTraderTabs = ({
     sortDir: parseAsStringLiteral(Object.values(SortDir)).withDefault(SortDir.DESC),
   })
 
-  const { spotWallets } = useWalletDataClient()
-
   const pathname = usePathname()
-
   const isPortfolio = pathname.includes("portfolio")
 
+  const { spotWallets } = useWalletDataClient()
   const walletData = useSpotWalletData(walletAddresses)
   const aggregatedWalletData = useAggregatedPortfolioData(walletAddresses)
 
@@ -54,27 +54,16 @@ const SpotTraderTabs = ({
     return isPortfolio ? aggregatedWalletData : walletData
   }, [isPortfolio, aggregatedWalletData, walletData])
 
-  const tableComponents = useMemo(
-    () => ({
-      "Token Holdings": (
-        <TokenHoldingsTable walletData={dataToUse} userHoldings={userHoldings} search={search} />
-      ),
-      "Token Performance": <TokenPerformanceTable walletData={dataToUse} search={search} />,
-      "Trader Activity": <TraderActivityTable traderAddresses={walletAddresses} search={search} />,
-    }),
-    [walletAddresses, dataToUse, userHoldings, search]
-  )
-
   const showTradeBar =
     !pathname.includes("portfolio") &&
     spotWallets.every((wallet) => !walletAddresses.includes(wallet.address))
 
   return (
-    <div className="flex min-h-[400px] flex-1 flex-col">
-      <div className="mb-3 hidden items-center justify-between lg:flex">
+    <div className={cn("flex min-h-0 flex-1 flex-col lg:min-h-[400px]", className)}>
+      <div className="flex flex-col items-center justify-between lg:mb-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
         <MainTab
           role="spot-trader-tab"
-          className="scrollbar-hide w-full overflow-scroll lg:w-fit lg:overflow-hidden"
+          className="scrollbar-hide w-full overflow-scroll border-b lg:w-fit lg:overflow-hidden lg:border-b-0"
           activeTab={tab}
           tabs={tabs.map((tab) => ({ value: tab, label: tab }))}
           onChange={async (tab) => {
@@ -82,12 +71,12 @@ const SpotTraderTabs = ({
           }}
         />
 
-        <div className="flex gap-2">
+        <div className="flex gap-2 p-3 lg:p-0">
           <Input
             prefix={<Search size={16} className="stroke-foreground-tertiary" />}
             placeholder="Search by token name or address"
             type="text"
-            className={showTradeBar ? "mr-4 w-[300px]" : "w-[300px]"}
+            className={cn("h-8 w-full lg:h-9 lg:w-[300px]", showTradeBar ? "mr-4" : "")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -98,29 +87,15 @@ const SpotTraderTabs = ({
         </div>
       </div>
 
-      <TableWrapper>{tableComponents[tab as keyof typeof tableComponents]}</TableWrapper>
-
-      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Token Performance" && "text-primary"
-          )}
-          onClick={() => setParams({ tab: "Token Performance" })}
-        >
-          Token Performance
-        </button>
-
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Trader Activity" && "text-primary"
-          )}
-          onClick={() => setParams({ tab: "Trader Activity" })}
-        >
-          Trader Activity
-        </button>
-      </div>
+      <TableWrapper>
+        {tab === "Token Holdings" ? (
+          <TokenHoldingsTable walletData={dataToUse} userHoldings={userHoldings} search={search} />
+        ) : tab === "Token Performance" ? (
+          <TokenPerformanceTable walletData={dataToUse} search={search} />
+        ) : (
+          <TraderActivityTable traderAddresses={walletAddresses} search={search} />
+        )}
+      </TableWrapper>
     </div>
   )
 }

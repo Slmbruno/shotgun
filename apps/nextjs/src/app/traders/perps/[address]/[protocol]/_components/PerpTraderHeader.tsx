@@ -99,7 +99,7 @@ const PerpTraderHeader = () => {
     )
 
   return (
-    <div className="flex flex-col gap-3 px-3">
+    <div className="flex flex-col gap-3 p-3">
       <div className="flex justify-between">
         <div className="flex items-center gap-2">
           <TraderHeader

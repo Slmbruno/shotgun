@@ -23,7 +23,7 @@ import { env } from "~/env"
 import ClosedTradesTable from "./ClosedTradesTable"
 import OpenTradesTable from "./OpenTradesTable"
 
-const PerpTraderTabs = () => {
+const PerpTraderTabs = ({ className = "" }: { className?: string }) => {
   const [{ page, pageSize, tab }, setParams] = usePerpTraderParams()
 
   const { protocol } = useParams<{ protocol: PerpsProtocolKeys }>()
@@ -115,7 +115,7 @@ const PerpTraderTabs = () => {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
       <div className="mb-3 hidden items-center justify-between lg:flex">
         <MainTab
           role="perps-trader-tab"
@@ -135,38 +135,6 @@ const PerpTraderTabs = () => {
       </div>
 
       <TableWrapper>{renderSelectedTab()}</TableWrapper>
-
-      <div className="bg-background inset-x-0 bottom-0 z-50 flex justify-between border-t lg:hidden">
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Open Trades" && "text-primary"
-          )}
-          onClick={() => setParams({ tab: "Open Trades" })}
-        >
-          Open Trades
-        </button>
-
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Recent Fills" && "text-primary"
-          )}
-          onClick={() => setParams({ tab: "Recent Fills" })}
-        >
-          Recent Fills
-        </button>
-
-        <button
-          className={cn(
-            "inline-flex h-12 flex-1 items-center justify-center gap-x-2",
-            tab === "Closed Trades" && "text-primary"
-          )}
-          onClick={() => setParams({ tab: "Closed Trades" })}
-        >
-          Closed Trades
-        </button>
-      </div>
     </div>
   )
 }

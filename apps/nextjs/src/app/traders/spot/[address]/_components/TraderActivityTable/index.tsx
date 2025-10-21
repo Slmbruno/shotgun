@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react"
+import React, { useCallback, useMemo, useRef } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
@@ -31,6 +31,15 @@ import { columns } from "./columns"
 const PAGE_SIZE = 20
 const ESTIMATED_ROW_HEIGHT = 40
 
+const getClassName = (id: string, isTimeDifference: boolean) => {
+  return cn("group relative py-3!", {
+    "w-16": id === "Type" || (id === "block_time" && isTimeDifference),
+    "w-48": id === "block_time" && !isTimeDifference,
+    "flex-1": id !== "Type" && id !== "block_time",
+    "justify-end": id === "actions",
+  })
+}
+
 type Props = {
   trader?: boolean
   traderAddresses?: string[]
@@ -43,20 +52,26 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
   const router = useRouter()
   const isDesktop = useIsDesktop()
 
-  const containerRef = React.useRef<HTMLDivElement>(null)
+  const isTimeDifference = useTablesStore((s) => s.tableFormats["trader-activity-table"])
+
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const { data, pending: isLoading } = useWalletTradesQuery(traderAddresses ?? [address])
 
   const { spotWallets } = useWalletDataClient()
+
+  const showActions = useMemo(() => {
+    return spotWallets.every((wallet) => !traderAddresses?.includes(wallet.address))
+  }, [spotWallets, traderAddresses])
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
       () => ({
         Trader: trader,
         Tx: isDesktop,
-        actions: spotWallets.every((wallet) => !traderAddresses?.includes(wallet.address)),
+        actions: showActions,
       }),
-      [trader, isDesktop, spotWallets, traderAddresses]
+      [trader, isDesktop, showActions]
     )
   )
 
@@ -121,11 +136,6 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
     count: rows.length,
     estimateSize: () => ESTIMATED_ROW_HEIGHT,
     getScrollElement: () => containerRef.current,
-    //measure dynamic row height, except in firefox because it measures table border height incorrectly
-    measureElement:
-      typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
-        ? (element) => element.getBoundingClientRect().height
-        : undefined,
     overscan: 5,
   })
 
@@ -143,7 +153,6 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
       router.push(url)
     }
   }
-  const isTimeDifference = useTablesStore((s) => s.tableFormats["trader-activity-table"])
 
   return (
     <div className="flex h-full flex-col">
@@ -155,13 +164,7 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
                 <TableHead
                   key={header.id}
                   header={header}
-                  className={cn("group relative py-3!", {
-                    "w-16":
-                      header.id === "Type" || (header.id === "block_time" && isTimeDifference),
-                    "w-48": header.id === "block_time" && !isTimeDifference,
-                    "flex-1": header.id !== "Type" && header.id !== "block_time",
-                    "justify-end": header.id === "actions",
-                  })}
+                  className={getClassName(header.id, isTimeDifference ?? false)}
                 />
               ))}
             </HeaderTableRow>
@@ -197,14 +200,7 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
                     return (
                       <TableCell
                         key={cell.id}
-                        className={cn("group relative py-3!", {
-                          "w-16":
-                            cell.column.id === "Type" ||
-                            (cell.column.id === "block_time" && isTimeDifference),
-                          "w-48": cell.column.id === "block_time" && !isTimeDifference,
-                          "flex-1": cell.column.id !== "Type" && cell.column.id !== "block_time",
-                          "justify-end": cell.column.id === "actions",
-                        })}
+                        className={getClassName(cell.column.id, isTimeDifference ?? false)}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>

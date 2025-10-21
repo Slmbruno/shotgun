@@ -1,17 +1,13 @@
 "use client"
 
-import { useMemo } from "react"
 import { ChevronDown, Plus, Sparkles, Star } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetAllFavoritesQuery, useGetAllListsQuery } from "@shotgun/hooks/favorites"
-import { useSpotsQuery } from "@shotgun/hooks/spot"
+import { useGetAllListsQuery } from "@shotgun/hooks/favorites"
 
 import InsightsDrawer from "../../perps/_components/InsightsDrawer"
-import { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
 import SortDrawer from "../../perps/_components/SortDrawer"
-import SpotCard from "../../spot/_components/SpotCard"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Image } from "~/components/ui"
@@ -25,11 +21,10 @@ import {
   DrawerTrigger,
 } from "~/components/ui/Drawer"
 
-import { SpotTier, TraderType } from "@shotgun/types"
-import { ChainKeys } from "@shotgun/types/chains"
+import { TraderType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { apiBaseUrl, spotApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import mockdata2 from "../mockdata2.json"
 import FavoritesCard from "./FavoritesCard"
@@ -38,40 +33,12 @@ import AddListDialog from "./FavoritesMenu/AddListDialog"
 import FavoritesSpotTable from "./FavoritesSpotTable"
 
 const SpotFavorites = () => {
-  const [{ listIdx, sortBy, sortDir, page, pageSize }] = useFavoritesQueryState()
+  const [{ listIdx }] = useFavoritesQueryState()
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
 
   const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.SPOT })
-  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, { type: TraderType.SPOT })
-
-  const traderAddresses = useMemo(() => {
-    const selectedList = lists?.[listIdx - 1] ?? null
-
-    if (selectedList) {
-      const ids = selectedList.favorites
-
-      return favorites?.filter((list) => ids.includes(list._id)).map((list) => list.wallet)
-    }
-
-    return favorites?.map((list) => list.wallet)
-  }, [favorites, listIdx, lists])
-
-  const spotsQuery = useSpotsQuery(
-    spotApiBaseUrl,
-    {
-      chain: ChainKeys.SOLANA,
-      limit: pageSize,
-      offset: pageSize * page,
-      sortBy,
-      tier: SpotTier.ALL_TIME,
-      sortDir,
-      filters: {},
-      traderAddresses,
-    },
-    { enabled: Boolean(favorites) && traderAddresses?.length !== 0 }
-  )
 
   if (isDesktop) {
     return (
@@ -147,9 +114,7 @@ const SpotFavorites = () => {
         </div>
       </div>
 
-      {spotsQuery.isLoading
-        ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-        : spotsQuery.data?.response.map((trader, index) => <SpotCard key={index} data={trader} />)}
+      <FavoritesSpotTable listIdx={listIdx} />
     </div>
   )
 }

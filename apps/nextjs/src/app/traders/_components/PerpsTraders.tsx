@@ -10,7 +10,6 @@ import { PerpsTable, TraderInsights } from "../perps/_components"
 import FiltersSheet from "../perps/_components/FiltersSheet"
 import FlashBuySheet from "../perps/_components/FlashBuySheet"
 import InsightsDrawer from "../perps/_components/InsightsDrawer"
-import PerpsCard, { SkeletonTraderCard } from "../perps/_components/PerpsCard"
 import SortDrawer from "../perps/_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
@@ -95,8 +94,8 @@ const PerpsTraders = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between border-b p-2 lg:p-0">
-        <p className="p-2 font-medium">Perps Discovery</p>
+      <div className="flex items-center justify-between border-b p-3 lg:p-0">
+        <p className="p-2 text-base font-medium">Top Traders</p>
 
         <div className="flex gap-2">
           <InsightsDrawer />
@@ -118,11 +117,7 @@ const PerpsTraders = () => {
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col overflow-auto">
-        {perpsQuery.isLoading
-          ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-          : perpsQuery.data?.response.map((trader, index) => (
-              <PerpsCard key={index} data={trader} />
-            ))}
+        <PerpsTable query={perpsQuery} />
       </div>
     </div>
   )

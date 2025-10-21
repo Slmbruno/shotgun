@@ -13,7 +13,6 @@ import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { PerpsTable, TraderInsights } from "../../perps/_components"
 import InsightsDrawer from "../../perps/_components/InsightsDrawer"
-import PerpsCard, { SkeletonTraderCard } from "../../perps/_components/PerpsCard"
 import SortDrawer from "../../perps/_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { buttonVariants } from "~/components/ui/Button"
@@ -157,11 +156,7 @@ const PerpsFavorites = () => {
         </div>
       </div>
 
-      {tradersQuery.isLoading
-        ? Array.from({ length: 10 }).map((_, index) => <SkeletonTraderCard key={index} />)
-        : tradersQuery.data?.response.map((trader, index) => (
-            <PerpsCard key={index} data={trader} />
-          ))}
+      <PerpsTable query={tradersQuery} isEmpty={wallets?.length === 0} />
     </div>
   )
 }
