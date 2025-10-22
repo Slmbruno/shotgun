@@ -10,14 +10,16 @@ import { useColumnVisibility } from "~/hooks"
 import { PortfolioTokenConverted } from "~/app/portfolio/_components/SpotPortfolio"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { PulsarTokenMetadata } from "@shotgun/types/pulsar"
@@ -125,36 +127,40 @@ const YourHoldingsTable = ({ hideLowHoldings }: { hideLowHoldings: boolean }) =>
     <Table>
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
+          <TableHeaderRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (
               <TableHead key={header.id} header={header} className={getClassName(header.id)} />
             ))}
-          </HeaderTableRow>
+          </TableHeaderRow>
         ))}
       </TableHeader>
-      <TableBody>
-        {table.getRowModel().rows.length > 0 ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow
-              key={row.id}
-              onMouseUp={(e) => handleMouseUp(e, row.original)}
-              onClick={(e) => handleRowClick(e, row.original)}
-              className="even:bg-border-subtle/20 border-none!"
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback
-            text={hasHoldings ? "The selected wallets have no balances" : "No balances found"}
-            colSpan={columns.length}
-          />
-        )}
-      </TableBody>
+
+      <TableBodyWrapper>
+        <TableBody>
+          <TableBodyContent>
+            {table.getRowModel().rows.length > 0 ? (
+              table.getRowModel().rows.map((row) => (
+                <TableBodyRow
+                  key={row.id}
+                  onMouseUp={(e) => handleMouseUp(e, row.original)}
+                  onClick={(e) => handleRowClick(e, row.original)}
+                  className="even:bg-border-subtle/20 border-none!"
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableBodyRow>
+              ))
+            ) : (
+              <TableFallback
+                text={hasHoldings ? "The selected wallets have no balances" : "No balances found"}
+              />
+            )}
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
     </Table>
   )
 }

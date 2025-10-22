@@ -12,7 +12,6 @@ import { ActivityFeed } from "../../../_components"
 import RecentFillsTable from "~/app/trade/perps/_components/RecentFillsTable"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
-import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
@@ -134,7 +133,7 @@ const PerpTraderTabs = ({ className = "" }: { className?: string }) => {
         />
       </div>
 
-      <TableWrapper>{renderSelectedTab()}</TableWrapper>
+      {renderSelectedTab()}
     </div>
   )
 }

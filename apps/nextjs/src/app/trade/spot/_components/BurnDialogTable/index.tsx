@@ -7,21 +7,22 @@ import useSpotWalletData from "~/app/traders/spot/[address]/_hooks/useSpotWallet
 import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTable"
 import { Button, Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { MAX_BURN_USD_AMOUNT } from "@shotgun/types/solana"
 import { cn } from "@shotgun/utils"
 
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { isStablecoin } from "../YourHoldingsTable/utils"
 import { columns } from "./colums"
 
@@ -46,8 +47,6 @@ const BurnDialogTable = ({
   onSelectionChange,
 }: BurnDialogTableProps) => {
   const [rowSelection, setRowSelection] = useState<Record<string, boolean>>({})
-
-  const isDesktop = useIsDesktop()
 
   const walletData = useSpotWalletData(walletAddresses)
 
@@ -145,32 +144,30 @@ const BurnDialogTable = ({
 
   const rows = table.getRowModel().rows
 
-  if (isDesktop) {
-    return (
-      <>
-        <table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    header={header}
-                    sortBy={sortBy}
-                    sortDir={SortDir.DESC}
-                    className={getClassName(header.id)}
-                  />
-                ))}
-              </HeaderTableRow>
+  return (
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableHeaderRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                sortBy={sortBy}
+                sortDir={SortDir.DESC}
+                className={getClassName(header.id)}
+              />
             ))}
-          </TableHeader>
-        </table>
+          </TableHeaderRow>
+        ))}
+      </TableHeader>
 
-        <Table>
-          <TableBody>
+      <TableBodyWrapper>
+        <TableBody>
+          <TableBodyContent>
             {rows.length > 0 ? (
               rows.map((row) => (
-                <TableRow
+                <TableBodyRow
                   key={row.id}
                   className="group even:bg-border-subtle/20 cursor-auto! border-none!"
                 >
@@ -179,12 +176,11 @@ const BurnDialogTable = ({
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
-                </TableRow>
+                </TableBodyRow>
               ))
             ) : (
               <TableFallback
                 text="You have no active positions"
-                colSpan={columns.length}
                 node={
                   <Button asChild>
                     <Link href="/top-movers" className="text-black!">
@@ -194,58 +190,10 @@ const BurnDialogTable = ({
                 }
               />
             )}
-          </TableBody>
-        </Table>
-      </>
-    )
-  }
-
-  return (
-    <>
-      <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  sortBy={sortBy}
-                  sortDir={SortDir.DESC}
-                  className={getClassName(header.id)}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-
-        <TableBody>
-          {rows.length > 0 ? (
-            rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback
-              text="You have no active positions"
-              colSpan={columns.length}
-              node={
-                <Button asChild>
-                  <Link href="/top-movers" className="text-black!">
-                    Start Trading Now
-                  </Link>
-                </Button>
-              }
-            />
-          )}
+          </TableBodyContent>
         </TableBody>
-      </Table>
-    </>
+      </TableBodyWrapper>
+    </Table>
   )
 }
 

@@ -11,41 +11,50 @@ import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { Spot } from "@shotgun/types/spot"
-import { cn } from "@shotgun/utils"
 import { useAccountStore, useSpotStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
 
+export const SpotTableScrollRefContext =
+  createContext<React.RefObject<HTMLDivElement | null> | null>(null)
+
+const getColumnClassName = (columnId: string) => {
+  if (columnId === "Trader") {
+    return "flex-[2]"
+  }
+
+  return "flex-1"
+}
+
 type Props = {
   query: UseQueryResult<{ response: Spot[]; total: number }, Error>
   isEmpty?: boolean
 }
 
-export const SpotTableScrollRefContext =
-  createContext<React.RefObject<HTMLDivElement | null> | null>(null)
-
 const SpotTable = ({ query, isEmpty = false }: Props) => {
   const [{ page, pageSize, sortBy, sortDir }, setParams] = useSpotQueryState()
 
   const { data, isLoading } = query
-  const scrollRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   const authToken = useAccountStore((s) => s.authToken)
   const { resetPagination } = useSpotStore((s) => s.actions)
@@ -129,52 +138,47 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
   return (
     <SpotTableScrollRefContext.Provider value={scrollRef}>
       <TableWrapper>
-        <table>
+        <Table hasFooter>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
+              <TableHeaderRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
                     header={header}
                     sortBy={sortBy}
                     sortDir={sortDir}
-                    colSpan={header.colSpan}
+                    className={getColumnClassName(header.id)}
                     onSortClick={() => onHeaderClick(header.id)}
-                    className={cn({
-                      "flex-1": header.id !== "Trader",
-                      "flex-[2]": header.id === "Trader",
-                    })}
                   />
                 ))}
-              </HeaderTableRow>
+              </TableHeaderRow>
             ))}
           </TableHeader>
-        </table>
 
-        <Table wrapperRef={scrollRef}>
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
-                      className={cn({
-                        "flex-1": cell.column.id !== "Trader",
-                        "flex-[2]": cell.column.id === "Trader",
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback colSpan={columns.length} />
-            )}
-          </TableBody>
+          <TableBodyWrapper>
+            <TableBody>
+              <TableBodyContent>
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row) => (
+                    <TableBodyRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell
+                          key={cell.id}
+                          className={getColumnClassName(cell.column.id)}
+                          onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </TableCell>
+                      ))}
+                    </TableBodyRow>
+                  ))
+                ) : (
+                  <TableFallback />
+                )}
+              </TableBodyContent>
+            </TableBody>
+          </TableBodyWrapper>
         </Table>
 
         <TableFooter

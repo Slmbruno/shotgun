@@ -71,7 +71,7 @@ const Affiliates = () => {
 
   if (isDesktop) {
     return (
-      <div className="mx-auto flex w-full max-w-6xl flex-col">
+      <div className="flex h-full flex-col gap-5">
         <div className="flex flex-col gap-5">
           <Card>
             <CardContent className="flex-row justify-between">

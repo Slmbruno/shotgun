@@ -6,14 +6,16 @@ import { flexRender, getCoreRowModel, Row, useReactTable } from "@tanstack/react
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -23,6 +25,10 @@ import { cn } from "@shotgun/utils"
 import { columns } from "./columns"
 
 const pageSize = 20
+
+const getClassname = (id: string) => {
+  return cn("px-4!", id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]")
+}
 
 type Props = {
   tableData?: TrendingTokenInfo[]
@@ -64,47 +70,39 @@ const SpotSearchTable = ({ tableData, isLoading, onClose, className }: Props) =>
 
   return (
     <TableWrapper className={cn("border-none bg-transparent!", className)}>
-      <table>
-        <TableHeader>
+      <Table>
+        <TableHeader className="min-w-[898px]!">
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(
-                    "px-4!",
-                    header.id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]"
-                  )}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={() => handleRowClick(row)} className="group">
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      "px-4! py-2.5!",
-                      cell.column.id === "Trending Tokens" ? "flex-[2.5]" : "flex-[1]"
-                    )}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody className="min-w-[898px]!">
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id} onClick={() => handleRowClick(row)} className="group">
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn("py-2.5!", getClassname(cell.column.id))}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
     </TableWrapper>
   )

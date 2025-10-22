@@ -22,83 +22,77 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import Separator from "./Separator"
 import Skeleton from "./Skeleton"
 
-const TableWrapper = ({
-  children,
-  className = "",
-  ref,
-}: {
-  children: React.ReactNode
-  className?: string
-  ref?: React.RefObject<HTMLDivElement | null>
-}) => (
-  <div
-    ref={ref}
-    className={cn(
-      "bg-card relative flex size-full flex-col overflow-auto border lg:rounded-md",
-      className
-    )}
-  >
-    {children}
-  </div>
+const TableWrapper = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "bg-card flex size-full min-h-0 flex-1 flex-col items-center justify-center overflow-auto rounded-md border",
+        className
+      )}
+      {...props}
+    />
+  )
 )
 TableWrapper.displayName = "TableWrapper"
 
 const Table = React.forwardRef<
-  HTMLTableElement,
-  React.HTMLAttributes<HTMLTableElement> & {
-    wrapperClassname?: string
-    wrapperRef?: React.RefObject<HTMLDivElement | null>
-  }
->(({ className, wrapperClassname = "", wrapperRef, ...props }, ref) => (
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & { hasFooter?: boolean }
+>(({ hasFooter = false, className, ...props }, ref) => (
   <div
-    ref={wrapperRef}
-    className={cn("custom-scrollbar relative size-full overflow-auto", wrapperClassname)}
-  >
-    <table
-      ref={ref}
-      className={cn("size-full caption-bottom border-collapse", className)}
-      {...props}
-    />
-  </div>
-))
-Table.displayName = "Table"
-
-const TableHeader = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
-  <thead
     ref={ref}
+    style={{ gridTemplateColumns: "1fr" }}
     className={cn(
-      "text-xxs bg-card sticky top-0 z-10 border-b lg:text-sm lg:[&_th:first-child]:pl-6 lg:[&_th:last-child]:pr-6",
+      "grid-template-columns:1fr grid size-full min-w-0 grid-rows-[auto_minmax(0,1fr)] overflow-x-auto overflow-y-hidden",
+      hasFooter ? "border-b-0" : "",
       className
     )}
     {...props}
   />
 ))
+Table.displayName = "Table"
 
+const TableHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "text-xxs sticky z-20 flex h-8 max-h-8 min-h-8 w-full min-w-[980px] flex-grow items-center border-b whitespace-nowrap sm:h-12 sm:max-h-12 sm:min-h-12 sm:min-w-[1164px] lg:text-sm",
+        className
+      )}
+      {...props}
+    />
+  )
+)
 TableHeader.displayName = "TableHeader"
+
+const TableHeaderRow = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex w-full", className)} {...props} />
+  )
+)
+TableHeaderRow.displayName = "TableHeaderRow"
 
 type TableHeadProps<T> = {
   header: Header<T, unknown>
   sortBy?: string | null
   sortDir?: SortDir
   onSortClick?: () => void
-} & React.ThHTMLAttributes<HTMLTableCellElement>
+} & React.HTMLAttributes<HTMLDivElement>
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
+const TableHead = React.forwardRef<HTMLDivElement, TableHeadProps<any>>(
   ({ className, sortBy, sortDir, header, onSortClick, ...props }, ref) => {
-    const isBeingSorted = sortBy === header.id
     const isSortable = header.column.getCanSort()
+    const isBeingSorted = isSortable && sortBy === header.id
 
     return (
-      <th
+      <div
         ref={ref}
-        colSpan={header.colSpan}
         onClick={isSortable ? onSortClick : undefined}
         className={cn(
-          "group flex w-full items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
+          "group flex shrink-0 items-center gap-1 truncate px-2 py-1.5 text-sm font-normal lg:px-4 lg:py-3 [&:has([role=checkbox])]:pr-0",
           isBeingSorted ? "text-foreground font-semibold" : "text-foreground-tertiary",
           isSortable ? "hover:text-foreground cursor-pointer" : "cursor-default",
           className
@@ -111,8 +105,8 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
 
             {isBeingSorted ? (
               <button
-                className={cn("shrink-0 space-y-0.5 disabled:cursor-default")}
                 disabled={!isSortable}
+                className={cn("shrink-0 space-y-0.5 disabled:cursor-default")}
               >
                 <TableChevronIcon
                   className={cn("fill-foreground transition-transform duration-150", {
@@ -131,30 +125,53 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps<any>>(
                   )}
                 />
               </button>
-            ) : isSortable ? (
+            ) : (
               <button
                 onClick={onSortClick}
-                className={cn("invisible shrink-0 space-y-0.5 group-hover:visible")}
+                disabled={!isSortable}
+                className={cn(
+                  "invisible shrink-0 space-y-0.5 group-hover:visible disabled:opacity-50"
+                )}
               >
                 <TableChevronIcon className="fill-foreground-tertiary shrink-0" />
                 <TableChevronIcon className="fill-foreground-tertiary shrink-0 rotate-180" />
               </button>
-            ) : null}
+            )}
           </>
         )}
-      </th>
+      </div>
     )
   }
 )
 TableHead.displayName = "TableHead"
 
-const TableBody = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
-  <tbody ref={ref} className={cn("relative text-xs lg:text-sm", className)} {...props} />
-))
+const TableBodyWrapper = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex size-full flex-1", className)} {...props} />
+  )
+)
+TableBodyWrapper.displayName = "TableBodyWrapper"
+
+const TableBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn(
+        "flex w-full min-w-[980px] flex-1 overflow-auto text-xs sm:min-w-[1164px] lg:text-sm",
+        className
+      )}
+      {...props}
+    />
+  )
+)
 TableBody.displayName = "TableBody"
+
+const TableBodyContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("relative size-full", className)} {...props} />
+  )
+)
+TableBodyContent.displayName = "TableBodyContent"
 
 type Props = {
   pageSize: number
@@ -208,7 +225,7 @@ const TableFooter = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "flex items-center border-t px-4 py-1 text-xs whitespace-nowrap lg:px-4",
+          "bg-card flex w-full items-center border-t px-4 py-1 text-xs whitespace-nowrap lg:px-4",
           showTotal ? "justify-between" : "justify-end",
           className
         )}
@@ -356,85 +373,56 @@ const TableFooter = React.forwardRef<
 )
 TableFooter.displayName = "TableFooter"
 
-const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
+const TableBodyRow = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <tr
+    <div
       ref={ref}
       className={cn(
-        "hover:bg-accent flex w-full cursor-pointer border-b lg:[&_td:first-child]:pl-6 lg:[&_td:last-child]:pr-6",
+        "group hover:bg-accent flex w-full cursor-pointer items-center border-b last:border-b-0",
         className
       )}
       {...props}
     />
   )
 )
-TableRow.displayName = "TableRow"
+TableBodyRow.displayName = "TableBodyRow"
 
-const HeaderTableRow = React.forwardRef<
-  HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement>
->(({ className, ...props }, ref) => (
-  <tr ref={ref} className={cn("flex w-full", className)} {...props} />
-))
-HeaderTableRow.displayName = "HeaderTableRow"
-
-const TableCell = React.forwardRef<
-  HTMLTableCellElement,
-  React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <td
-    ref={ref}
-    className={cn(
-      "flex items-center truncate p-2 lg:px-4 lg:py-5 [&:has([role=checkbox])]:pr-0",
-      className
-    )}
-    {...props}
-  />
-))
+const TableCell = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("flex shrink-0 items-center truncate p-2 text-sm lg:px-4 lg:py-5", className)}
+      {...props}
+    />
+  )
+)
 TableCell.displayName = "TableCell"
 
-const TableCaption = React.forwardRef<
-  HTMLTableCaptionElement,
-  React.HTMLAttributes<HTMLTableCaptionElement>
->(({ className, ...props }, ref) => (
-  <caption
-    ref={ref}
-    className={cn("text-foreground-tertiary mt-4 text-sm", className)}
-    {...props}
-  />
-))
-TableCaption.displayName = "TableCaption"
-
 const TableFallback = React.forwardRef<
-  HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement> & {
-    colSpan: number
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & {
     text?: string
     node?: React.ReactNode
   }
->(({ colSpan, className, text, node, ...props }, ref) => (
-  <tr ref={ref} className={cn("grid h-full place-content-center", className)} {...props}>
-    <td
-      colSpan={colSpan}
-      className="text-foreground-tertiary flex flex-col items-center gap-5 text-base"
-    >
-      {text ?? "No results found."}
-      {node}
-    </td>
-  </tr>
+>(({ className, text, node, ...props }, ref) => (
+  <div ref={ref} className={cn("grid size-full place-content-center", className)} {...props}>
+    {text ?? "No results found."}
+    {node}
+  </div>
 ))
 TableFallback.displayName = "TableFallback"
 
 export {
   Table,
   TableHeader,
-  HeaderTableRow,
+  TableHeaderRow,
   TableBody,
+  TableBodyWrapper,
+  TableBodyContent,
   TableWrapper,
   TableFooter,
   TableHead,
   TableFallback,
-  TableRow,
+  TableBodyRow,
   TableCell,
-  TableCaption,
 }

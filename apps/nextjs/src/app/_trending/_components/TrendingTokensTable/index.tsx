@@ -8,14 +8,16 @@ import { useTrendingTokensQuery } from "@shotgun/hooks/trending"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -26,6 +28,13 @@ import { useBlacklistStore } from "@shotgun/zustand"
 import { isTokenBlacklisted } from "~/app/trenches/utils"
 import { trenchesApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
+
+const getClassName = (id: string) => {
+  return cn(id === "Token" ? "min-w-52 flex-1" : "flex-[0.5]", {
+    "justify-end": id === "action",
+    "min-w-36": id === "action",
+  })
+}
 
 const PAGE_SIZE = 30
 
@@ -94,46 +103,37 @@ const TrendingTokensTable = ({ tier }: { tier: TrendingTokenTimeframe }) => {
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(header.id === "Token" ? "min-w-52 flex-1" : "flex-[0.5]", {
-                    "justify-end": header.id === "action",
-                    "min-w-36": header.id === "action",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassName(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
 
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                className="group"
-                onMouseUp={(e) => handleClick(row.original, e)}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(cell.column.id === "Token" ? "min-w-52 flex-1" : "flex-[0.5]", {
-                      "justify-end": cell.column.id === "action",
-                      "min-w-36": cell.column.id === "action",
-                    })}
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    className="group"
+                    onMouseUp={(e) => handleClick(row.original, e)}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
     </TableWrapper>
   )

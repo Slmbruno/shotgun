@@ -11,14 +11,16 @@ import { useColumnVisibility } from "~/hooks"
 import PerpsSwitch from "~/components/PerpsSwitch"
 import { Input, Skeleton, TabSwitch } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -126,10 +128,7 @@ const MarketsTable = () => {
     }
   }, [marketProtocolId, marketTokenId, tableData])
 
-  const handleRowClick = async (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    data: MarketGlobalStats
-  ) => {
+  const handleRowClick = async (e: React.MouseEvent, data: MarketGlobalStats) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -148,6 +147,15 @@ const MarketsTable = () => {
     setIsDialogOpen(false)
     await setParams({ marketTokenId: null, marketProtocolId: null })
   }
+
+  const getClassname = (id: string) =>
+    cn("flex-1", {
+      ["justify-end"]:
+        id === "Long Volume" ||
+        id === "Short Volume" ||
+        id === "Open Interest" ||
+        id === "Avg. Funding Rate",
+    })
 
   return (
     <>
@@ -187,53 +195,36 @@ const MarketsTable = () => {
       </div>
 
       <TableWrapper>
-        <table>
+        <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
+              <TableHeaderRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    header={header}
-                    className={cn("flex-1", {
-                      ["justify-end"]:
-                        header.id === "Long Volume" ||
-                        header.id === "Short Volume" ||
-                        header.id === "Open Interest" ||
-                        header.id === "Avg. Funding Rate",
-                    })}
-                  />
+                  <TableHead key={header.id} header={header} className={getClassname(header.id)} />
                 ))}
-              </HeaderTableRow>
+              </TableHeaderRow>
             ))}
           </TableHeader>
-        </table>
 
-        <Table>
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn("flex-1", {
-                        ["justify-end"]:
-                          cell.column.id === "Long Volume" ||
-                          cell.column.id === "Short Volume" ||
-                          cell.column.id === "Open Interest" ||
-                          cell.column.id === "Avg. Funding Rate",
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback colSpan={columns.length} />
-            )}
-          </TableBody>
+          <TableBodyWrapper>
+            <TableBody>
+              <TableBodyContent>
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row) => (
+                    <TableBodyRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </TableCell>
+                      ))}
+                    </TableBodyRow>
+                  ))
+                ) : (
+                  <TableFallback />
+                )}
+              </TableBodyContent>
+            </TableBody>
+          </TableBodyWrapper>
         </Table>
       </TableWrapper>
 

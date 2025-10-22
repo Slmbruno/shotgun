@@ -90,12 +90,12 @@ const Tables = ({ token }: Props) => {
   const Wrapper = isDesktop ? TableWrapper : "div"
 
   return (
-    <Wrapper className="flex size-full flex-col">
+    <Wrapper className="flex h-full min-h-0 flex-col">
       {showInstantTradingPanel && isDesktop && (
         <InstantTradingPanel onClose={() => setShowInstantTradingPanel(false)} />
       )}
 
-      <div className="flex items-center justify-between border-b pr-2">
+      <div className="flex w-full items-center justify-between border-b pr-2">
         <MainTab
           role="perps-trader-tab"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"

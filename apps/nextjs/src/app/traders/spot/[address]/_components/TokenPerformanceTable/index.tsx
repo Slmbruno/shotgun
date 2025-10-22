@@ -16,22 +16,23 @@ import { PortfolioHoldings } from "~/app/trade/spot/_components/YourHoldingsTabl
 import { columns } from "~/app/trade/spot/_components/YourHoldingsTable/columns"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
 import { solanaApiBaseUrl } from "~/constants"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 
 const getClassName = (id: string) =>
@@ -66,7 +67,6 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
   const { spotWallets } = useWalletDataClient()
   const router = useRouter()
   const pathname = usePathname()
-  const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(() => {
@@ -193,92 +193,48 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
     }
   }
 
-  if (isDesktop)
-    return (
-      <>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    header={header}
-                    sortBy={sortBy}
-                    onSortClick={() => onHeaderClick(header.id)}
-                    sortDir={sortDir}
-                    className={getClassName(header.id)}
-                  />
-                ))}
-              </HeaderTableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {rows.length > 0 ? (
-              rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  className="group even:bg-border-subtle/20 border-none!"
-                  onClick={(e) => handleRowClick(row.original, e)}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback text="No Tokens Found" colSpan={columns.length} />
-            )}
-          </TableBody>
-        </Table>
-        <TableFooter
-          page={page}
-          pageSize={pageSize}
-          label="Tokens found"
-          isLoading={false}
-          total={walletData?.data?.allTokens.length}
-          hasData={Boolean(walletData?.data?.allTokens)}
-          setParams={setParams}
-        />
-      </>
-    )
-
   return (
     <>
-      <Table>
+      <Table hasFooter>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
                   header={header}
                   sortBy={sortBy}
-                  onSortClick={() => onHeaderClick(header.id)}
                   sortDir={sortDir}
                   className={getClassName(header.id)}
+                  onSortClick={() => onHeaderClick(header.id)}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-        <TableBody>
-          {rows.length > 0 ? (
-            rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Tokens Found" colSpan={columns.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {rows.length > 0 ? (
+                rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    className="group even:bg-border-subtle/20 border-none!"
+                    onClick={(e) => handleRowClick(row.original, e)}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback text="No Tokens Found" />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
       <TableFooter
         page={page}
@@ -291,6 +247,53 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
       />
     </>
   )
+
+  // return (
+  //   <>
+  //     <Table>
+  //       <TableHeader>
+  //         {table.getHeaderGroups().map((headerGroup) => (
+  //           <TableHeaderRow key={headerGroup.id}>
+  //             {headerGroup.headers.map((header) => (
+  //               <TableHead
+  //                 key={header.id}
+  //                 header={header}
+  //                 sortBy={sortBy}
+  //                 onSortClick={() => onHeaderClick(header.id)}
+  //                 sortDir={sortDir}
+  //                 className={getClassName(header.id)}
+  //               />
+  //             ))}
+  //           </TableHeaderRow>
+  //         ))}
+  //       </TableHeader>
+  //       <TableBody>
+  //         {rows.length > 0 ? (
+  //           rows.map((row) => (
+  //             <TableBodyRow key={row.id}>
+  //               {row.getVisibleCells().map((cell) => (
+  //                 <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+  //                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
+  //                 </TableCell>
+  //               ))}
+  //             </TableBodyRow>
+  //           ))
+  //         ) : (
+  //           <TableFallback text="No Tokens Found" />
+  //         )}
+  //       </TableBody>
+  //     </Table>
+  //     <TableFooter
+  //       page={page}
+  //       pageSize={pageSize}
+  //       label="Tokens found"
+  //       isLoading={false}
+  //       total={walletData?.data?.allTokens.length}
+  //       hasData={Boolean(walletData?.data?.allTokens)}
+  //       setParams={setParams}
+  //     />
+  //   </>
+  // )
 }
 
 export default TokenPerformanceTable

@@ -117,8 +117,8 @@ const AccountTable = ({ webData2, userFills, userFundings, onAssetClick }: Accou
   }
 
   return (
-    <TableWrapper className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between border-b pr-2">
+    <TableWrapper>
+      <div className="flex w-full items-center justify-between border-b pr-2">
         <MainTab
           role="ordersFilter"
           activeTab={activeTableTab}

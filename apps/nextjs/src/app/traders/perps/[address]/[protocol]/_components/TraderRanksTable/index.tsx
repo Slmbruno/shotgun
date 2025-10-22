@@ -8,14 +8,16 @@ import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -68,10 +70,10 @@ const TraderRanksTable = ({ tableData, isLoading, tab }: Props) => {
 
   return (
     <TableWrapper>
-      <table>
+      <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -82,34 +84,36 @@ const TraderRanksTable = ({ tableData, isLoading, tab }: Props) => {
                   })}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn("p-2!", cell.column.id === "position" ? "w-12" : "flex-1", {
-                      "justify-end":
-                        cell.column.id === "currency_value" ||
-                        cell.column.id === "percentage_value",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn("p-2!", cell.column.id === "position" ? "w-12" : "flex-1", {
+                          "justify-end":
+                            cell.column.id === "currency_value" ||
+                            cell.column.id === "percentage_value",
+                        })}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
     </TableWrapper>
   )

@@ -15,21 +15,22 @@ import { columns } from "~/app/trade/spot/_components/YourHoldingsTable/columns"
 import { isStablecoin } from "~/app/trade/spot/_components/YourHoldingsTable/utils"
 import { Button, Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 
 const getClassName = (id: string) =>
@@ -53,7 +54,6 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
   })
 
   const router = useRouter()
-  const isDesktop = useIsDesktop()
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
     useCallback(
@@ -151,74 +151,12 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
     }
   }
 
-  if (isDesktop)
-    return (
-      <>
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    header={header}
-                    sortBy={sortBy}
-                    onSortClick={() => onHeaderClick(header.id)}
-                    sortDir={sortDir}
-                    className={getClassName(header.id)}
-                  />
-                ))}
-              </HeaderTableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {rows.length > 0 ? (
-              rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  className="group even:bg-border-subtle/20 border-none!"
-                  onClick={(e) => handleRowClick(row.original, e)}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback
-                text="You have no active positions"
-                colSpan={columns.length}
-                node={
-                  <Button asChild>
-                    <Link href="/top-movers" className="text-black!">
-                      Start Trading Now
-                    </Link>
-                  </Button>
-                }
-              />
-            )}
-          </TableBody>
-        </Table>
-        <TableFooter
-          page={page}
-          pageSize={pageSize}
-          label={getTokensLabel(walletData?.data?.tokenHoldings.length || 0)}
-          isLoading={false}
-          total={walletData?.data?.tokenHoldings.length}
-          hasData={Boolean(walletData?.data?.tokenHoldings)}
-          setParams={setParams}
-        />
-      </>
-    )
-
   return (
     <>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -229,37 +167,41 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
                   className={getClassName(header.id)}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-        <TableBody>
-          {rows.length > 0 ? (
-            rows.map((row) => (
-              <TableRow
-                key={row.id}
-                /*  onClick={(e) => handleRowClick(e, row.original)} */
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className={getClassName(cell.column.id)}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback
-              text="You have no active positions"
-              colSpan={columns.length}
-              node={
-                <Button asChild>
-                  <Link href="/top-movers" className="text-black!">
-                    Start Trading Now
-                  </Link>
-                </Button>
-              }
-            />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {rows.length > 0 ? (
+                rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    className="group even:bg-border-subtle/20 border-none!"
+                    onClick={(e) => handleRowClick(row.original, e)}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassName(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback
+                  text="You have no active positions"
+                  node={
+                    <Button asChild>
+                      <Link href="/top-movers" className="text-black!">
+                        Start Trading Now
+                      </Link>
+                    </Button>
+                  }
+                />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
       <TableFooter
         page={page}

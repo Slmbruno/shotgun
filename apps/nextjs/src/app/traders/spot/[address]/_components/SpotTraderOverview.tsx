@@ -26,7 +26,12 @@ const SpotTraderOverview = ({ className = "" }: { className?: string }) => {
   )
 
   return (
-    <div className={cn("grid w-full grid-cols-1 gap-4 lg:mb-5 lg:grid-cols-3", className)}>
+    <div
+      className={cn(
+        "grid w-full auto-rows-[minmax(0,310px)] grid-cols-1 gap-4 lg:mb-5 lg:grid-cols-3",
+        className
+      )}
+    >
       <SpotPortfolioStats summary={statsQuery.data?.summary} isLoading={statsQuery.isLoading} />
       <PnlChart selectedWallets={[address]} />
       <PortfolioStats selectedWallets={[address]} />

@@ -16,22 +16,26 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
 import { cn } from "@shotgun/utils"
 
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
-import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import { env } from "~/env"
+
+const getClassname = (id: string) => {
+  return cn("px-4!", id === "name" ? "flex-1" : "flex-[0.5]")
+}
 
 type Props = {
   data: ReturnType<typeof useHyperliquidAssets>
@@ -48,11 +52,9 @@ const columnHelper = createColumnHelper<
 
 // TODO: virtualizing this would considerably improve performance
 const PerpsSearchTable = ({ data, searchTerm, onClose, className }: Props) => {
-  const router = useRouter()
-
   const [favoriteAssets, setFavoriteAssets] = usePerpsFavoriteAssets()
 
-  const isDesktop = useIsDesktop()
+  const router = useRouter()
 
   const columns = useMemo(() => {
     return [
@@ -173,69 +175,66 @@ const PerpsSearchTable = ({ data, searchTerm, onClose, className }: Props) => {
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    state: {
-      columnVisibility: isDesktop
-        ? undefined
-        : {
-            midPx: false,
-            funding: false,
-            openInterest: false,
-          },
-    },
+    // state: {
+    //   columnVisibility: isDesktop
+    //     ? undefined
+    //     : {
+    //         midPx: false,
+    //         funding: false,
+    //         openInterest: false,
+    //       },
+    // },
     initialState: {
       sorting: [{ id: "dayNtlVlm", desc: true }],
     },
-    debugTable: env.NODE_ENV === "development",
   })
 
   return (
     <TableWrapper className={cn("border-none bg-transparent!", className)}>
-      <table>
-        <TableHeader>
+      <Table>
+        <TableHeader className="min-w-[898px]!">
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className={cn("px-4!", header.id === "name" ? "flex-1" : "flex-[0.5]")}
+                  className={getClassname(header.id)}
                   header={header}
                   onSortClick={() => header.column.getToggleSortingHandler()}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                style={{ contentVisibility: "auto" }}
-                className="cursor-pointer"
-                onClick={() => {
-                  router.push(`/trade/perps?asset=${row.original.name}`)
-                  onClose()
-                }}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(
-                      "px-4! py-2.5!",
-                      cell.column.id === "name" ? "flex-1" : "flex-[0.5]"
-                    )}
+        <TableBodyWrapper>
+          <TableBody className="min-w-[898px]!">
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    className="cursor-pointer"
+                    onClick={() => {
+                      router.push(`/trade/perps?asset=${row.original.name}`)
+                      onClose()
+                    }}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn("py-2.5!", getClassname(cell.column.id))}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
     </TableWrapper>
   )

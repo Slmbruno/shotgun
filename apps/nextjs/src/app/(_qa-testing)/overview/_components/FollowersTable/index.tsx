@@ -8,14 +8,16 @@ import { useTradersQuery } from "@shotgun/hooks/perps"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -26,6 +28,11 @@ import { apiBaseUrl } from "~/constants"
 import { columns } from "./columns"
 
 const PAGE_SIZE = 5
+
+const getClassname = (id: string) =>
+  cn(id !== "Trader" && id !== "#" ? "flex-1" : "w-8", {
+    "justify-end": id !== "Trader",
+  })
 
 const FollowersTable = () => {
   const router = useRouter()
@@ -73,48 +80,41 @@ const FollowersTable = () => {
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(header.id === "#" ? "w-8" : "flex-1", {
-                    "justify-end": header.id !== "Trader",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
 
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={() =>
-                  !isLoading &&
-                  router.push(
-                    `/traders/perps/${row.original.wallet_address}?protocol=${row.original.protocols[0]}`
-                  )
-                }
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(cell.column.id === "#" ? "w-8" : "flex-1", {
-                      "justify-end": cell.column.id !== "Trader",
-                    })}
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    onClick={() =>
+                      !isLoading &&
+                      router.push(
+                        `/traders/perps/${row.original.wallet_address}?protocol=${row.original.protocols[0]}`
+                      )
+                    }
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
     </TableWrapper>
   )

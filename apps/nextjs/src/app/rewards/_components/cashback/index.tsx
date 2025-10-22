@@ -60,7 +60,7 @@ const Cashback = () => {
 
   if (isDesktop)
     return (
-      <div>
+      <div className="flex h-full flex-col gap-5">
         <div className="grid gap-5 lg:grid-cols-3">
           <Card>
             <CardContent className="flex h-full flex-col justify-between">

@@ -5,14 +5,16 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -53,7 +55,7 @@ const PerpsInsightsTable = ({ tableData, isLoading }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+  const handleRowClick = (e: React.MouseEvent, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -64,34 +66,36 @@ const PerpsInsightsTable = ({ tableData, isLoading }: Props) => {
 
   return (
     <TableWrapper>
-      <table>
+      <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead header={header} key={header.id} className="flex-1" />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id} className="flex-1">
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className="flex-1">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       {selectedTrade && (

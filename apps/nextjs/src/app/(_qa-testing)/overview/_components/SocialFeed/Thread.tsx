@@ -6,7 +6,7 @@ import { MessageSquare } from "lucide-react"
 import { useDateFormatter } from "@shotgun/hooks"
 
 import Identicon from "~/components/Identicon"
-import { TableCell, TableRow } from "~/components/ui/Table"
+import { TableBodyRow, TableCell } from "~/components/ui/Table"
 
 import { formatAddress } from "@shotgun/utils/format"
 
@@ -25,7 +25,7 @@ const Thread = ({ comment }: Props) => {
   const { formatDate } = useDateFormatter()
 
   return (
-    <TableRow onClick={() => setShowThread(true)}>
+    <TableBodyRow onClick={() => setShowThread(true)}>
       <TableCell className="flex-col items-start! gap-3">
         <div className="flex items-center gap-3">
           <div className="relative">
@@ -59,7 +59,7 @@ const Thread = ({ comment }: Props) => {
           />
         )}
       </TableCell>
-    </TableRow>
+    </TableBodyRow>
   )
 }
 

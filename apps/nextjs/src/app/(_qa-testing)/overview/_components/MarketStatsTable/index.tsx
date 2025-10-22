@@ -9,14 +9,16 @@ import { useGlobalStatsAggregatedQuery } from "~/app/(_qa-testing)/markets/_hook
 import { MarketsSheet } from "~/app/(_qa-testing)/markets/_components"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -86,10 +88,7 @@ const MarketStatsTable = ({ protocol }: Props) => {
     }
   }, [marketTokenId, tableData])
 
-  const handleRowClick = async (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    data: MarketGlobalStats
-  ) => {
+  const handleRowClick = async (e: React.MouseEvent, data: MarketGlobalStats) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -107,49 +106,43 @@ const MarketStatsTable = ({ protocol }: Props) => {
     await setParams({ marketTokenId: null })
   }
 
+  const getClassname = (id: string) =>
+    cn("flex-1", {
+      ["justify-end"]: id === "OI" || id === "Funding" || id === "Sentiment",
+    })
+
   return (
     <TableWrapper>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map(({ headers, id }) => (
-            <HeaderTableRow key={id}>
+            <TableHeaderRow key={id}>
               {headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn("flex-1", {
-                    ["justify-end"]:
-                      header.id === "OI" || header.id === "Funding" || header.id === "Sentiment",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
 
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn("flex-1", {
-                      ["justify-end"]:
-                        cell.column.id === "OI" ||
-                        cell.column.id === "Funding" ||
-                        cell.column.id === "Sentiment",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       {selectedRow && (

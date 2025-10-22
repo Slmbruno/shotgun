@@ -10,14 +10,16 @@ import { useColumnVisibility } from "~/hooks"
 import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
 import { Input, Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -97,66 +99,65 @@ const WalletsTable = () => {
 
   return (
     <TableWrapper>
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div className="flex justify-between border-b">
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            prefix={<Search size={16} />}
-            inputClassname="placeholder:text-foreground-tertiary"
-            placeholder="Search by Address or Wallet Name"
-            className="w-[300px] border-none"
-          />
-        </div>
-
-        <table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    header={header}
-                    className={cn(header.id === "Checkbox" ? "w-12" : "flex-1", {
-                      ["justify-end"]: header.id === "Actions",
-                    })}
-                  />
-                ))}
-              </HeaderTableRow>
-            ))}
-          </TableHeader>
-        </table>
-
-        <Table>
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  onClick={handleRowClick(row.original)}
-                  className={cn("group cursor-pointer", {
-                    "from-primary/[0.02] to-primary/10 bg-gradient-to-r":
-                      primaryWallet === row.original.address,
-                  })}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn(cell.column.id === "Checkbox" ? "w-12" : "flex-1", {
-                        ["justify-end"]: cell.column.id === "Actions",
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </TableBody>
-        </Table>
+      <div className="flex w-full justify-between border-b">
+        <Input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          prefix={<Search size={16} />}
+          inputClassname="placeholder:text-foreground-tertiary"
+          placeholder="Search by Address or Wallet Name"
+          className="w-[300px] border-none"
+        />
       </div>
+
+      <Table>
+        <TableHeader>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <TableHeaderRow key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <TableHead
+                  key={header.id}
+                  header={header}
+                  className={cn(header.id === "Checkbox" ? "w-12" : "flex-1", {
+                    ["justify-end"]: header.id === "Actions",
+                  })}
+                />
+              ))}
+            </TableHeaderRow>
+          ))}
+        </TableHeader>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    onClick={handleRowClick(row.original)}
+                    className={cn("group cursor-pointer", {
+                      "from-primary/[0.02] to-primary/10 bg-gradient-to-r":
+                        primaryWallet === row.original.address,
+                    })}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn(cell.column.id === "Checkbox" ? "w-12" : "flex-1", {
+                          ["justify-end"]: cell.column.id === "Actions",
+                        })}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
+      </Table>
     </TableWrapper>
   )
 }

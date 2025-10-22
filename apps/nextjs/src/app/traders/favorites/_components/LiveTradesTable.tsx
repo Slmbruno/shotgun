@@ -18,13 +18,16 @@ import AmountHeader from "~/app/trade/spot/_components/TradesPanel/AmountHeader"
 import { Cell } from "~/components/tableCells"
 import { Image, Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
+  Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { TraderType } from "@shotgun/types"
@@ -223,23 +226,20 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
   })
 
   return (
-    <>
-      <table className="w-full">
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableHeaderRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead key={header.id} header={header} className={getClassname(header.id)} />
+            ))}
+          </TableHeaderRow>
+        ))}
+      </TableHeader>
 
-      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className={cn("size-full caption-bottom border-collapse")}>
-          <TableBody
-            className="grid"
+      <TableBodyWrapper>
+        <TableBody ref={containerRef}>
+          <TableBodyContent
             style={{
               height: rows.length > 0 ? `${rowVirtualizer.getTotalSize()}px` : "100%",
             }}
@@ -249,7 +249,7 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
                 const row = rows[virtualRow.index]!
 
                 return (
-                  <TableRow
+                  <TableBodyRow
                     key={row.id}
                     onClick={() => router.push(`/trade/spot?token=${row.original.token_address}`)}
                     data-index={virtualRow.index}
@@ -268,16 +268,16 @@ const LiveTradesTable = ({ selectedLists }: { selectedLists?: Set<string> }) => 
                         </TableCell>
                       )
                     })}
-                  </TableRow>
+                  </TableBodyRow>
                 )
               })
             ) : (
-              <TableFallback text="No trades found in the last 12 hours" colSpan={columns.length} />
+              <TableFallback text="No trades found in the last 12 hours" />
             )}
-          </TableBody>
-        </table>
-      </div>
-    </>
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
+    </Table>
   )
 }
 

@@ -10,15 +10,17 @@ import { useColumnVisibility } from "~/hooks"
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -82,10 +84,10 @@ const MyReferralsTable = () => {
   return (
     <TableWrapper className="lg:min-h-[832px]">
       <AuthProtectionOverlay>
-        <Table className="lg:min-h-[756px]">
+        <Table hasFooter className="lg:min-h-[756px]">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
+              <TableHeaderRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
@@ -100,35 +102,39 @@ const MyReferralsTable = () => {
                     })}
                   />
                 ))}
-              </HeaderTableRow>
+              </TableHeaderRow>
             ))}
           </TableHeader>
 
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      className={cn("flex-1", {
-                        ["justify-end"]:
-                          cell.column.id === "Users" ||
-                          cell.column.id === "Orders" ||
-                          cell.column.id === "Volume" ||
-                          cell.column.id === "Points" ||
-                          cell.column.id === "Users Registered",
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </TableBody>
+          <TableBodyWrapper>
+            <TableBody>
+              <TableBodyContent>
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row) => (
+                    <TableBodyRow key={row.id}>
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell
+                          key={cell.id}
+                          className={cn("flex-1", {
+                            ["justify-end"]:
+                              cell.column.id === "Users" ||
+                              cell.column.id === "Orders" ||
+                              cell.column.id === "Volume" ||
+                              cell.column.id === "Points" ||
+                              cell.column.id === "Users Registered",
+                          })}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </TableCell>
+                      ))}
+                    </TableBodyRow>
+                  ))
+                ) : (
+                  <TableFallback />
+                )}
+              </TableBodyContent>
+            </TableBody>
+          </TableBodyWrapper>
         </Table>
 
         <TableFooter

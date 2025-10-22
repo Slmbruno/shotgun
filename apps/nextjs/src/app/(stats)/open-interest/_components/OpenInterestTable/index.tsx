@@ -14,11 +14,11 @@ import { useOIQuery } from "@shotgun/hooks/open-interest"
 import ExchangesDialog from "~/components/ExchangesDialog"
 import { Button, Image, Input, Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   TableBody,
   TableFallback,
   TableFooter,
   TableHeader,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -183,7 +183,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
           <table className="size-full border-collapse">
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
-                <HeaderTableRow key={headerGroup.id}>
+                <TableHeaderRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
@@ -207,7 +207,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                       )}
                     </th>
                   ))}
-                </HeaderTableRow>
+                </TableHeaderRow>
               ))}
             </TableHeader>
 
@@ -228,7 +228,7 @@ const OpenInterestTable = ({ protocols, setProtocols }: Props) => {
                   </tr>
                 ))
               ) : (
-                <TableFallback colSpan={columnsData.length} />
+                <TableFallback />
               )}
             </TableBody>
           </table>

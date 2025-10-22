@@ -10,14 +10,16 @@ import { useColumnVisibility } from "~/hooks"
 import PerpsTradeDetailsSheet from "~/app/traders/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { SortDir, Trade, TradeStatus } from "@shotgun/types"
@@ -27,6 +29,11 @@ import { useAccountStore } from "@shotgun/zustand"
 
 import { perpsApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
+
+const getClassname = (id: string) =>
+  cn(id === "time" ? "w-12" : "flex-1", {
+    "justify-end": id === "size" || id === "Unr. PnL" || id === "PnL",
+  })
 
 type Props = {
   protocol: PerpsProtocolKeys
@@ -116,7 +123,7 @@ const MyOrdersTable = ({ protocol }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+  const handleRowClick = (e: React.MouseEvent, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -127,57 +134,36 @@ const MyOrdersTable = ({ protocol }: Props) => {
 
   return (
     <div className="flex h-full flex-col">
-      {/* <div className="flex gap-2 border-b -background p-3">
-        {tabs.map((tab) => (
-          <TabButton key={tab} active={activeTab === tab} onClick={() => setActiveTab(tab)}>
-            {tab}
-          </TabButton>
-        ))}
-      </div> */}
-
-      <table>
+      <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(header.id === "time" ? "w-12" : "flex-1", {
-                    "justify-end":
-                      header.id === "size" || header.id === "Unr. PnL" || header.id === "PnL",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(cell.column.id === "time" ? "w-12" : "flex-1", {
-                      "justify-end":
-                        cell.column.id === "size" ||
-                        cell.column.id === "Unr. PnL" ||
-                        cell.column.id === "PnL",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       {selectedTrade && (

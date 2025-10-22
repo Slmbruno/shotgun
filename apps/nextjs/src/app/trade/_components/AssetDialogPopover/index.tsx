@@ -55,7 +55,7 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
     return (
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>{children}</PopoverTrigger>
-        <PopoverContent className="w-[900px]" align="start">
+        <PopoverContent className="h-[500px] w-[900px]" align="start">
           <div className="px-4 pt-4 pb-2">
             <Input
               disabled={activeTab === TraderType.SPOT}
@@ -84,14 +84,12 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
 
           {activeTab === TraderType.PERPS ? (
             <PerpsSearchTable
-              className="h-[400px]"
               data={hyperliquidAssets}
               searchTerm={searchTerm}
               onClose={() => setIsOpen(false)}
             />
           ) : (
             <SpotSearchTable
-              className="h-[400px]"
               tableData={spotData.data}
               isLoading={spotData.isLoading}
               onClose={() => setIsOpen(false)}

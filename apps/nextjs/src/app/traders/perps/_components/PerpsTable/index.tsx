@@ -11,15 +11,17 @@ import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -31,6 +33,12 @@ import { useAccountStore, usePerpsStore } from "@shotgun/zustand"
 import { apiBaseUrl } from "~/constants"
 import { env } from "~/env"
 import { columns } from "./columns"
+
+const getClassName = (id: string) =>
+  cn({
+    "flex-1": id !== "Trader",
+    "flex-[2]": id === "Trader",
+  })
 
 type Props = {
   query: UseQueryResult<
@@ -147,51 +155,47 @@ const PerpsTable = ({ query, isEmpty = false }: Props) => {
   return (
     <PerpsTableScrollRefContext.Provider value={scrollRef}>
       <TableWrapper>
-        <table>
+        <Table hasFooter>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <HeaderTableRow key={headerGroup.id}>
+              <TableHeaderRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
                     header={header}
                     sortBy={sortBy}
                     sortDir={sortDir}
+                    className={getClassName(header.id)}
                     onSortClick={() => onHeaderClick(header.id)}
-                    className={cn({
-                      "flex-1": header.id !== "Trader",
-                      "flex-[2]": header.id === "Trader",
-                    })}
                   />
                 ))}
-              </HeaderTableRow>
+              </TableHeaderRow>
             ))}
           </TableHeader>
-        </table>
 
-        <Table wrapperRef={scrollRef}>
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell
-                      key={cell.id}
-                      onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
-                      className={cn({
-                        "flex-1": cell.column.id !== "Trader",
-                        "flex-[2]": cell.column.id === "Trader",
-                      })}
-                    >
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
-            ) : (
-              <TableFallback colSpan={columnsData.length} />
-            )}
-          </TableBody>
+          <TableBodyWrapper>
+            <TableBody>
+              <TableBodyContent>
+                {table.getRowModel().rows.length ? (
+                  table.getRowModel().rows.map((row) => (
+                    <TableBodyRow key={row.id} onClick={(e) => handleRowClick(row.original, e)}>
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell
+                          key={cell.id}
+                          className={getClassName(cell.column.id)}
+                          onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </TableCell>
+                      ))}
+                    </TableBodyRow>
+                  ))
+                ) : (
+                  <TableFallback />
+                )}
+              </TableBodyContent>
+            </TableBody>
+          </TableBodyWrapper>
         </Table>
 
         <TableFooter

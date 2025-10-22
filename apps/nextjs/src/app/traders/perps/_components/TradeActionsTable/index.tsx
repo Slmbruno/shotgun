@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef } from "react"
 import { useParams, usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { Loader } from "lucide-react"
+import { Loader, Table } from "lucide-react"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
@@ -12,12 +12,14 @@ import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { SortDir, Trade, TradeAction, TradeStatus } from "@shotgun/types"
@@ -142,42 +144,31 @@ const TradeActionsTable = ({ trade }: Props) => {
   })
 
   return (
-    <>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  sortDir={SortDir.DESC}
-                  sortBy="Time"
-                  className={cn("flex-1")}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableHeaderRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                sortDir={SortDir.DESC}
+                sortBy="Time"
+                className={cn("flex-1")}
+              />
+            ))}
+          </TableHeaderRow>
+        ))}
+      </TableHeader>
 
-      <div
-        ref={containerRef}
-        onScroll={onScroll}
-        className="custom-scrollbar relative size-full overflow-auto"
-      >
-        <table className={cn("size-full caption-bottom border-collapse")}>
-          <TableBody
-            className="grid"
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-            }}
-          >
+      <TableBodyWrapper>
+        <TableBody ref={containerRef} onScroll={onScroll}>
+          <TableBodyContent style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
             {rowVirtualizer.getVirtualItems().map((virtualRow) => {
               const row = rows[virtualRow.index]!
 
               return (
-                <TableRow
+                <TableBodyRow
                   key={row.id}
                   data-index={virtualRow.index} //needed for dynamic row height measurement
                   ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
@@ -193,22 +184,22 @@ const TradeActionsTable = ({ trade }: Props) => {
                       </TableCell>
                     )
                   })}
-                </TableRow>
+                </TableBodyRow>
               )
             })}
-          </TableBody>
-        </table>
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
 
-        {isFetching && !isHyperliquid && (
-          <div className="grid h-12 w-full place-content-center">
-            <div className="flex items-center gap-3">
-              <p>Loading trades</p>
-              <Loader size={16} />
-            </div>
+      {isFetching && !isHyperliquid && (
+        <div className="grid h-12 w-full place-content-center">
+          <div className="flex items-center gap-3">
+            <p>Loading trades</p>
+            <Loader size={16} />
           </div>
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </Table>
   )
 }
 

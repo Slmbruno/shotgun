@@ -13,15 +13,18 @@ import { useColumnVisibility } from "~/hooks"
 import { columns } from "~/app/(_qa-testing)/orders/_components/OrdersTable/columns"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
@@ -120,7 +123,7 @@ const ClosedTradesTable = ({ address, protocol }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+  const handleRowClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -145,11 +148,11 @@ const ClosedTradesTable = ({ address, protocol }: Props) => {
   }
 
   return (
-    <>
-      <table>
+    <TableWrapper>
+      <Table hasFooter={!isHyperLiquid}>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -162,36 +165,38 @@ const ClosedTradesTable = ({ address, protocol }: Props) => {
                   })}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleRowClick(e, row.original)}
-                className="group even:bg-border-subtle/20 border-none!"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn("flex-1 py-3!", {
-                      "justify-end": cell.column.id === "actions" || cell.column.id === "Fills",
-                    })}
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    onClick={(e) => handleRowClick(e, row.original)}
+                    className="group even:bg-border-subtle/20 border-none!"
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn("flex-1 py-3!", {
+                          "justify-end": cell.column.id === "actions" || cell.column.id === "Fills",
+                        })}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       {!isHyperLiquid && (
@@ -207,7 +212,7 @@ const ClosedTradesTable = ({ address, protocol }: Props) => {
           label="Orders"
         />
       )}
-    </>
+    </TableWrapper>
   )
 }
 

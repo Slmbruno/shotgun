@@ -4,14 +4,16 @@ import React from "react"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -43,57 +45,46 @@ const CopyTradeFailedTable = () => {
     manualPagination: true,
   })
 
+  const getClassname = (id: string) =>
+    cn({
+      ["flex-2"]: id === "Token",
+      ["w-12"]: id === "timer",
+      ["w-24"]: id === "Type",
+      ["flex-1 justify-end"]: id !== "Token" && id !== "timer" && id !== "Type",
+    })
+
   return (
     <TableWrapper>
-      <table>
+      <Table hasFooter>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn({
-                    ["flex-2"]: header.id === "Token",
-                    ["w-12"]: header.id === "timer",
-                    ["w-24"]: header.id === "Type",
-                    ["flex-1 justify-end"]:
-                      header.id !== "Token" && header.id !== "timer" && header.id !== "Type",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn({
-                      ["flex-2"]: cell.column.id === "Token",
-                      ["w-12"]: cell.column.id === "timer",
-                      ["w-24"]: cell.column.id === "Type",
-                      ["flex-1 justify-end"]:
-                        cell.column.id !== "Token" &&
-                        cell.column.id !== "timer" &&
-                        cell.column.id !== "Type",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Open Orders" colSpan={columns.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback text="No Open Orders" />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
     </TableWrapper>
   )

@@ -16,15 +16,19 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
-} from "~/components/ui/table-v2"
+  TableHeaderRow,
+} from "~/components/ui/Table"
+
+import { cn } from "@shotgun/utils"
 
 import { getAssetLogoHyperliquid } from "~/app/trade/perps/utils"
 import { env } from "~/env"
@@ -32,6 +36,10 @@ import { useHyperliquidStore } from "../hyperliquid-store"
 import LimitCloseDialog from "./LimitCloseDialog"
 import MarketCloseDialog from "./MarketCloseDialog"
 import TPSLDialog from "./TPSLDialog"
+
+const getClassName = () => {
+  return cn("flex-1")
+}
 
 export const PositionActionsContainer = ({
   position,
@@ -231,37 +239,42 @@ export default function PositionsTable({
     <Table>
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
+          <TableHeaderRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (
               <TableHead
                 key={header.id}
                 header={header}
-                onSortClick={header.column.getToggleSortingHandler()}
+                className={getClassName()}
+                onSortClick={() => header.column.getToggleSortingHandler()}
               />
             ))}
-          </HeaderTableRow>
+          </TableHeaderRow>
         ))}
       </TableHeader>
-      <TableBody>
-        {table.getRowModel().rows.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow
-              key={row.id}
-              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
-              onClick={(e) => handleClick(e, row.original.position.coin)}
-              onMouseUp={(e) => onMouseUp(e, row.original.position.coin)}
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columns.length} />
-        )}
-      </TableBody>
+      <TableBodyWrapper>
+        <TableBody>
+          <TableBodyContent>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableBodyRow
+                  key={row.id}
+                  className="group even:bg-border-subtle/20 cursor-pointer border-none!"
+                  onClick={(e) => handleClick(e, row.original.position.coin)}
+                  onMouseUp={(e) => onMouseUp(e, row.original.position.coin)}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id} className={getClassName()}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableBodyRow>
+              ))
+            ) : (
+              <TableFallback />
+            )}
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
     </Table>
   )
 }

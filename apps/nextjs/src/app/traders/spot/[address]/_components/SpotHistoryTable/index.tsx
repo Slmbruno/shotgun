@@ -11,12 +11,15 @@ import { SpotTradesResponse } from "node_modules/@shotgun/hooks/src/account/useM
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
+  Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
@@ -32,6 +35,12 @@ import { columns } from "./columns"
 
 const PAGE_SIZE = 20
 const ESTIMATED_ROW_HEIGHT = 40
+
+const getClassName = (id: string) => {
+  return cn(id === "Tx" ? "w-12" : "flex-1", {
+    "justify-end": id !== "Action" && id !== "price" && id !== "Date",
+  })
+}
 
 const getWalletTokenTrades = async (walletAddress: string, tokenAddress: string) => {
   const res = await fetch(`${solanaApiBaseUrl}/wallet/${walletAddress}/trades/${tokenAddress}`)
@@ -53,6 +62,7 @@ type Props = {
 const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   const isDesktop = useIsDesktop()
   const containerRef = useRef<HTMLDivElement>(null)
+
   const { data, isFetching, isLoading } = useWalletTokenTradesQuery(walletAddress, tokenAddress)
 
   const { columnVisibility, setColumnVisibility } = useColumnVisibility(
@@ -114,9 +124,8 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
 
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
-    estimateSize: () => ESTIMATED_ROW_HEIGHT, //estimate row height for accurate scrollbar dragging
+    estimateSize: () => ESTIMATED_ROW_HEIGHT,
     getScrollElement: () => containerRef.current,
-    //measure dynamic row height, except in firefox because it measures table border height incorrectly
     measureElement:
       typeof window !== "undefined" && !navigator.userAgent.includes("Firefox")
         ? (element) => element.getBoundingClientRect().height
@@ -125,80 +134,60 @@ const SpotHistoryTable = ({ walletAddress, tokenAddress }: Props) => {
   })
 
   return (
-    <>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  sortDir={SortDir.DESC}
-                  sortBy="Time"
-                  className={cn(header.id === "Tx" ? "w-12" : "flex-1", {
-                    "justify-end":
-                      header.id !== "Action" && header.id !== "price" && header.id !== "Date",
-                  })}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableHeaderRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                sortDir={SortDir.DESC}
+                sortBy="Time"
+                className={getClassName(header.id)}
+              />
+            ))}
+          </TableHeaderRow>
+        ))}
+      </TableHeader>
 
-      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className={cn("size-full caption-bottom border-collapse")}>
-          <TableBody
-            className="grid"
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-            }}
-          >
+      <TableBodyWrapper>
+        <TableBody ref={containerRef}>
+          <TableBodyContent style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
             {rowVirtualizer.getVirtualItems().map((virtualRow) => {
               const row = rows[virtualRow.index]!
 
               return (
-                <TableRow
+                <TableBodyRow
                   key={row.id}
-                  data-index={virtualRow.index} //needed for dynamic row height measurement
-                  ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
                   className="absolute"
-                  style={{
-                    transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
-                  }}
+                  data-index={virtualRow.index}
+                  ref={(node) => rowVirtualizer.measureElement(node)}
+                  style={{ transform: `translateY(${virtualRow.start}px)` }}
                 >
                   {row.getVisibleCells().map((cell) => {
                     return (
-                      <TableCell
-                        key={cell.id}
-                        className={cn(cell.column.id === "Tx" ? "w-12" : "flex-1", {
-                          "justify-end":
-                            cell.column.id !== "Action" &&
-                            cell.column.id !== "price" &&
-                            cell.column.id !== "Date",
-                        })}
-                      >
+                      <TableCell key={cell.id} className={getClassName(cell.column.id)}>
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     )
                   })}
-                </TableRow>
+                </TableBodyRow>
               )
             })}
-          </TableBody>
-        </table>
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
 
-        {isFetching && (
-          <div className="grid h-12 w-full place-content-center">
-            <div className="flex items-center gap-3">
-              <p>Loading trades</p>
-              <Loader size={16} />
-            </div>
+      {isFetching && (
+        <div className="grid h-12 w-full place-content-center">
+          <div className="flex items-center gap-3">
+            <p>Loading trades</p>
+            <Loader size={16} />
           </div>
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </Table>
   )
 }
 

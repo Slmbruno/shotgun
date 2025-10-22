@@ -11,12 +11,15 @@ import { isStablecoin } from "~/app/trade/spot/_components/YourHoldingsTable/uti
 import Loader from "~/components/Loader"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
+  Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { ChainKeys } from "@shotgun/types/chains"
@@ -155,45 +158,36 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={getClassName(header.id, isTimeDifference ?? false)}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableHeaderRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                className={getClassName(header.id, isTimeDifference ?? false)}
+              />
+            ))}
+          </TableHeaderRow>
+        ))}
+      </TableHeader>
 
-      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className={cn("size-full caption-bottom border-collapse")}>
-          <TableBody
-            className="grid"
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-            }}
-          >
+      <TableBodyWrapper>
+        <TableBody ref={containerRef}>
+          <TableBodyContent style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
             {rowVirtualizer.getVirtualItems().map((virtualRow) => {
               const row = rows[virtualRow.index]!
 
               return (
-                <TableRow
+                <TableBodyRow
                   key={row.id}
-                  data-index={virtualRow.index} //needed for dynamic row height measurement
-                  ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
+                  data-index={virtualRow.index}
+                  ref={(node) => rowVirtualizer.measureElement(node)}
                   className={cn("group absolute border-none!", {
                     "bg-border-subtle/20": virtualRow.index % 2 !== 0,
                   })}
-                  style={{
-                    transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
-                  }}
+                  style={{ transform: `translateY(${virtualRow.start}px)` }}
                   onClick={(e) => handleRowClick(row.original, e)}
                 >
                   {row.getVisibleCells().map((cell) => {
@@ -206,11 +200,11 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
                       </TableCell>
                     )
                   })}
-                </TableRow>
+                </TableBodyRow>
               )
             })}
-          </TableBody>
-        </table>
+          </TableBodyContent>
+        </TableBody>
 
         {isLoading && (
           <div className="grid h-12 w-full place-content-center">
@@ -220,8 +214,8 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </TableBodyWrapper>
+    </Table>
   )
 }
 

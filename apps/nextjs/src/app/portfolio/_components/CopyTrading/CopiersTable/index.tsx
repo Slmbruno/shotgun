@@ -10,15 +10,17 @@ import { useColumnVisibility } from "~/hooks"
 import CopierSheet from "~/app/traders/_components/CopierSheet"
 import { getTradeType } from "~/components/tableCells/CopyTradeCell"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -74,7 +76,7 @@ const CopiersTable = () => {
     manualPagination: true,
   })
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, copier: Copier) => {
+  const handleRowClick = (e: React.MouseEvent, copier: Copier) => {
     e.stopPropagation()
 
     // if (isLoading) return
@@ -83,54 +85,49 @@ const CopiersTable = () => {
     setIsDialogOpen(true)
   }
 
+  const getClassname = (id: string) =>
+    cn({
+      "w-full": id === "CopyTrading Wallets",
+      "min-w-48 flex-1": id === "Actions",
+      "min-w-36 flex-1 justify-end": id !== "CopyTrading Wallets" && id !== "Actions",
+    })
+
   return (
     <TableWrapper>
-      <table>
+      <Table hasFooter>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn({
-                    "w-full": header.id === "CopyTrading Wallets",
-                    "min-w-48 flex-1": header.id === "Actions",
-                    "min-w-36 flex-1 justify-end":
-                      header.id !== "CopyTrading Wallets" && header.id !== "Actions",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    onClick={(e) => cell.column.id === "Actions" && e.stopPropagation()}
-                    className={cn({
-                      "w-full": cell.column.id === "CopyTrading Wallets",
-                      "min-w-48 flex-1": cell.column.id === "Actions",
-                      "min-w-36 flex-1 justify-end":
-                        cell.column.id !== "CopyTrading Wallets" && cell.column.id !== "Actions",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={getClassname(cell.column.id)}
+                        onClick={(e) => cell.column.id === "Actions" && e.stopPropagation()}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       <TableFooter

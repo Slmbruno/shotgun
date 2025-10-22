@@ -3,14 +3,9 @@ import ImportWalletDialog from "./_components/ImportWalletDialog"
 
 const WalletManagementPage = () => {
   return (
-    <div className="mx-auto max-w-7xl min-w-0 flex-1 flex-col gap-8 p-6">
+    <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col gap-4 p-2 lg:p-6">
       <div className="flex flex-col justify-between lg:flex-row lg:items-center">
-        <div>
-          <h2 className="text-2xl font-semibold">Wallet Management</h2>
-          {/* <p className="text-destructive text-base">
-            You can add components to your app by upgrading to the next plan.{" "}
-          </p> */}
-        </div>
+        <h2 className="mb-3 text-2xl font-semibold">Wallet Management</h2>
 
         <div className="flex items-center gap-2">
           <ImportWalletDialog />

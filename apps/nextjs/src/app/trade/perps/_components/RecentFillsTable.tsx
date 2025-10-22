@@ -6,7 +6,6 @@ import {
   flexRender,
   getCoreRowModel,
   getSortedRowModel,
-  Row,
   useReactTable,
 } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
@@ -18,13 +17,16 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
-  HeaderTableRow,
+  Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { cn } from "@shotgun/utils"
@@ -33,6 +35,10 @@ import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
 
 const columnHelper = createColumnHelper<hl.Fill & { tradeValue: number }>()
+
+const getClassName = () => {
+  return cn("flex-1")
+}
 
 function RecentFillsTable({ data }: { data?: hl.Fill[] | null }) {
   const router = useRouter()
@@ -163,61 +169,56 @@ function RecentFillsTable({ data }: { data?: hl.Fill[] | null }) {
 
   return (
     <>
-      <table className="w-full caption-bottom border-collapse">
+      <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
                   header={header}
+                  className={getClassName()}
                   onSortClick={() => header.column.getToggleSortingHandler()}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className="w-full caption-bottom border-collapse">
-          <TableBody
-            className="grid"
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-            }}
-          >
-            {rowVirtualizer.getVirtualItems().length ? (
-              rowVirtualizer.getVirtualItems().map((virtualRow) => {
-                const row = rows[virtualRow.index] as Row<hl.Fill>
-                return (
-                  <TableRow
-                    key={row.id}
-                    data-index={virtualRow.index} //needed for dynamic row height measurement
-                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                    className={cn("group absolute flex cursor-pointer border-none!", {
-                      "bg-border-subtle/20": virtualRow.index % 2 !== 0,
-                    })}
-                    style={{
-                      transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
-                    }}
-                    onClick={(e) => handleClick(e, row.original.coin)}
-                    onMouseUp={(e) => onMouseUp(e, row.original.coin)}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id} className={cn("flex-1")}>
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                )
-              })
-            ) : (
-              <TableFallback text="No Fills Found" colSpan={columns.length} />
-            )}
+        <TableBodyWrapper>
+          <TableBody ref={containerRef}>
+            <TableBodyContent style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
+              {rowVirtualizer.getVirtualItems().length ? (
+                rowVirtualizer.getVirtualItems().map((virtualRow) => {
+                  const row = rows[virtualRow.index]!
+
+                  return (
+                    <TableBodyRow
+                      key={row.id}
+                      data-index={virtualRow.index}
+                      ref={(node) => rowVirtualizer.measureElement(node)}
+                      className={cn("group absolute cursor-pointer border-none!", {
+                        "bg-border-subtle/20": virtualRow.index % 2 !== 0,
+                      })}
+                      style={{ transform: `translateY(${virtualRow.start}px)` }}
+                      onClick={(e) => handleClick(e, row.original.coin)}
+                      onMouseUp={(e) => onMouseUp(e, row.original.coin)}
+                    >
+                      {row.getVisibleCells().map((cell) => (
+                        <TableCell key={cell.id} className={getClassName()}>
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </TableCell>
+                      ))}
+                    </TableBodyRow>
+                  )
+                })
+              ) : (
+                <TableFallback text="No Fills Found" />
+              )}
+            </TableBodyContent>
           </TableBody>
-        </table>
-      </div>
+        </TableBodyWrapper>
+      </Table>
     </>
   )
 }

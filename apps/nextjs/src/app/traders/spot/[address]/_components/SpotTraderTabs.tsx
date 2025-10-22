@@ -111,15 +111,21 @@ const SpotTraderTabs = ({
         </div>
       </div>
 
-      <TableWrapper>
-        {tab === "Token Holdings" ? (
-          <TokenHoldingsTable walletData={dataToUse} userHoldings={userHoldings} search={search} />
-        ) : tab === "Token Performance" ? (
-          <TokenPerformanceTable walletData={dataToUse} search={search} />
-        ) : (
-          <TraderActivityTable traderAddresses={walletAddresses} search={search} />
-        )}
-      </TableWrapper>
+      <div className="flex min-h-0 flex-1 p-2 lg:p-0">
+        <TableWrapper>
+          {tab === "Token Holdings" ? (
+            <TokenHoldingsTable
+              walletData={dataToUse}
+              userHoldings={userHoldings}
+              search={search}
+            />
+          ) : tab === "Token Performance" ? (
+            <TokenPerformanceTable walletData={dataToUse} search={search} />
+          ) : (
+            <TraderActivityTable traderAddresses={walletAddresses} search={search} />
+          )}
+        </TableWrapper>
+      </div>
     </div>
   )
 }

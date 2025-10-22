@@ -19,8 +19,8 @@ const TradersPage = () => {
   })
 
   return (
-    <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col gap-3 lg:px-6 lg:pt-2 lg:pb-6">
-      <div className="hidden items-center justify-between lg:flex">
+    <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col lg:px-6 lg:pt-2 lg:pb-6">
+      <div className="mb-4 hidden items-center justify-between lg:flex">
         <MainTab
           className="w-fit"
           activeTab={traderType}

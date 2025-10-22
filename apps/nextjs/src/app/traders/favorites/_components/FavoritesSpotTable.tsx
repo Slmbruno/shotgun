@@ -26,15 +26,17 @@ import { Button, Input, Skeleton } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import { Dialog, DialogTrigger } from "~/components/ui/Dialog"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
@@ -419,17 +421,16 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
       {tab === "favorites" ? (
         <SpotTableScrollRefContext.Provider value={scrollRef}>
           <TableWrapper className={cn({ "rounded-none! border-none!": favorites })}>
-            <table>
+            <Table hasFooter>
               <TableHeader>
                 {table.getHeaderGroups().map((headerGroup) => (
-                  <HeaderTableRow key={headerGroup.id}>
+                  <TableHeaderRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => (
                       <TableHead
                         key={header.id}
                         header={header}
                         sortBy={sortBy}
                         sortDir={sortDir}
-                        colSpan={header.colSpan}
                         onSortClick={() => onHeaderClick(header.id)}
                         className={cn({
                           "flex-1": header.id !== "Trader",
@@ -437,50 +438,53 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
                         })}
                       />
                     ))}
-                  </HeaderTableRow>
+                  </TableHeaderRow>
                 ))}
               </TableHeader>
-            </table>
 
-            <Table wrapperRef={scrollRef}>
-              <TableBody>
-                {table.getRowModel().rows.length ? (
-                  table.getRowModel().rows.map((row) => (
-                    <TableRow
-                      key={row.id}
-                      className="even:bg-border-subtle/20 border-none!"
-                      onClick={(e) => handleRowClick(row.original, e)}
-                    >
-                      {row.getVisibleCells().map((cell) => (
-                        <TableCell
-                          key={cell.id}
-                          onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
-                          className={cn({
-                            "flex-1": cell.column.id !== "Trader",
-                            "flex-[2]": cell.column.id === "Trader",
-                          })}
+              <TableBodyWrapper>
+                <TableBody ref={scrollRef}>
+                  <TableBodyContent>
+                    {table.getRowModel().rows.length ? (
+                      table.getRowModel().rows.map((row) => (
+                        <TableBodyRow
+                          key={row.id}
+                          className="even:bg-border-subtle/20 border-none!"
+                          onClick={(e) => handleRowClick(row.original, e)}
                         >
-                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                        </TableCell>
-                      ))}
-                    </TableRow>
-                  ))
-                ) : (
-                  <TableFallback
-                    text=""
-                    colSpan={columns.length}
-                    node={
-                      <div className="flex flex-col items-center gap-2">
-                        <p className="text-foreground text-base font-semibold">No traders found</p>
-                        <p className="text-foreground-tertiary mb-4">
-                          You are not tracking any traders
-                        </p>
-                        <AddFavoriteWalletDialog />
-                      </div>
-                    }
-                  />
-                )}
-              </TableBody>
+                          {row.getVisibleCells().map((cell) => (
+                            <TableCell
+                              key={cell.id}
+                              onClick={(e) => cell.column.id === "Copy" && e.stopPropagation()}
+                              className={cn({
+                                "flex-1": cell.column.id !== "Trader",
+                                "flex-[2]": cell.column.id === "Trader",
+                              })}
+                            >
+                              {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                            </TableCell>
+                          ))}
+                        </TableBodyRow>
+                      ))
+                    ) : (
+                      <TableFallback
+                        text=""
+                        node={
+                          <div className="flex flex-col items-center gap-2">
+                            <p className="text-foreground text-base font-semibold">
+                              No traders found
+                            </p>
+                            <p className="text-foreground-tertiary mb-4">
+                              You are not tracking any traders
+                            </p>
+                            <AddFavoriteWalletDialog />
+                          </div>
+                        }
+                      />
+                    )}
+                  </TableBodyContent>
+                </TableBody>
+              </TableBodyWrapper>
             </Table>
 
             <TableFooter

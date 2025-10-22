@@ -14,15 +14,19 @@ import { Cell } from "~/components/tableCells"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
-} from "~/components/ui/table-v2"
+  TableHeaderRow,
+} from "~/components/ui/Table"
+
+import { cn } from "@shotgun/utils"
 
 import { env } from "~/env"
 import { getAssetLogoHyperliquid } from "../utils"
@@ -32,6 +36,10 @@ type UserFundings = hl.WsUserFundings["fundings"]
 const STATIC_ARRAY: UserFundings = []
 
 const columnHelper = createColumnHelper<UserFundings[number]>()
+
+const getClassName = () => {
+  return cn("flex-1")
+}
 
 export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
   const router = useRouter()
@@ -123,37 +131,42 @@ export default function FundingHistoryTable({ data }: { data?: UserFundings }) {
     <Table>
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
-          <HeaderTableRow key={headerGroup.id}>
+          <TableHeaderRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (
               <TableHead
                 key={header.id}
                 header={header}
-                onSortClick={header.column.getToggleSortingHandler()}
+                className={getClassName()}
+                onSortClick={() => header.column.getToggleSortingHandler()}
               />
             ))}
-          </HeaderTableRow>
+          </TableHeaderRow>
         ))}
       </TableHeader>
-      <TableBody>
-        {table.getRowModel().rows.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow
-              key={row.id}
-              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
-              onClick={(e) => handleClick(e, row.original.coin)}
-              onMouseUp={(e) => onMouseUp(e, row.original.coin)}
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columns.length} />
-        )}
-      </TableBody>
+      <TableBodyWrapper>
+        <TableBody>
+          <TableBodyContent>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableBodyRow
+                  key={row.id}
+                  className="group even:bg-border-subtle/20 cursor-pointer border-none!"
+                  onClick={(e) => handleClick(e, row.original.coin)}
+                  onMouseUp={(e) => onMouseUp(e, row.original.coin)}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id} className={getClassName()}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableBodyRow>
+              ))
+            ) : (
+              <TableFallback />
+            )}
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
     </Table>
   )
 }

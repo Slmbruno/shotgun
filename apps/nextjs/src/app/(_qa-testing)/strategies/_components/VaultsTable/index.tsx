@@ -8,15 +8,17 @@ import { parseAsInteger, useQueryStates } from "nuqs"
 import { useColumnVisibility } from "~/hooks"
 
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -26,6 +28,11 @@ import { env } from "~/env"
 import data from "../../mockdata.json"
 import { Vault } from "../../types"
 import { columns } from "./columns"
+
+const getClassname = (id: string) =>
+  cn(id === "Vault Name" ? "w-full" : "min-w-36 flex-1", {
+    "justify-end": id !== "Vault Name",
+  })
 
 const VaultsTable = () => {
   const [{ page }, setParams] = useQueryStates({
@@ -53,48 +60,39 @@ const VaultsTable = () => {
 
   return (
     <TableWrapper>
-      <table>
+      <Table hasFooter>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn(header.id === "Vault Name" ? "w-full" : "min-w-36 flex-1", {
-                    "justify-end": header.id !== "Vault Name",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={() => router.push(`/strategies/${row.original.address}`)}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn(cell.column.id === "Vault Name" ? "w-full" : "min-w-36 flex-1", {
-                      "justify-end": cell.column.id !== "Vault Name",
-                    })}
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    onClick={() => router.push(`/strategies/${row.original.address}`)}
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columns.length} />
-          )}
-        </TableBody>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       <TableFooter

@@ -15,14 +15,16 @@ import { useTradesQuery } from "@shotgun/hooks/perps"
 import PerpsTradeDetailsSheet from "~/app/traders/perps/_components/PerpsTradeDetailsSheet"
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -35,6 +37,11 @@ import { columns } from "./columns"
 
 const tradesSorting = ["open_block_time", "size"] as const
 export type TradesSortType = (typeof tradesSorting)[number]
+
+const getClassname = (id: string) =>
+  cn("flex-1", {
+    "justify-end": id === "size" || id === "Unr. PnL",
+  })
 
 interface Props {
   protocol: PerpsProtocolKeys | null
@@ -101,10 +108,7 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
     }
   }, [tradeId, tableData])
 
-  const handleRowClick = async (
-    e: React.MouseEvent<HTMLTableRowElement, MouseEvent>,
-    trade: Trade
-  ) => {
+  const handleRowClick = async (e: React.MouseEvent, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -124,40 +128,33 @@ const TopOpenOrdersTable = ({ protocol }: Props) => {
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  className={cn("flex-1", {
-                    "justify-end": header.id === "size" || header.id === "Unr. PnL",
-                  })}
-                />
+                <TableHead key={header.id} header={header} className={getClassname(header.id)} />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
 
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn("flex-1", {
-                      "justify-end": cell.column.id === "size" || cell.column.id === "Unr. PnL",
-                    })}
-                  >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback colSpan={columnsData.length} />
-          )}
-        </TableBody>
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow key={row.id} onClick={(e) => handleRowClick(e, row.original)}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id} className={getClassname(cell.column.id)}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       {selectedTrade && (

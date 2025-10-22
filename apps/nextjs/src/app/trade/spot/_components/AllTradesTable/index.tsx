@@ -10,13 +10,16 @@ import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
+  Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { cn } from "@shotgun/utils"
@@ -24,6 +27,10 @@ import { cn } from "@shotgun/utils"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { env } from "~/env"
 import { columns } from "./columns"
+
+const getClassName = (id: string) => {
+  return cn(id === "time" || id === "Type" ? "w-16" : "flex-1")
+}
 
 export type TradesFilter = "dev" | "you" | "favorites" | null
 
@@ -81,11 +88,15 @@ const AllTradesTable = ({ filter }: { filter: TradesFilter }) => {
 
   const onMouseUp = (event: React.MouseEvent, wallet: string) => {
     if (event.button === 1) {
+      event.stopPropagation()
+
       window.open(`/traders/spot?wallet=${wallet}`, "_blank")
     }
   }
 
   const handleClick = (event: React.MouseEvent, wallet: string) => {
+    event.stopPropagation()
+
     if (event.ctrlKey || event.metaKey) {
       window.open(`/traders/spot/${wallet}`, "_blank")
     } else {
@@ -94,77 +105,59 @@ const AllTradesTable = ({ filter }: { filter: TradesFilter }) => {
   }
 
   return (
-    <>
-      <table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  header={header}
-                  sortBy="time"
-                  className={cn(header.id === "time" || header.id === "Type" ? "w-16" : "flex-1")}
-                />
-              ))}
-            </HeaderTableRow>
-          ))}
-        </TableHeader>
-      </table>
+    <Table>
+      <TableHeader>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <TableHeaderRow key={headerGroup.id}>
+            {headerGroup.headers.map((header) => (
+              <TableHead
+                key={header.id}
+                header={header}
+                sortBy="time"
+                className={getClassName(header.id)}
+              />
+            ))}
+          </TableHeaderRow>
+        ))}
+      </TableHeader>
 
-      <div ref={containerRef} className="custom-scrollbar relative size-full overflow-auto">
-        <table className={cn("size-full caption-bottom border-collapse")}>
-          <TableBody
-            className="grid"
-            style={{
-              height: `${rowVirtualizer.getTotalSize()}px`, //tells scrollbar how big the table is
-            }}
-          >
+      <TableBodyWrapper>
+        <TableBody ref={containerRef}>
+          <TableBodyContent style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
             {rowVirtualizer.getVirtualItems().length ? (
               rowVirtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index]!
 
                 return (
-                  <TableRow
+                  <TableBodyRow
                     key={row.id}
-                    data-index={virtualRow.index} //needed for dynamic row height measurement
-                    ref={(node) => rowVirtualizer.measureElement(node)} //measure dynamic row height
-                    style={{
-                      transform: `translateY(${virtualRow.start}px)`, //this should always be a `style` as it changes on scroll
-                    }}
+                    data-index={virtualRow.index}
+                    ref={(node) => rowVirtualizer.measureElement(node)}
                     className={cn("group absolute border-none!", {
                       "bg-border-subtle/20": virtualRow.index % 2 !== 0,
                     })}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleClick(e, row.original.wallet)
-                    }}
-                    onMouseUp={(e) => {
-                      e.stopPropagation()
-                      onMouseUp(e, row.original.wallet)
-                    }}
+                    style={{ transform: `translateY(${virtualRow.start}px)` }}
+                    onClick={(e) => handleClick(e, row.original.wallet)}
+                    onMouseUp={(e) => onMouseUp(e, row.original.wallet)}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
-                        className={cn(
-                          "group relative py-2!",
-                          cell.column.id === "time" || cell.column.id === "Type" ? "w-16" : "flex-1"
-                        )}
+                        className={cn("group relative py-2!", getClassName(cell.column.id))}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}
-                  </TableRow>
+                  </TableBodyRow>
                 )
               })
             ) : (
-              <TableFallback text="No Trades Found" colSpan={columns.length} />
+              <TableFallback text="No Trades Found" />
             )}
-          </TableBody>
-        </table>
-      </div>
-    </>
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
+    </Table>
   )
 }
 

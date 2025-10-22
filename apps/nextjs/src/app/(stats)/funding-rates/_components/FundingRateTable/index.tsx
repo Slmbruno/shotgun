@@ -17,11 +17,11 @@ import ExchangesDialog from "~/components/ExchangesDialog"
 import SearchTokenDialog from "~/components/SearchTokenDialog"
 import { Image, Input, Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   TableBody,
   TableFallback,
   TableFooter,
   TableHeader,
+  TableHeaderRow,
   TableWrapper,
 } from "~/components/ui/Table"
 
@@ -173,7 +173,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
           <table className="size-full border-collapse">
             <TableHeader>
               {table.getHeaderGroups().map((headerGroup) => (
-                <HeaderTableRow key={headerGroup.id}>
+                <TableHeaderRow key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (
                     <th
                       key={header.id}
@@ -197,7 +197,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                       )}
                     </th>
                   ))}
-                </HeaderTableRow>
+                </TableHeaderRow>
               ))}
             </TableHeader>
             <TableBody>
@@ -217,7 +217,7 @@ const FundingRateTable = ({ protocols, setProtocols }: Props) => {
                   </tr>
                 ))
               ) : (
-                <TableFallback colSpan={columnsData.length} />
+                <TableFallback />
               )}
             </TableBody>
           </table>

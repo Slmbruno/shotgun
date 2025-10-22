@@ -4,14 +4,16 @@ import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-tabl
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
 } from "~/components/ui/Table"
 
 import { TokenMetadata } from "@shotgun/types/execution"
@@ -102,7 +104,7 @@ const SpotLimitOrdersTable = () => {
     <Table>
       <TableHeader>
         {table.getHeaderGroups().map((hg) => (
-          <HeaderTableRow key={hg.id}>
+          <TableHeaderRow key={hg.id}>
             {hg.headers.map((header) => (
               <TableHead
                 key={header.id}
@@ -112,35 +114,39 @@ const SpotLimitOrdersTable = () => {
                 style={{ flex: getFlex(header.column) }}
               />
             ))}
-          </HeaderTableRow>
+          </TableHeaderRow>
         ))}
       </TableHeader>
 
-      <TableBody>
-        {table.getRowModel().rows.length ? (
-          table.getRowModel().rows.map((row) => (
-            <TableRow
-              key={row.id}
-              className="group even:bg-border-subtle/20 cursor-pointer border-none!"
-              onClick={(e) => handleRowClick(e, row.original)}
-              onMouseUp={(e) => handleMouseUp(e, row.original)}
-            >
-              {row.getVisibleCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
-                  data-column-id={cell.column.id} // <- for middle-click handler
-                  className={isEnd(cell.column) ? "justify-end" : undefined}
-                  style={{ flex: getFlex(cell.column) }}
+      <TableBodyWrapper>
+        <TableBody>
+          <TableBodyContent>
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableBodyRow
+                  key={row.id}
+                  className="group even:bg-border-subtle/20 cursor-pointer border-none!"
+                  onClick={(e) => handleRowClick(e, row.original)}
+                  onMouseUp={(e) => handleMouseUp(e, row.original)}
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))
-        ) : (
-          <TableFallback colSpan={columnsData.length} />
-        )}
-      </TableBody>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell
+                      key={cell.id}
+                      data-column-id={cell.column.id}
+                      className={isEnd(cell.column) ? "justify-end" : undefined}
+                      style={{ flex: getFlex(cell.column) }}
+                    >
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                </TableBodyRow>
+              ))
+            ) : (
+              <TableFallback />
+            )}
+          </TableBodyContent>
+        </TableBody>
+      </TableBodyWrapper>
     </Table>
   )
 }

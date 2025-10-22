@@ -12,15 +12,18 @@ import { useColumnVisibility } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
-  HeaderTableRow,
   Table,
   TableBody,
+  TableBodyContent,
+  TableBodyRow,
+  TableBodyWrapper,
   TableCell,
   TableFallback,
   TableFooter,
   TableHead,
   TableHeader,
-  TableRow,
+  TableHeaderRow,
+  TableWrapper,
 } from "~/components/ui/Table"
 
 import { SortDir, Trade } from "@shotgun/types"
@@ -37,6 +40,12 @@ interface Props {
   protocol: PerpsProtocolKeys
 }
 
+const getClassName = (id: string) =>
+  cn({
+    "flex-[1.5]": id === "Asset" || id === "Type" || id === "Share",
+    "flex-[3]": id !== "Asset" && id !== "Type" && id !== "Share",
+    ["justify-end"]: id === "actions" || id === "Fills",
+  })
 const OpenTradesTable = ({ address, protocol }: Props) => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
@@ -124,7 +133,7 @@ const OpenTradesTable = ({ address, protocol }: Props) => {
     manualPagination: true,
   })
 
-  const handleRowClick = (e: React.MouseEvent<HTMLTableRowElement, MouseEvent>, trade: Trade) => {
+  const handleRowClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>, trade: Trade) => {
     e.stopPropagation()
 
     if (isLoading) return
@@ -149,11 +158,11 @@ const OpenTradesTable = ({ address, protocol }: Props) => {
   }
 
   return (
-    <>
-      <table>
+    <TableWrapper>
+      <Table hasFooter={!isHyperLiquid}>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderTableRow key={headerGroup.id}>
+            <TableHeaderRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
                 <TableHead
                   key={header.id}
@@ -161,47 +170,39 @@ const OpenTradesTable = ({ address, protocol }: Props) => {
                   sortBy={sortBy}
                   sortDir={sortDir}
                   onSortClick={() => onHeaderClick(header.id)}
-                  className={cn({
-                    "flex-[1.5]":
-                      header.id === "Asset" || header.id === "Type" || header.id === "Share",
-                    "flex-[3]":
-                      header.id !== "Asset" && header.id !== "Type" && header.id !== "Share",
-                    ["justify-end"]: header.id === "actions" || header.id === "Fills",
-                  })}
+                  className={getClassName(header.id)}
                 />
               ))}
-            </HeaderTableRow>
+            </TableHeaderRow>
           ))}
         </TableHeader>
-      </table>
 
-      <Table>
-        <TableBody>
-          {table.getRowModel().rows.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                onClick={(e) => handleRowClick(e, row.original)}
-                className="group even:bg-border-subtle/20 border-none!"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    className={cn("group py-3!", {
-                      "flex-[1.5]": cell.column.id === "Asset" || cell.column.id === "Type",
-                      "flex-[3]": cell.column.id !== "Asset" && cell.column.id !== "Type",
-                      ["justify-end"]: cell.column.id === "actions" || cell.column.id === "Fills",
-                    })}
+        <TableBodyWrapper>
+          <TableBody>
+            <TableBodyContent>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableBodyRow
+                    key={row.id}
+                    onClick={(e) => handleRowClick(e, row.original)}
+                    className="group even:bg-border-subtle/20 border-none!"
                   >
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </TableCell>
-                ))}
-              </TableRow>
-            ))
-          ) : (
-            <TableFallback text="No Open Orders" colSpan={columnsData.length} />
-          )}
-        </TableBody>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell
+                        key={cell.id}
+                        className={cn("group py-3!", getClassName(cell.column.id))}
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableBodyRow>
+                ))
+              ) : (
+                <TableFallback />
+              )}
+            </TableBodyContent>
+          </TableBody>
+        </TableBodyWrapper>
       </Table>
 
       {!isHyperLiquid && (
@@ -217,7 +218,7 @@ const OpenTradesTable = ({ address, protocol }: Props) => {
           label="Orders"
         />
       )}
-    </>
+    </TableWrapper>
   )
 }
 
