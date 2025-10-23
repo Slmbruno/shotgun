@@ -1,4 +1,5 @@
-import { Connection, ParsedInnerInstruction } from "@solana/web3.js"
+import { getAssociatedTokenAddressSync, TOKEN_PROGRAM_ID } from "@solana/spl-token"
+import { Connection, ParsedInnerInstruction, PublicKey } from "@solana/web3.js"
 import { toast } from "sonner"
 
 import { SwapArgs, TradingPresetSettings } from "@shotgun/types/execution"
@@ -158,7 +159,9 @@ type TxStatusCheckResult =
 
 export const checkTransactionStatus = async (
   signature: string,
-  inTokenAddress: string
+  inTokenAddress: string,
+  outTokenAddress: string,
+  walletAddress: string
 ): Promise<TxStatusCheckResult | null> => {
   try {
     const tx = await connection.getParsedTransaction(signature, {
@@ -183,39 +186,21 @@ export const checkTransactionStatus = async (
         message: "Missing Inner Instructions",
       }
 
-    const instructions = processTxInstructions(innerInstructions)
+    const amounts = extractTradeAmounts(
+      innerInstructions,
+      walletAddress,
+      inTokenAddress,
+      outTokenAddress
+    )
 
-    if (!instructions)
+    if (!amounts.inAmount || !amounts.outAmount)
       return {
         status: TxStatus.FAILED,
-        error: "Missing Instruction",
-        message: "Missing Instruction",
+        error: "Missing amounts",
+        message: "Could not extract trade amounts from transaction",
       }
 
-    const first = instructions.first
-    const last = instructions.last
-
-    let inInstruction = first
-    let outInstruction = last
-
-    if (first.type === "transferChecked") {
-      if (first.info.mint !== inTokenAddress) {
-        inInstruction = last
-        outInstruction = first
-      }
-    }
-
-    const inAmount =
-      "tokenAmount" in inInstruction.info
-        ? inInstruction.info.tokenAmount.amount
-        : inInstruction.info.amount
-
-    const outAmount =
-      "tokenAmount" in outInstruction.info
-        ? outInstruction.info.tokenAmount.amount
-        : outInstruction.info.amount
-
-    return { status: TxStatus.SUCCESS, inAmount, outAmount }
+    return { status: TxStatus.SUCCESS, inAmount: amounts.inAmount, outAmount: amounts.outAmount }
   } catch (error) {
     return { status: TxStatus.FAILED, error: "Transaction Failed", message: JSON.stringify(error) }
   }
@@ -452,52 +437,65 @@ function handleTxError(err: TxError): TxStatusCheckResult | null {
   }
 }
 
-function processTxInstructions(innerInstructions: ParsedInnerInstruction[]) {
+function extractTradeAmounts(
+  innerInstructions: ParsedInnerInstruction[],
+  walletAddress: string,
+  inTokenAddress: string,
+  outTokenAddress: string
+): { inAmount: string; outAmount: string } {
   const allInstructions: InstructionInfo[] = []
 
-  try {
-    for (const innerInstruction of innerInstructions) {
-      const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
-
-      allInstructions.push(...(instructions as unknown as InstructionInfo[]))
-    }
-
-    if (allInstructions.length === 0) {
-      console.log("Transaction has no instructions.")
-      return null
-    }
-
-    let first: InstructionInfo | null = null
-
-    for (const instruction of allInstructions) {
-      if (isInstructionValid(instruction)) {
-        first = instruction
-        break
-      }
-    }
-
-    let last: InstructionInfo | null = null
-
-    for (let i = allInstructions.length - 1; i >= 0; i--) {
-      const instruction = allInstructions[i]
-
-      if (!instruction) continue
-
-      if (isInstructionValid(instruction)) {
-        last = instruction
-        break
-      }
-    }
-
-    if (!first?.parsed || !last?.parsed) {
-      throw new Error("Missing Instruction")
-    }
-
-    return { first: first.parsed, last: last.parsed }
-  } catch (error) {
-    console.log("Error: processTxInstructions", error, innerInstructions)
-    return null
+  for (const innerInstruction of innerInstructions) {
+    const instructions = innerInstruction.instructions.filter((i) => "parsed" in i)
+    allInstructions.push(...(instructions as unknown as InstructionInfo[]))
   }
+
+  if (allInstructions.length === 0) {
+    console.log("Transaction has no instructions.")
+    return { inAmount: "", outAmount: "" }
+  }
+
+  // Derive ATAs for input and output tokens
+  const walletPubkey = new PublicKey(walletAddress)
+  const inTokenPubkey = new PublicKey(inTokenAddress)
+  const outTokenPubkey = new PublicKey(outTokenAddress)
+
+  const inputATA = getAssociatedTokenAddressSync(
+    inTokenPubkey,
+    walletPubkey,
+    false,
+    TOKEN_PROGRAM_ID
+  )
+  const outputATA = getAssociatedTokenAddressSync(
+    outTokenPubkey,
+    walletPubkey,
+    false,
+    TOKEN_PROGRAM_ID
+  )
+
+  let inAmount = ""
+  let outAmount = ""
+
+  for (const instruction of allInstructions) {
+    if (!isInstructionValid(instruction)) continue
+
+    const parsed = instruction.parsed
+    const info = parsed.info
+
+    if (info.source === inputATA.toBase58()) {
+      inAmount = "tokenAmount" in info ? info.tokenAmount.amount : info.amount
+    }
+
+    if (info.destination === outputATA.toBase58()) {
+      outAmount = "tokenAmount" in info ? info.tokenAmount.amount : info.amount
+    }
+
+    if (inAmount && outAmount) break
+  }
+
+  console.log("inAmount", inAmount)
+  console.log("outAmount", outAmount)
+  return { inAmount, outAmount }
 }
 
 function isInstructionValid(instruction: InstructionInfo) {

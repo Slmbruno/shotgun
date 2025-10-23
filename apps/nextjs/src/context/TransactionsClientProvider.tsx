@@ -144,7 +144,12 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
       }
 
       const checkStatus = async () => {
-        const res = await checkTransactionStatus(tx.hash, tx.inToken.address)
+        const res = await checkTransactionStatus(
+          tx.hash,
+          tx.inToken.address,
+          tx.outToken.address,
+          tx.wallet_address
+        )
         if (!res || res.status === TxStatus.PENDING) return
 
         clearTxTimers()
