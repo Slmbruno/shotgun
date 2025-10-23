@@ -19,7 +19,6 @@ import { useInstantTradingButtons } from "./useInstantTradingButtons"
 
 export const MIN_SOL_BUY_AMOUNT = 100000 / 10e9
 
-// TODO: add Advanced tab as "Adv."
 const filterTabs = ["Market", "Limit"] as const
 type FilterTab = (typeof filterTabs)[number]
 

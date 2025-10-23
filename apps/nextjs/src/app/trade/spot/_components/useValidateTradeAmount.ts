@@ -90,7 +90,6 @@ const useValidateTradeAmount = (trenchType?: CurveStatus | null) => {
       const walletsToValidate: { wallet: string; amount: number }[] = []
 
       for (const address of wallets) {
-        // TODO
         const inTokenBalance =
           walletBalances[address]?.[
             inTokenData.address.includes("So1111111111") ? SOL_ADDRESS : inTokenData.address

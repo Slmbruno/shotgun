@@ -48,7 +48,6 @@ const SentimentTable = ({ tableData, isLoading }: Props) => {
     )
   )
 
-  //TODO => custom hook?
   const data = useMemo(() => {
     if (isLoading) {
       return Array(10).fill({}) as MarketGlobalStats[]

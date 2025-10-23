@@ -44,7 +44,7 @@ function formatOpenTrade(
     fee,
     roi: null,
     unrealised_roi: (Number(position.unrealizedPnl) / Number(position.marginUsed)) * 100,
-    open_block_time: first.time / 1000, // TODO: check if this removes necessary precision
+    open_block_time: first.time / 1000,
     close_block_time: null,
     funding: Number(position.cumFunding.allTime),
     index_token: {
@@ -53,7 +53,7 @@ function formatOpenTrade(
       image: tokensMetadata[coin]?.image ?? undefined,
       name: tokensMetadata[coin]?.name ?? coin,
       price: currPrice ? Number(currPrice) : null,
-      price_24h_change: 0, // TODO :check if this is required
+      price_24h_change: 0,
     },
     is_long: Number(position.szi) > 0,
     is_win: null,
@@ -61,7 +61,7 @@ function formatOpenTrade(
     liquidation_price: position.liquidationPx ? Number(position.liquidationPx) : 0,
     realised_pnl: null,
     unrealised_pnl: Number(position.unrealizedPnl),
-    size: Number(position.szi) /*  * Number(position.entryPx) */, // TODO : check if this is correct
+    size: Number(position.szi),
     uiSize: Math.abs(Number(position.szi)),
     status: TradeStatus.OPEN,
 

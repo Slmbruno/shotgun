@@ -64,7 +64,7 @@ export interface AccountStoreState {
   wallets: Record<string, Wallet>
 
   dateFormat: DateFormat
-  flashBuy: boolean // TODO: is this something we want to persist????
+  flashBuy: boolean
   currency: CurrencyInfo
   favorites: { fr: string[]; oi: string[] }
   firstTradeCompleted: boolean

@@ -13,7 +13,6 @@ export interface ExecutionApiError {
   }
 }
 
-// TODO: CHECK
 const handleApiResponse = async <T>(res: Response): Promise<T> => {
   if (!res.ok) {
     const errorData = (await res.json()) as ApiError
@@ -27,7 +26,6 @@ const handleApiResponse = async <T>(res: Response): Promise<T> => {
 
 export default handleApiResponse
 
-// TODO: CHECK
 export const handleExecutionApiResponse = async <T>(res: Response): Promise<T> => {
   if (!res.ok) {
     const errorData = (await res.json()) as ExecutionApiError

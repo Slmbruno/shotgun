@@ -60,7 +60,7 @@ export type PerpsProtocolInfo = {
 
 export type SpotProtocolInfo = {
   key: SpotProtocolKeys
-  noOI?: never //TODO: check
+  noOI?: never
   noFR?: never
 } & ProtocolInfoBase
 
