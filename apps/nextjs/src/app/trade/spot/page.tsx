@@ -34,9 +34,8 @@ import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 import Loading from "~/app/loading"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "./useSpotTradingStore"
+import { DEFAULT_TOKEN_ADDRESS } from "./utils"
 import useWebsocketClient, { WebSocketClientProvider } from "./WebsocketClient"
-
-export const DEFAULT_TOKEN_ADDRESS = "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
 
 function SpotTradingPageInner() {
   const [tokenAddress, setTokenAddress] = useQueryState(

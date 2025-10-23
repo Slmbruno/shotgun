@@ -4,6 +4,8 @@ import { SpotTransaction } from "@shotgun/types/spot"
 import { Market, MarketInfo, marketInfoMap } from "@shotgun/types/trenches"
 import { TokenInfo, TokenStats, TopTrader } from "@shotgun/types/trending"
 
+export const DEFAULT_TOKEN_ADDRESS = "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+
 export type SHOTGUN_RESOLUTIONS =
   | "1s"
   | "5s"

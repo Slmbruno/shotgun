@@ -7,8 +7,8 @@ import { Separator } from "~/components/ui"
 import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
-import { DEFAULT_TOKEN_ADDRESS } from "../page"
 import useSpotTradingStore from "../useSpotTradingStore"
+import { DEFAULT_TOKEN_ADDRESS } from "../utils"
 import { useWalletBalancesStore } from "./useWalletBalancesStore"
 import { useWalletDataClient } from "./useWalletData"
 
