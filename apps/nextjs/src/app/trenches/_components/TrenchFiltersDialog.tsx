@@ -18,6 +18,7 @@ import { CurveStatus } from "@shotgun/types/trending"
 import { cn } from "@shotgun/utils"
 
 import { getMarketData } from "~/app/trade/spot/utils"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useTrenchesStore, { TRENCHES_FILTERS_DEFAULT, TrenchFilters } from "../useTrenchesStore"
 
 interface MinMaxInputProps {
@@ -169,7 +170,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
 
   const filters = useTrenchesStore((s) => s.filters)
   const setFiltersForType = useTrenchesStore((s) => s.actions.setFiltersForType)
-
+  const isDesktop = useIsDesktop()
   const [selectedFilters, setSelectedFilters] =
     useState<Record<CurveStatus, TrenchFilters>>(filters)
 
@@ -260,8 +261,8 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
       </DialogTrigger>
 
       <DialogContent
-        width="lg"
-        className="h-[908px] max-h-[calc(100vh-var(--spacing-header)-var(--spacing-footer))]"
+        width={isDesktop ? "lg" : "mobile"}
+        className="h-dvh lg:h-[908px] lg:max-h-[calc(100vh-var(--spacing-header)-var(--spacing-footer))]"
       >
         <DialogHeader>
           <DialogTitle>Filters</DialogTitle>
@@ -269,6 +270,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
 
         <div className="flex justify-between border-b pr-4">
           <MainTab
+            role="trench-filters-tab-list"
             activeTab={selectedCurveStatus}
             tabs={[
               {

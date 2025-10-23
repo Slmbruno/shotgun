@@ -24,6 +24,8 @@ import { BlacklistType } from "@shotgun/types"
 import { cn } from "@shotgun/utils"
 import { useBlacklistStore } from "@shotgun/zustand"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
 const BlacklistDialog = () => {
   const [input, setInput] = useState("")
   const [open, setOpen] = useState(false)
@@ -63,7 +65,7 @@ const BlacklistDialog = () => {
     setInput("")
     setOpen(false)
   }
-
+  const isDesktop = useIsDesktop()
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -76,7 +78,7 @@ const BlacklistDialog = () => {
         </Button>
       </DialogTrigger>
 
-      <DialogContent width="md">
+      <DialogContent width={isDesktop ? "md" : "mobile"}>
         <DialogHeader>
           <DialogTitle>Blacklist</DialogTitle>
         </DialogHeader>
