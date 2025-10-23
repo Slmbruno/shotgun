@@ -23,14 +23,6 @@ const TokenRowContainer = React.forwardRef<HTMLDivElement, TokenRowContainerProp
 
     const marketData = useMemo(() => getMarketData(data.market), [data.market])
 
-    const riskOpacity = useMemo(() => {
-      const riskScore = data.risk?.score ?? 0
-      if (riskScore === 0) return 0
-      if (riskScore < 3) return 0.03
-      if (riskScore < 6) return 0.06
-      return 0.1
-    }, [data.risk?.score])
-
     const onMouseUp = (event: React.MouseEvent) => {
       if (event.button === 1) {
         window.open(redirectUrl, "_blank")
@@ -55,12 +47,6 @@ const TokenRowContainer = React.forwardRef<HTMLDivElement, TokenRowContainerProp
             className={cn(
               "hover:bg-accent bg-card group relative flex w-full cursor-pointer flex-col gap-2 border-b px-4 pt-3 pb-3 transition-colors"
             )}
-            style={{
-              backgroundColor:
-                (data.risk?.score ?? 0) > 0 && data.curve_status === CurveStatus.LATEST
-                  ? `rgba(220, 38, 127, ${riskOpacity})`
-                  : undefined,
-            }}
           >
             {children}
           </div>

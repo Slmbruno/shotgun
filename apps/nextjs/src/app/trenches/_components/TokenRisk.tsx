@@ -14,25 +14,25 @@ const Risk = ({ data }: RiskProps) => {
   if (!data.risk || !(data.risk.score > 0 && data.curve_status === CurveStatus.LATEST)) {
     return null
   }
+
   return (
     <Tooltip>
-      <TooltipTrigger>
-        <div className="absolute top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 transform cursor-help">
-          <AlertTriangle
-            className="text-red-500"
-            size={12 + data.risk.score * 4} // Size scales from 16px (score 1) to 52px (score 10)
-          />
-        </div>
+      <TooltipTrigger className="bg-destructive/[0.16] hover:bg-destructive/30 grid size-6 cursor-default place-content-center rounded">
+        <AlertTriangle className="stroke-primary-red" size={16} />
       </TooltipTrigger>
+
       <TooltipContent side="bottom" className="max-w-sm">
         <div className="space-y-2">
-          <p className="font-semibold">Risk Score: {data.risk.rugged ? 10 : data.risk.score}/10</p>
+          <p className="text-primary-red font-semibold">
+            Risk Score: {data.risk.rugged ? 10 : data.risk.score}/10
+          </p>
+
           {data.risk.rugged ? (
-            <p className="text-xs font-semibold text-red-400">⚠️ RUGGED TOKEN</p>
+            <p className="text-primary-red text-xs font-semibold"> RUGGED TOKEN</p>
           ) : (
             <div className="space-y-1">
               {data.risk.risks.map((risk, index) => (
-                <p key={index} className="text-muted-foreground text-xs">
+                <p key={index} className="text-foreground-secondary text-xs">
                   {risk.description}
                 </p>
               ))}

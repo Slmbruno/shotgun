@@ -32,19 +32,22 @@ const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
   return data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING ? (
     <Migrating className="absolute right-3 bottom-3" marketData={marketData} />
   ) : (
-    <BuyCell
-      className="absolute right-3 bottom-3 lg:hidden lg:group-hover:flex 2xl:flex"
-      pageKey={pageKey}
-      trenchType={data.curve_status}
-      isMigrating={data.curve_status === CurveStatus.GRADUATING && data.curve_percent === 100}
-      token={{
-        address: data.token_address,
-        symbol: data.symbol ?? "",
-        decimals: data.decimals,
-        price: data.price,
-        image: data.image_url,
-      }}
-    />
+    <div className="absolute right-3 bottom-3 flex items-center gap-2 lg:hidden lg:group-hover:flex 2xl:flex">
+      <Risk data={data} />
+
+      <BuyCell
+        pageKey={pageKey}
+        trenchType={data.curve_status}
+        isMigrating={data.curve_status === CurveStatus.GRADUATING && data.curve_percent === 100}
+        token={{
+          address: data.token_address,
+          symbol: data.symbol ?? "",
+          decimals: data.decimals,
+          price: data.price,
+          image: data.image_url,
+        }}
+      />
+    </div>
   )
 }
 
@@ -158,16 +161,18 @@ const TokenRow = ({
           />
           <SpotMetadata data={data} pageKey={pageKey} />
         </div>
-        <Risk data={data} />
         <Stats data={data} volumeFormatted={volumeFormatted} />
       </div>
+
       <TokenBadges data={data} className="flex 2xl:hidden" />
-      <div className="items-between flex gap-2">
+
+      <div className="flex justify-between gap-2">
         {athMarketCap > 0 && <ATHBar athPercent={athPercent} athMarketCap={athMarketCap} />}
         <div
           aria-hidden
-          className="ml-auto hidden w-[112px] shrink-0 lg:group-hover:block 2xl:block"
+          className="ml-auto hidden w-[132px] shrink-0 lg:group-hover:block 2xl:flex"
         />
+
         <TokenBuy data={data} pageKey={pageKey} />
       </div>
     </TokenRowContainer>
