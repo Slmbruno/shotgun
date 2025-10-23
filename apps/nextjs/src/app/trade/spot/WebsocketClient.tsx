@@ -210,6 +210,29 @@ const WebSocketClientContext = createContext<{
   setupCandleBuilder: (intervalSec: number, lastCandle: Bar | undefined) => void
 } | null>(null)
 
+/**
+ * Ably WebSocket Action Codes
+ *
+ * 0  HEARTBEAT     Keep-alive ping from server
+ * 1  ACK           Acknowledge a received message (positive)
+ * 2  NACK          Negative acknowledgment (error)
+ * 3  CONNECT       Client initiates connection
+ * 4  CONNECTED     Server response to CONNECT
+ * 5  DISCONNECT    Client initiates disconnection
+ * 6  DISCONNECTED  Server sends disconnection notice
+ * 7  CLOSE         Client closes the connection
+ * 8  CLOSED        Server confirms connection closed
+ * 9  ERROR         Server sends an error message
+ * 10 ATTACH        Client attaches to a channel
+ * 11 ATTACHED      Server confirms channel attached
+ * 12 DETACH        Client detaches from a channel
+ * 13 DETACHED      Server confirms channel detached
+ * 14 PRESENCE      Presence message on a channel
+ * 15 MESSAGE       Channel message (publish/subscribe)
+ * 16 SYNC          Used to synchronize channel state
+ * 17 AUTH          Authentication-related operation
+ */
+
 export const WebSocketClientProvider = ({ children }: { children: React.ReactNode }) => {
   const [isPaused, setIsPaused] = useState(false)
   const [tempTransactions, setTempTransactions] = useState<SpotTransaction[]>([])
@@ -222,6 +245,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
   const { updatePortfolioDataWithTx } = useWalletBalancesStore((s) => s.actions)
 
   const isPausedRef = useRef(isPaused)
+  const watchlistTokensRef = useRef(watchlistTokens)
   const transactionsRef = useRef(transactions)
   const candleIntervalSecRef = useRef<number | null>(null)
   const candleBuilderRef = useRef<CandleBuilder | null>(null)
@@ -240,6 +264,10 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       builder.setCandle(lastCandle)
     }
   }, [])
+
+  useEffect(() => {
+    watchlistTokensRef.current = watchlistTokens
+  }, [watchlistTokens])
 
   useEffect(() => {
     transactionsRef.current = transactions
@@ -329,7 +357,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   const onPriceUpdateCallback = useCallback(
     (tokenAddress: string, data: Partial<PriceUpdate>) => {
-      const asset = watchlistTokens.find((e) => e.address === tokenAddress)
+      const asset = watchlistTokensRef.current.find((e) => e.address === tokenAddress)
 
       if (asset) {
         updateWatchlistPrice(tokenAddress, {
@@ -338,7 +366,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
         })
       }
     },
-    [watchlistTokens, updateWatchlistPrice]
+    [updateWatchlistPrice]
   )
 
   const sendJsonMessage = useCallback(
@@ -485,13 +513,13 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
 
   useEffect(() => {
     if (connectionState === "connected") {
-      watchlistTokens.forEach((asset) => subscribe(`price:${asset.address}`))
+      watchlistTokensRef.current.forEach((asset) => subscribe(`price:${asset.address}`))
     }
 
     return () => {
-      watchlistTokens.forEach((asset) => unsubscribe(`price:${asset.address}`))
+      watchlistTokensRef.current.forEach((asset) => unsubscribe(`price:${asset.address}`))
     }
-  }, [connectionState, watchlistTokens, subscribe, unsubscribe])
+  }, [connectionState, subscribe, unsubscribe])
 
   const contextValue = useMemo(
     () => ({
