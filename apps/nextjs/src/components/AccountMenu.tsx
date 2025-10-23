@@ -43,9 +43,11 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { FeatureEnabled } from "./FeatureEnabled"
 import LoginDialog from "./LoginDialog"
 import LogoutDialog from "./LogoutDialog"
+import { Panel } from "./PnLTracker"
 import { Button } from "./ui"
 import { Badge } from "./ui/Badge"
 import { Dialog, DialogTrigger } from "./ui/Dialog"
+import { Drawer, DrawerContent, DrawerTrigger } from "./ui/Drawer"
 import { Sheet, SheetContent, SheetTrigger } from "./ui/Sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/Tooltip"
 
@@ -88,6 +90,7 @@ export const SideMenuLink = ({
 const AccountMenu = () => {
   const isDesktop = useIsDesktop()
   const [isOpen, setIsOpen] = useState(false)
+  const [isPnLOpen, setIsPnLOpen] = useState(false)
   const [claimLoading, setClaimLoading] = useState(false)
 
   const profile = useAccountStore((s) => s.profile)
@@ -445,12 +448,17 @@ const AccountMenu = () => {
               <Star size={16} className="stroke-foreground-tertiary" />
             </SideMenuLink>
 
-            <FeatureEnabled featureFlag="DEV_ENV">
-              <div className="flex items-center justify-between gap-2 px-4 py-2">
-                <span>PnL Tracker</span>
-                <ChartLine size={16} className="stroke-foreground-tertiary" />
-              </div>
-            </FeatureEnabled>
+            <Drawer open={isPnLOpen} onOpenChange={setIsPnLOpen}>
+              <DrawerTrigger asChild>
+                <div className="flex items-center justify-between gap-2 px-4 py-2">
+                  <span>PnL Tracker</span>
+                  <ChartLine size={16} className="stroke-foreground-tertiary" />
+                </div>
+              </DrawerTrigger>
+              <DrawerContent>
+                <Panel onClose={() => setIsPnLOpen(false)} />
+              </DrawerContent>
+            </Drawer>
 
             <FeatureEnabled featureFlag="DEV_ENV">
               <SideMenuLink

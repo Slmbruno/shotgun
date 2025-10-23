@@ -33,15 +33,15 @@ export const PnlTrackerWidget = () => {
   ) : null
 }
 
-const Panel = ({
+export const Panel = ({
   dragHandleProps,
   onClose,
 }: {
-  dragHandleProps: {
+  dragHandleProps?: {
     listeners: SyntheticListenerMap | undefined
     attributes: DraggableAttributes
   }
-  onClose: () => void
+  onClose?: () => void
 }) => {
   const [isUsd, setIsUsd] = useState(false)
   //   const [isExpanded, setIsExpanded] = useState(false)
@@ -109,13 +109,15 @@ const Panel = ({
           </Button>
         </div>
 
-        <div
-          {...dragHandleProps.listeners}
-          {...dragHandleProps.attributes}
-          className="hover:bg-border-secondary/20 absolute top-0 right-1/2 translate-x-1/2 -translate-y-1 cursor-move rounded p-1"
-        >
-          <GripHorizontal size={16} className="stroke-foreground-tertiary" />
-        </div>
+        {dragHandleProps && (
+          <div
+            {...dragHandleProps.listeners}
+            {...dragHandleProps.attributes}
+            className="hover:bg-border-secondary/20 absolute top-0 right-1/2 translate-x-1/2 -translate-y-1 cursor-move rounded p-1"
+          >
+            <GripHorizontal size={16} className="stroke-foreground-tertiary" />
+          </div>
+        )}
 
         <div className="flex items-center gap-2">
           <Tooltip>
@@ -137,9 +139,11 @@ const Panel = ({
             <TooltipContent>Reset PnL Tracker</TooltipContent>
           </Tooltip>
 
-          <Button variant="ghost" size="icon" onClick={onClose}>
-            <X size={16} className="stroke-foreground-secondary" />
-          </Button>
+          {onClose && (
+            <Button variant="ghost" size="icon" onClick={onClose}>
+              <X size={16} className="stroke-foreground-secondary" />
+            </Button>
+          )}
         </div>
       </div>
 
