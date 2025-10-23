@@ -51,7 +51,7 @@ const PnlChart = ({ selectedWallets }: { selectedWallets: string[] }) => {
               </Button>
             </DialogTrigger>
 
-            <DialogContent className="h-[604px] max-w-[669px]">
+            <DialogContent className="h-full w-full max-w-full lg:h-[604px] lg:max-w-[669px]">
               <DialogTitle className="sr-only">PnL Calendar</DialogTitle>
               <CustomCalendar
                 events={dailyPnlMap}

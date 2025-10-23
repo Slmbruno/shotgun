@@ -1,15 +1,30 @@
 "use client"
 
 import * as React from "react"
+import { format } from "date-fns"
 import { DayPicker } from "react-day-picker"
 
 import { cn } from "@shotgun/utils"
 
 import { buttonVariants } from "./Button"
 
-export type CalendarProps = React.ComponentProps<typeof DayPicker>
+export type CalendarProps = React.ComponentProps<typeof DayPicker> & {
+  shortWeekdayNames?: boolean
+}
 
-function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
+function Calendar({
+  className,
+  classNames,
+  showOutsideDays = true,
+  shortWeekdayNames = false,
+  ...props
+}: CalendarProps) {
+  const formatters = shortWeekdayNames
+    ? {
+        formatWeekdayName: (weekday: Date) => format(weekday, "EEEEE"),
+      }
+    : undefined
+
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
@@ -46,6 +61,7 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }: C
         day_hidden: "invisible",
         ...classNames,
       }}
+      {...(formatters ? { formatters } : {})}
       {...props}
     />
   )

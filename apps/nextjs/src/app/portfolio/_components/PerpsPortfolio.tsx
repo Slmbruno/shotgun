@@ -76,7 +76,7 @@ const CustomDay = ({ date, value, isTopPnl }: CustomDayProps) => {
       {value ? (
         <div
           className={cn(
-            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] text-sm font-medium",
+            "absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] text-sm font-medium text-nowrap lg:text-wrap",
             {
               "text-foreground-tertiary": value === 0,
               "text-destructive/80": value < 0,
@@ -117,7 +117,7 @@ export const CustomCalendar = ({
 }) => {
   // this is used just to conditional render the day component
   // showOutsideDays doesn't work with a custom day component apparently
-
+  const isDesktop = useIsDesktop()
   const [selectedMonth, setSelectedMonth] = useState(new Date())
 
   return (
@@ -127,17 +127,18 @@ export const CustomCalendar = ({
       </div>
 
       <Calendar
+        shortWeekdayNames={!isDesktop}
         month={selectedMonth}
         fromMonth={firstMonth}
         toMonth={lastMonth}
         mode="single"
         onMonthChange={(date) => setSelectedMonth(date)}
         classNames={{
-          head_cell: "w-[88px] p-0 text-foreground-tertiary px-6 py-3",
-          head_row: "flex gap-1 border-b w-full",
+          head_cell: "w-full lg:w-[88px] p-0 text-foreground-tertiary px-6 py-3",
+          head_row: "flex gap-0 lg:gap-1 border-b w-full",
           table: "w-auto border-separate border-spacing-2",
           day: "p-0",
-          cell: "w-[88px] h-[68px] p-0 my-0.5",
+          cell: "w-full lg:w-[88px] h-[68px] p-0 my-0.5",
           row: "grid grid-cols-7 gap-1",
           tbody: "p-4",
         }}
@@ -164,7 +165,7 @@ export const CustomCalendar = ({
         }}
       />
 
-      <div className="mt-auto flex items-center justify-between px-4 py-3">
+      <div className="mt-auto flex flex-col items-center justify-between gap-4 px-4 py-3 lg:flex-row lg:gap-0">
         <p className="text-foreground-tertiary rounded-md border px-2 py-1 text-sm">
           Best Positive Streak in {format(selectedMonth, "MMMM yyyy")}:{" "}
           <span className="text-foreground">
