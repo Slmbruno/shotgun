@@ -16,7 +16,7 @@ const RewardsPage = () => {
   const [tab, setTab] = useQueryState("tab", parseAsStringEnum(tabs).withDefault("cashback"))
 
   return (
-    <div className="max-w-container mx-auto flex size-full flex-1 flex-col gap-4 p-2 lg:p-6">
+    <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col lg:gap-4 lg:p-6">
       <MainTab
         activeTab={tab}
         className="mb-5 hidden w-fit lg:flex"

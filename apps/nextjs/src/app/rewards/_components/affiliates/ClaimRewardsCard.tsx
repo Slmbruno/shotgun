@@ -74,23 +74,22 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
     <Card className="col-span-1 overflow-visible!">
       <CardContent className="flex h-full flex-col justify-between">
         <p className="text-foreground-tertiary">Rewards</p>
-        <div className="flex flex-col gap-7">
-          <div className="flex items-center gap-2 text-5xl font-semibold">
-            {claimableQuery.isLoading ? "..." : formatAmount(lamportsToSol(claimableLamports))}
-            <Image src="/Solana.svg" alt="SOL" width={32} height={32} />
-          </div>
 
-          <div className="flex flex-col gap-3">
-            <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+        <div className="my-4 flex items-center gap-2.5 text-2xl font-semibold lg:text-5xl">
+          <Image src="/Solana.svg" alt="SOL" width={32} height={32} className="size-6 lg:size-8" />
+          {claimableQuery.isLoading ? "..." : formatAmount(lamportsToSol(claimableLamports))}
+        </div>
 
-            <Button disabled={isClaimDisabled} onClick={handleClaim}>
-              {buttonText}
-            </Button>
-          </div>
+        <div className="flex w-full flex-col gap-3">
+          <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
+
+          <Button className="w-full" disabled={isClaimDisabled} onClick={handleClaim}>
+            {buttonText}
+          </Button>
         </div>
 
         <Image
-          className="absolute -top-5 -right-5"
+          className="absolute top-1 right-1 h-[78px] w-[75px] lg:-top-5 lg:-right-5 lg:h-[155px] lg:w-[150px]"
           src="/affiliates/lock&key.png"
           alt="lock & key"
           width={150}

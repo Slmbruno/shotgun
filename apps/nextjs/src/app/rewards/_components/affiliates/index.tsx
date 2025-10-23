@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Copy, UserPlus } from "lucide-react"
+import { UserPlus } from "lucide-react"
 import { parseAsStringEnum, useQueryState } from "nuqs"
 import { toast } from "sonner"
 
@@ -17,9 +17,7 @@ import {
 
 import AuthProtectionOverlay from "~/components/AuthProtectionOverlay"
 import { Card, CardContent } from "~/components/Card"
-import MainTab from "~/components/MainTab"
 import { Button, TabButton } from "~/components/ui"
-import { Carousel, CarouselContent, CarouselFooter, CarouselItem } from "~/components/ui/Carousel"
 import {
   Select,
   SelectContent,
@@ -46,7 +44,6 @@ type Tab = (typeof tabs)[number]
 
 const Affiliates = () => {
   const [activeTab, setActiveTab] = useState<Tab>("Global Leaderboard")
-  const [mobileView, setMobileView] = useState<"overview" | "leaderboard" | "stats">("overview")
   const [tier, setTier] = useQueryState(
     "tier",
     parseAsStringEnum(Object.values(ReferralTier)).withDefault(ReferralTier.MONTH)
@@ -206,124 +203,106 @@ const Affiliates = () => {
   }
 
   return (
-    <div className="mx-auto flex size-full flex-col">
-      <MainTab
-        activeTab={mobileView}
-        className="mb-4 w-fit p-4"
-        tabs={[
-          { value: "overview", label: "Referrals" },
-          { value: "leaderboard", label: "Leaderboard" },
-          { value: "stats", label: "Your Stats" },
-        ]}
-        onChange={setMobileView}
-      />
-      {mobileView === "overview" && (
-        <div className="flex h-full flex-col gap-5 p-2">
-          <Card>
-            <CardContent className="flex h-full flex-col justify-between lg:flex-row">
-              <div className="flex items-center gap-5">
-                <div className="bg-foreground/10 flex w-fit items-center rounded-lg p-3">
-                  <UserPlus className="stroke-primary size-6" />
-                </div>
-                <div>
-                  <p className="text-base font-medium">
-                    Share this link with your friends & get paid.
-                  </p>
-                  <p className="text-foreground-tertiary">
-                    Invite friends, earn 20% of their fees, and 10% from everyone they invite.
-                  </p>
-                </div>
+    <div className="flex h-full min-h-0 flex-1 flex-col gap-6 overflow-auto px-2 py-4">
+      <div className="flex h-full flex-col gap-2 p-2">
+        <Card>
+          <CardContent className="flex h-full flex-col justify-between lg:flex-row">
+            <div className="flex items-center gap-5">
+              <div>
+                <p className="text-base font-medium">
+                  Share this link with your friends & get paid.
+                </p>
+                <p className="text-foreground-tertiary">
+                  Invite friends, earn 20% of their fees, and 10% from everyone they invite.
+                </p>
               </div>
+            </div>
 
-              <div className="flex items-center justify-between gap-5">
-                <div className="flex items-center gap-2">
-                  <p className="text-primary font-semibold lg:text-base">{referralLink}</p>
-                  {!customCode && <EditAffiliateCodeDialog />}
-                </div>
-                <Button
-                  variant="execution"
-                  size="icon"
-                  onClick={async () => {
-                    await navigator.clipboard.writeText(referralLink)
-                    toast.success("Referral link copied to clipboard")
-                  }}
-                >
-                  <Copy className="size-4" />
-                </Button>
-              </div>
+            <div className="flex items-center gap-2">
+              <p className="text-primary font-semibold lg:text-base">
+                shotgun.fun/@${affiliateQuery.data?.affiliate_code ?? ""}
+              </p>
+              {!customCode && <EditAffiliateCodeDialog />}
+            </div>
+
+            <Button
+              variant="execution"
+              className="w-full"
+              onClick={async () => {
+                await navigator.clipboard.writeText(referralLink)
+                toast.success("Referral link copied to clipboard")
+              }}
+            >
+              Copy Referral Link
+            </Button>
+          </CardContent>
+        </Card>
+
+        <div className="my-auto grid grid-cols-2 gap-2">
+          <Card>
+            <CardContent>
+              <p className="text-foreground-tertiary">Users Registered</p>
+              <p className="text-2xl font-semibold">
+                {affiliateSummaryQuery.data?.users_registered}
+              </p>
             </CardContent>
           </Card>
 
-          <div className="my-auto grid grid-cols-2 gap-5">
-            <Card>
-              <CardContent>
-                <p className="text-foreground-tertiary">Users Registered</p>
-                <p className="text-2xl font-semibold">
-                  {affiliateSummaryQuery.data?.users_registered}
-                </p>
-              </CardContent>
-            </Card>
+          <Card className="lg:col-span-1">
+            <CardContent>
+              <p className="text-foreground-tertiary">Total Trades</p>
+              <p className="text-2xl font-semibold">{affiliateSummaryQuery.data?.total_orders}</p>
+            </CardContent>
+          </Card>
 
-            <Card className="lg:col-span-1">
-              <CardContent>
-                <p className="text-foreground-tertiary">Total Trades</p>
-                <p className="text-2xl font-semibold">{affiliateSummaryQuery.data?.total_orders}</p>
-              </CardContent>
-            </Card>
+          <Card>
+            <CardContent>
+              <p className="text-foreground-tertiary">Total Volume</p>
+              <p className="text-2xl font-semibold">
+                <span className="flex items-center gap-2">
+                  <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
+                  {formatAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
+                </span>
+              </p>
+            </CardContent>
+          </Card>
 
-            <Card>
-              <CardContent>
-                <p className="text-foreground-tertiary">Total Volume</p>
-                <p className="text-2xl font-semibold">
-                  <span className="flex items-center gap-2">
-                    {formatAmount(affiliateSummaryQuery.data?.total_volume ?? 0)}
-                    <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
-                  </span>
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent>
-                <p className="text-foreground-tertiary">Total Fees</p>
-                <p className="text-2xl font-semibold">
-                  <span className="flex items-center gap-2">
-                    {formatAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
-                    <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
-                  </span>
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <ClaimRewardsCard type="affiliate" />
+          <Card>
+            <CardContent>
+              <p className="text-foreground-tertiary">Total Fees</p>
+              <p className="text-2xl font-semibold">
+                <span className="flex items-center gap-2">
+                  <Image src="/Solana.svg" alt="SOL" width={24} height={24} />
+                  {formatAmount(affiliateSummaryQuery.data?.total_fees ?? 0)}
+                </span>
+              </p>
+            </CardContent>
+          </Card>
         </div>
-      )}
 
-      {mobileView === "leaderboard" && (
-        <div className="flex h-full flex-col">
-          <div className="flex gap-2 p-4">
-            {tabs.map((tab) => (
-              <TabButton
-                secondary
-                key={tab}
-                active={activeTab === tab}
-                onClick={() => setActiveTab(tab)}
-              >
-                {tab}
-              </TabButton>
-            ))}
-          </div>
+        <ClaimRewardsCard type="affiliate" />
+      </div>
 
-          <div className="flex h-full min-h-0 flex-1">
-            {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
-          </div>
+      <div className="flex flex-col gap-3">
+        <div className="flex gap-2">
+          {tabs.map((tab) => (
+            <TabButton
+              secondary
+              key={tab}
+              active={activeTab === tab}
+              onClick={() => setActiveTab(tab)}
+            >
+              {tab}
+            </TabButton>
+          ))}
         </div>
-      )}
 
-      {mobileView === "stats" && (
-        <AuthProtectionOverlay>
-          <div className="mb-4 flex items-center justify-between p-2">
+        {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+      </div>
+
+      <AuthProtectionOverlay>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
             <h1 className="text-lg font-medium">Your Stats</h1>
 
             {/* TODO: TIER SELECT PER CHART */}
@@ -341,28 +320,12 @@ const Affiliates = () => {
             </Select>
           </div>
 
-          <Carousel opts={{ loop: true }} className="h-full p-2">
-            <CarouselContent>
-              <CarouselItem>
-                <GraphCard title="Users Registered" query={registrationsTimeseriesQuery} />
-              </CarouselItem>
-
-              <CarouselItem>
-                <GraphCard title="Total Trades" query={transactionsTimeseriesQuery} />
-              </CarouselItem>
-
-              <CarouselItem>
-                <GraphCard title="Total Volume" query={volumeTimeseriesQuery} />
-              </CarouselItem>
-              <CarouselItem>
-                <GraphCard title="Total Earnings" query={feesTimeseriesQuery} />
-              </CarouselItem>
-            </CarouselContent>
-
-            <CarouselFooter />
-          </Carousel>
-        </AuthProtectionOverlay>
-      )}
+          <GraphCard title="Users Registered" query={registrationsTimeseriesQuery} />
+          <GraphCard title="Total Trades" query={transactionsTimeseriesQuery} />
+          <GraphCard title="Total Volume" query={volumeTimeseriesQuery} />
+          <GraphCard title="Total Earnings" query={feesTimeseriesQuery} />
+        </div>
+      </AuthProtectionOverlay>
     </div>
   )
 }
