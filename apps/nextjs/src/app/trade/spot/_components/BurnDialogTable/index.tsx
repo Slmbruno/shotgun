@@ -35,10 +35,10 @@ type BurnDialogTableProps = {
 }
 
 const getClassName = (id: string) =>
-  cn(id !== "select" && id !== "Icon" ? "flex-1" : "w-12", {
-    "sticky left-0 z-30 w-28 pr-2": id === "select",
-    "sticky left-28 z-20 min-w-36 flex-1": id === "Token",
-    "justify-end": id === "buy-actions" || id === "sell-actions",
+  cn({
+    "w-8": id === "select",
+    "flex-1": id === "Icon",
+    "min-w-36 flex-[2]": id === "Token" || id === "Holdings",
   })
 
 const BurnDialogTable = ({
@@ -146,7 +146,7 @@ const BurnDialogTable = ({
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className="min-w-[400px]!">
         {table.getHeaderGroups().map((headerGroup) => (
           <TableHeaderRow key={headerGroup.id}>
             {headerGroup.headers.map((header) => (
@@ -163,13 +163,13 @@ const BurnDialogTable = ({
       </TableHeader>
 
       <TableBodyWrapper>
-        <TableBody>
+        <TableBody className="min-w-[400px]!">
           <TableBodyContent>
             {rows.length > 0 ? (
               rows.map((row) => (
                 <TableBodyRow
                   key={row.id}
-                  className="group even:bg-border-subtle/20 cursor-auto! border-none!"
+                  className="group even:bg-border-secondary/20 cursor-auto! border-none!"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} className={getClassName(cell.column.id)}>

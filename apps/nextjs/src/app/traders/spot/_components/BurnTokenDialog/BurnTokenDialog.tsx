@@ -94,16 +94,16 @@ const BurnTokenDialog = ({ tokenAddress, walletAddresses, isOpen, setIsOpen }: P
         <TooltipContent>Burn Token</TooltipContent>
       </Tooltip>
 
-      <DialogContent width="lg" onClick={(e) => e.stopPropagation()}>
+      <DialogContent width="md" onClick={(e) => e.stopPropagation()}>
         <DialogHeader>
-          <DialogTitle>Burn Tokens 🔥</DialogTitle>
+          <DialogTitle>Burn Dust Tokens</DialogTitle>
         </DialogHeader>
 
-        <DialogBody className="max-h-[500px] overflow-auto p-0!">
+        <DialogBody className="max-h-[400px] overflow-auto p-0!">
           {isConfirming ? (
             <p className="text-foreground-secondary p-4">
-              Are you sure you want to burn these tokens? Burnt tokens will be permanently lost and
-              cannot be recovered.
+              Are you sure you want to burn these tokens? <br />
+              Burnt tokens will be permanently lost and cannot be recovered.
             </p>
           ) : (
             <BurnDialogTable
@@ -115,23 +115,20 @@ const BurnTokenDialog = ({ tokenAddress, walletAddresses, isOpen, setIsOpen }: P
         </DialogBody>
 
         <DialogFooter className="gap-2">
-          {isConfirming ? (
-            <Button variant="destructive" onClick={handleBurnTokens}>
-              <FlameIcon className="size-4" />
-              Burn
-            </Button>
-          ) : (
-            <Button onClick={() => setIsConfirming(true)} disabled={selected.length === 0}>
-              {selected.length === 0 ? (
-                "Select tokens"
-              ) : (
-                <>
-                  <FlameIcon className="text-primary-red size-4" />
-                  Burn
-                </>
-              )}
-            </Button>
-          )}
+          <Button
+            variant="destructive"
+            className="w-full"
+            disabled={selected.length === 0}
+            onClick={async () => {
+              if (isConfirming) {
+                await handleBurnTokens()
+              } else {
+                setIsConfirming(true)
+              }
+            }}
+          >
+            {selected.length === 0 ? "Select tokens" : "Burn"}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

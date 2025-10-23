@@ -17,20 +17,13 @@ export const columns = [
     enableSorting: false,
     enableHiding: false,
     size: 36,
-    header: ({ table }: { table: Table<PortfolioHoldings> }) => {
-      const all = table.getIsAllPageRowsSelected()
-
-      return (
-        <div className="flex items-center gap-2 whitespace-nowrap" aria-label="Selection controls">
-          <Checkbox
-            aria-label="Select all"
-            checked={all}
-            onCheckedChange={(val) => table.toggleAllPageRowsSelected(!!val)}
-          />
-          <span className="font-semibold tracking-wide text-green-400">All</span>
-        </div>
-      )
-    },
+    header: ({ table }: { table: Table<PortfolioHoldings> }) => (
+      <Checkbox
+        aria-label="Select all"
+        checked={table.getIsAllPageRowsSelected()}
+        onCheckedChange={(val) => table.toggleAllPageRowsSelected(!!val)}
+      />
+    ),
     cell: ({ row }: { row: Row<PortfolioHoldings> }) => (
       <Checkbox
         aria-label={`Select ${row.original.token?.symbol ?? row.original.token_address}`}
@@ -40,11 +33,7 @@ export const columns = [
       />
     ),
   },
-  columnHelper.display({
-    id: "Icon",
-    enableSorting: false,
-    cell: ({ row }) => <WalletCell walletAddress={row.original.wallet_address} size={24} />,
-  }),
+
   columnHelper.display({
     id: "Token",
     enableSorting: false,
@@ -80,5 +69,11 @@ export const columns = [
         </p>
       </div>
     ),
+  }),
+  columnHelper.display({
+    id: "Icon",
+    header: "Wallet",
+    enableSorting: false,
+    cell: ({ row }) => <WalletCell walletAddress={row.original.wallet_address} size={24} />,
   }),
 ]
