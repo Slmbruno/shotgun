@@ -653,22 +653,17 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
         {filterTab === "Limit" && (
           <div className="p-3">
-            <p className="text-foreground-secondary text-xs">Market Cap</p>
-
-            <div className="mt-2">
-              <Input
-                suffix="$"
-                type="number"
-                value={limitMktCap}
-                placeholder={currentMktCap.toString()}
-                onChange={(e) => {
-                  const mktCap = Math.floor(
-                    Number(e.target.value.replace(/[^0-9.]/g, ""))
-                  ).toString()
-                  setLimitMktCap(mktCap)
-                }}
-              />
-            </div>
+            <Input
+              prefix="MCap"
+              suffix="$"
+              type="number"
+              value={limitMktCap}
+              placeholder={currentMktCap.toString()}
+              onChange={(e) => {
+                const mktCap = Math.floor(Number(e.target.value.replace(/[^0-9.]/g, ""))).toString()
+                setLimitMktCap(mktCap)
+              }}
+            />
 
             <div className="mt-3 flex items-center gap-2">
               <span className="text-foreground-tertiary text-xs">{isBuy ? "-1%" : "+1%"}</span>
