@@ -14,6 +14,8 @@ import {
   Menu,
   PieChart,
 } from "lucide-react"
+import DiscordIcon from "public/socials/DiscordIcon"
+import XIcon from "public/socials/XIcon"
 
 import NotificationsDialog from "~/app/(account)/notifications/_components/NotificationsDialog"
 import DepositDialog from "~/app/(account)/wallet-management/_components/DepositDialog"
@@ -24,7 +26,7 @@ import { cn } from "@shotgun/utils"
 import { useAccountStore } from "@shotgun/zustand"
 
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-import AccountMenu from "./AccountMenu"
+import AccountMenu, { SideMenuLink } from "./AccountMenu"
 import CountdownTimer from "./CountdownTimer"
 import { FeatureEnabled } from "./FeatureEnabled"
 import SearchBar from "./SearchBar"
@@ -43,67 +45,46 @@ import WalletsDropdown from "./WalletsDropdown"
 type NavigationRoute = {
   text: string
   route: string
+  icon?: ({ className }: { className?: string }) => React.JSX.Element
 }
 
 const bottomNavItems: NavigationRoute[] = [
-  { text: "Telegram", route: SOCIAL_LINKS.TELEGRAM },
-  { text: "Twitter", route: SOCIAL_LINKS.TWITTER },
+  { text: "Twitter", route: SOCIAL_LINKS.TWITTER, icon: XIcon },
+  { text: "Discord", route: SOCIAL_LINKS.DISCORD, icon: DiscordIcon },
+  //   { text: "Telegram", route: SOCIAL_LINKS.TELEGRAM, icon: TelegramIcon }, // Hide for now
 ]
 
 const ShotgunLogo = () => {
   // const { theme } = useTheme()
 
   return (
-    <div className="relative">
-      <div className="size-6 shrink-0 bg-[url('/sg_LogoIcon.svg')] bg-contain bg-center bg-no-repeat 2xl:h-20 2xl:w-[140px] 2xl:bg-[url('/sg_Logotype.svg')]" />
-      {/* <Image
-        alt="shotgun.fun-logo"
-        priority
-        src={
-          theme === "light"
-            ? "/brand/logo/black.svg"
-            : theme === "acl-blue"
-              ? "/brand/logo/white.svg"
-              : "/brand/logo/green.svg"
-        }
-        height={80}
-        className="shrink-0"
-        width={140} 
-      />*/}
-      <p className="text-foreground-tertiary absolute -top-1 right-0 text-[8px] lg:hidden 2xl:block">
-        BETA
-      </p>
-    </div>
-  )
-}
-
-const NavItem = ({ nav, onClick }: { nav: NavigationRoute; onClick?: () => void }) => {
-  const pathname = usePathname()
-
-  return (
-    <Link
-      passHref
-      href={nav.route}
-      onClick={onClick}
-      className={cn(
-        "text-foreground-tertiary! hover:text-foreground! cursor-pointer px-2 py-2.5 whitespace-nowrap transition-colors lg:px-0 lg:py-1.5",
-        { "text-foreground": pathname.includes(nav.route) }
-      )}
-    >
-      {nav.text}
-    </Link>
+    <div className="mb-0 h-6 w-10 shrink-0 bg-[url('/sg_GreenLogoIcon.svg')] bg-contain bg-center bg-no-repeat 2xl:h-20 2xl:w-[140px] 2xl:bg-[url('/sg_GreenLogotype.svg')]" />
+    //   {/* <Image
+    //     alt="shotgun.fun-logo"
+    //     priority
+    //     src={
+    //       theme === "light"
+    //         ? "/brand/logo/black.svg"
+    //         : theme === "acl-blue"
+    //           ? "/brand/logo/white.svg"
+    //           : "/brand/logo/green.svg"
+    //     }
+    //     height={80}
+    //     className="shrink-0"
+    //     width={140}
+    //   />*/}
   )
 }
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
-
-  const isDesktop = useIsDesktop()
-  const pathname = usePathname()
-
-  const startPath = pathname.split("/")[1]
-
   const primaryWallet = useAccountStore((s) => s.primaryWallet)
+
+  const pathname = usePathname()
+  const isDesktop = useIsDesktop()
+
+  const [, first, second] = pathname.split("/")
+  const startPath = second ? `${first}/${second}` : first
 
   if (isDesktop) {
     return (
@@ -338,73 +319,153 @@ const Header = () => {
             <Menu className="size-4" />
           </SheetTrigger>
 
-          <SheetContent side="left" className="flex h-full w-80! flex-col">
-            <SheetHeader>
-              <SheetTitle>
-                <ShotgunLogo />
-              </SheetTitle>
+          <SheetContent
+            side="left"
+            className="flex h-full w-[216px]! flex-col gap-0"
+            showCloseButton={false}
+          >
+            <SheetHeader className="h-16 justify-center px-6 py-4">
+              <ShotgunLogo />
+              <SheetTitle hidden={true} />
             </SheetHeader>
 
-            <div className="custom-scrollbar flex flex-1 flex-col overflow-auto p-2">
-              <Link
-                href="/trade/spot"
-                onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "trade" })}
-              >
-                Trade
-              </Link>
-              <Link
-                href="/traders"
-                onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "traders" })}
-              >
-                Top Traders
-              </Link>
-              <Link
+            <div className="custom-scrollbar flex flex-col gap-3 overflow-auto pt-3.5 pb-4 text-lg">
+              <div className="pl-6">
+                <p className="text-foreground-tertiary mb-1.5 pl-2 text-xs">Trade</p>
+                <div className="ml-4 flex flex-col gap-2 border-l">
+                  <SideMenuLink
+                    href="/trade/spot"
+                    pathSegment="trade/spot"
+                    className="px-4 text-lg/7"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Spot
+                  </SideMenuLink>
+                  <SideMenuLink
+                    href="/trade/perps"
+                    pathSegment="trade/perps"
+                    className="px-4 text-lg/7"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Perps
+                  </SideMenuLink>
+                </div>
+              </div>
+              <p className="text-foreground-tertiary px-8 text-xs">Top Traders</p>
+              <div className="ml-10 flex flex-col gap-2 border-l">
+                <SideMenuLink
+                  href="/traders?traderType=Spot"
+                  pathSegment="traders"
+                  querySegment="traderType=Spot"
+                  className="px-4 text-lg/7"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Spot
+                </SideMenuLink>
+                <SideMenuLink
+                  href="/traders?traderType=Perps"
+                  pathSegment="traders"
+                  querySegment="traderType=Perps"
+                  className="px-4 text-lg/7"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Perps
+                </SideMenuLink>
+              </div>
+              <SideMenuLink
                 href="/trenches"
+                pathSegment="trenches"
+                className="px-9"
                 onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "trenches" })}
               >
                 Trenches
-              </Link>
-              <Link
-                href="/trending"
+              </SideMenuLink>
+              <SideMenuLink
+                href="/top-movers"
+                pathSegment="top-movers"
+                className="px-9"
                 onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "trending" })}
               >
-                Trending
-              </Link>
-              <Link
+                Top Movers
+              </SideMenuLink>
+              {/* <SideMenuLink
+              href="/trending"
+              text="Trending"
+              pathSegment="trending"
+              className="px-9"
+            /> */}
+              <SideMenuLink
                 href="/portfolio"
+                pathSegment="portfolio"
+                className="px-9"
                 onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "portfolio" })}
               >
                 Portfolio
-              </Link>
-              <Link
+              </SideMenuLink>
+              <SideMenuLink
                 href="/rewards"
+                pathSegment="rewards"
+                className="px-9"
                 onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "rewards" })}
               >
                 Rewards
-              </Link>
-              <Link
+              </SideMenuLink>
+              <SideMenuLink
                 href="/swap"
+                pathSegment="swap"
+                className="px-9"
                 onClick={() => setIsOpen(false)}
-                className={cn("px-3 py-2", { "text-primary!": startPath === "swap" })}
               >
                 Swap
-              </Link>
+              </SideMenuLink>
             </div>
+            <FeatureEnabled featureFlag="DEV_ENV">
+              <div className="custom-scrollbar flex flex-1 flex-col gap-3 overflow-auto border-t pt-5">
+                <SideMenuLink
+                  href="/docs"
+                  pathSegment="docs"
+                  className="px-9"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Docs
+                </SideMenuLink>
+                <SideMenuLink
+                  href="/support"
+                  pathSegment="support"
+                  className="px-9"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Support
+                </SideMenuLink>
+                <SideMenuLink
+                  href="/stats"
+                  pathSegment="stats"
+                  className="px-9"
+                  onClick={() => setIsOpen(false)}
+                >
+                  Stats
+                </SideMenuLink>
+              </div>
+            </FeatureEnabled>
 
-            <div className="custom-scrollbar mt-auto flex flex-col overflow-auto border-t p-2">
+            <div className="custom-scrollbar mt-auto flex h-16 justify-around overflow-auto border-t px-9 pt-5 pb-6">
               {bottomNavItems.map((item, idx) => (
-                <NavItem key={idx} nav={item} onClick={() => setIsOpen(false)} />
+                <a
+                  key={idx}
+                  onClick={() => setIsOpen(false)}
+                  target="_blank"
+                  rel="noopener,noreferer"
+                  href={item.route}
+                >
+                  {item.icon ? (
+                    <item.icon className="fill-foreground-secondary hover:fill-foreground size-5" />
+                  ) : null}
+                </a>
               ))}
             </div>
           </SheetContent>
         </Sheet>
-        <Image alt="shotgun.fun-logo" src="brand/logo/green_logo.svg" height={24} width={24} />
+        <Image alt="shotgun.fun-logo" src="/sg_GreenLogoIcon.svg" height={24} width={40} />
       </div>
 
       <div className="absolute-center text-base">

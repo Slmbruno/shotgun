@@ -99,7 +99,7 @@ const AccountTable = ({ webData2, userFills, userFundings, onAssetClick }: Accou
 
   const computedPositions = useComputePositions(webData2)
 
-  if (!accountQuery.data) {
+  if (!accountQuery.data && !accountQuery.isLoading) {
     //todo: check if this is necessary
     return (
       <div
