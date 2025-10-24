@@ -6,18 +6,18 @@ import { useAbly } from "ably/react"
 
 import { TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
-import updateDeep from "@shotgun/utils/updateDeep"
+import updateDeep, { PartialDeep } from "@shotgun/utils/updateDeep"
 import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 
 import { env } from "~/env"
 import useTrenchesStore from "./useTrenchesStore"
 
-type PartialTrenchData = Partial<TrenchData> & Pick<TrenchData, "token_address">
+type PartialTrenchData = PartialDeep<TrenchData> & Pick<TrenchData, "token_address">
 
 type WebSocketMessage = {
   room: string
   type: "trenches"
-  data: (PartialTrenchData | TrenchData)[]
+  data: PartialTrenchData[]
 }
 
 const WebSocketClientContext = createContext<{
@@ -29,7 +29,7 @@ const WebSocketClientContext = createContext<{
 
 export const TrenchesWebSocketClientProvider = ({ children }: { children: React.ReactNode }) => {
   const [isPaused, setIsPaused] = useState<CurveStatus | null>(null)
-  const [tempTrenches, setTempTrenches] = useState<Record<string, TrenchData>>({})
+  const [tempTrenches, setTempTrenches] = useState<Record<string, PartialTrenchData>>({})
 
   const isJoinedRef = useRef(false)
   const channelRef = useRef<Ably.RealtimeChannel | null>(null)
@@ -87,25 +87,25 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
   const onWSMessage = useCallback((data: WebSocketMessage) => {
     const { data: payload } = data
 
-    const pausedItems: Record<string, TrenchData> = {}
-    const regularItems: Record<string, TrenchData> = {}
+    const pausedItems: Record<string, PartialTrenchData> = {}
+    const regularItems: Record<string, PartialTrenchData> = {}
 
-    payload.forEach((tokenUpdate: PartialTrenchData | TrenchData) => {
+    function addToPausedItems(tokenUpdate: PartialTrenchData) {
+      pausedItems[tokenUpdate.token_address] = tokenUpdate
+    }
+
+    function addToRegularItems(tokenUpdate: PartialTrenchData) {
+      regularItems[tokenUpdate.token_address] = tokenUpdate
+    }
+
+    payload.forEach((tokenUpdate) => {
       const currentToken = trenchesRef.current[tokenUpdate.token_address]
-
-      function addToPausedItems(token: PartialTrenchData | TrenchData) {
-        pausedItems[token.token_address] = updateDeep<TrenchData>(currentToken, token)
-      }
-      function addToRegularItems(token: PartialTrenchData | TrenchData) {
-        regularItems[token.token_address] = updateDeep<TrenchData>(currentToken, token)
-      }
 
       // no previous token state existed
       if (!currentToken) {
         if (isCurvePaused(tokenUpdate.curve_status)) {
           return addToPausedItems(tokenUpdate)
         }
-
         return addToRegularItems(tokenUpdate)
       }
 
@@ -125,7 +125,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
       }
 
       // curve is GRADUATING
-      if (currentToken.curve_percent !== tokenUpdate.curve_percent) {
+      if (tokenUpdate.curve_percent !== undefined) {
         // this will change order so we have to add to paused items
         return addToPausedItems(tokenUpdate)
       }
@@ -134,7 +134,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
     })
 
     if (Object.keys(pausedItems).length > 0) {
-      setTempTrenches((prev) => ({ ...prev, ...pausedItems }))
+      setTempTrenches((prev) => updateDeep(prev, pausedItems))
     }
 
     if (Object.keys(regularItems).length > 0) {
@@ -152,7 +152,7 @@ export const TrenchesWebSocketClientProvider = ({ children }: { children: React.
       onWSMessage({
         room: "trenches",
         type: "trenches",
-        data: ablyMessage.data as (PartialTrenchData | TrenchData)[],
+        data: ablyMessage.data as PartialTrenchData[],
       })
     })
 

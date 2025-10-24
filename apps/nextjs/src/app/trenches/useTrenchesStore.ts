@@ -5,6 +5,7 @@ import { immer } from "zustand/middleware/immer"
 
 import { Market, TrenchData } from "@shotgun/types/trenches"
 import { CurveStatus } from "@shotgun/types/trending"
+import updateDeep, { PartialDeep } from "@shotgun/utils/updateDeep"
 import { createOrUpdateUserStorage } from "@shotgun/zustand"
 
 import { trenchesApiBaseUrl } from "~/constants"
@@ -187,7 +188,7 @@ interface Actions {
   fetchLatestTrenches: () => Promise<Record<string, TrenchData> | null>
   fetchGraduatingTrenches: () => Promise<Record<string, TrenchData> | null>
   fetchGraduatedTrenches: () => Promise<Record<string, TrenchData> | null>
-  updateTrenches: (trenches: Record<string, TrenchData>) => void
+  updateTrenches: (trenches: Record<string, PartialDeep<TrenchData>>) => void
   clearTrenches: () => void
   setFilters: (allFilters: Record<CurveStatus, TrenchFilters>) => void
   setFiltersForType: (trenchType: CurveStatus, filters: TrenchFilters) => Promise<void>
@@ -392,7 +393,7 @@ const useTrenchesStore = create<TrenchesStoreState>()(
         },
         updateTrenches: (trenches) => {
           set((state) => {
-            state.trenches = { ...state.trenches, ...trenches }
+            state.trenches = updateDeep(state.trenches, trenches)
           })
         },
         clearTrenches: () => {
