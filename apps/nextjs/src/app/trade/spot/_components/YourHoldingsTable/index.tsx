@@ -37,6 +37,7 @@ const getClassName = (id: string) =>
         ? "flex-[0.5]"
         : "min-w-46 flex-1",
     {
+      "justify-center": id === "id",
       "justify-end": id === "Actions" || id === "sell-actions" || id === "buy-actions",
       "shrink-0": id === "Asset",
     }

@@ -18,7 +18,7 @@ const ClickableInput = React.forwardRef<HTMLInputElement, ClickableInputProps>(
         readOnly={!editMode}
         onClick={onInputClick}
         className={cn(
-          "cursor-pointer disabled:opacity-100",
+          "cursor-pointer text-base disabled:opacity-100",
           !editMode && "pointer-events-auto",
           className
         )}

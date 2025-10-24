@@ -21,6 +21,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { useAccountStore } from "@shotgun/zustand"
 
 import { confirmTransactionsToaster } from "~/app/utils/transactions"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { getBurnableAddresses } from "./utils"
 
 type Props = {
@@ -39,6 +40,7 @@ const BurnTokenDialog = ({ tokenAddress, walletAddresses, isOpen, setIsOpen }: P
   const authToken = useAccountStore((s) => s.authToken)
   const { burnWalletTokens } = useWalletBalancesStore((s) => s.actions)
 
+  const isDesktop = useIsDesktop()
   const { mutateAsync: burnTokens } = useBurnTokensMutation()
   const frozenAccounts = useGetFrozenAccountsQuery(walletAddresses)
 
@@ -94,12 +96,12 @@ const BurnTokenDialog = ({ tokenAddress, walletAddresses, isOpen, setIsOpen }: P
         <TooltipContent>Burn Token</TooltipContent>
       </Tooltip>
 
-      <DialogContent width="md" onClick={(e) => e.stopPropagation()}>
+      <DialogContent width={isDesktop ? "md" : "mobile"} onClick={(e) => e.stopPropagation()}>
         <DialogHeader>
           <DialogTitle>Burn Dust Tokens</DialogTitle>
         </DialogHeader>
 
-        <DialogBody className="max-h-[400px] overflow-auto p-0!">
+        <DialogBody className="overflow-auto p-0! lg:max-h-[400px]">
           {isConfirming ? (
             <p className="text-foreground-secondary p-4">
               Are you sure you want to burn these tokens? <br />
