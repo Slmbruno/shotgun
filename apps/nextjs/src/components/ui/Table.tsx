@@ -201,7 +201,7 @@ const TableFooter = React.forwardRef<
       pageSize,
       page,
       hasData,
-      label = "Traders found",
+      label = "Results",
       isLoading,
       showTotal = true,
       showPageSize = true,
@@ -225,7 +225,7 @@ const TableFooter = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "bg-card flex w-full items-center border-t px-4 py-1 text-xs whitespace-nowrap lg:px-4",
+          "bg-card flex w-full items-center border-t px-2 py-1 text-xs whitespace-nowrap lg:px-4",
           showTotal ? "justify-between" : "justify-end",
           className
         )}
