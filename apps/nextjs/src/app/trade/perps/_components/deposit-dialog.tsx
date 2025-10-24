@@ -392,7 +392,9 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add Funds</DialogTitle>
-          <DialogDescription>Deposit USDC to your account to start trading.</DialogDescription>
+          <DialogDescription className="text-start">
+            Deposit USDC to your account to start trading.
+          </DialogDescription>
         </DialogHeader>
 
         <DialogBody className="flex flex-col gap-2">
@@ -401,8 +403,8 @@ const DepositUSDCDialog = ({ manage }: { manage?: boolean }) => {
             <span className="font-bold">{MIN_DEPOSIT}</span> USDC.
           </p>
 
-          <div className="flex items-center justify-between">
-            <p>From wallet</p>
+          <div className="flex items-center justify-between gap-10">
+            <p className="whitespace-nowrap">From wallet</p>
 
             <WalletSelectDropdown
               wallet={selectedWallet ?? ""}

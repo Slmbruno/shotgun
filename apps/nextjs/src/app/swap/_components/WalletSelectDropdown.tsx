@@ -45,10 +45,10 @@ const WalletSelectDropdown = ({
       </PopoverTrigger>
 
       <PopoverContent
-        className="ml-[20%] w-72 md:max-w-[280px] lg:ml-0"
+        className="w-72 md:max-w-[280px] lg:ml-0"
         side="bottom"
         sideOffset={4}
-        align="start"
+        align="end"
       >
         {spotWallets.map((entry) => (
           <div

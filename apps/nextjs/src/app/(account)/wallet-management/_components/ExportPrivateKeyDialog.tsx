@@ -102,10 +102,11 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
         </DialogHeader>
 
         <DialogBody className="gap-3">
-          <div className="space-y-2">
+          <div className="space-y-2 truncate">
             <p className="text-foreground-tertiary text-base">Wallet Address</p>
-            <div className="flex justify-between rounded-md border p-2">
-              {wallet.address} <CopyButton text={wallet.address} />
+            <div className="flex w-full justify-between truncate rounded-md border p-2">
+              <p className="truncate">{wallet.address}</p>
+              <CopyButton text={wallet.address} />
             </div>
           </div>
 
