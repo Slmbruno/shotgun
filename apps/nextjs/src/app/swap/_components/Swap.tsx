@@ -423,7 +423,7 @@ const Swap = () => {
             <div className="flex justify-between">
               <div className="flex items-center gap-1 px-2">
                 <p className="text-foreground-tertiary">Rate</p>
-                <p>
+                <p className="whitespace-nowrap">
                   1 {isRateInverted ? outToken.denom : inToken.denom} ≈ {formatAmount(displayRate)}{" "}
                   {isRateInverted ? inToken.denom : outToken.denom}
                 </p>
