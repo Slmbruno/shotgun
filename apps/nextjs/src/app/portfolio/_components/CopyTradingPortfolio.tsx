@@ -42,6 +42,7 @@ const CopyTradingPortfolio = () => {
       <div className="flex w-full flex-col-reverse justify-between lg:flex-row lg:items-center">
         <MainTab
           activeTab={activeTab}
+          role="copy-trading-portfolio-tab"
           className="border-b lg:ml-4 lg:w-fit"
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[

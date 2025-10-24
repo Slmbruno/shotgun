@@ -118,6 +118,7 @@ const StrategyAddressPage = () => {
       <section className="flex min-h-0 flex-1 flex-col">
         <MainTab
           activeTab={activeTab}
+          role="strategy-details-tab"
           className="mb-3 ml-4 w-fit"
           onChange={(val) => setParams({ activeTab: val })}
           tabs={[

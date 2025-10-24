@@ -117,7 +117,7 @@ const PerpTraderTabs = ({ className = "" }: { className?: string }) => {
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
       <div className="mb-3 hidden items-center justify-between lg:flex">
         <MainTab
-          role="perps-trader-tab"
+          role="perps-trader-tabs"
           className="scrollbar-hide w-full overflow-scroll lg:w-fit"
           activeTab={tab}
           onChange={(tab) => void setParams({ tab })}

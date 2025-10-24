@@ -22,6 +22,7 @@ const TopMoversView = () => {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <MainTab
+        role="top-movers-mobile-tab"
         className="lg:hidden"
         tabs={[
           { value: MarketCapTier.SMALL, label: "Small Cap" },

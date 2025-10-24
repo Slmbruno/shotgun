@@ -320,7 +320,7 @@ const ActionsContainer = ({
 
         <div className="flex items-center justify-between border-b px-2">
           <MainTab
-            role="orderType"
+            role="orderType-mobile"
             activeTab={filterTab}
             onChange={setFilterTab}
             tabs={filterTabs.map((tab) => ({ value: tab, label: tab }))}

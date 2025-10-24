@@ -22,6 +22,7 @@ const TradersPage = () => {
     <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col lg:px-6 lg:pt-2 lg:pb-6">
       <div className="mb-4 hidden items-center justify-between lg:flex">
         <MainTab
+          role="traders-nav-tab"
           className="w-fit"
           activeTab={traderType}
           tabs={tabs.map((tab) => ({ value: tab, label: tab + " Traders" }))}

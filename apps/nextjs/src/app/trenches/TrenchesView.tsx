@@ -18,6 +18,7 @@ const TrenchesView = () => {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <MainTab
+        role="trenches-view-tab"
         className="lg:hidden"
         tabs={[
           { value: CurveStatus.LATEST, label: "New Pairs" },

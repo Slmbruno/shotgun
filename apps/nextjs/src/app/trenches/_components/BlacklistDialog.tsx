@@ -110,6 +110,7 @@ const BlacklistDialog = () => {
 
           <div className="flex items-center gap-4 border-b pt-4">
             <MainTab
+              role="blacklist-dialog-tab"
               tabs={[
                 {
                   label: "Hidden Tokens" + (tokenItems.length > 0 ? ` (${tokenItems.length})` : ""),

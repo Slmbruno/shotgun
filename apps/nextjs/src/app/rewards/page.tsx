@@ -19,6 +19,7 @@ const RewardsPage = () => {
     <div className="max-w-container mx-auto flex min-w-0 flex-1 flex-col lg:gap-4 lg:p-6">
       <MainTab
         activeTab={tab}
+        role="rewards-nav-tab"
         className="mb-5 hidden w-fit lg:flex"
         tabs={tabs.map((tab) => ({
           value: tab,

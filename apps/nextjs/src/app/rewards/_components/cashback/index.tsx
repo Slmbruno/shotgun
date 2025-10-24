@@ -297,6 +297,7 @@ const Cashback = () => {
 
           <MainTab
             activeTab={category}
+            role="cashback-missions-tab"
             className="mb-4 w-fit p-4"
             tabs={Object.values(MissionCategory).map((category) => ({
               value: category,
