@@ -127,7 +127,7 @@ const PortfolioPage = () => {
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto pb-12 lg:pb-0">
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:pb-0">
         {traderType === "Spot" ? (
           <SpotPortfolio key={wallet} selectedWallets={selectedWallets} selectedTab={mobileTab} />
         ) : traderType === "Perps" ? (
