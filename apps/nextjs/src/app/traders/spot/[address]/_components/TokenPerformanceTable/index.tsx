@@ -105,11 +105,7 @@ const TokenPerformanceTable = ({ walletData, search }: TokenPerformanceTableProp
 
         if (!searchLower) return true
 
-        return (
-          token.token_address.toLowerCase() === searchLower ||
-          (token.token?.name ?? "").toLowerCase().includes(searchLower) ||
-          (token.token?.symbol ?? "").toLowerCase().includes(searchLower)
-        )
+        return token.token_address.toLowerCase() === searchLower
       })
 
     return sortedTokens.slice(page * pageSize, (page + 1) * pageSize)

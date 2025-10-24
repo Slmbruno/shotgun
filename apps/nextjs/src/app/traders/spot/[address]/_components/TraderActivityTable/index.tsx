@@ -110,8 +110,7 @@ const TraderActivityTable = ({ trader = false, traderAddresses, search }: Props)
       .filter(
         (trade) =>
           !isStablecoin(trade.token.token_address) &&
-          (trade.token.token_address.toLowerCase().includes(search?.toLowerCase() ?? "") ||
-            trade.token.denom?.toLowerCase().includes(search?.toLowerCase() ?? ""))
+          trade.token.token_address.toLowerCase().includes(search?.toLowerCase() ?? "")
       )
       .sort((a, b) => b.block_time - a.block_time)
   }, [data, isLoading, search])

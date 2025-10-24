@@ -22,6 +22,24 @@ export type Spot = {
   win_rate: number
 }
 
+export enum SpotSortKey {
+  AVG_BUY_AMOUNT = "avg_buy_amount",
+  LAST_TRADE = "last_action_timestamp",
+  TOTAL_TRADES = "total_trades",
+  WIN_RATE = "win_rate",
+  PNL = "pnl",
+  ROI = "roi",
+}
+
+export const spotKeysLableMap: Record<SpotSortKey, string> = {
+  [SpotSortKey.AVG_BUY_AMOUNT]: "Avg. Order",
+  [SpotSortKey.LAST_TRADE]: "Last Trade",
+  [SpotSortKey.TOTAL_TRADES]: "Total Trades",
+  [SpotSortKey.WIN_RATE]: "Win Rate",
+  [SpotSortKey.PNL]: "PnL",
+  [SpotSortKey.ROI]: "ROI",
+}
+
 export type TokenAction = {
   wallet_address: string
   token: SpotToken

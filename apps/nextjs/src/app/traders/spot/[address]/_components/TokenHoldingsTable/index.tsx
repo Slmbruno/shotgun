@@ -85,9 +85,7 @@ const TokenHoldingsTable = ({ walletData, userHoldings, search }: TokenHoldingsT
       .filter(
         (holding) =>
           !isStablecoin(holding.token_address) &&
-          (holding.token_address.toLowerCase().includes(search.toLowerCase()) ||
-            holding.token?.name?.toLowerCase().includes(search.toLowerCase()) ||
-            holding.token?.symbol.toLowerCase().includes(search.toLowerCase()))
+          holding.token_address.toLowerCase().includes(search.toLowerCase())
       )
 
     return sortedHoldings.slice(page * pageSize, (page + 1) * pageSize)

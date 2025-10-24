@@ -145,7 +145,7 @@ const TraderHeader = ({
               placeholder={favoriteUser ? "Rename wallet" : "Rename to track"}
               emptyErrorMessage="Wallet name cannot be empty"
               className={cn(
-                "max-w-[100px] min-w-4 truncate bg-transparent text-[12px] outline-none focus:border-b",
+                "max-w-[100px] min-w-4 truncate bg-transparent text-base outline-none focus:border-b",
                 favoriteUser ? "text-primary-yellow" : ""
               )}
             />

@@ -157,7 +157,7 @@ const PortfolioStats = ({ selectedWallets }: Props) => {
             )}
           </p>
 
-          <div className="mt-3 flex flex-col sm:flex-row lg:flex-col xl:flex-row xl:items-center">
+          <div className="mt-3 flex flex-col sm:flex-row sm:items-center lg:flex-col lg:items-start xl:flex-row xl:items-center">
             <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs whitespace-nowrap">
               Token Balance:{" "}
               <span className="text-foreground-secondary font-medium xl:hidden 2xl:block">
@@ -166,7 +166,10 @@ const PortfolioStats = ({ selectedWallets }: Props) => {
               {formatCurrency(totalAssetsValue - solAssetsValue.value, { abbreviate: true })}
             </p>
 
-            <Separator orientation="vertical" className="mx-2 h-3 lg:hidden xl:block" />
+            <Separator
+              orientation="vertical"
+              className="mx-2 hidden h-3 sm:block lg:hidden xl:block"
+            />
 
             <p className="text-foreground-tertiary flex flex-1 items-center gap-1 text-xs whitespace-nowrap">
               SOL Balance:{" "}

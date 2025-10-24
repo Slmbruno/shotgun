@@ -1,6 +1,7 @@
 "use client"
 
-import { TrendingUp, Zap } from "lucide-react"
+import { useState } from "react"
+import { ArrowDownUp, TrendingUp, Zap } from "lucide-react"
 
 import useSpotQueryState from "../spot/_hooks/useSpotQueryState"
 import { useSpotsQuery } from "@shotgun/hooks/spot"
@@ -11,10 +12,20 @@ import TrendingTokensInsights from "../spot/_components/TrendingTokensInsights"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Button } from "~/components/ui"
-import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "~/components/ui/Drawer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "~/components/ui/Drawer"
+import { Label } from "~/components/ui/Label"
+import { RadioGroup, RadioGroupItem } from "~/components/ui/RadioGroup"
 
 import { SPOT_FILTERS_DEFAULTS } from "@shotgun/constants/filters"
+import { SortDir } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
+import { spotKeysLableMap, SpotSortKey } from "@shotgun/types/spot"
 import { useSpotStore } from "@shotgun/zustand"
 
 import { spotApiBaseUrl } from "~/constants"
@@ -22,7 +33,10 @@ import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import FiltersMenu from "./FiltersMenu"
 
 const SpotTradersPage = () => {
-  const [{ sortBy, sortDir, tier, page, pageSize, topTraders, kolTraders }] = useSpotQueryState()
+  const [isOpen, setIsOpen] = useState(false)
+
+  const [{ sortBy, sortDir, tier, page, pageSize, topTraders, kolTraders }, setParams] =
+    useSpotQueryState()
 
   const isDesktop = useIsDesktop()
 
@@ -82,7 +96,35 @@ const SpotTradersPage = () => {
             </div>
           </FeatureEnabled>
 
-          {/* <SortDrawer /> */}
+          <Drawer open={isOpen} onOpenChange={setIsOpen}>
+            <DrawerTrigger className="p-2">
+              <ArrowDownUp size={16} />
+            </DrawerTrigger>
+
+            <DrawerContent className="h-[75dvh]">
+              <DrawerHeader>
+                <ArrowDownUp size={16} className="stroke-foreground-tertiary" />
+                <DrawerTitle>Sort by</DrawerTitle>
+              </DrawerHeader>
+
+              <RadioGroup className="flex flex-col gap-6 px-4 py-6" defaultValue={sortBy}>
+                {Object.values(SpotSortKey).map((entry, index) => (
+                  <div key={index} className="flex items-center space-x-2">
+                    <RadioGroupItem
+                      key={entry}
+                      id={entry}
+                      value={entry}
+                      onClick={async () => {
+                        await setParams({ sortBy: entry, sortDir: SortDir.DESC })
+                        setIsOpen(false)
+                      }}
+                    />
+                    <Label htmlFor={entry}>Highest {spotKeysLableMap[entry]}</Label>
+                  </div>
+                ))}
+              </RadioGroup>
+            </DrawerContent>
+          </Drawer>
 
           <Drawer>
             <DrawerTrigger asChild>

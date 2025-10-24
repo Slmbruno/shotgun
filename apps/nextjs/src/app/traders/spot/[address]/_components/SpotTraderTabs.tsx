@@ -83,7 +83,7 @@ const SpotTraderTabs = ({
     <div className={cn("flex min-h-0 flex-1 flex-col lg:min-h-[400px]", className)}>
       <div className="flex flex-col items-center justify-between lg:mb-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
         <MainTab
-          role="spot-trader-tab"
+          role="spot-trader-tabs"
           className="scrollbar-hide w-full overflow-scroll border-b lg:w-fit lg:overflow-hidden lg:border-b-0"
           activeTab={tab}
           tabs={tabs.map((tab) => ({
@@ -98,7 +98,7 @@ const SpotTraderTabs = ({
         <div className="flex gap-2 p-3 lg:p-0">
           <Input
             prefix={<Search size={16} className="stroke-foreground-tertiary" />}
-            placeholder="Search by token name or address"
+            placeholder="Search by token address"
             type="text"
             className={cn("h-8 w-full lg:h-9 lg:w-[300px]", showTradeBar ? "mr-4" : "")}
             value={search}

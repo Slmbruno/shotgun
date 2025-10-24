@@ -28,7 +28,7 @@ const SpotTraderOverview = ({ className = "" }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "grid w-full auto-rows-[minmax(0,310px)] grid-cols-1 gap-4 lg:mb-5 lg:grid-cols-3",
+        "grid w-full auto-rows-[minmax(0,320px)] grid-cols-1 gap-4 lg:mb-5 lg:grid-cols-3",
         className
       )}
     >

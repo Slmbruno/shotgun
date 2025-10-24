@@ -4,7 +4,7 @@ import { useCallback, useMemo, useRef } from "react"
 import { useParams, usePathname } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { Loader, Table } from "lucide-react"
+import { Loader } from "lucide-react"
 
 import { useTradeActionsQuery } from "@shotgun/hooks/perps"
 import { useHyperliquidQuery } from "@shotgun/hooks/perps/hyperliquid"
@@ -12,6 +12,7 @@ import { useColumnVisibility, useInfiniteScroll } from "~/hooks"
 
 import { Skeleton } from "~/components/ui"
 import {
+  Table,
   TableBody,
   TableBodyContent,
   TableBodyRow,
