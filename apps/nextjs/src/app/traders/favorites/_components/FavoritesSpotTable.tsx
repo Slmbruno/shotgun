@@ -11,7 +11,7 @@ import {
 import { Bell, CircleUser, RadioTower, Search } from "lucide-react"
 import { toast } from "sonner"
 
-import useSpotQueryState, { SpotSortType } from "../../spot/_hooks/useSpotQueryState"
+import useSpotQueryState from "../../spot/_hooks/useSpotQueryState"
 import { useDebounce, useKolsDataQuery } from "@shotgun/hooks"
 import {
   useGetAllFavoritesQuery,
@@ -44,7 +44,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { SortDir, SpotTier, TraderType } from "@shotgun/types"
 import { ChainKeys } from "@shotgun/types/chains"
 import { Favorite } from "@shotgun/types/favorites"
-import { Spot } from "@shotgun/types/spot"
+import { Spot, SpotSortKey } from "@shotgun/types/spot"
 import { cn, getTimeDifference } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useSpotStore } from "@shotgun/zustand"
@@ -231,7 +231,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
     getCoreRowModel: getCoreRowModel(),
   })
 
-  const onHeaderClick = async (headerName: string) => {
+  const onHeaderClick = async (headerName: SpotSortKey) => {
     let newSortDir = SortDir.DESC
 
     if (sortBy === headerName) {
@@ -246,7 +246,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
 
     resetPagination()
 
-    await setParams({ page: 0, sortBy: headerName as SpotSortType, sortDir: newSortDir })
+    await setParams({ page: 0, sortBy: headerName as unknown as SpotSortKey, sortDir: newSortDir })
   }
 
   const handleRowClick = (row: SpotWithFavorite, event: React.MouseEvent) => {
@@ -431,7 +431,7 @@ const FavoritesSpotTable = ({ listIdx }: Props) => {
                         header={header}
                         sortBy={sortBy}
                         sortDir={sortDir}
-                        onSortClick={() => onHeaderClick(header.id)}
+                        onSortClick={() => onHeaderClick(header.id as SpotSortKey)}
                         className={cn({
                           "flex-1": header.id !== "Trader",
                           "flex-[2]": header.id === "Trader",

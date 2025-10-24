@@ -12,10 +12,6 @@ import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { envEnabledProtocols } from "~/constants/protocols"
 
-// type SortOptions = PerpsSortType | SpotSortType
-
-// const sortOptions: SortOptions[] = perpsSortArray.concat(spotSortArray)
-
 const useFavoritesQueryState = () => {
   return useQueryStates({
     listIdx: parseAsInteger.withDefault(0),

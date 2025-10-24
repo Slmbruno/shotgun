@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { UseQueryResult } from "@tanstack/react-query"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
-import useSpotQueryState, { SpotSortType } from "../../_hooks/useSpotQueryState"
+import useSpotQueryState from "../../_hooks/useSpotQueryState"
 import { useSaveSeenWalletMutation } from "@shotgun/hooks/account"
 import { useColumnVisibility } from "~/hooks"
 
@@ -26,7 +26,7 @@ import {
 } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
-import { Spot } from "@shotgun/types/spot"
+import { Spot, SpotSortKey } from "@shotgun/types/spot"
 import { useAccountStore, useSpotStore } from "@shotgun/zustand"
 
 import { apiBaseUrl } from "~/constants"
@@ -98,7 +98,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
     onColumnVisibilityChange: setColumnVisibility,
   })
 
-  const onHeaderClick = async (headerName: string) => {
+  const onHeaderClick = async (headerName: SpotSortKey) => {
     let newSortDir = SortDir.DESC
 
     if (sortBy === headerName) {
@@ -113,7 +113,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
 
     resetPagination()
 
-    await setParams({ page: 0, sortBy: headerName as SpotSortType, sortDir: newSortDir })
+    await setParams({ page: 0, sortBy: headerName as unknown as SpotSortKey, sortDir: newSortDir })
   }
 
   const handleRowClick = (row: Spot, event: React.MouseEvent) => {
@@ -149,7 +149,7 @@ const SpotTable = ({ query, isEmpty = false }: Props) => {
                     sortBy={sortBy}
                     sortDir={sortDir}
                     className={getColumnClassName(header.id)}
-                    onSortClick={() => onHeaderClick(header.id)}
+                    onSortClick={() => onHeaderClick(header.id as SpotSortKey)}
                   />
                 ))}
               </TableHeaderRow>
