@@ -167,10 +167,12 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   const [isOpen, setIsOpen] = useState(false)
   const [filtersType, setFiltersType] = useState<FilterType>(FilterType.AUDIT)
   const [selectedCurveStatus, setSelectedCurveStatus] = useState<CurveStatus>(trenchType)
+  const [changedFilters, setChangedFilters] = useState<Set<CurveStatus>>(new Set())
+
+  const isDesktop = useIsDesktop()
 
   const filters = useTrenchesStore((s) => s.filters)
   const setFiltersForType = useTrenchesStore((s) => s.actions.setFiltersForType)
-  const isDesktop = useIsDesktop()
   const [selectedFilters, setSelectedFilters] =
     useState<Record<CurveStatus, TrenchFilters>>(filters)
 
@@ -178,8 +180,6 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
   useEffect(() => {
     setSelectedFilters(filters)
   }, [filters])
-
-  const [changedFilters, setChangedFilters] = useState<Set<CurveStatus>>(new Set())
 
   const currentSelectedFilter = useMemo(
     () => selectedFilters[selectedCurveStatus],
@@ -239,6 +239,8 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
     setFiltersType(FilterType.AUDIT)
     setIsOpen(false)
   }
+
+  const Wrapper = isDesktop ? React.Fragment : "div"
 
   return (
     <Dialog
@@ -326,7 +328,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           <Button
             variant="ghost"
             size="sm"
-            className="text-foreground-tertiary hover:text-foreground! gap-2!"
+            className="text-foreground-tertiary hover:text-foreground! gap-2! max-lg:hidden"
             onClick={() => setCurrentSelectedFilter(TRENCHES_FILTERS_DEFAULT)}
           >
             <RefreshCcw size={12} />
@@ -334,334 +336,353 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-4 px-4 py-3">
-          <p className="text-foreground">Protocols</p>
-          <div className="flex flex-wrap gap-3">
-            {marketGroups.map((marketGroup) => {
-              const marketData = getMarketData(marketGroup.markets[0])
+        <Wrapper className="flex-1 overflow-y-auto py-3">
+          <div className="flex flex-col gap-4 px-4 pb-3 lg:py-3">
+            <p className="text-foreground">Protocols</p>
+            <div className="flex flex-wrap gap-3">
+              {marketGroups.map((marketGroup) => {
+                const marketData = getMarketData(marketGroup.markets[0])
 
-              return (
-                <Button
-                  variant="outline"
+                return (
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      currentSelectedFilter.markets.some((m) => marketGroup.markets.includes(m)) &&
+                        "border-primary bg-primary/10 text-primary"
+                    )}
+                    key={marketGroup.label}
+                    size="sm"
+                    onClick={() => {
+                      setCurrentSelectedFilter({
+                        ...currentSelectedFilter,
+                        markets: currentSelectedFilter.markets.some((m) =>
+                          marketGroup.markets.includes(m)
+                        )
+                          ? currentSelectedFilter.markets.filter(
+                              (m) => !marketGroup.markets.includes(m)
+                            )
+                          : [...currentSelectedFilter.markets, ...marketGroup.markets],
+                      })
+                    }}
+                  >
+                    <Image src={marketData.image} alt={marketData.label} width={12} height={12} />
+                    {marketGroup.label}
+                  </Button>
+                )
+              })}
+            </div>
+          </div>
+
+          <Separator />
+
+          <div className="flex flex-col gap-4 p-4">
+            <div className="flex gap-4">
+              <div>
+                <p className="text-foreground-tertiary mb-1 text-xs">Include Keyword</p>
+                <Input
+                  inputSize="large"
+                  placeholder="Keyword 1,Keyword 2,..."
+                  value={
+                    Array.isArray(currentSelectedFilter.include)
+                      ? currentSelectedFilter.include.join(",")
+                      : ""
+                  }
                   className={cn(
-                    currentSelectedFilter.markets.some((m) => marketGroup.markets.includes(m)) &&
-                      "border-primary bg-primary/10 text-primary"
+                    Array.isArray(currentSelectedFilter.include) &&
+                      currentSelectedFilter.include.some((k) => k.trim().length > 0) &&
+                      "border-primary"
                   )}
-                  key={marketGroup.label}
-                  size="sm"
-                  onClick={() => {
+                  inputClassname={cn(
+                    Array.isArray(currentSelectedFilter.include) &&
+                      currentSelectedFilter.include.some((k) => k.trim().length > 0)
+                      ? "text-white"
+                      : ""
+                  )}
+                  onChange={(e) =>
                     setCurrentSelectedFilter({
                       ...currentSelectedFilter,
-                      markets: currentSelectedFilter.markets.some((m) =>
-                        marketGroup.markets.includes(m)
-                      )
-                        ? currentSelectedFilter.markets.filter(
-                            (m) => !marketGroup.markets.includes(m)
-                          )
-                        : [...currentSelectedFilter.markets, ...marketGroup.markets],
+                      include: e.target.value ? e.target.value.split(",").map((k) => k.trim()) : [],
                     })
-                  }}
-                >
-                  <Image src={marketData.image} alt={marketData.label} width={12} height={12} />
-                  {marketGroup.label}
-                </Button>
-              )
-            })}
-          </div>
-        </div>
-
-        <Separator />
-
-        <div className="flex flex-col gap-4 p-4">
-          <div className="flex gap-4">
-            <div>
-              <p className="text-foreground-tertiary mb-1 text-xs">Include Keyword</p>
-              <Input
-                inputSize="large"
-                placeholder="Keyword 1,Keyword 2,..."
-                value={
-                  Array.isArray(currentSelectedFilter.include)
-                    ? currentSelectedFilter.include.join(",")
-                    : ""
-                }
-                className={cn(
-                  Array.isArray(currentSelectedFilter.include) &&
-                    currentSelectedFilter.include.some((k) => k.trim().length > 0) &&
-                    "border-primary"
-                )}
-                inputClassname={cn(
-                  Array.isArray(currentSelectedFilter.include) &&
-                    currentSelectedFilter.include.some((k) => k.trim().length > 0)
-                    ? "text-white"
-                    : ""
-                )}
-                onChange={(e) =>
-                  setCurrentSelectedFilter({
-                    ...currentSelectedFilter,
-                    include: e.target.value ? e.target.value.split(",").map((k) => k.trim()) : [],
-                  })
-                }
-              />
-            </div>
-
-            <div>
-              <p className="text-foreground-tertiary mb-1 text-xs">Exclude Keyword</p>
-              <Input
-                inputSize="large"
-                placeholder="Keyword 1,Keyword 2,..."
-                value={
-                  Array.isArray(currentSelectedFilter.exclude)
-                    ? currentSelectedFilter.exclude.join(",")
-                    : ""
-                }
-                className={cn(
-                  Array.isArray(currentSelectedFilter.exclude) &&
-                    currentSelectedFilter.exclude.some((k) => k.trim().length > 0) &&
-                    "border-primary"
-                )}
-                inputClassname={cn(
-                  Array.isArray(currentSelectedFilter.exclude) &&
-                    currentSelectedFilter.exclude.some((k) => k.trim().length > 0)
-                    ? "text-white"
-                    : ""
-                )}
-                onChange={(e) =>
-                  setCurrentSelectedFilter({
-                    ...currentSelectedFilter,
-                    exclude: e.target.value ? e.target.value.split(",").map((k) => k.trim()) : [],
-                  })
-                }
-              />
-            </div>
-          </div>
-
-          <MinMaxInput
-            label="Bonding Curve %"
-            value={currentSelectedFilter.curvePercent}
-            filterKey="curvePercent"
-            currentFilter={currentSelectedFilter}
-            onChange={setCurrentSelectedFilter}
-          />
-        </div>
-
-        <Separator />
-
-        <div className="mb-2 flex gap-2 px-4 py-3">
-          <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.AUDIT)}>
-            Audit
-            {currentChangedFilters[FilterType.AUDIT] > 0 && (
-              <span className="text-primary"> ({currentChangedFilters[FilterType.AUDIT]})</span>
-            )}
-          </Button>
-
-          <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.METRICS)}>
-            Metrics
-            {currentChangedFilters[FilterType.METRICS] > 0 && (
-              <span className="text-primary"> ({currentChangedFilters[FilterType.METRICS]})</span>
-            )}
-          </Button>
-          <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.SOCIALS)}>
-            Socials
-            {currentChangedFilters[FilterType.SOCIALS] > 0 && (
-              <span className="text-primary"> ({currentChangedFilters[FilterType.SOCIALS]})</span>
-            )}
-          </Button>
-        </div>
-
-        <div className="h-full overflow-y-auto px-4 pb-3">
-          {filtersType === FilterType.AUDIT ? (
-            <>
-              <div className="mb-4 grid grid-cols-2 gap-4">
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    checked={currentSelectedFilter.dexPaid ?? false}
-                    onCheckedChange={() => {
-                      setCurrentSelectedFilter({
-                        ...currentSelectedFilter,
-                        dexPaid: !currentSelectedFilter.dexPaid,
-                      })
-                    }}
-                  />
-                  Dex Paid
-                </div>
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    checked={currentSelectedFilter.caEndsInPump ?? false}
-                    onCheckedChange={() => {
-                      setCurrentSelectedFilter({
-                        ...currentSelectedFilter,
-                        caEndsInPump: !currentSelectedFilter.caEndsInPump,
-                      })
-                    }}
-                  />
-                  CA ends in "pump"
-                </div>
+                  }
+                />
               </div>
 
+              <div>
+                <p className="text-foreground-tertiary mb-1 text-xs">Exclude Keyword</p>
+                <Input
+                  inputSize="large"
+                  placeholder="Keyword 1,Keyword 2,..."
+                  value={
+                    Array.isArray(currentSelectedFilter.exclude)
+                      ? currentSelectedFilter.exclude.join(",")
+                      : ""
+                  }
+                  className={cn(
+                    Array.isArray(currentSelectedFilter.exclude) &&
+                      currentSelectedFilter.exclude.some((k) => k.trim().length > 0) &&
+                      "border-primary"
+                  )}
+                  inputClassname={cn(
+                    Array.isArray(currentSelectedFilter.exclude) &&
+                      currentSelectedFilter.exclude.some((k) => k.trim().length > 0)
+                      ? "text-white"
+                      : ""
+                  )}
+                  onChange={(e) =>
+                    setCurrentSelectedFilter({
+                      ...currentSelectedFilter,
+                      exclude: e.target.value ? e.target.value.split(",").map((k) => k.trim()) : [],
+                    })
+                  }
+                />
+              </div>
+            </div>
+
+            <MinMaxInput
+              label="Bonding Curve %"
+              value={currentSelectedFilter.curvePercent}
+              filterKey="curvePercent"
+              currentFilter={currentSelectedFilter}
+              onChange={setCurrentSelectedFilter}
+            />
+          </div>
+
+          <Separator />
+
+          <div className="mb-2 flex gap-2 px-4 py-3">
+            <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.AUDIT)}>
+              Audit
+              {currentChangedFilters[FilterType.AUDIT] > 0 && (
+                <span className="text-primary"> ({currentChangedFilters[FilterType.AUDIT]})</span>
+              )}
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setFiltersType(FilterType.METRICS)}
+            >
+              Metrics
+              {currentChangedFilters[FilterType.METRICS] > 0 && (
+                <span className="text-primary"> ({currentChangedFilters[FilterType.METRICS]})</span>
+              )}
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setFiltersType(FilterType.SOCIALS)}
+            >
+              Socials
+              {currentChangedFilters[FilterType.SOCIALS] > 0 && (
+                <span className="text-primary"> ({currentChangedFilters[FilterType.SOCIALS]})</span>
+              )}
+            </Button>
+          </div>
+
+          <div className="px-4 pb-3 lg:overflow-y-auto">
+            {filtersType === FilterType.AUDIT ? (
+              <>
+                <div className="mb-4 grid grid-cols-2 gap-4">
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      checked={currentSelectedFilter.dexPaid ?? false}
+                      onCheckedChange={() => {
+                        setCurrentSelectedFilter({
+                          ...currentSelectedFilter,
+                          dexPaid: !currentSelectedFilter.dexPaid,
+                        })
+                      }}
+                    />
+                    Dex Paid
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      checked={currentSelectedFilter.caEndsInPump ?? false}
+                      onCheckedChange={() => {
+                        setCurrentSelectedFilter({
+                          ...currentSelectedFilter,
+                          caEndsInPump: !currentSelectedFilter.caEndsInPump,
+                        })
+                      }}
+                    />
+                    CA ends in "pump"
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-4">
+                  <MinMaxInput
+                    label="Age (mins)"
+                    value={currentSelectedFilter.age}
+                    filterKey="age"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                  <MinMaxInput
+                    label="Top 10 Holders %"
+                    value={currentSelectedFilter.top10Percent}
+                    filterKey="top10Percent"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                  <MinMaxInput
+                    label="Dev Holdings %"
+                    value={currentSelectedFilter.devPercent}
+                    filterKey="devPercent"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                  <MinMaxInput
+                    label="Snipers %"
+                    value={currentSelectedFilter.snipersPercent}
+                    filterKey="snipersPercent"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                  <MinMaxInput
+                    label="Insiders %"
+                    value={currentSelectedFilter.insidersPercent}
+                    filterKey="insidersPercent"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                  {/* <MinMaxInput label="Bundle %" value={filters?.bundlePercent} /> */}
+                  <MinMaxInput
+                    label="Holders"
+                    value={currentSelectedFilter.holders}
+                    filterKey="holders"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                  {/* <MinMaxInput label="Pro Traders" value={filters?.proTraders} /> */}
+                  <MinMaxInput
+                    label="Dev Migrations"
+                    value={currentSelectedFilter.devMigrations}
+                    filterKey="devMigrations"
+                    currentFilter={currentSelectedFilter}
+                    onChange={setCurrentSelectedFilter}
+                  />
+                </div>
+              </>
+            ) : filtersType === FilterType.METRICS ? (
               <div className="flex flex-col gap-4">
                 <MinMaxInput
-                  label="Age (mins)"
-                  value={currentSelectedFilter.age}
-                  filterKey="age"
+                  label="Liquidity ($)"
+                  value={currentSelectedFilter.liquidityUsd}
+                  filterKey="liquidityUsd"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
                 <MinMaxInput
-                  label="Top 10 Holders %"
-                  value={currentSelectedFilter.top10Percent}
-                  filterKey="top10Percent"
+                  label="Volume ($)"
+                  value={currentSelectedFilter.volumeUsd}
+                  filterKey="volumeUsd"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
                 <MinMaxInput
-                  label="Dev Holdings %"
-                  value={currentSelectedFilter.devPercent}
-                  filterKey="devPercent"
+                  label="Market Cap ($)"
+                  value={currentSelectedFilter.marketCapUsd}
+                  filterKey="marketCapUsd"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
                 <MinMaxInput
-                  label="Snipers %"
-                  value={currentSelectedFilter.snipersPercent}
-                  filterKey="snipersPercent"
+                  label="Global Fees Paid (SOL)"
+                  value={currentSelectedFilter.globalFeesSol}
+                  filterKey="globalFeesSol"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
                 <MinMaxInput
-                  label="Insiders %"
-                  value={currentSelectedFilter.insidersPercent}
-                  filterKey="insidersPercent"
+                  label="Txns"
+                  value={currentSelectedFilter.txns}
+                  filterKey="txns"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
-                {/* <MinMaxInput label="Bundle %" value={filters?.bundlePercent} /> */}
                 <MinMaxInput
-                  label="Holders"
-                  value={currentSelectedFilter.holders}
-                  filterKey="holders"
+                  label="Number of Buys"
+                  value={currentSelectedFilter.buys}
+                  filterKey="buys"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
-                {/* <MinMaxInput label="Pro Traders" value={filters?.proTraders} /> */}
                 <MinMaxInput
-                  label="Dev Migrations"
-                  value={currentSelectedFilter.devMigrations}
-                  filterKey="devMigrations"
+                  label="Number of Sells"
+                  value={currentSelectedFilter.sells}
+                  filterKey="sells"
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
               </div>
-            </>
-          ) : filtersType === FilterType.METRICS ? (
-            <div className="flex flex-col gap-4">
-              <MinMaxInput
-                label="Liquidity ($)"
-                value={currentSelectedFilter.liquidityUsd}
-                filterKey="liquidityUsd"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-              <MinMaxInput
-                label="Volume ($)"
-                value={currentSelectedFilter.volumeUsd}
-                filterKey="volumeUsd"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-              <MinMaxInput
-                label="Market Cap ($)"
-                value={currentSelectedFilter.marketCapUsd}
-                filterKey="marketCapUsd"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-              <MinMaxInput
-                label="Global Fees Paid (SOL)"
-                value={currentSelectedFilter.globalFeesSol}
-                filterKey="globalFeesSol"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-              <MinMaxInput
-                label="Txns"
-                value={currentSelectedFilter.txns}
-                filterKey="txns"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-              <MinMaxInput
-                label="Number of Buys"
-                value={currentSelectedFilter.buys}
-                filterKey="buys"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-              <MinMaxInput
-                label="Number of Sells"
-                value={currentSelectedFilter.sells}
-                filterKey="sells"
-                currentFilter={currentSelectedFilter}
-                onChange={setCurrentSelectedFilter}
-              />
-            </div>
-          ) : (
-            <div className="flex flex-col gap-4">
-              {/* <MinMaxInput label="Twitter Reuses" value={filters?.twitterReuses} /> */}
-              <div className="grid grid-cols-3 gap-2">
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    checked={currentSelectedFilter.twitter ?? false}
-                    onCheckedChange={() => {
-                      setCurrentSelectedFilter({
-                        ...currentSelectedFilter,
-                        twitter: !currentSelectedFilter.twitter,
-                      })
-                    }}
-                  />
-                  Twitter
+            ) : (
+              <div className="flex flex-col gap-4">
+                {/* <MinMaxInput label="Twitter Reuses" value={filters?.twitterReuses} /> */}
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      checked={currentSelectedFilter.twitter ?? false}
+                      onCheckedChange={() => {
+                        setCurrentSelectedFilter({
+                          ...currentSelectedFilter,
+                          twitter: !currentSelectedFilter.twitter,
+                        })
+                      }}
+                    />
+                    Twitter
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      checked={currentSelectedFilter.website ?? false}
+                      onCheckedChange={() => {
+                        setCurrentSelectedFilter({
+                          ...currentSelectedFilter,
+                          website: !currentSelectedFilter.website,
+                        })
+                      }}
+                    />
+                    Website
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      checked={currentSelectedFilter.telegram ?? false}
+                      onCheckedChange={() => {
+                        setCurrentSelectedFilter({
+                          ...currentSelectedFilter,
+                          telegram: !currentSelectedFilter.telegram,
+                        })
+                      }}
+                    />
+                    Telegram
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Checkbox
-                    checked={currentSelectedFilter.website ?? false}
+                    checked={currentSelectedFilter.anySocial ?? false}
                     onCheckedChange={() => {
                       setCurrentSelectedFilter({
                         ...currentSelectedFilter,
-                        website: !currentSelectedFilter.website,
+                        anySocial: !currentSelectedFilter.anySocial,
                       })
                     }}
                   />
-                  Website
-                </div>
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    checked={currentSelectedFilter.telegram ?? false}
-                    onCheckedChange={() => {
-                      setCurrentSelectedFilter({
-                        ...currentSelectedFilter,
-                        telegram: !currentSelectedFilter.telegram,
-                      })
-                    }}
-                  />
-                  Telegram
+                  At least one social
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Checkbox
-                  checked={currentSelectedFilter.anySocial ?? false}
-                  onCheckedChange={() => {
-                    setCurrentSelectedFilter({
-                      ...currentSelectedFilter,
-                      anySocial: !currentSelectedFilter.anySocial,
-                    })
-                  }}
-                />
-                At least one social
-              </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        </Wrapper>
 
-        <DialogFooter>
+        <DialogFooter className="flex justify-end">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-foreground-tertiary hover:text-foreground! gap-2! lg:hidden"
+            onClick={() => setCurrentSelectedFilter(TRENCHES_FILTERS_DEFAULT)}
+          >
+            <RefreshCcw size={12} />
+            Reset
+          </Button>
           <Button
             onClick={async () => {
               // Apply filters for each changed trench type
