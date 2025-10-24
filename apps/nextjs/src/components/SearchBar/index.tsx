@@ -7,6 +7,7 @@ import useLocalStorageState from "use-local-storage-state"
 import { useDebounce, useSearchQuery } from "@shotgun/hooks"
 
 import { SearchResponse } from "@shotgun/types/search"
+import { cn } from "@shotgun/utils"
 
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
@@ -184,13 +185,14 @@ const SearchBar = () => {
                   {searchData?.length === 0 ? (
                     <Fallback text="No results found" />
                   ) : (
-                    searchData?.map((entry) => (
+                    searchData?.map((entry, index) => (
                       <SearchRow
                         key={
                           entry.type === "wallet"
                             ? entry.data.wallet + entry.data.protocol
                             : entry.data.metadata.address
                         }
+                        className={cn(index % 2 === 0 && "bg-border-secondary/20")}
                         entry={{ ...entry, updatedAt: Date.now() }}
                         setHistory={setHistory}
                         handleOpenChange={handleOpenChange}
@@ -203,13 +205,14 @@ const SearchBar = () => {
                   {filteredHistory.length === 0 ? (
                     <Fallback text="No addresses searched lately" />
                   ) : (
-                    filteredHistory.map((entry) => (
+                    filteredHistory.map((entry, index) => (
                       <SearchRow
                         key={
                           entry.type === "wallet"
                             ? entry.data.wallet + entry.data.protocol
                             : entry.data.metadata.address
                         }
+                        className={cn(index % 2 === 0 && "bg-border-secondary/20")}
                         entry={entry}
                         handleOpenChange={handleOpenChange}
                         setHistory={setHistory}

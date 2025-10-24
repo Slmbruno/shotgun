@@ -17,9 +17,10 @@ type Props = {
   showHistory?: boolean
   onClose?: () => void
   setHistory: React.Dispatch<React.SetStateAction<SearchHistory>>
+  className?: string
 }
 
-export function TraderRow({ data, showHistory = false, onClose, setHistory }: Props) {
+export function TraderRow({ data, showHistory = false, onClose, setHistory, className }: Props) {
   const router = useRouter()
 
   const traderType = data.protocol === SpotProtocolKeys.SOLANA ? TraderType.SPOT : TraderType.PERPS
@@ -39,7 +40,10 @@ export function TraderRow({ data, showHistory = false, onClose, setHistory }: Pr
         )
         onClose?.()
       }}
-      className="group flex cursor-pointer items-center justify-between rounded-md p-2 hover:bg-white/[0.03]"
+      className={cn(
+        "group flex cursor-pointer items-center justify-between rounded-md p-2 hover:bg-white/[0.03]",
+        className
+      )}
     >
       <div className="flex items-start gap-[10px]">
         <div className={cn("bg-foreground/10 relative size-10 rounded-full")}>

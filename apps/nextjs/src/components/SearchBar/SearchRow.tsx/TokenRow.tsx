@@ -6,6 +6,7 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip"
 
 import { TokenInfo } from "@shotgun/types/trending"
+import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 import { SearchHistory } from ".."
@@ -18,9 +19,10 @@ type Props = {
   showHistory?: boolean
   setHistory: React.Dispatch<React.SetStateAction<SearchHistory>>
   onClose: () => void
+  className?: string
 }
 
-function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props) {
+function TokenRow({ showHistory = false, tokenData, setHistory, onClose, className }: Props) {
   const { formatCurrency } = useCurrencyFormatter()
 
   return (
@@ -36,12 +38,17 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
         onClose()
       }}
       href={`/trade/spot?token=${tokenData.metadata.address}`}
-      className="group flex cursor-pointer items-center rounded-md hover:bg-white/[0.03]"
+      className={cn(
+        "group flex cursor-pointer items-center rounded-md hover:bg-white/[0.03]",
+        className
+      )}
     >
       <div className="flex flex-[1.5] items-start gap-3 truncate p-4">
         <Image
           src={tokenData.metadata.image ?? undefined}
           alt={tokenData.metadata.symbol ?? ""}
+          width={56}
+          height={56}
           className="size-14 shrink-0 rounded-full border"
         />
 
@@ -58,26 +65,27 @@ function TokenRow({ showHistory = false, tokenData, setHistory, onClose }: Props
         </div>
       </div>
 
-      <div className="flex flex-[2] items-center gap-2">
+      <div className="sm_gap-2 flex flex-1 flex-col items-end sm:flex-[2] sm:flex-row sm:items-center">
         <Tooltip>
           <TooltipTrigger>
-            <div className="flex w-full items-center gap-1 p-4">
+            <div className="flex w-full items-center gap-1 sm:p-4">
               <p className="text-foreground-tertiary text-xs">
-                <User2 className="size-3" />
+                <User2 className="size-3 sm:hidden" />
               </p>
               <span className="font-semibold">{formatAmount(tokenData.holders.count)}</span>
             </div>
           </TooltipTrigger>
           <TooltipContent>Holders</TooltipContent>
         </Tooltip>
-        <div className="flex w-full items-center gap-1 p-4">
+
+        <div className="flex w-full items-center justify-end gap-1 sm:justify-start sm:p-4">
           <p className="text-foreground-tertiary text-xs">MC</p>
           <span className="font-semibold">
             {formatCurrency(tokenData.pool.market_cap, { abbreviate: true })}
           </span>
         </div>
 
-        <div className="flex w-full items-center gap-1 p-4">
+        <div className="flex w-full items-center justify-end gap-1 sm:justify-start sm:p-4">
           <p className="text-foreground-tertiary text-xs">Liq</p>
           <span className="font-semibold">
             {formatCurrency(tokenData.pool.liquidity, { abbreviate: true })}
