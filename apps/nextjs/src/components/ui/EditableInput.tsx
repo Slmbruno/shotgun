@@ -60,12 +60,13 @@ const EditableInput = ({
     e.stopPropagation()
 
     if (!isEditing) {
-      setTimeout(() => inputRef.current?.focus(), 0)
+      setIsEditing(true)
+      // Focus synchronously on iOS - setTimeout breaks the user interaction chain
+      inputRef.current?.focus()
     } else {
-      setTimeout(() => inputRef.current?.blur(), 0)
+      inputRef.current?.blur()
+      setIsEditing(false)
     }
-
-    setIsEditing(!isEditing)
   }
 
   // Update local state when external value changes
@@ -78,7 +79,7 @@ const EditableInput = ({
       <input
         ref={inputRef}
         className={cn(
-          "truncate bg-transparent text-[12px] outline-none focus:cursor-text! focus:border-b",
+          "truncate bg-transparent text-base outline-none focus:cursor-text! focus:border-b lg:text-xs",
           className
         )}
         title={placeholder}
