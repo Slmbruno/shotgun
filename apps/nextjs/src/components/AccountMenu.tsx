@@ -91,6 +91,7 @@ const AccountMenu = () => {
   const isDesktop = useIsDesktop()
   const [isOpen, setIsOpen] = useState(false)
   const [isPnLOpen, setIsPnLOpen] = useState(false)
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false)
   const [claimLoading, setClaimLoading] = useState(false)
 
   const profile = useAccountStore((s) => s.profile)
@@ -139,7 +140,7 @@ const AccountMenu = () => {
 
   if (isDesktop) {
     return (
-      <Dialog>
+      <Dialog open={isLogoutOpen} onOpenChange={setIsLogoutOpen}>
         <DropdownMenu modal={false} open={isOpen} onOpenChange={setIsOpen}>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="p-2.5!">
@@ -310,7 +311,7 @@ const AccountMenu = () => {
   }
 
   return (
-    <Dialog>
+    <Dialog open={isLogoutOpen} onOpenChange={setIsLogoutOpen}>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon" className="p-2.5!">
@@ -507,17 +508,16 @@ const AccountMenu = () => {
             </div>
           </div>
 
-          <div className="custom-scrollbar mt-auto border-t">
-            <DialogTrigger asChild>
-              <div
-                className="mt-3 flex cursor-pointer items-center justify-between px-4 pb-4"
-                onClick={() => setIsOpen(false)}
-              >
-                <span className="text-foreground-secondary">Log out</span>
-                <LogOut size={16} className="stroke-foreground-tertiary" />
-              </div>
-            </DialogTrigger>
-          </div>
+          <DialogTrigger
+            onClick={() => {
+              setIsOpen(false)
+              setIsLogoutOpen(true)
+            }}
+            className="mt-auto flex cursor-pointer items-center justify-between border-t px-4 pt-3 pb-4"
+          >
+            <span className="text-foreground-secondary">Log out</span>
+            <LogOut size={16} className="stroke-foreground-tertiary" />
+          </DialogTrigger>
         </SheetContent>
       </Sheet>
 
