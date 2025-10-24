@@ -79,7 +79,7 @@ export default function KolsPage() {
 
     const messageHandler = (ablyMessage: Ably.Message) => {
       const data = ablyMessage.data as KolTrade[]
-      console.log("Kol trade data:", data)
+
       setKolTrades((prev) => [...prev, ...data])
 
       data.forEach((trade) => {

@@ -326,9 +326,7 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
           pausedTxs.push(tx)
           continue
         }
-        if (tx.wallet === "5jPiGuu2gPMcqnQVeKMFeg6GEHxpiqfZPWD7QRFGrbf4") {
-          console.log("[USER TX FOUND]:", tx)
-        }
+
         addTX(tx)
       }
 

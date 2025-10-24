@@ -95,12 +95,10 @@ export const TxClientProvider = ({ children }: { children: ReactNode }) => {
   const checkIfBatchIsComplete = useCallback(
     (batchId: string) => {
       const batch = batchesRef.current.find((b) => b.id === batchId)
-      console.log("checkIfBatchIsComplete", batch)
       if (!batch || batch.txs.some((tx) => tx.status === TxStatus.PENDING)) return
       if (isActive && batch.txs.some((tx) => tx.status === TxStatus.SUCCESS)) {
         completeFirstTrade()
       }
-      console.log("clearing batch", batch)
       setTimeout(() => dismissBatch(batch.id), DISMISS_DELAY)
     },
     [isActive, completeFirstTrade, dismissBatch]

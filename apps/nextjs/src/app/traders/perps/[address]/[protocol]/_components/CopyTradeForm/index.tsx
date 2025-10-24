@@ -75,8 +75,6 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
   })
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values)
-
     const copyTrade: CopyTrade = {
       copy_trade_name: primaryWallet ?? "",
       copy_from_wallet: {
@@ -119,10 +117,9 @@ const CopyTradeForm = ({ address, showAddress = true }: Props) => {
         },
       },
     }
-
+    console.log("copyTrade", copyTrade)
     try {
       toast.success("Copy Trade created successfully")
-      console.log("copyTrade", copyTrade)
       // copyTradeMutation.mutate(copyTrade)
     } catch (error) {
       console.error("Form submission error", error)

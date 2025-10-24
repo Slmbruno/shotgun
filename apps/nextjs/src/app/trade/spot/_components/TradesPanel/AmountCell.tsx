@@ -28,11 +28,10 @@ type Props = {
   value: number
   tableId: string
   type: OrderType
-  tx?: string
 } & (SolArgs | TokenArgs)
 
 const AmountCell = (props: Props) => {
-  const { amount, value, tableId, type, isSol, tx } = props
+  const { amount, value, tableId, type, isSol } = props
 
   const tableFormats = useTablesStore((s) => s.tableFormats)
 
@@ -58,13 +57,6 @@ const AmountCell = (props: Props) => {
     )
   }
 
-  if (
-    tx ===
-    "2vU3Z8VBYUAJEPWs9sTX6NziU8EJgywG6o5UFwsJ7orRdnsW8bEK5HUMcdgajW7PF8Uuv7TdUrTRjMMZaRj42iKS"
-  ) {
-    console.log("solAmount", solAmount)
-    console.log("formatted ", formatAmount(solAmount))
-  }
   return (
     <div className="flex items-center gap-1">
       <Image src="/Solana.svg" alt="solana" width={12} height={12} className="size-3 opacity-60" />

@@ -32,7 +32,6 @@ export const columns = [
             type={row.original.kind}
             amount={row.original.volume.sol ?? 0}
             value={row.original.volume.usd}
-            tx={row.original.tx}
           />
         </CompactModeSetter>
       )
