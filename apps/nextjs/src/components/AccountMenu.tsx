@@ -1,9 +1,10 @@
-import React, { useMemo, useRef, useState } from "react"
+import React, { useMemo, useState } from "react"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 import {
   ChartLine,
   CircleUserRound,
+  Copy,
   Gift,
   LogOut,
   Megaphone,
@@ -24,7 +25,6 @@ import useCashbackData from "~/app/rewards/_hooks/useCashbackData"
 
 import { MIN_LAMPORTS } from "~/app/rewards/_components/affiliates/ClaimRewardsCard"
 import { txSubmittedToaster } from "~/app/swap/_components/SwapToaster"
-import CopyButton from "~/components/ui/CopyButton"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -108,8 +108,6 @@ const AccountMenu = () => {
   const claimableAmount = useMemo(() => {
     return lamportsToSol(claimableQuery.data?.amount ?? 0)
   }, [claimableQuery.data?.amount])
-
-  const copyButtonRef = useRef<HTMLButtonElement>(null)
 
   const handleClaim = async () => {
     if (!primaryWallet) {
@@ -496,15 +494,19 @@ const AccountMenu = () => {
 
             <div
               className="flex cursor-pointer items-center justify-between gap-2 px-4 py-2"
-              onClick={() => copyButtonRef.current?.click()}
+              onClick={() => {
+                const code = affiliateQuery.data?.affiliate_code || ""
+
+                if (code) {
+                  navigator.clipboard
+                    .writeText(code)
+                    .then(() => toast.success("Referral code copied!"))
+                    .catch(() => toast.error("Failed to copy referral code"))
+                }
+              }}
             >
               <span>Share Referral Code</span>
-              <CopyButton
-                ref={copyButtonRef}
-                size={16}
-                className="stroke-foreground-tertiary"
-                text={affiliateQuery.data?.affiliate_code || ""}
-              />
+              <Copy size={16} className="stroke-foreground-tertiary" />
             </div>
           </div>
 

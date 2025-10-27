@@ -204,9 +204,9 @@ const Affiliates = () => {
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col gap-6 overflow-auto px-2 py-4">
-      <div className="flex h-full flex-col gap-2 p-2">
+      <div className="flex flex-col gap-2 p-2">
         <Card>
-          <CardContent className="flex h-full flex-col justify-between lg:flex-row">
+          <CardContent className="flex flex-col gap-2">
             <div className="flex items-center gap-5">
               <div>
                 <p className="text-base font-medium">
@@ -238,7 +238,7 @@ const Affiliates = () => {
           </CardContent>
         </Card>
 
-        <div className="my-auto grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <Card>
             <CardContent>
               <p className="text-foreground-tertiary">Users Registered</p>
