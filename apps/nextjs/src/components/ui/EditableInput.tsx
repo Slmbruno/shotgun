@@ -56,18 +56,39 @@ const EditableInput = ({
     }
   }
 
+  const openKeyboard = () => {
+    const el = inputRef.current
+
+    if (!el) return
+
+    el.focus()
+
+    try {
+      const len = el.value.length
+      el.setSelectionRange(len, len)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   const handleEditClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
 
     if (!isEditing) {
       setIsEditing(true)
-      // Focus synchronously on iOS - setTimeout breaks the user interaction chain
-      inputRef.current?.focus()
     } else {
       inputRef.current?.blur()
       setIsEditing(false)
     }
   }
+
+  // Focus and open keyboard when entering edit mode
+  // ios focus fails without this
+  useEffect(() => {
+    if (isEditing) {
+      openKeyboard()
+    }
+  }, [isEditing])
 
   // Update local state when external value changes
   useEffect(() => {

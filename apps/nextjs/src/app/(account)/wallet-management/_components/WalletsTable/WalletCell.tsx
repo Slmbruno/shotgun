@@ -3,11 +3,10 @@ import { useRouter } from "next/navigation"
 
 import Identicon from "~/components/Identicon"
 import CopyButton from "~/components/ui/CopyButton"
-import InlineEditableText from "~/components/ui/InlineEditableText"
+import EditableInput from "~/components/ui/EditableInput"
 
 import { Wallet } from "@shotgun/types/account"
 import { ChainKeys } from "@shotgun/types/chains"
-import { cn } from "@shotgun/utils"
 import { formatAddress } from "@shotgun/utils/format"
 import { useAccountStore } from "@shotgun/zustand"
 
@@ -18,7 +17,6 @@ type Props = {
 const WalletCell = ({ wallet }: Props) => {
   const router = useRouter()
 
-  const primaryWallet = useAccountStore((s) => s.primaryWallet)
   const { updateWallet } = useAccountStore((s) => s.actions)
 
   const isHyperliquidWallet = wallet.chain === ChainKeys.HYPERLIQUID
@@ -33,19 +31,12 @@ const WalletCell = ({ wallet }: Props) => {
             {isHyperliquidWallet ? (
               <p className="text-base font-medium group-hover:underline">{wallet.wallet_name}</p>
             ) : (
-              <InlineEditableText
-                text={
-                  wallet.wallet_name && wallet.wallet_name !== ""
-                    ? wallet.wallet_name
-                    : formatAddress(wallet.address)
-                }
-                className={cn(
-                  "!pointer-events-none max-w-32 truncate text-base font-medium group-hover:underline",
-                  {
-                    "text-primary": primaryWallet === wallet.address,
-                  }
-                )}
+              <EditableInput
+                value={wallet.wallet_name}
                 onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
+                placeholder="Rename Wallet"
+                emptyErrorMessage="Wallet name cannot be empty"
+                className="group-hover:underline"
               />
             )}
           </div>
