@@ -195,7 +195,7 @@ function SpotTradingPageInner() {
           </div>
         </div>
 
-        <div className="hidden min-h-0 min-w-0 flex-col gap-1 lg:flex">
+        <div className="hidden min-w-0 flex-col gap-1 lg:flex">
           <UserStats />
           <BuySellWidget />
 
