@@ -32,7 +32,11 @@ const WalletCell = ({ wallet }: Props) => {
               <p className="text-base font-medium group-hover:underline">{wallet.wallet_name}</p>
             ) : (
               <EditableInput
-                value={wallet.wallet_name}
+                value={
+                  wallet.wallet_name && wallet.wallet_name !== ""
+                    ? wallet.wallet_name
+                    : formatAddress(wallet.address)
+                }
                 onUpdate={(name) => updateWallet({ ...wallet, wallet_name: name })}
                 placeholder="Rename Wallet"
                 emptyErrorMessage="Wallet name cannot be empty"
