@@ -32,7 +32,7 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
 
   const handleEdit = () => {
     setIsEditing(true)
-    setTimeout(() => openKeyboard(), 0)
+    openKeyboard()
   }
 
   const handleSave = () => {
@@ -53,25 +53,37 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
 
   return (
     <div className="flex items-center gap-2">
-      {isEditing ? (
-        <input
-          ref={inputRef}
-          value={name}
-          onBlur={handleSave}
-          onKeyDown={handleKeyDown}
-          onChange={(e) => setName(e.target.value)}
-          className="rounded-sm bg-transparent underline focus:outline-hidden"
-        />
-      ) : (
-        <p className={cn("", className)}>{name}</p>
-      )}
+      <input
+        ref={inputRef}
+        value={name}
+        readOnly={!isEditing}
+        onBlur={handleSave}
+        onKeyDown={handleKeyDown}
+        onChange={(e) => setName(e.target.value)}
+        onClick={() => {
+          if (isEditing) openKeyboard()
+        }}
+        onTouchEnd={() => {
+          if (isEditing) openKeyboard()
+        }}
+        onMouseDown={() => {
+          if (isEditing) openKeyboard()
+        }}
+        className={cn(
+          "rounded-sm bg-transparent focus:outline-hidden",
+          isEditing ? "underline" : "cursor-text",
+          className
+        )}
+      />
 
-      <button onClick={handleEdit} disabled={disabled}>
-        <Pen
-          size={12}
-          className="stroke-foreground-tertiary hover:stroke-white disabled:opacity-50"
-        />
-      </button>
+      {!isEditing && (
+        <button onClick={handleEdit} disabled={disabled}>
+          <Pen
+            size={12}
+            className="stroke-foreground-tertiary hover:stroke-white disabled:opacity-50"
+          />
+        </button>
+      )}
     </div>
   )
 }
