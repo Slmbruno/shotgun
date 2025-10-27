@@ -121,7 +121,7 @@ const UserStats = ({ instant }: { instant?: boolean }) => {
   }
 
   return (
-    <div className="bg-card col-span-4 flex h-[75px] shrink-0 rounded-md border py-2">
+    <div className="bg-card col-span-4 flex h-[78px] shrink-0 rounded-md border py-2">
       <div className="flex flex-1 flex-col justify-center px-2 text-center">
         <p className="text-foreground-tertiary">Bought</p>
         <Cell value={walletStats.bought} precision={3} />
