@@ -126,7 +126,7 @@ const BlacklistDialog = () => {
             />
           </div>
 
-          <div className="flex h-[250px] flex-col gap-2 overflow-auto">
+          <div className="flex h-full flex-col gap-2 overflow-auto lg:h-[250px]">
             {(selectedTab === "token" ? tokenItems : devItems).map((item, index) => (
               <div
                 className={cn("flex w-full items-center justify-between px-1 py-2", {
@@ -135,7 +135,7 @@ const BlacklistDialog = () => {
                 })}
                 key={item.value}
               >
-                <div className="text-foreground-secondary flex items-center gap-2">
+                <div className="text-foreground-secondary flex min-w-0 flex-1 items-center gap-2 lg:min-w-auto lg:flex-initial">
                   <p className="truncate text-sm">{item.value}</p>
                   <CopyButton text={item.value} size={12} />
                 </div>
