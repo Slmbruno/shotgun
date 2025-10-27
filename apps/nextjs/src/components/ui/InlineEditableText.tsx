@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Pen } from "lucide-react" // Ensure you have Lucide installed or replace with your icon
 
 import { cn } from "@shotgun/utils"
@@ -13,6 +13,27 @@ type Props = {
 const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
   const [name, setName] = useState(text)
   const [isEditing, setIsEditing] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const openKeyboard = () => {
+    const el = inputRef.current
+
+    if (!el) return
+
+    el.focus()
+
+    try {
+      const len = el.value.length
+      el.setSelectionRange(len, len)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  const handleEdit = () => {
+    setIsEditing(true)
+    setTimeout(() => openKeyboard(), 0)
+  }
 
   const handleSave = () => {
     setIsEditing(false)
@@ -34,7 +55,7 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
     <div className="flex items-center gap-2">
       {isEditing ? (
         <input
-          autoFocus
+          ref={inputRef}
           value={name}
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
@@ -45,7 +66,7 @@ const InlineEditableText = ({ text, onUpdate, className, disabled }: Props) => {
         <p className={cn("", className)}>{name}</p>
       )}
 
-      <button onClick={() => setIsEditing(true)} disabled={disabled}>
+      <button onClick={handleEdit} disabled={disabled}>
         <Pen
           size={12}
           className="stroke-foreground-tertiary hover:stroke-white disabled:opacity-50"
