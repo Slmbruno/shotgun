@@ -378,8 +378,8 @@ const SpotTradeHeader = () => {
               className={cn(
                 "size-6",
                 isWatchlisted
-                  ? "stroke-primary"
-                  : "stroke-foreground-secondary hover:stroke-foreground"
+                  ? "stroke-primary-yellow fill-primary-yellow"
+                  : "stroke-foreground-secondary hover:stroke-primary-yellow"
               )}
             />
           </Button>
