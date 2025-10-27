@@ -27,7 +27,7 @@ export const columns = [
     cell: ({ row }) => <p>{formatAmount(row.original.total_orders)}</p>,
   }),
   columnHelper.display({
-    header: "ReferralVolume",
+    header: "Referral Volume",
     cell: ({ row }) => <Cell value={row.original.total_volume} colorCoded={false} currency="sol" />,
   }),
   columnHelper.display({

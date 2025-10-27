@@ -48,8 +48,8 @@ const GraphCard = ({
   setTier,
 }: Props & { tier?: ReferralTier; setTier?: (tier: ReferralTier) => void }) => (
   <Card>
-    <CardContent className="p-5!">
-      <div className="mb-4 flex items-center">
+    <CardContent className="p-0">
+      <div className="mb-4 flex items-center px-5 pt-5">
         <h2 className="font-medium lg:text-base">{title}</h2>
         {tier && setTier && (
           <div className="ml-auto">
@@ -57,7 +57,7 @@ const GraphCard = ({
           </div>
         )}
       </div>
-      <div className="grid h-[400px] place-content-center">
+      <div className="grid h-[400px]">
         {query.isLoading ? <Loader contained /> : <TimeseriesChart data={query.data} />}
       </div>
     </CardContent>

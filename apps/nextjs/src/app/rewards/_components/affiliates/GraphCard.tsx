@@ -14,10 +14,10 @@ type Props = {
 
 const GraphCard = ({ title, query }: Props) => (
   <Card>
-    <CardContent className="p-5!">
-      <h2 className="mb-4 font-medium lg:text-base">{title}</h2>
+    <CardContent className="p-0">
+      <h2 className="px-5 pt-5 font-medium lg:text-base">{title}</h2>
 
-      <div className="grid h-[400px] place-content-center">
+      <div className="grid">
         {query.isLoading ? <Loader contained /> : <ReferralsChart data={query.data} />}
       </div>
     </CardContent>

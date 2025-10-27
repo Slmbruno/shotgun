@@ -46,8 +46,8 @@ const Cell = ({
   const content =
     currency === "sol" ? (
       <div className="flex items-center gap-1">
-        <span>{formattedVal}</span>
         <Image src="/Solana.svg" alt="SOL" width={16} height={16} />
+        <span>{formattedVal}</span>
       </div>
     ) : (
       formattedVal

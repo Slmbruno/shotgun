@@ -72,15 +72,17 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
 
   return (
     <Card className="col-span-1 overflow-visible!">
-      <CardContent className="flex h-full flex-col justify-between">
-        <p className="text-foreground-tertiary">Rewards</p>
+      <CardContent className="flex h-full flex-col p-4 lg:p-6">
+        <p className="text-foreground-secondary text-sm">
+          {type === "affiliate" ? "Referrals Rewards" : "Cashback Rewards"}
+        </p>
 
-        <div className="my-4 flex items-center gap-2.5 text-2xl font-semibold lg:text-5xl">
+        <div className="mt-5 flex items-center gap-3 text-2xl font-semibold lg:mt-6 lg:text-5xl">
           <Image src="/Solana.svg" alt="SOL" width={32} height={32} className="size-6 lg:size-8" />
           {claimableQuery.isLoading ? "..." : formatAmount(lamportsToSol(claimableLamports))}
         </div>
 
-        <div className="flex w-full flex-col gap-3">
+        <div className="mt-4 flex w-full flex-col gap-4 lg:mt-5">
           <WalletSelectDropdown wallet={selectedWallet} setSelectedWallet={setSelectedWallet} />
 
           <Button className="w-full" disabled={isClaimDisabled} onClick={handleClaim}>
@@ -89,7 +91,7 @@ const ClaimRewardsCard = ({ type }: ClaimRewardsCardProps) => {
         </div>
 
         <Image
-          className="absolute top-1 right-1 h-[78px] w-[75px] lg:-top-5 lg:-right-5 lg:h-[155px] lg:w-[150px]"
+          className="absolute top-2 right-2 h-[78px] w-[75px] lg:top-3 lg:right-3 lg:h-[92px] lg:w-[89px]"
           src="/affiliates/lock&key.png"
           alt="lock & key"
           width={150}

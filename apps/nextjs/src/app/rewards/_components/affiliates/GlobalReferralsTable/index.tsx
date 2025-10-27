@@ -34,7 +34,7 @@ const sorting = ["total_orders", "total_points", "total_users", "total_volume"] 
 export type ReferralsSorting = (typeof sorting)[number]
 
 const getClassName = (id: string) => {
-  return cn({ ["justify-end"]: id !== "Referrer" }, id === "#" ? "w-8" : "flex-1")
+  return cn({ ["justify-end"]: id !== "Referrer" }, id === "#" ? "w-12 justify-center" : "flex-1")
 }
 
 const GlobalReferralsTable = () => {

@@ -88,7 +88,7 @@ const Affiliates = () => {
 
               <div className="flex items-center gap-5">
                 <div className="flex items-center gap-2">
-                  <p className="text-primary text-base font-semibold">{referralLink}</p>
+                  <p className="text-primary text-base font-semibold">{`shotgun.fun/@${affiliateQuery.data?.affiliate_code ?? ""}`}</p>
                   {!customCode && <EditAffiliateCodeDialog />}
                 </div>
                 <Button
@@ -106,9 +106,9 @@ const Affiliates = () => {
 
           <div className="grid grid-cols-4 gap-5">
             <Card className="col-span-3">
-              <CardContent className="grid grid-cols-4 gap-5">
+              <CardContent className="grid h-full grid-cols-4 gap-5">
                 <Card className="col-span-3">
-                  <CardContent>
+                  <CardContent className="h-full">
                     <p className="text-foreground-tertiary">Users Registered</p>
                     <p className="text-2xl font-semibold">
                       {affiliateSummaryQuery.data?.users_registered}
@@ -117,7 +117,7 @@ const Affiliates = () => {
                 </Card>
 
                 <Card className="col-span-1">
-                  <CardContent>
+                  <CardContent className="h-full">
                     <p className="text-foreground-tertiary">Total Trades</p>
                     <p className="text-2xl font-semibold">
                       {affiliateSummaryQuery.data?.total_orders}
@@ -126,7 +126,7 @@ const Affiliates = () => {
                 </Card>
 
                 <Card className="col-span-3">
-                  <CardContent>
+                  <CardContent className="h-full">
                     <p className="text-foreground-tertiary">Total Volume</p>
                     <p className="text-2xl font-semibold">
                       <span className="flex items-center gap-2">
@@ -138,7 +138,7 @@ const Affiliates = () => {
                 </Card>
 
                 <Card className="col-span-1">
-                  <CardContent>
+                  <CardContent className="h-full">
                     <p className="text-foreground-tertiary">Total Fees</p>
                     <p className="text-2xl font-semibold">
                       <span className="flex items-center gap-2">
@@ -168,8 +168,9 @@ const Affiliates = () => {
               </TabButton>
             ))}
           </div>
-
-          {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+          <div className="h-[706px]">
+            {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+          </div>
         </div>
 
         <AuthProtectionOverlay>
@@ -296,8 +297,9 @@ const Affiliates = () => {
             </TabButton>
           ))}
         </div>
-
-        {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+        <div className="h-[448px]">
+          {activeTab === "Global Leaderboard" ? <GlobalReferralsTable /> : <MyReferralsTable />}
+        </div>
       </div>
 
       <AuthProtectionOverlay>

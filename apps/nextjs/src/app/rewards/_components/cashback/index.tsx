@@ -264,20 +264,21 @@ const Cashback = () => {
 
         <ClaimRewardsCard type="cashback" />
       </div>
+      <div className="flex flex-col gap-3">
+        <GraphCard
+          title="SOL Rewards"
+          query={cashbackTimeSeriesQuery}
+          tier={cashbackTier}
+          setTier={setCashbackTier}
+        />
 
-      <GraphCard
-        title="SOL Rewards"
-        query={cashbackTimeSeriesQuery}
-        tier={cashbackTier}
-        setTier={setCashbackTier}
-      />
-
-      <GraphCard
-        title="Total Volume"
-        query={volumeTimeSeriesQuery}
-        tier={volumeTier}
-        setTier={setVolumeTier}
-      />
+        <GraphCard
+          title="Total Volume"
+          query={volumeTimeSeriesQuery}
+          tier={volumeTier}
+          setTier={setVolumeTier}
+        />
+      </div>
 
       {/* Missions */}
       <FeatureEnabled featureFlag="QA_TESTING">

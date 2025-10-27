@@ -82,9 +82,9 @@ const MyReferralsTable = () => {
   })
 
   return (
-    <TableWrapper className="lg:min-h-[832px]">
+    <TableWrapper>
       <AuthProtectionOverlay>
-        <Table hasFooter className="lg:min-h-[756px]">
+        <Table hasFooter className="lg:min-h-[600px]">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableHeaderRow key={headerGroup.id}>
