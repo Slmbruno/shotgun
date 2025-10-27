@@ -169,10 +169,11 @@ const MultiListSelect = ({
   )
 }
 
-const Panel = ({
+export const WalletTrackerPanel = ({
   dragHandleProps,
   onClose,
   isInline = false,
+  isPage = false,
 }: {
   dragHandleProps?: {
     listeners: SyntheticListenerMap | undefined
@@ -180,6 +181,7 @@ const Panel = ({
   }
   onClose: () => void
   isInline?: boolean
+  isPage?: boolean
 }) => {
   const [selectedList, setSelectedList] = useState<FavoritesList | null>(null)
   const [selectedLists, setSelectedLists] = useState<Set<string>>(new Set())
@@ -297,7 +299,7 @@ const Panel = ({
 
         <div className="flex items-center gap-0">
           <>
-            {layoutMode !== "left" && (
+            {layoutMode !== "left" && !isPage && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button variant="ghost" size="icon" onClick={() => setLayoutMode("left")}>
@@ -308,7 +310,7 @@ const Panel = ({
               </Tooltip>
             )}
 
-            {layoutMode !== "right" && (
+            {layoutMode !== "right" && !isPage && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button variant="ghost" size="icon" onClick={() => setLayoutMode("right")}>
@@ -319,7 +321,7 @@ const Panel = ({
               </Tooltip>
             )}
 
-            {layoutMode !== "draggable" && (
+            {layoutMode !== "draggable" && !isPage && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button variant="ghost" size="icon" onClick={() => setLayoutMode("draggable")}>
@@ -378,9 +380,12 @@ const Panel = ({
               </Tooltip>
             </>
           )}
-          <Button variant="ghost" size="icon" onClick={onClose}>
-            <X size={16} className="stroke-foreground-secondary" />
-          </Button>
+
+          {!isPage && (
+            <Button variant="ghost" size="icon" onClick={onClose}>
+              <X size={16} className="stroke-foreground-secondary" />
+            </Button>
+          )}
         </div>
       </div>
 
@@ -517,7 +522,11 @@ function DraggablePanel({ onClose }: { onClose: () => void }) {
         isDragging ? "opacity-80" : ""
       }`}
     >
-      <Panel dragHandleProps={{ listeners, attributes }} onClose={onClose} isInline={false} />
+      <WalletTrackerPanel
+        dragHandleProps={{ listeners, attributes }}
+        onClose={onClose}
+        isInline={false}
+      />
     </div>
   )
 }
@@ -525,7 +534,7 @@ function DraggablePanel({ onClose }: { onClose: () => void }) {
 function WalletTrackerInlineContent({ onClose }: { onClose: () => void }) {
   return (
     <div className="bg-card flex h-full flex-col items-center justify-center">
-      <Panel onClose={onClose} isInline={true} />
+      <WalletTrackerPanel onClose={onClose} isInline={true} />
     </div>
   )
 }

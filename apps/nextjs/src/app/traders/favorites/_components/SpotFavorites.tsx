@@ -1,35 +1,18 @@
 "use client"
 
-import { ChevronDown, Plus, Sparkles, Star } from "lucide-react"
+import { Sparkles } from "lucide-react"
 
 import useFavoritesQueryState from "../_hooks/useFavoritesQueryState"
 import { useCurrencyFormatter } from "@shotgun/hooks"
-import { useGetAllListsQuery } from "@shotgun/hooks/favorites"
 
-import InsightsDrawer from "../../perps/_components/InsightsDrawer"
-import SortDrawer from "../../perps/_components/SortDrawer"
 import { Card, CardHeader, CardTitle } from "~/components/Card"
 import { FeatureEnabled } from "~/components/FeatureEnabled"
 import { Image } from "~/components/ui"
-import { buttonVariants } from "~/components/ui/Button"
-import { DialogTrigger } from "~/components/ui/Dialog"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "~/components/ui/Drawer"
+import { WalletTrackerPanel } from "~/components/WalletTracker"
 
-import { TraderType } from "@shotgun/types"
-import { cn } from "@shotgun/utils"
-
-import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import mockdata2 from "../mockdata2.json"
 import FavoritesCard from "./FavoritesCard"
-import FavoritesMenu from "./FavoritesMenu"
-import AddListDialog from "./FavoritesMenu/AddListDialog"
 import FavoritesSpotTable from "./FavoritesSpotTable"
 
 const SpotFavorites = () => {
@@ -37,8 +20,6 @@ const SpotFavorites = () => {
 
   const isDesktop = useIsDesktop()
   const { formatCurrency } = useCurrencyFormatter()
-
-  const { data: lists } = useGetAllListsQuery(apiBaseUrl, { type: TraderType.SPOT })
 
   if (isDesktop) {
     return (
@@ -77,46 +58,7 @@ const SpotFavorites = () => {
     )
   }
 
-  return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto">
-      <div className="flex justify-between border-y p-2">
-        <Drawer>
-          <DrawerTrigger asChild>
-            <div className="flex items-center gap-2 p-2 text-sm font-medium">
-              <Star size={16} className="stroke-foreground-tertiary" />
-
-              {lists?.[listIdx - 1]?.name ?? "All Favorites"}
-
-              <ChevronDown size={16} className="stroke-foreground-tertiary" />
-            </div>
-          </DrawerTrigger>
-
-          <DrawerContent className="h-[75dvh]">
-            <DrawerHeader>
-              <Star className="stroke-foreground-tertiary size-4" />
-              <DrawerTitle> My Favorites Lists</DrawerTitle>
-
-              <AddListDialog type={TraderType.SPOT}>
-                <DialogTrigger className={cn(buttonVariants({ variant: "ghost" }), "ml-auto")}>
-                  <Plus size={16} className="stroke-foreground" />
-                  New list
-                </DialogTrigger>
-              </AddListDialog>
-            </DrawerHeader>
-
-            <FavoritesMenu />
-          </DrawerContent>
-        </Drawer>
-
-        <div className="flex gap-2">
-          <InsightsDrawer />
-          <SortDrawer />
-        </div>
-      </div>
-
-      <FavoritesSpotTable listIdx={listIdx} />
-    </div>
-  )
+  return <WalletTrackerPanel onClose={() => {}} isPage isInline />
 }
 
 export default SpotFavorites

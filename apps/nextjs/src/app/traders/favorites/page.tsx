@@ -14,7 +14,7 @@ const FavoritesPage = () => {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col lg:gap-3 lg:px-6 lg:pt-2 lg:pb-6">
-      <div className="flex items-center justify-between px-4">
+      <div className="flex items-center justify-between border-b px-4">
         <MainTab
           role="trade-sheet-tab"
           className="mt-2"
