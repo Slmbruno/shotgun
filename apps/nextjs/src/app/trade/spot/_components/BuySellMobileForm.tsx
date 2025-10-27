@@ -313,7 +313,7 @@ const BuySellFormMobile = () => {
             <Separator orientation="vertical" className="h-3" />
             <CurrentPresetListing currentPreset={presets[activePreset][tradeType]} />
           </DrawerTrigger>
-          <DrawerContent className="h-[calc(100dvh-50%)]">
+          <DrawerContent className="h-[360px]">
             <DrawerTitle className="p-4">Preset Settings</DrawerTitle>
             <PresetSettings tradeType={tradeType} />
           </DrawerContent>

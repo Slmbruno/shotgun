@@ -6,7 +6,7 @@ import { Banana, Fuel, HandCoins, Shield, ShieldOff } from "lucide-react"
 
 import { useGetRecommendedBribeQuery, useGetRecommendedFeeQuery } from "@shotgun/hooks/swap"
 
-import { Checkbox, Input, Switch, TabSwitch } from "~/components/ui"
+import { Checkbox, Input, Separator, Switch, TabSwitch } from "~/components/ui"
 import { Label } from "~/components/ui/Label"
 
 import { OrderType, TradingPresetSettings } from "@shotgun/types/execution"
@@ -62,7 +62,7 @@ const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
 
   return (
     <>
-      <div onClick={() => setShowPresetSettings(!showPresetSettings)}>
+      <div className="hidden lg:block" onClick={() => setShowPresetSettings(!showPresetSettings)}>
         <CurrentPresetListing
           currentPreset={currentPreset}
           className="cursor-pointer justify-center py-2 hover:underline"
@@ -92,6 +92,8 @@ const PresetSettings = ({ tradeType }: { tradeType: OrderType }) => {
           ]}
         />
       </div>
+
+      <Separator className="mb-3 lg:hidden" />
 
       {showPresetSettings && (
         <>
