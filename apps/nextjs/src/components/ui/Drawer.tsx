@@ -45,7 +45,7 @@ const DrawerContent = React.forwardRef<
       )}
       {...props}
     >
-      <div className="bg-foreground-tertiary mx-auto mt-4 h-1 w-[120px] rounded-full" />
+      <div className="bg-foreground-tertiary absolute top-1 left-1/2 mx-auto h-1 w-[120px] -translate-x-1/2 rounded-full" />
       {children}
     </DrawerPrimitive.Content>
   </DrawerPortal>
