@@ -108,8 +108,11 @@ export default function AssetDialogPopover({ selectedTab, children }: Props) {
         <div className="px-4 pt-5 pb-2">
           <Input
             prefix={<SearchIcon className="size-4" />}
-            placeholder="Search for Token or CA"
+            placeholder={
+              activeTab === TraderType.SPOT ? "Temporarily Unavailable" : "Search for Token or CA"
+            }
             value={searchTerm}
+            disabled={activeTab === TraderType.SPOT}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
