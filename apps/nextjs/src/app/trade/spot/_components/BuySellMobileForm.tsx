@@ -183,7 +183,7 @@ const BuySellFormMobile = () => {
                   editMode={isEditing && editingBuyIndex === key}
                   type="text"
                   inputClassname={cn("text-center", {
-                    "text-positive cursor-pointer! font-semibold": !isEditing,
+                    "text-positive cursor-pointer!": !isEditing,
                   })}
                   value={value}
                   onChange={(e) => handleBuyValueChange(key, e.target.value)}
@@ -202,10 +202,9 @@ const BuySellFormMobile = () => {
                       className="size-3 shrink-0"
                     />
                   }
-                  className={`h-8 text-center text-xs font-bold ${
+                  className={`h-8 text-center text-xs ${
                     isEditing ? "border-blue-400" : "border-positive hover:bg-positive/10"
                   }`}
-                  autoFocus={isEditing && editingBuyIndex === key}
                 />
               ))
             : sellButtons.map((amount, key) => (
@@ -227,19 +226,18 @@ const BuySellFormMobile = () => {
                   editMode={isEditing && editingSellIndex === key}
                   type="text"
                   value={amount}
-                  onChange={(e) => handleSellValueChange(key, e.target.value)}
                   onBlur={handleInputBlur}
+                  onChange={(e) => handleSellValueChange(key, e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleInputBlur()
                   }}
                   inputClassname={cn("text-center", {
-                    "text-destructive cursor-pointer! font-semibold": !isEditing,
+                    "text-destructive cursor-pointer!": !isEditing,
                   })}
-                  className={`h-8 text-xs font-bold ${
+                  className={`h-8 text-xs ${
                     isEditing ? "border-blue-400" : "border-destructive hover:bg-destructive/10"
                   }`}
                   {...(tradeMode === "percent" && { suffix: "%" })}
-                  autoFocus={isEditing && editingSellIndex === key}
                 />
               ))}
         </div>

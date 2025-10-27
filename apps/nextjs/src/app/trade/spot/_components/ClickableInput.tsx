@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from "react"
+import React, { useImperativeHandle } from "react"
 
 import { Input } from "~/components/ui"
 
@@ -11,51 +11,47 @@ interface ClickableInputProps extends React.ComponentProps<typeof Input> {
 
 const ClickableInput = React.forwardRef<HTMLInputElement, ClickableInputProps>(
   ({ onInputClick, editMode = false, className, ...props }, ref) => {
-    const localRef = useRef<HTMLInputElement>(null)
-    const inputRef = (ref as React.RefObject<HTMLInputElement>) || localRef
+    const innerRef = React.useRef<HTMLInputElement>(null)
 
-    const handleClick = useCallback(
-      (e: React.MouseEvent<HTMLInputElement>) => {
-        if (!editMode) {
-          // Prevent default to avoid any readonly focus behavior
-          e.preventDefault()
-          onInputClick?.()
-        } else {
-          // In edit mode, allow normal input behavior
-          onInputClick?.()
-        }
-      },
-      [editMode, onInputClick]
-    )
+    useImperativeHandle(ref, () => innerRef.current!)
 
-    const handleTouchEnd = useCallback(
-      (e: React.TouchEvent<HTMLInputElement>) => {
-        if (editMode && inputRef.current) {
-          // Force focus on iOS after touch
-          e.preventDefault()
-          inputRef.current.focus()
-          // Trigger click event for consistency
-          inputRef.current.click()
-        }
-      },
-      [editMode, inputRef]
-    )
+    const openKeyboard = () => {
+      const el = innerRef.current
+
+      if (!el) return
+
+      el.focus()
+
+      try {
+        const len = el.value.length
+        el.setSelectionRange(len, len)
+      } catch (error) {
+        console.error(error)
+      }
+    }
 
     return (
       <Input
-        ref={inputRef}
+        ref={innerRef}
         {...props}
         readOnly={!editMode}
-        onClick={handleClick}
-        onTouchEnd={handleTouchEnd}
+        onClick={() => {
+          onInputClick?.()
+          if (editMode) openKeyboard()
+        }}
+        onTouchEnd={() => {
+          onInputClick?.()
+          if (editMode) openKeyboard()
+        }}
+        onMouseDown={() => {
+          if (editMode) openKeyboard()
+        }}
+        inputClassname="text-base!"
         className={cn(
-          "cursor-pointer text-base disabled:opacity-100",
+          "cursor-pointer disabled:opacity-100",
           !editMode && "pointer-events-auto",
           className
         )}
-        style={{
-          pointerEvents: "auto",
-        }}
       />
     )
   }
