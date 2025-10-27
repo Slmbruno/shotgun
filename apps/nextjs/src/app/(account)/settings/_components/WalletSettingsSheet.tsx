@@ -35,7 +35,7 @@ const WalletSettingsSheet = ({ wallet, title = false }: Props) => {
             <Identicon string={wallet.address} />
             <div>
               <p className="text-xl font-semibold">{wallet.wallet_name}</p>
-              {/* <InlineEditableText
+              {/* <EditableInput
                 text={
                   wallet.wallet_name && wallet.wallet_name !== ""
                     ? wallet.wallet_name
