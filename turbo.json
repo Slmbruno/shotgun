@@ -61,7 +61,8 @@
     "NEXT_PUBLIC_AUTH0_CLIENT_ID",
     "NEXT_PUBLIC_AUTH0_AUDIENCE",
     "AUTH_USERNAME",
-    "AUTH_PASSWORD"
+    "AUTH_PASSWORD",
+    "REQUIRE_AUTH"
   ],
   "globalPassThroughEnv": [
     "NODE_ENV",
