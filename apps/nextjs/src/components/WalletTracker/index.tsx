@@ -542,10 +542,11 @@ function WalletTrackerInlineContent({ onClose }: { onClose: () => void }) {
 export default function WalletTracker({ onClose }: { onClose: () => void }) {
   const layoutMode = useSettingsStore((s) => s.walletTrackerLayoutMode)
 
-  const { position, isDragging, handleDragEnd, handleDragStart } = useDraggablePosition({
+  const { position, isDragging, handleDragEnd, handleDragStart, zIndex } = useDraggablePosition({
     panelWidth: 408,
     panelHeight: 500,
     localStorageKey: "wallet-tracker-position",
+    widgetId: "walletTracker",
   })
 
   // Only show draggable panel when in draggable mode
@@ -558,10 +559,11 @@ export default function WalletTracker({ onClose }: { onClose: () => void }) {
       onDragEnd={handleDragEnd}
     >
       <div
-        className="fixed z-50"
+        className="fixed"
         style={{
           left: position.x,
           top: position.y,
+          zIndex,
         }}
       >
         <DraggablePanel onClose={onClose} />

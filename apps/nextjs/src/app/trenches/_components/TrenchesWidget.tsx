@@ -195,10 +195,11 @@ export function TrenchesWidgetInlineContent({ onClose }: { onClose: () => void }
 export default function TrenchesWidgetInner({ onClose }: { onClose: () => void }) {
   const layoutMode = useSettingsStore((s) => s.trenchesLayoutMode)
 
-  const { position, isDragging, handleDragEnd, handleDragStart } = useDraggablePosition({
+  const { position, isDragging, handleDragEnd, handleDragStart, zIndex } = useDraggablePosition({
     panelWidth: 550,
     panelHeight: 800,
     localStorageKey: "trenches-widget-position",
+    widgetId: "trenches",
   })
 
   // Only show draggable panel when in draggable mode
@@ -211,10 +212,11 @@ export default function TrenchesWidgetInner({ onClose }: { onClose: () => void }
       onDragEnd={handleDragEnd}
     >
       <div
-        className="fixed z-50"
+        className="fixed"
         style={{
           left: position.x,
           top: position.y,
+          zIndex,
         }}
       >
         <DraggablePanel onClose={onClose} />

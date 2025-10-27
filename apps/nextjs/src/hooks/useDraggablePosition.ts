@@ -1,5 +1,8 @@
 import type { DragEndEvent } from "@dnd-kit/core"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+
+import type { WidgetId } from "@shotgun/zustand"
+import { useWidgetStackingStore } from "@shotgun/zustand"
 
 interface Position {
   x: number
@@ -10,6 +13,7 @@ interface UseDraggablePositionOptions {
   panelWidth: number
   panelHeight: number
   localStorageKey: string
+  widgetId?: WidgetId
   defaultX?: number
   defaultY?: number
 }
@@ -18,12 +22,22 @@ export function useDraggablePosition({
   panelWidth,
   panelHeight,
   localStorageKey,
+  widgetId,
   defaultX,
   defaultY,
 }: UseDraggablePositionOptions) {
   const [isDragging, setIsDragging] = useState(false)
+
+  const hasAppliedOffset = useRef(false)
+
+  const openWidgets = useWidgetStackingStore((s) => s.openWidgets)
+  const { registerWidget, bringToFront, unregisterWidget } = useWidgetStackingStore(
+    (s) => s.actions
+  )
+
+  const widgetIndex = widgetId ? openWidgets.indexOf(widgetId) : -1
+
   const [position, setPosition] = useState<Position>(() => {
-    // Try to load saved position from localStorage
     if (typeof window !== "undefined") {
       const savedPosition = localStorage.getItem(localStorageKey)
       if (savedPosition) {
@@ -46,7 +60,7 @@ export function useDraggablePosition({
         }
       }
     }
-    // Default to center or provided defaults
+    // Center
     return {
       x: defaultX ?? (window.innerWidth - panelWidth) / 2,
       y: defaultY ?? (window.innerHeight - panelHeight) / 2,
@@ -66,6 +80,63 @@ export function useDraggablePosition({
     [panelWidth, panelHeight]
   )
 
+  useEffect(() => {
+    if (!widgetId) return
+    registerWidget(widgetId)
+
+    return () => {
+      unregisterWidget(widgetId)
+    }
+  }, [widgetId, registerWidget, unregisterWidget])
+
+  useEffect(() => {
+    if (typeof window === "undefined" || hasAppliedOffset.current) return
+
+    const savedPosition = localStorage.getItem(localStorageKey)
+    if (!savedPosition && widgetIndex >= 0) {
+      const CORNER_MARGIN = 20
+
+      let x: number
+      let y: number
+
+      let corner = widgetIndex % 4
+
+      if (widgetId === "pnlTracker") {
+        // Centered
+        x = (window.innerWidth - panelWidth) / 2
+        y = (window.innerHeight - panelHeight) / 2
+        corner = corner - 1
+      } else {
+        switch (corner) {
+          case 0: // top-left
+            x = CORNER_MARGIN
+            y = CORNER_MARGIN
+            break
+          case 1: // top-right
+            x = window.innerWidth - panelWidth - CORNER_MARGIN
+            y = CORNER_MARGIN
+            break
+          case 2: // bottom-left
+            x = CORNER_MARGIN
+            y = window.innerHeight - panelHeight - CORNER_MARGIN
+            break
+          case 3: // bottom-right
+            x = window.innerWidth - panelWidth - CORNER_MARGIN
+            y = window.innerHeight - panelHeight - CORNER_MARGIN
+            break
+          default:
+            // Center
+            x = (window.innerWidth - panelWidth) / 2
+            y = (window.innerHeight - panelHeight) / 2
+        }
+      }
+
+      const newPosition = constrainPosition(x, y)
+      setPosition(newPosition)
+      hasAppliedOffset.current = true
+    }
+  }, [widgetIndex, localStorageKey, panelWidth, panelHeight, constrainPosition, widgetId])
+
   const handleDragEnd = useCallback(
     (event: DragEndEvent) => {
       const { delta } = event
@@ -75,7 +146,6 @@ export function useDraggablePosition({
         const newY = prev.y + delta.y
         const newPosition = constrainPosition(newX, newY)
 
-        // Save position to localStorage
         if (typeof window !== "undefined") {
           localStorage.setItem(localStorageKey, JSON.stringify(newPosition))
         }
@@ -89,7 +159,10 @@ export function useDraggablePosition({
 
   const handleDragStart = useCallback(() => {
     setIsDragging(true)
-  }, [])
+    if (widgetId) {
+      bringToFront(widgetId)
+    }
+  }, [bringToFront, widgetId])
 
   // Handle window resize to keep panel within bounds
   useEffect(() => {
@@ -97,7 +170,6 @@ export function useDraggablePosition({
       setPosition((prev) => {
         const newPosition = constrainPosition(prev.x, prev.y)
 
-        // Save position to localStorage if it changed
         if (typeof window !== "undefined") {
           localStorage.setItem(localStorageKey, JSON.stringify(newPosition))
         }
@@ -110,10 +182,22 @@ export function useDraggablePosition({
     return () => window.removeEventListener("resize", handleResize)
   }, [constrainPosition, localStorageKey])
 
+  const baseZIndex = 50
+  const zIndex: number = !widgetId
+    ? baseZIndex
+    : widgetId === "pnlTracker"
+      ? 100
+      : widgetId === "walletTracker"
+        ? 80
+        : widgetIndex >= 0
+          ? baseZIndex + widgetIndex
+          : baseZIndex
+
   return {
     position,
     isDragging,
     handleDragEnd,
     handleDragStart,
+    zIndex,
   }
 }

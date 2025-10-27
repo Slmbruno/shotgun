@@ -203,10 +203,11 @@ export function TopMoversWidgetInlineContent({ onClose }: { onClose: () => void 
 export default function TopMoversWidgetInner({ onClose }: { onClose: () => void }) {
   const layoutMode = useSettingsStore((s) => s.topMoversLayoutMode)
 
-  const { position, isDragging, handleDragEnd, handleDragStart } = useDraggablePosition({
+  const { position, isDragging, handleDragEnd, handleDragStart, zIndex } = useDraggablePosition({
     panelWidth: 550,
     panelHeight: 800,
     localStorageKey: "top-movers-widget-position",
+    widgetId: "topMovers",
   })
 
   // Only show draggable panel when in draggable mode
@@ -219,10 +220,11 @@ export default function TopMoversWidgetInner({ onClose }: { onClose: () => void 
       onDragEnd={handleDragEnd}
     >
       <div
-        className="fixed z-50"
+        className="fixed"
         style={{
           left: position.x,
           top: position.y,
+          zIndex,
         }}
       >
         <DraggablePanel onClose={onClose} />

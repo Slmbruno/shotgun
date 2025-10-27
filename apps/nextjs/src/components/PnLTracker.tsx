@@ -234,10 +234,11 @@ function DraggablePanel({ onClose }: { onClose: () => void }) {
 }
 
 export default function PnLTracker({ onClose }: { onClose: () => void }) {
-  const { position, isDragging, handleDragEnd, handleDragStart } = useDraggablePosition({
+  const { position, isDragging, handleDragEnd, handleDragStart, zIndex } = useDraggablePosition({
     panelWidth: 408,
     panelHeight: 174,
     localStorageKey: "pnl-tracker-position",
+    widgetId: "pnlTracker",
   })
 
   return (
@@ -247,10 +248,11 @@ export default function PnLTracker({ onClose }: { onClose: () => void }) {
       onDragEnd={handleDragEnd}
     >
       <div
-        className="fixed z-50"
+        className="fixed"
         style={{
           left: position.x,
           top: position.y,
+          zIndex,
         }}
       >
         <DraggablePanel onClose={onClose} />
