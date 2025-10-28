@@ -56,7 +56,6 @@ const GeneralSettingsPage = () => {
     price: 1,
   })
 
-  // TODO
   const { changedDateFormat, changedCurrency } = useMemo(() => {
     let isSettingsChanged = false
 

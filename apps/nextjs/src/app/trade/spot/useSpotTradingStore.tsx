@@ -48,7 +48,6 @@ interface SpotTradingState {
 
   marks: Event[]
 
-  // TODO: consider starting arrays as empty
   tokenInfo: TokenInfo | null
   realTimeTokenInfo: TokenInfo | null
   poolVolumeStats: PoolVolumeStats

@@ -43,11 +43,11 @@ const ExportPrivateKeyDialog = ({ wallet, icon = false }: Props) => {
   const isHyperliquid = wallet.chain === ChainKeys.HYPERLIQUID
 
   const { data } = useExportPrivateKeyQuery(executionApiBaseUrl, wallet.address, {
-    enabled: !isHyperliquid, // TODO
+    enabled: !isHyperliquid,
   })
 
   const { data: hyperliquidData } = useHyperliquidPrivateKey({
-    enabled: isHyperliquid, // TODO
+    enabled: isHyperliquid,
   })
 
   const solPk = useQuery({

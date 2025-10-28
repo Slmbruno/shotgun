@@ -81,7 +81,6 @@ export function createNewTrader(
     txns: 1,
     tag: null,
     tokenInfo: {
-      // TODO: check if more updates are needed
       ...realTimeTokenInfo,
       pool: {
         ...realTimeTokenInfo.pool,

@@ -17,14 +17,13 @@ interface TradeActionsResponse {
   total: number
 }
 
-//todo :review
 const useTradeActionsQuery = (baseUrl: string, args: TradeActionQueryArgs) => {
   return useInfiniteQuery<TradeActionsResponse>({
     queryKey: queryKeys.tradeActions(args),
     queryFn: async ({ pageParam = 0 }) => {
       const url = new URL(`${baseUrl}/trades/${args.trade.id}/actions`)
 
-      url.searchParams.append("offset", ((pageParam as number) * args.limit).toString()) //todo
+      url.searchParams.append("offset", ((pageParam as number) * args.limit).toString())
       url.searchParams.append("limit", args.limit.toString())
       url.searchParams.append("protocol", args.protocol)
 

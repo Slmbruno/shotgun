@@ -124,22 +124,22 @@ function formatClosedTrade(
     fee,
     roi,
     unrealised_roi: null,
-    open_block_time: first.time / 1000, // TODO: check if this removes necessary precision
-    close_block_time: last.time / 1000, // TODO: check if this removes necessary precision
+    open_block_time: first.time / 1000,
+    close_block_time: last.time / 1000,
     index_token: {
       denom: coin,
       id: coin,
       image: tokensMetadata[coin]?.image,
       name: tokensMetadata[coin]?.name ?? coin,
       price: Number(first.px),
-      price_24h_change: 0, // TODO :check if this is required
+      price_24h_change: 0,
     },
     is_long: trade.is_long ?? false,
     is_win: netPnl > 0,
     realised_pnl: netPnl,
     unrealised_pnl: null,
-    size: /* trade.position ?? */ size, // TODO : check if position is correct
-    uiSize: /* trade.position ?? */ Math.abs(size), // TODO : check if position is correct
+    size: /* trade.position ?? */ size,
+    uiSize: /* trade.position ?? */ Math.abs(size),
     status: TradeStatus.CLOSE,
 
     hyperliquid_info: {
@@ -441,7 +441,6 @@ function getTraderStats(trades: Trade[], address: string, fills: hl.Fill[]): Tra
     short_positions: shorts,
     long_short_ratio: longs / shorts,
 
-    // TODO: check if there is a way to get these values
     min_roi: null,
     max_roi: null,
     pnl_ratio: null,

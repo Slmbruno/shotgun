@@ -43,7 +43,7 @@ export type Copier = {
   realized: number
   last_active: number
   type: TraderType
-  open_pos?: number // TODO : remove
+  open_pos?: number
 }
 
 const CopiersTable = () => {

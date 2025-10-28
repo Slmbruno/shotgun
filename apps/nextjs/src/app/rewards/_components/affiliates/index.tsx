@@ -177,7 +177,6 @@ const Affiliates = () => {
           <div className="mt-10 mb-5 flex items-center justify-between">
             <h1 className="text-2xl font-medium">Your Stats</h1>
 
-            {/* TODO: TIER SELECT PER CHART */}
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as ReferralTier)}>
               <SelectTrigger className="lg:w-[150px]">
                 <SelectValue placeholder="Sort By" />
@@ -307,7 +306,6 @@ const Affiliates = () => {
           <div className="flex items-center justify-between">
             <h1 className="text-lg font-medium">Your Stats</h1>
 
-            {/* TODO: TIER SELECT PER CHART */}
             <Select defaultValue={tier} onValueChange={(val) => setTier(val as ReferralTier)}>
               <SelectTrigger className="lg:w-[150px]">
                 <SelectValue placeholder="Sort By" />

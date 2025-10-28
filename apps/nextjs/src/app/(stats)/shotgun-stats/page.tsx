@@ -65,7 +65,6 @@ const Referral = () => {
         </div>
 
         <div className="mt-8 mb-5 flex justify-end">
-          {/* TODO: TIER SELECT PER CHART */}
           <Select defaultValue={tier} onValueChange={(val) => setTier(val as ReferralTier)}>
             <SelectTrigger className="lg:w-[150px]">
               <SelectValue placeholder="Sort By" />

@@ -33,7 +33,6 @@ import { computeTargetPrice, parseInputValue } from "./utils"
 
 export const MIN_SOL_BUY_AMOUNT = 0.0001
 
-// TODO: add Advanced tab as "Adv."
 const filterTabs = ["Market", "Limit"] as const
 type FilterTab = (typeof filterTabs)[number]
 

@@ -9,7 +9,6 @@ export type SearchByTraderWalletProtocolQueryArgs = {
   address: string
 }
 
-//todo :review
 const useSearchByTraderWalletProtocolQuery = (
   baseUrl: string,
   args: SearchByTraderWalletProtocolQueryArgs
