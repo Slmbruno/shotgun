@@ -12,7 +12,9 @@ import { useAblyConnectionStore, useAccountStore } from "@shotgun/zustand"
 import { env } from "~/env"
 import useTrenchesStore from "./useTrenchesStore"
 
-type PartialTrenchData = PartialDeep<TrenchData> & Pick<TrenchData, "token_address">
+type PartialTrenchData = PartialDeep<TrenchData> &
+  Pick<TrenchData, "token_address"> &
+  Pick<TrenchData, "curve_status">
 
 type WebSocketMessage = {
   room: string

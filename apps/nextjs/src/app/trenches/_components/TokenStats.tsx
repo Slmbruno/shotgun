@@ -9,7 +9,7 @@ import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 
 type StatsProps = {
-  data: TrenchData
+  data: Omit<TrenchData, "global_fees"> & Pick<Partial<TrenchData>, "global_fees">
   volumeFormatted: string
 }
 
@@ -50,7 +50,7 @@ const Stats = ({ data, volumeFormatted }: StatsProps) => {
           <Image alt="" width={12} height={12} src="/Solana.svg" />
           <span className="text-foreground">
             {" "}
-            {formatAmount(data.global_fees.t + data.global_fees.p)}
+            {formatAmount(data.global_fees && data.global_fees.t + data.global_fees.p)}
           </span>
         </div>
 
