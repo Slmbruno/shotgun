@@ -95,7 +95,7 @@ const SpotTraderTabs = ({
           }}
         />
 
-        <div className="flex w-full gap-2 p-3 lg:p-0">
+        <div className="flex w-full gap-2 p-3 lg:w-fit lg:p-0">
           <Input
             prefix={<Search size={16} className="stroke-foreground-tertiary" />}
             placeholder="Search by token address"
