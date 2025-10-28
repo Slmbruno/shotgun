@@ -103,7 +103,7 @@ const TableHead = React.forwardRef<HTMLDivElement, TableHeadProps<any>>(
           <>
             {flexRender(header.column.columnDef.header, header.getContext())}
 
-            {isBeingSorted ? (
+            {!isSortable ? null : isBeingSorted ? (
               <button
                 disabled={!isSortable}
                 className={cn("shrink-0 space-y-0.5 disabled:cursor-default")}
