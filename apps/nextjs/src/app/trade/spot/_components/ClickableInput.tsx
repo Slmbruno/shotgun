@@ -46,7 +46,7 @@ const ClickableInput = React.forwardRef<HTMLInputElement, ClickableInputProps>(
         onMouseDown={() => {
           if (editMode) openKeyboard()
         }}
-        inputClassname="text-base!"
+        inputClassname="text-base! lg:text-sm!"
         className={cn(
           "cursor-pointer disabled:opacity-100",
           !editMode && "pointer-events-auto",

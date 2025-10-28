@@ -130,45 +130,35 @@ const Tables = ({ token }: Props) => {
         <div className="hidden items-center gap-1 py-1 lg:flex">
           {activeTableTab === "Pool Trades" && (
             <>
-              <button
+              <Button
+                variant="ghost"
+                className={cn("h-6! rounded! px-1.5! text-xs", {
+                  "text-primary!": filter === "favorites",
+                })}
                 onClick={() => setFilter((prev) => (prev === "favorites" ? null : "favorites"))}
-                className={cn(
-                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
-                  { "text-primary!": filter === "favorites" }
-                )}
               >
                 <Star className="size-3" /> Fav
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                className={cn("h-6! rounded! px-1.5! text-xs", {
+                  "text-primary!": filter === "dev",
+                })}
                 onClick={() => setFilter((prev) => (prev === "dev" ? null : "dev"))}
-                className={cn(
-                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
-                  { "text-primary!": filter === "dev" }
-                )}
               >
                 <ChefHat className="size-3" /> Dev
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                className={cn("h-6! rounded! px-1.5! text-xs", {
+                  "text-primary!": filter === "you",
+                })}
                 onClick={() => setFilter((prev) => (prev === "you" ? null : "you"))}
-                className={cn(
-                  "hover:bg-accent text-foreground-secondary hover:text-foreground flex h-5 items-center gap-1 rounded p-1",
-                  { "text-primary!": filter === "you" }
-                )}
               >
                 <UserCircle className="size-3" /> You
-              </button>
+              </Button>
             </>
           )}
-
-          <Button
-            variant="outline"
-            size="sm"
-            className={cn("border-primary text-primary hover:bg-primary/10 h-6! px-1.5!")}
-            onClick={() => setShowInstantTradingPanel(!showInstantTradingPanel)}
-          >
-            <Zap className="fill-primary size-4" />
-            Instant Trade
-          </Button>
 
           {activeTableTab === "Your Holdings" && (
             <>
@@ -178,7 +168,7 @@ const Tables = ({ token }: Props) => {
                     size="sm"
                     variant="ghost"
                     onClick={toggleLowHoldings}
-                    className="text-foreground-secondary!"
+                    className={cn("h-6! rounded! px-1.5! text-xs")}
                   >
                     {hideLowHoldings ? <EyeOff size={12} /> : <Eye size={12} />}
                     {hideLowHoldings ? "Show Hidden" : "Hide <$0.1"}
@@ -190,6 +180,17 @@ const Tables = ({ token }: Props) => {
               </Tooltip>
             </>
           )}
+
+          <Button
+            variant="outline"
+            className={cn(
+              "border-primary text-primary hover:bg-primary/10 h-6! rounded! px-1.5! text-xs"
+            )}
+            onClick={() => setShowInstantTradingPanel(!showInstantTradingPanel)}
+          >
+            <Zap className="fill-primary size-3" />
+            Instant Trade
+          </Button>
 
           <TradesPanelToggle />
         </div>
