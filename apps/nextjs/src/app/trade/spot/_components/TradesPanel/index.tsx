@@ -122,6 +122,8 @@ const TradesPanel = () => {
     }
   }
 
+  const bodyHeight = rowVirtualizer.getTotalSize()
+
   return (
     <div className="relative flex size-full flex-col overflow-y-auto">
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2.5">
@@ -172,7 +174,7 @@ const TradesPanel = () => {
         </div>
       </div>
 
-      <Table>
+      <Table className="relative">
         <TableHeader className="min-w-[309px]!">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableHeaderRow key={headerGroup.id}>
@@ -190,7 +192,7 @@ const TradesPanel = () => {
 
         <TableBodyWrapper onMouseEnter={pause} onMouseLeave={resume}>
           <TableBody ref={containerRef} className="min-w-[309px]!">
-            <TableBodyContent style={{ height: `${rowVirtualizer.getTotalSize()}px` }}>
+            <TableBodyContent style={{ height: bodyHeight ? `${bodyHeight}px` : "100%" }}>
               {rowVirtualizer.getVirtualItems().length ? (
                 rowVirtualizer.getVirtualItems().map((virtualRow) => {
                   const row = rows[virtualRow.index]!
