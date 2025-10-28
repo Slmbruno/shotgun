@@ -15,7 +15,7 @@ const SwapPage = () => {
       <div className="flex size-full flex-col items-center gap-6 lg:gap-14">
         <div className="flex flex-col items-center justify-center gap-2.5">
           <p className="lg:text-base">Experience the fastest execution</p>
-          <h1 className="text-2xl lg:text-5xl">Swap any token in ≤ 1 block</h1>
+          <h1 className="p-1 text-center text-2xl lg:text-5xl">Swap any token in ≤ 1 block</h1>
         </div>
 
         <Swap />

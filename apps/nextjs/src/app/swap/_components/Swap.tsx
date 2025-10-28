@@ -246,7 +246,7 @@ const Swap = () => {
       <div className="relative mx-auto">
         <div
           className={cn(
-            "bg-background from-background/0 to-foreground/[0.04] relative z-20 flex w-full flex-col gap-3 overflow-clip rounded-xl border bg-gradient-to-b p-3 transition-all duration-300 ease-in-out lg:w-lg",
+            "bg-background from-background/0 to-foreground/[0.04] relative z-20 flex w-full flex-col gap-3 overflow-clip rounded-xl border bg-gradient-to-b p-3 transition-all duration-300 ease-in-out lg:max-w-lg lg:min-w-0",
             showSettings ? "lg:-translate-x-[calc(50%+10px)]" : "lg:translate-x-0"
           )}
         >
