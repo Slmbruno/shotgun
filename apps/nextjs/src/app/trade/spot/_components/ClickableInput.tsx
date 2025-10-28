@@ -10,7 +10,7 @@ interface ClickableInputProps extends React.ComponentProps<typeof Input> {
 }
 
 const ClickableInput = React.forwardRef<HTMLInputElement, ClickableInputProps>(
-  ({ onInputClick, editMode = false, className, ...props }, ref) => {
+  ({ onInputClick, editMode = false, className, inputClassname, ...props }, ref) => {
     const innerRef = React.useRef<HTMLInputElement>(null)
 
     useImperativeHandle(ref, () => innerRef.current!)
@@ -46,12 +46,8 @@ const ClickableInput = React.forwardRef<HTMLInputElement, ClickableInputProps>(
         onMouseDown={() => {
           if (editMode) openKeyboard()
         }}
-        inputClassname="text-base! lg:text-sm!"
-        className={cn(
-          "cursor-pointer disabled:opacity-100",
-          !editMode && "pointer-events-auto",
-          className
-        )}
+        inputClassname={cn("text-base! lg:text-sm!", inputClassname)}
+        className={cn("disabled:opacity-100", !editMode && "pointer-events-auto", className)}
       />
     )
   }
