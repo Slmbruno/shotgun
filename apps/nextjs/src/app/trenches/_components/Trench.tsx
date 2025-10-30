@@ -74,10 +74,10 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
       getKey={(t) => t.token_address}
       renderRow={(t) => <TokenRow key={t.token_address} data={t} pageKey={pageKey} />}
       renderHeaderRight={() => (
-        <>
+        <div className="flex w-full justify-between lg:w-auto lg:items-center lg:gap-2">
           <TradeBar amountPresetKey={pageKey} trenchType={trenchType} />
           <TrenchFiltersDialog trenchType={trenchType} />
-        </>
+        </div>
       )}
     />
   )

@@ -41,7 +41,11 @@ const TopMover = ({ title, titleTooltip, pageKey, tier }: Props) => {
       renderRow={(t, i) => (
         <TokenRow key={t.token_address} data={t} pageKey={pageKey} position={i} />
       )}
-      renderHeaderRight={() => <TradeBar amountPresetKey={pageKey} />}
+      renderHeaderRight={() => (
+        <div className="w-fit lg:flex lg:w-auto lg:items-center lg:gap-2">
+          <TradeBar amountPresetKey={pageKey} />
+        </div>
+      )}
     />
   )
 }

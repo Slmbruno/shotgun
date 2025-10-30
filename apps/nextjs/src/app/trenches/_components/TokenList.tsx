@@ -12,6 +12,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "~/components/ui/Tooltip
 import { TopMoverData } from "@shotgun/types/top-movers"
 import { TrenchData } from "@shotgun/types/trenches"
 
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
+
 type TokenListProps<T extends TrenchData | TopMoverData> = {
   title: string
   titleTooltip?: string
@@ -45,6 +47,7 @@ const TokenListInner = <T extends TrenchData | TopMoverData>({
 }: TokenListProps<T>) => {
   const parentRef = useRef<HTMLDivElement>(null)
   const isLarge = useMediaQuery("(min-width: 1536px)")
+  const isDesktop = useIsDesktop()
 
   const virtualizer = useVirtualizer({
     count: data.length,
@@ -60,24 +63,26 @@ const TokenListInner = <T extends TrenchData | TopMoverData>({
   return (
     <div className="relative flex h-full w-full flex-col overflow-hidden rounded-md border">
       <div className="bg-card flex flex-shrink-0 items-center justify-between border-b py-3 pr-2 pl-4">
-        <div className="flex min-w-0 items-center gap-2 pr-2">
-          {titleTooltip ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <h1 className="min-w-0 flex-1 cursor-help truncate font-medium lg:text-base">
-                  {title}
-                </h1>
-              </TooltipTrigger>
-              <TooltipContent sideOffset={4} className="w-xs">
-                {titleTooltip}
-              </TooltipContent>
-            </Tooltip>
-          ) : (
-            <h1 className="min-w-0 flex-1 truncate font-medium lg:text-base">{title}</h1>
-          )}
-          <WebsocketStatusButton isPaused={isPausedFlag} />
-        </div>
-        <div className="flex items-center gap-2">{renderHeaderRight?.()}</div>
+        {isDesktop && (
+          <div className="flex min-w-0 items-center gap-2 pr-2">
+            {titleTooltip ? (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <h1 className="min-w-0 flex-1 cursor-help truncate font-medium lg:text-base">
+                    {title}
+                  </h1>
+                </TooltipTrigger>
+                <TooltipContent sideOffset={4} className="w-xs">
+                  {titleTooltip}
+                </TooltipContent>
+              </Tooltip>
+            ) : (
+              <h1 className="min-w-0 flex-1 truncate font-medium lg:text-base">{title}</h1>
+            )}
+            <WebsocketStatusButton isPaused={isPausedFlag} />
+          </div>
+        )}
+        {renderHeaderRight?.()}
       </div>
 
       <div
