@@ -2,16 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
 import usePaginatedUserTokenTransactions from "../_hooks/usePaginatedUserTokenTransactions"
-import { useTradesData } from "../_hooks/useTradesData"
 import { useDateFormatter, useKolsDataQuery } from "@shotgun/hooks"
-import { useGetAllFavoritesQuery } from "@shotgun/hooks/favorites"
 import { TIMEZONE_STORAGE_KEY } from "node_modules/@shotgun/hooks/src/useDateFormatter"
 
-import useWalletDataClient from "~/app/trade/spot/_components/useWalletData"
-
-import { TraderType } from "@shotgun/types"
-import { UserTradeForChart } from "@shotgun/types/account"
-import { OrderType } from "@shotgun/types/execution"
 import { TokenInfo } from "@shotgun/types/trending"
 import {
   formartSmartNumberWithPrecisionCallback,
@@ -22,7 +15,6 @@ import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import type {
   Bar,
-  ChartingLibraryFeatureset,
   ChartingLibraryWidgetOptions,
   IBasicDataFeed,
   IChartingLibraryWidget,
@@ -33,104 +25,35 @@ import type {
 } from "../../../../../public/static/charting_library/charting_library"
 import type { Event, SpotSubscription } from "~/app/trade/spot/WebsocketClient"
 import ChartLineManager from "~/app/trade/ChartLineManager"
-import { Candle } from "~/app/trade/spot/CandleBuilder"
 import useSpotTradingStore from "~/app/trade/spot/useSpotTradingStore"
-import { SHOTGUN_RESOLUTIONS } from "~/app/trade/spot/utils"
 import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
-import { apiBaseUrl, solanaApiBaseUrl } from "~/constants"
+import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
-
-type ChartData = {
-  candles: Candle[]
-  events: Event[]
-}
+import { RESOLUTIONS_MAP } from "./constants"
+import useLimitOrderPreviewOnTVChart from "./useLimitOrderPreviewOnTVChart"
+import useLimitOrdersOnTVChart from "./useLimitOrdersOnTVChart"
+import useTxMarksOnTVChart from "./useTxMarksOnTVChart"
+import {
+  fetchChartData,
+  generateIdFromEvent,
+  isValidTradingViewWidget,
+  lastCandleNeedsCorrection,
+  transformBars,
+} from "./utils"
 
 // track subscriptions with a Map to handle multiple symbols/resolutions
 const subscriptions = new Map<string, SpotSubscription>()
 
-const fetchChartData = async (params: {
-  address: string
-  interval: string
-  time_from: string
-  time_to: string
-  count_back: string
-}) => {
-  const url = new URL(`${solanaApiBaseUrl}/tokens/${params.address}/chart`)
-
-  url.searchParams.set("interval", params.interval)
-  url.searchParams.set("time_to", params.time_to)
-  url.searchParams.set("time_from", params.time_from)
-  url.searchParams.set("count_back", params.count_back)
-
-  const data = (await fetch(url).then((res) => res.json())) as ChartData
-
-  return {
-    candles: data.candles,
-    events: data.events,
-    noData: data.candles.length === 0 /*  || data.candles.length < Number(params.count_back) */,
-  }
-}
-
-const generateIdFromEvent = (entry: Event): string | number => {
-  return `${entry.time}-${entry.kind}-${entry.price}-${entry.volume}`
-}
-
-const RESOLUTIONS_MAP = {
-  "1S": "1s",
-  "5S": "5s",
-  "15S": "15s",
-  "1": "1m",
-  "3": "3m",
-  "5": "5m",
-  "15": "15m",
-  "30": "30m",
-  "60": "1h",
-  "120": "2h",
-  "240": "4h",
-  "480": "8h",
-  "720": "12h",
-  "1D": "1d",
-  "3D": "3d",
-  "1W": "1w",
-  "1M": "1mn",
-} as Record<ResolutionString, SHOTGUN_RESOLUTIONS>
-
-const STATIC_OPTIONS = {
-  locale: "en",
-  fullscreen: false,
-  theme: "dark",
-  autosize: true,
-  container: "tv_chart_container",
-  library_path: "/static/charting_library/",
-  enabled_features: ["timeframes_toolbar", "seconds_resolution", "two_character_bar_marks_labels"],
-  disabled_features: [
-    "go_to_date",
-    "header_compare",
-    "header_saveload",
-    "popup_hints",
-    "header_symbol_search",
-    "horz_touch_drag_scroll",
-    "vert_touch_drag_scroll",
-    "main_series_scale_menu",
-    "use_localstorage_for_settings",
-    "symbol_info",
-    "header_quick_search",
-    "symbol_search_hot_key",
-  ],
-}
-
-export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
+const TVChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
   const [isChartReady, setIsChartReady] = useState(false)
 
   const { theme } = useTheme()
   const isDesktop = useIsDesktop()
-  const { spotWallets } = useWalletDataClient()
   const { timeZone, setTimeZone } = useDateFormatter()
 
   const marks = useSpotTradingStore((s) => s.marks)
   const isMarketCap = useSettingsStore((s) => s.isMarketCap)
-  const userTransactions = useSpotTradingStore((s) => s.userTransactions)
-  const { addMarks, removeMarks } = useSpotTradingStore((s) => s.actions)
+  const { addMarks } = useSpotTradingStore((s) => s.actions)
   const { setIsMarketCap } = useSettingsStore((s) => s.actions)
 
   const [currentTimeframe, setCurrentTimeframe] = useState<{
@@ -148,6 +71,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   const marksRef = useRef<Event[]>([])
   const lineManagerRef = useRef<ChartLineManager | null>(null)
   const preservedMarksRef = useRef<Event[]>([])
+  const resetCacheRef = useRef<null | (() => void)>(null)
 
   const isMarketCapRef = useRef(isMarketCap)
   useEffect(() => {
@@ -169,96 +93,11 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
   usePaginatedUserTokenTransactions(tokenInfo.metadata.address, timeframe)
 
-  const { favoritesTrades } = useTradesData(null)
-  const { data: favorites } = useGetAllFavoritesQuery(apiBaseUrl, {
-    type: TraderType.SPOT,
-  })
+  const cleanupTxMarks = useTxMarksOnTVChart(tvWidgetRef, isChartReady)
+  const cleanupLimitOrders = useLimitOrdersOnTVChart(tvWidgetRef, isChartReady)
+  const cleanupLimitOrderPreview = useLimitOrderPreviewOnTVChart(tvWidgetRef, isChartReady)
 
   const { kols } = useKolsDataQuery(apiBaseUrl)
-
-  useEffect(() => {
-    const tokenTransactions: UserTradeForChart[] = []
-
-    spotWallets.forEach((wallet) => {
-      const txs = userTransactions[wallet.address]?.[tokenInfo.metadata.address]
-
-      const mappedTxs = txs?.map((trade) => ({
-        ...trade,
-        type: trade.kind,
-        price_usd: trade.price.usd,
-        volume_usd: trade.volume.usd,
-        tokenAddress: trade.token_address,
-      }))
-
-      if (mappedTxs && mappedTxs.length > 0) {
-        tokenTransactions.push(...mappedTxs)
-      }
-    })
-
-    const txMarks: Event[] = tokenTransactions.map(
-      (tx) =>
-        ({
-          kind: tx.type === OrderType.BUY ? "USER_BOUGHT" : "USER_SOLD",
-          price: tx.price_usd,
-          time: tx.time,
-          volume: tx.volume_usd,
-        }) as Event
-    )
-
-    addMarks(txMarks)
-  }, [userTransactions, tokenInfo.metadata.address, isMarketCap, spotWallets, addMarks])
-
-  useEffect(() => {
-    const favoritesMarks: Event[] = []
-    const filteredMarks: Event[] = []
-    const walletKeys = Object.keys(favoritesTrades)
-
-    if (walletKeys.length === 0) return
-
-    for (const walletAddress of walletKeys) {
-      const walletData = favoritesTrades[walletAddress]
-
-      if (!walletData?.trades) continue
-
-      for (const trade of walletData.trades) {
-        const favoriteTrader = favorites?.find((fav) => fav.wallet === trade.wallet)
-
-        const mark: Event = {
-          kind: trade.kind === OrderType.BUY ? "FAV_BOUGHT" : "FAV_SOLD",
-          price: trade.price.usd,
-          time: trade.time,
-          volume: trade.volume.usd,
-          emoji: favoriteTrader?.extra.emoji ?? "👤",
-          name: favoriteTrader?.name,
-          address: trade.wallet,
-        }
-
-        if (favoriteTrader?.extra.bubbles.active === false) {
-          filteredMarks.push(mark)
-        } else {
-          favoritesMarks.push(mark)
-        }
-      }
-    }
-
-    if (favoritesMarks.length > 0) {
-      addMarks(favoritesMarks)
-    }
-
-    if (filteredMarks.length > 0) {
-      removeMarks(filteredMarks)
-    }
-  }, [favoritesTrades, favorites, addMarks, removeMarks])
-
-  useEffect(() => {
-    if (!isChartReady || !tvWidgetRef.current) return
-
-    try {
-      tvWidgetRef.current.activeChart().clearMarks()
-    } catch (error) {
-      console.error("Error clearing marks on favorites change:", error)
-    }
-  }, [favorites, isChartReady])
 
   useEffect(() => {
     marksRef.current = marks
@@ -306,36 +145,35 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         setTimeout(() => onSymbolResolvedCallback(symbolInfo), 0)
       },
       // eslint-disable-next-line @typescript-eslint/no-misused-promises
-      getBars: async (symbolInfo, resolution, periodParams, onHistoryCallback, onErrorCallback) => {
+      getBars: async (
+        _symbolInfo,
+        resolution,
+        periodParams,
+        onHistoryCallback,
+        onErrorCallback
+      ) => {
         const { from, to, firstDataRequest, countBack } = periodParams
 
-        // Update current timeframe
         setCurrentTimeframe({ from, to, resolution })
 
         const interval = RESOLUTIONS_MAP[resolution]
 
         if (!interval) {
-          // Report unsupported resolution error
-          // await reportErrorApi({
-          //   message: `Error: ResolutionError\nMessage: Unsupported resolution: ${resolution}\nStack: null`,
-          // })
           onErrorCallback(`Unsupported resolution: ${resolution}`)
           return { bars: [], noData: true }
-        }
-
-        const params = {
-          interval,
-          address: tokenInfo.metadata.address,
-          time_to: to.toString(),
-          time_from: from.toString(),
-          count_back: countBack.toString(),
         }
 
         try {
           const data =
             hasNoData.current && lastFetchedResolution.current === resolution
               ? { candles: [], noData: true }
-              : await fetchChartData(params)
+              : await fetchChartData({
+                  interval,
+                  address: tokenInfo.metadata.address,
+                  time_to: to.toString(),
+                  time_from: from.toString(),
+                  count_back: countBack.toString(),
+                })
 
           if ("events" in data) {
             const newEvents = data.events.filter((e) => {
@@ -349,96 +187,37 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
               return false
             })
 
-            if (newEvents.length > 0) {
-              addMarks(newEvents)
-            }
+            if (newEvents.length) addMarks(newEvents)
           }
 
-          lastFetchedResolution.current = resolution
-          hasNoData.current = data.noData
+          const rawBars: Bar[] = data.candles.map((c) => ({
+            time: c.start * 1000,
+            low: c.low,
+            high: c.high,
+            open: c.open,
+            close: c.close,
+            volume: c.volume,
+          }))
 
-          // if (firstDataRequest && data.candles.length === 0) {
-          //   return { bars: [], noData: true }
-          // }
-
-          let bars: Bar[] = []
-
-          for (const candle of data.candles) {
-            bars = [
-              ...bars,
-              {
-                time: candle.start * 1000,
-                low: candle.low,
-                high: candle.high,
-                open: candle.open,
-                close: candle.close,
-                volume: candle.volume,
-              },
-            ]
-          }
-
-          if (bars.length > 0 && firstDataRequest) {
-            const lastCandle = bars[bars.length - 1]!
+          if (rawBars.length && firstDataRequest) {
+            const lastCandle = rawBars[rawBars.length - 1]!
             const lastCandleCopy = { ...lastCandle }
             const key = `${tokenInfo.metadata.address}:${interval}`
+
             lastCandles.current.set(key, lastCandleCopy)
           }
 
-          // if (firstDataRequest && bars.length === 0) {
-          //   return { bars: [], noData: true }
+          const bars = transformBars(rawBars, supplyRef.current, isMarketCapRef.current)
 
-          // let initialPrice = calculateInitialPrice({
-          //   protocol: token.protocol,
-          //   liquiditySol: token.initialLiquiditySol || 0,
-          //   liquidityToken: token.initialLiquidityToken || 1,
-          //   protocolDetails: token.protocolDetails,
-          //   usdPerSol: getUsdPerSolPrice(),
-          // }) // eu.A
-
-          // if (selecetdCurrency === "USD") {
-          //   initialPrice *= getUsdPerSolPrice() || defaultUsdSolPrice // em.Je
-          // }
-
-          // bars.push({
-          //   time: Date.now() - 60000, // 1 minute before now
-          //   open: 0.99 * initialPrice,
-          //   high: initialPrice,
-          //   low: 0.99 * initialPrice,
-          //   close: initialPrice,
-          //   volume: 0.01,
-          // })
-
-          // }
-
-          if (isMarketCapRef.current) {
-            const supply = tokenInfo.pool.supply
-
-            for (const bar of bars) {
-              bar.close *= supply
-              bar.open *= supply
-              bar.high *= supply
-              bar.low *= supply
-            }
-          }
-
-          // Update latest bar info if it's the first request
-          if (firstDataRequest) {
-            // const subIntervalMs = INTERVAL_TO_MS[resolution]
-            // setBarChartSubscription((prevSubscriptions) => [
-            //   ...prevSubscriptions.filter((sub) => sub.subInterval !== subIntervalMs),
-            //   {
-            //     ...bars[bars.length - 1],
-            //     subInterval: subIntervalMs,
-            //   },
-            // ])
-          }
           onHistoryCallback(bars, { noData: data.noData })
+          lastFetchedResolution.current = resolution
+          hasNoData.current = data.noData
           setIsChartReady(true)
-        } catch (error) {
-          void onErrorCallback(error as string)
+        } catch (err) {
+          void onErrorCallback(err as string)
         }
       },
-      getMarks: (symbolInfo, from, to, onDataCallback) => {
+      getMarks: (_symbolInfo, _from, _to, onDataCallback) => {
         const currentMarks = marksRef.current
 
         if (!currentMarks.length) return
@@ -554,42 +333,40 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
         onDataCallback(marks as Mark[])
       },
-      subscribeBars: (symbolInfo, resolution, onRealtimeCallback, listenerGuid) => {
-        const mCapMultiplier = isMarketCapRef.current ? tokenInfo.pool.supply : 1
-        const tradingViewKey = `${tokenInfo.metadata.address}:${RESOLUTIONS_MAP[resolution]}`
-
-        const sendAndStoreCandle = (candle: Bar, key: string) => {
-          lastCandles.current.set(key, candle)
-
-          if (isMarketCapRef.current && tokenInfo.pool.supply) {
-            const newCandle: Bar = {
-              time: candle.time,
-              open: candle.open * mCapMultiplier,
-              high: candle.high * mCapMultiplier,
-              low: candle.low * mCapMultiplier,
-              close: candle.close * mCapMultiplier,
-              volume: candle.volume,
-            }
-            onRealtimeCallback(newCandle)
-            return
-          }
-          onRealtimeCallback(candle)
-        }
-
-        const lastCandleNeedsCorrection = (
-          lastCandle: Bar | undefined,
-          newCandle: Bar
-        ): boolean => {
-          if (!lastCandle) return false
-          if (newCandle.time === lastCandle.time) return false
-          if (lastCandle.close === newCandle.open) return false
-
-          return true
-        }
+      subscribeBars: (
+        _symbolInfo,
+        resolution,
+        onRealtimeCallback,
+        listenerGuid,
+        onResetCacheNeededCallback
+      ) => {
+        resetCacheRef.current = onResetCacheNeededCallback
 
         const intervalString = RESOLUTIONS_MAP[resolution]
-        if (!intervalString) {
-          return
+
+        if (!intervalString) return
+
+        const tradingViewKey = `${tokenInfo.metadata.address}:${intervalString}`
+
+        const sendAndStoreCandle = (candle: Bar) => {
+          lastCandles.current.set(tradingViewKey, candle)
+
+          let formattedCandle: Bar = candle
+
+          if (isMarketCapRef.current && tokenInfo.pool.supply) {
+            const supply = tokenInfo.pool.supply
+
+            formattedCandle = {
+              time: candle.time,
+              open: candle.open * supply,
+              high: candle.high * supply,
+              low: candle.low * supply,
+              close: candle.close * supply,
+              volume: candle.volume,
+            }
+          }
+
+          onRealtimeCallback(formattedCandle)
         }
 
         const subscription = subscriptionClient.candle(
@@ -597,29 +374,25 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           intervalString,
           lastCandles.current.get(tradingViewKey),
           (data) => {
-            if ("start" in data) {
-              const newCandle = {
-                ...data,
-                time: data.start * 1000,
+            if (!("start" in data)) return
+
+            let newCandle: Bar = { ...data, time: data.start * 1000 }
+
+            const lastCandle = lastCandles.current.get(tradingViewKey)
+
+            // in case we are updating an older candle, avoids error time violation from lib
+            if (lastCandle && newCandle.time < lastCandle.time) return
+
+            if (lastCandleNeedsCorrection(lastCandle, newCandle)) {
+              newCandle = {
+                ...lastCandle!,
+                close: newCandle.open,
+                high: Math.max(lastCandle!.high, newCandle.open),
+                low: Math.min(lastCandle!.low, newCandle.open),
               }
-
-              const lastCandle = lastCandles.current.get(tradingViewKey)
-
-              // in case we are updating an older candle, avoids error time violation from lib
-              if (lastCandle && newCandle.time < lastCandle.time) return
-
-              if (lastCandleNeedsCorrection(lastCandle, newCandle)) {
-                const correctedLastCandle: Bar = {
-                  ...lastCandle!,
-                  close: newCandle.open,
-                  high: Math.max(lastCandle!.high, newCandle.open),
-                  low: Math.min(lastCandle!.low, newCandle.open),
-                }
-                sendAndStoreCandle(correctedLastCandle, tradingViewKey)
-              }
-
-              sendAndStoreCandle(newCandle, tradingViewKey)
             }
+
+            sendAndStoreCandle(newCandle)
           }
         )
 
@@ -647,25 +420,37 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
 
     const initialOptions: ChartingLibraryWidgetOptions = {
       symbol: tokenInfo.metadata.symbol ?? "",
-      timezone: localStorage.getItem(TIMEZONE_STORAGE_KEY) as Timezone,
+      timezone: (localStorage.getItem(TIMEZONE_STORAGE_KEY) as Timezone | null) ?? "Etc/UTC",
       datafeed,
       interval: (localStorage.getItem("spot-tradingview-chart-resolution") ||
         "1") as ResolutionString,
       container: chartContainerRef.current,
       library_path: "/static/charting_library/",
       locale: "en",
-      autosize: STATIC_OPTIONS.autosize,
+      autosize: true,
+      enabled_features: [
+        "timeframes_toolbar",
+        "seconds_resolution",
+        "two_character_bar_marks_labels",
+      ],
+      disabled_features: [
+        "go_to_date",
+        "header_compare",
+        "header_saveload",
+        "popup_hints",
+        "header_symbol_search",
+        "horz_touch_drag_scroll",
+        "vert_touch_drag_scroll",
+        "main_series_scale_menu",
+        "use_localstorage_for_settings",
+        "symbol_info",
+        "header_quick_search",
+        "symbol_search_hot_key",
+      ],
       theme: theme === "system" ? "dark" : theme === "dark" ? "dark" : "light",
-      //   auto_save_delay: 0.5, // Save chart every 0.5 seconds
       load_last_chart: true,
-      // loading_screen: {
-      //   backgroundColor: themeBgSecondary,
-      // },
       custom_css_url: "/tradingview.css",
       debug: false,
-      //   header_widget_buttons_mode: "adaptive",
-      disabled_features: STATIC_OPTIONS.disabled_features as ChartingLibraryFeatureset[],
-      enabled_features: STATIC_OPTIONS.enabled_features as ChartingLibraryFeatureset[],
       overrides: {
         // https://www.tradingview.com/charting-library-docs/latest/customization/styles/
         "paneProperties.background":
@@ -689,6 +474,8 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     subscriptionClient.subscribeToPool(tokenInfo.metadata.address)
 
     tvWidgetRef.current.onChartReady(() => {
+      if (!isValidTradingViewWidget(tvWidgetRef.current)) return
+
       setIsChartReady(true)
 
       // Restore preserved marks
@@ -707,12 +494,12 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           generateIdFromEvent,
         })
       }
-      tvWidgetRef.current?.activeChart().executeActionById("timeScaleReset")
-      tvWidgetRef.current?.activeChart().zoomOut()
+      tvWidgetRef.current.activeChart().executeActionById("timeScaleReset")
+      tvWidgetRef.current.activeChart().zoomOut()
 
       // Subscribe to resolution changes for instant saving
       tvWidgetRef.current
-        ?.activeChart()
+        .activeChart()
         .onIntervalChanged()
         .subscribe(
           null,
@@ -723,7 +510,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
         )
 
       tvWidgetRef.current
-        ?.activeChart()
+        .activeChart()
         .getTimezoneApi()
         .onTimezoneChanged()
         .subscribe(
@@ -734,63 +521,56 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
           false
         )
 
-      tvWidgetRef.current
-        ?.activeChart()
-        .getPanes()[0]
-        ?.getMainSourcePriceScale()
-        ?.setAutoScale(true)
+      tvWidgetRef.current.activeChart().getPanes()[0]?.getMainSourcePriceScale()?.setAutoScale(true)
 
-      void tvWidgetRef.current?.headerReady().then(() => {
-        const toggleBubblesButton = tvWidgetRef.current?.createButton()
+      void tvWidgetRef.current.headerReady().then(() => {
+        if (!isValidTradingViewWidget(tvWidgetRef.current)) return
 
-        if (toggleBubblesButton) {
-          toggleBubblesButton.setAttribute("title", "Click to toggle bubbles")
-          toggleBubblesButton.textContent = "Hide Bubbles"
+        const toggleBubblesButton = tvWidgetRef.current.createButton()
 
-          toggleBubblesButton.addEventListener("click", function () {
-            if (toggleBubblesButton.textContent === "Show Bubbles") {
-              tvWidgetRef.current?.activeChart().refreshMarks()
-              toggleBubblesButton.setAttribute("title", "Hide Bubbles")
-              toggleBubblesButton.textContent = "Hide Bubbles"
-            } else {
-              tvWidgetRef.current?.activeChart().clearMarks()
-              toggleBubblesButton.setAttribute("title", "Show Bubbles")
-              toggleBubblesButton.textContent = "Show Bubbles"
-            }
-          })
-        }
+        toggleBubblesButton.setAttribute("title", "Click to toggle bubbles")
+        toggleBubblesButton.textContent = "Hide Bubbles"
+
+        toggleBubblesButton.addEventListener("click", function () {
+          if (toggleBubblesButton.textContent === "Show Bubbles") {
+            tvWidgetRef.current?.activeChart().refreshMarks()
+            toggleBubblesButton.setAttribute("title", "Hide Bubbles")
+            toggleBubblesButton.textContent = "Hide Bubbles"
+          } else {
+            tvWidgetRef.current?.activeChart().clearMarks()
+            toggleBubblesButton.setAttribute("title", "Show Bubbles")
+            toggleBubblesButton.textContent = "Show Bubbles"
+          }
+        })
 
         // Market Cap/Price button
-        const mCapButton = tvWidgetRef.current?.createButton()
+        const mCapButton = tvWidgetRef.current.createButton()
 
-        if (mCapButton) {
-          mCapButton.setAttribute("title", "Toggle Market Cap vs Price")
-          mCapButton.classList.add("apply-common-tooltip")
+        mCapButton.setAttribute("title", "Toggle Market Cap vs Price")
+        mCapButton.classList.add("apply-common-tooltip")
 
-          mCapButton.addEventListener("click", () => {
-            const newIsMarketCap = !isMarketCap
-            setIsMarketCap(newIsMarketCap)
-
-            mCapButton.innerHTML = newIsMarketCap
-              ? "<p><span style='color: #7ed676;'>Market Cap</span>/Price</p>"
-              : "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
-          })
-
-          mCapButton.innerHTML = isMarketCap
+        mCapButton.addEventListener("click", () => {
+          const newIsMarketCap = !isMarketCap
+          setIsMarketCap(newIsMarketCap)
+          mCapButton.innerHTML = newIsMarketCap
             ? "<p><span style='color: #7ed676;'>Market Cap</span>/Price</p>"
             : "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
-        }
+        })
+
+        mCapButton.innerHTML = isMarketCapRef.current
+          ? "<p><span style='color: #7ed676;'>Market Cap</span>/Price</p>"
+          : "<p>Market Cap/<span style='color: #7ed676;'>Price</span></p>"
       })
 
-      tvWidgetRef.current?.subscribe("onMarkHover", (markId: string | number) => {
+      tvWidgetRef.current.subscribe("onMarkHover", (markId: string | number) => {
         lineManagerRef.current?.handleMarkHover(markId)
       })
 
-      tvWidgetRef.current?.subscribe("onMarkClick", (markId: string | number) => {
+      tvWidgetRef.current.subscribe("onMarkClick", (markId: string | number) => {
         lineManagerRef.current?.handleMarkClick(markId)
       })
 
-      tvWidgetRef.current?.subscribe("onMarkOut", () => {
+      tvWidgetRef.current.subscribe("onMarkOut", () => {
         lineManagerRef.current?.handleMarkOut()
       })
     })
@@ -808,23 +588,22 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       setIsChartReady(false)
       if (tvWidgetRef.current) {
         tvWidget.remove()
-        // tvWidgetRef.current = null
       }
     }
   }, [
     theme,
     datafeed,
     isDesktop,
-    isMarketCap,
     tokenInfo.pool.supply,
     tokenInfo.metadata.symbol,
     tokenInfo.metadata.address,
     setTimeZone,
     setIsMarketCap,
+    isMarketCap,
   ])
 
   useEffect(() => {
-    if (!isChartReady || !tvWidgetRef.current) return
+    if (!isChartReady || !isValidTradingViewWidget(tvWidgetRef.current)) return
 
     try {
       const activeChart = tvWidgetRef.current.activeChart()
@@ -838,7 +617,7 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
   }, [timeZone, isChartReady])
 
   useEffect(() => {
-    if (!isChartReady || !tvWidgetRef.current) return
+    if (!isChartReady || !isValidTradingViewWidget(tvWidgetRef.current)) return
 
     try {
       tvWidgetRef.current.activeChart().refreshMarks()
@@ -846,6 +625,13 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
       console.error("Error refreshing marks:", error)
     }
   }, [marks, isChartReady])
+
+  useEffect(() => {
+    return () => {
+      cleanupTxMarks()
+      cleanupLimitOrders()
+    }
+  }, [cleanupTxMarks, cleanupLimitOrders, cleanupLimitOrderPreview])
 
   return (
     <div
@@ -856,3 +642,5 @@ export const SpotTradingViewChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) =>
     />
   )
 }
+
+export default TVChart

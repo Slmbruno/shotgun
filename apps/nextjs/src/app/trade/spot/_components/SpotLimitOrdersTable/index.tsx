@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table"
 
+import { useLimitOrdersQuery } from "@shotgun/hooks/execution"
+
 import { Skeleton } from "~/components/ui"
 import {
   Table,
@@ -16,33 +18,44 @@ import {
   TableHeaderRow,
 } from "~/components/ui/Table"
 
-import { TokenMetadata } from "@shotgun/types/execution"
+import { LimitOrder, TokenMetadata } from "@shotgun/types/execution"
+import handleApiResponse from "@shotgun/utils/api"
 import { useAccountStore } from "@shotgun/zustand"
 
+import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import { columns } from "./columns"
-import { LimitOrderRowData } from "./types"
-import {
-  fetchAndSetMissingTokenMetadata,
-  limitOrdersToTableData,
-  useUserPendingLimitOrders,
-} from "./utils"
 
 type Align = "start" | "end" | "center"
 type ColumnMeta = { flex?: number; align?: Align }
 type ColumnWithMeta = { columnDef: { meta?: ColumnMeta } }
+type TokenMetadataResponse = {
+  tokens: Record<
+    string,
+    { name: string; denom: string; image: string; decimals: number; token_address: string }
+  >
+}
+
+export type LimitOrderRowData = LimitOrder & {
+  asset: TokenMetadata | undefined
+  price: string
+}
 
 const SpotLimitOrdersTable = () => {
+  const [tokenMetadataMap, setTokenMetadataMap] = useState<Record<string, TokenMetadata>>({})
+
   const router = useRouter()
   const authToken = useAccountStore((s) => s.authToken)
 
-  const [tokenMetadataMap, setTokenMetadataMap] = useState<Record<string, TokenMetadata>>({})
-
-  const { data, isLoading, isFetching } = useUserPendingLimitOrders()
+  const { data, isLoading, isFetching } = useLimitOrdersQuery(executionApiBaseUrl)
 
   const tableData = useMemo(() => {
     if (!data) return Array(10).fill({}) as LimitOrderRowData[]
 
-    return limitOrdersToTableData(data, tokenMetadataMap)
+    return data.map((order) => ({
+      ...order,
+      asset: tokenMetadataMap[order.token_address],
+      price: order.triggers[0]?.value ?? "",
+    }))
   }, [data, tokenMetadataMap])
 
   // Ref to avoid infinite loop when fetching token metadata
@@ -51,6 +64,55 @@ const SpotLimitOrdersTable = () => {
   // Effect to fetch missing token metadata whenever a new order includes a new token
   useEffect(() => {
     if (!data) return
+
+    async function fetchAndSetMissingTokenMetadata(
+      authToken: string | null,
+      data: LimitOrder[],
+      tokenMetadataRef: React.RefObject<Record<string, TokenMetadata>>,
+      setTokenMetadataMap: React.Dispatch<React.SetStateAction<Record<string, TokenMetadata>>>
+    ) {
+      if (!authToken || !data.length) return
+
+      const tokenAddresses = new Set(data.map((order) => order.token_address))
+
+      const missing = [...tokenAddresses].filter((a) => !tokenMetadataRef.current[a])
+      if (missing.length === 0) return
+
+      const url = new URL(`${solanaApiBaseUrl}/tokens/multiple`)
+      const res = await fetch(url.toString(), {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ tokens: missing }),
+      })
+      const result = await handleApiResponse<TokenMetadataResponse>(res)
+
+      const fetched = Object.entries(result.tokens).map(([address, token]) => ({
+        address,
+        decimals: token.decimals,
+        chain: "solana",
+        name: token.name,
+        denom: token.denom,
+        image: token.image,
+      }))
+
+      if (!fetched.length) return
+
+      const missingRecord = Object.fromEntries(fetched.map((t) => [t.address, t])) as Record<
+        string,
+        TokenMetadata
+      >
+
+      setTokenMetadataMap((prev) => {
+        const trulyMissingNow = Object.keys(missingRecord).filter((a) => !(a in prev))
+        if (trulyMissingNow.length === 0) return prev
+        const merged = { ...prev, ...missingRecord }
+        tokenMetadataRef.current = merged
+        return merged
+      })
+    }
 
     void fetchAndSetMissingTokenMetadata(authToken, data, tokenMetadataMapRef, setTokenMetadataMap)
   }, [data, authToken])

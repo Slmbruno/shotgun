@@ -182,7 +182,9 @@ class SpotSubscriptionClient {
     const roomKey = this.getCandleRoomKey(tokenAddress, intervalString)
     const { intervalSec } = this.getCandleParams(tokenAddress, intervalString)
 
-    if (this.setupCandleBuilder) this.setupCandleBuilder(intervalSec, lastCandle)
+    if (this.setupCandleBuilder) {
+      this.setupCandleBuilder(intervalSec, lastCandle)
+    }
 
     this.subscriptions.set(roomKey, callback)
 
@@ -207,7 +209,6 @@ const WebSocketClientContext = createContext<{
   resume: () => void
   subscribe: (room: Room) => void
   unsubscribe: (room: Room) => void
-  setupCandleBuilder: (intervalSec: number, lastCandle: Bar | undefined) => void
 } | null>(null)
 
 /**
@@ -526,9 +527,8 @@ export const WebSocketClientProvider = ({ children }: { children: React.ReactNod
       unsubscribe,
       pause: handlePause,
       resume: handleResume,
-      setupCandleBuilder,
     }),
-    [isPaused, subscribe, handlePause, handleResume, unsubscribe, setupCandleBuilder]
+    [isPaused, subscribe, handlePause, handleResume, unsubscribe]
   )
 
   return (

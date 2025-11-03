@@ -25,6 +25,11 @@ export enum OrderType {
   SELL = "sell",
 }
 
+export enum LimitOrderType {
+  BUY = "BUY",
+  SELL = "SELL",
+}
+
 export enum OrderStatus {
   PENDING = "PENDING",
   EXECUTED = "EXECUTED",
@@ -83,10 +88,19 @@ export type SwapArgs = {
   preset: TradingPresetSettings
 }
 
+export enum TriggerType {
+  PRICE = "price",
+}
+
+export enum TriggerCondition {
+  GTE = "GTE",
+  LTE = "LTE",
+}
+
 export type Trigger = {
-  type: string
+  type: TriggerType
   value: string
-  condition: string
+  condition: TriggerCondition
 }
 
 export type LimitOrder = {
@@ -94,7 +108,7 @@ export type LimitOrder = {
   wallet_address: string
   token_address: string
   amount: string
-  action: OrderType
+  action: LimitOrderType
   expire_at: number | null
   triggers: Trigger[]
   order_status: OrderStatus

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react"
 import { ChefHat, Eye, EyeOff, Star, UserCircle, Zap } from "lucide-react"
 
+import { useLimitOrdersQuery } from "@shotgun/hooks/execution"
+
 import InstantTradingPanel from "~/app/trade/spot/_components/InstantTradingPanel"
 import MainTab from "~/components/MainTab"
 import { Button } from "~/components/ui"
@@ -12,6 +14,7 @@ import { cn } from "@shotgun/utils"
 import { formatAmount } from "@shotgun/utils/format"
 import { useSettingsStore } from "@shotgun/zustand"
 
+import { executionApiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import useSpotTradingStore from "../useSpotTradingStore"
 import useWebsocketClient from "../WebsocketClient"
@@ -19,7 +22,6 @@ import AllTradesTable, { TradesFilter } from "./AllTradesTable"
 import DevTokensTable from "./DevTokensTable"
 import HoldersTable from "./HoldersTable"
 import SpotLimitOrdersTable from "./SpotLimitOrdersTable"
-import { useUserPendingLimitOrders } from "./SpotLimitOrdersTable/utils"
 import TopTradersTable from "./TopTradersTable"
 import TradesPanelToggle from "./TradesPanelToggle"
 import WebsocketStatusButton from "./WebsocketStatusButton"
@@ -53,7 +55,8 @@ const Tables = ({ token }: Props) => {
   const showInstantTradingPanel = useSettingsStore((s) => s.showInstantTradingPanel)
   const setShowInstantTradingPanel = useSettingsStore((s) => s.actions.setShowInstantTradingPanel)
 
-  const { data, isLoading } = useUserPendingLimitOrders()
+  const { data, isLoading } = useLimitOrdersQuery(executionApiBaseUrl)
+
   const pendingLimitOrders = useMemo(() => (isLoading ? 0 : (data?.length ?? 0)), [data, isLoading])
 
   const filteredTableTabs = useMemo(() => {

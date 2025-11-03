@@ -5,12 +5,12 @@ import Identicon from "~/components/Identicon"
 import { Image } from "~/components/ui"
 import { Badge } from "~/components/ui/Badge"
 
-import { OrderType } from "@shotgun/types/execution"
+import { LimitOrderType } from "@shotgun/types/execution"
 import { SOLANA_DECIMALS } from "@shotgun/types/solana"
 import { formatAmount } from "@shotgun/utils/format"
 
 import CancelSpotOrderButton from "./CancelSpotOrderButton"
-import { LimitOrderRowData } from "./types"
+import { LimitOrderRowData } from "./index"
 
 const columnHelper = createColumnHelper<LimitOrderRowData>()
 
@@ -63,9 +63,9 @@ export const columns = [
     cell: ({ row }) => (
       <Badge
         className="inline-flex font-semibold uppercase"
-        variant={row.original.type === OrderType.BUY ? "positive" : "destructive"}
+        variant={row.original.action === LimitOrderType.BUY ? "positive" : "destructive"}
       >
-        {row.original.type === OrderType.BUY ? "Buy" : "Sell"}
+        {row.original.action === LimitOrderType.BUY ? "Buy" : "Sell"}
       </Badge>
     ),
     meta: { flex: 0.7, align: "end" },
@@ -78,14 +78,14 @@ export const columns = [
       if (!row.original.asset?.decimals) return emptyCell
 
       const decimals =
-        row.original.type === OrderType.BUY ? SOLANA_DECIMALS : row.original.asset.decimals
+        row.original.action === LimitOrderType.BUY ? SOLANA_DECIMALS : row.original.asset.decimals
 
       const parsed = Number(row.original.amount) / 10 ** decimals
 
       return (
         <div>
           {formatAmount(parsed)}{" "}
-          {row.original.type === OrderType.BUY ? "SOL" : row.original.asset.denom}
+          {row.original.action === LimitOrderType.BUY ? "SOL" : row.original.asset.denom}
         </div>
       )
     },

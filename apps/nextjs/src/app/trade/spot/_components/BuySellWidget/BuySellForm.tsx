@@ -6,12 +6,12 @@ import { toast } from "sonner"
 
 import useSendTransactions from "../../_hooks/useSendTransactions"
 import { useCurrencyFormatter, useDebounce, useSolPrice } from "@shotgun/hooks"
-import { useExecuteLimitOrderMutation } from "@shotgun/hooks/execution"
+import { useExecuteLimitOrderMutation, useLimitOrdersQuery } from "@shotgun/hooks/execution"
 import { useSwapSimulation } from "~/app/swap/_hooks/useSwapSimulation"
 
 import Migrating from "~/app/trenches/_components/Migrating"
 import MainTab from "~/components/MainTab"
-import { Button, Input, Separator, Slider } from "~/components/ui"
+import { Button, Input, Separator } from "~/components/ui"
 
 import { OrderType } from "@shotgun/types/execution"
 import { SOLANA_DECIMALS, WSOL_ADDRESS } from "@shotgun/types/solana"
@@ -25,27 +25,29 @@ import { executionApiBaseUrl, solanaApiBaseUrl } from "~/constants"
 import useSpotTradingStore from "../../useSpotTradingStore"
 import { getMarketData } from "../../utils"
 import ClickableInput from "../ClickableInput"
-import { useUserPendingLimitOrders } from "../SpotLimitOrdersTable/utils"
 import useValidateTradeAmount from "../useValidateTradeAmount"
 import { useWalletBalancesStore } from "../useWalletBalancesStore"
 import WalletSelectionDropdown from "../WalletSelectionDropdown"
-import { computeTargetPrice, parseInputValue } from "./utils"
+import LimitMCapForm from "./LimitMCapForm"
+import useBuySellFormStore from "./useBuySellFormStore"
+import { parseInputValue } from "./utils"
 
 export const MIN_SOL_BUY_AMOUNT = 0.0001
 
 const filterTabs = ["Market", "Limit"] as const
-type FilterTab = (typeof filterTabs)[number]
 
 type Props = {
   initialTradeType: OrderType
 }
 
 const BuySellForm = ({ initialTradeType }: Props) => {
+  const filterTab = useBuySellFormStore((s) => s.filterTab)
+  const limitMktCap = useBuySellFormStore((s) => s.limitMktCap)
+  const { setFilterTab } = useBuySellFormStore((s) => s.actions)
   const [outAmount, setOutAmount] = useState("0")
   const [inputValue, setInputValue] = useState("")
   const [isEditing, setIsEditing] = useState(false)
   const [tradeType, setTradeType] = useState(initialTradeType)
-  const [filterTab, setFilterTab] = useState<FilterTab>("Market")
   const [editingBuyValues, setEditingBuyValues] = useState<string[]>([])
   const [debouncedInputValue, isDebouncing] = useDebounce(inputValue, 500)
   const [editingSellValues, setEditingSellValues] = useState<string[]>([])
@@ -69,18 +71,14 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   const { updateInstantTradingAmounts, setTradeMode } = useSettingsStore((s) => s.actions)
 
   const marketData = useMemo(() => getMarketData(tokenInfo?.pool.market), [tokenInfo])
-  const currentMktCap = useMemo(() => tokenInfo?.pool.market_cap ?? 0, [tokenInfo])
-  const [limitMktCap, setLimitMktCap] = useState(Math.floor(currentMktCap).toString())
-  const [limitMktCapPct, setLimitMktCapPct] = useState(
-    initialTradeType === OrderType.BUY ? "-10" : "100"
-  )
+
   const { formatCurrency } = useCurrencyFormatter()
   const { runSimulation } = useSwapSimulation()
   const sendSwapTransactions = useSendTransactions()
   const validateTradeAmount = useValidateTradeAmount()
 
   const solPrice = useSolPrice(solanaApiBaseUrl)
-  const { refetch: refetchUserLimitOrders } = useUserPendingLimitOrders()
+  const { refetch: refetchUserLimitOrders } = useLimitOrdersQuery(executionApiBaseUrl)
   const { mutateAsync: executeLimitOrderMutation } =
     useExecuteLimitOrderMutation(executionApiBaseUrl)
 
@@ -100,7 +98,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   useEffect(() => {
     setTradeType(initialTradeType)
     setInputValue("")
-    setLimitMktCapPct(initialTradeType === OrderType.BUY ? "-10" : "100")
   }, [initialTradeType])
 
   const { inAmountUSD, outSymbol, inAmountToken, inSymbol } = useMemo(() => {
@@ -275,7 +272,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     const promises = res.validArgs.map(async (swapArgs) => {
       const order = await executeLimitOrderMutation({
         swapArgs,
-        targetPrice: computeTargetPrice(tokenInfo, currentMktCap, Number(limitMktCap)),
+        targetPrice: Number(limitMktCap) / tokenInfo.pool.supply,
         startPrice: tokenInfo.pool.price,
         orderType: tradeType,
         tokenDecimals: tokenInfo.metadata.decimals!,
@@ -288,11 +285,11 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       return order
     })
 
-    const orders = await Promise.all(promises)
+    await Promise.all(promises)
 
     await refetchUserLimitOrders()
 
-    return orders.filter((order) => order !== undefined)
+    setFilterTab("Market")
   }, [
     tokenInfo,
     validateTradeAmount,
@@ -301,8 +298,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     isBuy,
     activeWallets,
     refetchUserLimitOrders,
+    setFilterTab,
     executeLimitOrderMutation,
-    currentMktCap,
     limitMktCap,
   ])
 
@@ -313,8 +310,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     const symbol = tokenInfo?.metadata.symbol ?? ""
 
     if (filterTab === "Limit") {
-      const mcNum = Number(limitMktCap || currentMktCap || 0)
-      return `${action} ${symbol} @ ${formatCurrency(Math.max(0, mcNum), { abbreviate: true })} MC`
+      return `${action} ${symbol} @ ${formatCurrency(Math.max(0, Number(limitMktCap)), { abbreviate: true })} MC`
     }
 
     let value = Number(inputValue)
@@ -328,7 +324,6 @@ const BuySellForm = ({ initialTradeType }: Props) => {
     return `${action} ${symbol} · ${formatAmount(value)} SOL`
   }, [
     aggregatedInTokenBalanceInSol,
-    currentMktCap,
     filterTab,
     formatCurrency,
     inputValue,
@@ -650,70 +645,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
           </div>
         </div>
 
-        {filterTab === "Limit" && (
-          <div className="p-3">
-            <Input
-              prefix="MCap"
-              suffix="$"
-              type="number"
-              value={limitMktCap}
-              placeholder={currentMktCap.toString()}
-              onChange={(e) => {
-                const mktCap = Math.floor(Number(e.target.value.replace(/[^0-9.]/g, ""))).toString()
-                setLimitMktCap(mktCap)
-              }}
-            />
-
-            <div className="mt-3 flex items-center gap-2">
-              <span className="text-foreground-tertiary text-xs">{isBuy ? "-1%" : "+1%"}</span>
-
-              <Slider
-                className=""
-                min={isBuy ? 1 : 1}
-                max={isBuy ? 99 : 100}
-                step={1}
-                onValueChange={(e) => {
-                  if (e[0] === undefined) return
-
-                  const pctNum = isBuy ? -Number(e[0]) : Number(e[0])
-                  const mktCapPct = pctNum.toString()
-                  const mktCap = Math.floor(currentMktCap * (1 + pctNum / 100)).toString()
-
-                  setLimitMktCapPct(mktCapPct)
-                  setLimitMktCap(mktCap)
-                }}
-                value={[Math.abs(Number(limitMktCapPct)) || (isBuy ? 10 : 100)]}
-              />
-
-              <span className="text-foreground-tertiary text-xs">{isBuy ? "-99%" : "+100%"}</span>
-
-              <div className="w-[164px]">
-                <Input
-                  type="number"
-                  suffix="%"
-                  value={
-                    Number.isFinite(Number(limitMktCapPct)) ? limitMktCapPct : isBuy ? -10 : 100
-                  }
-                  onChange={(e) => {
-                    const pct = Number(e.target.value)
-                    let mCapPct = e.target.value
-
-                    if (isBuy) {
-                      mCapPct = pct < -99 ? "-99" : pct > -1 ? "-1" : e.target.value
-                    } else {
-                      mCapPct = pct < 1 ? "1" : pct > 100 ? "100" : e.target.value
-                    }
-
-                    const mCap = Math.floor(currentMktCap * (1 + Number(mCapPct) / 100))
-
-                    setLimitMktCapPct(mCapPct)
-                    setLimitMktCap(mCap < 0 ? "0" : mCap.toString())
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
+        {filterTab === "Limit" && <LimitMCapForm />}
 
         <div className="px-3">
           <Button

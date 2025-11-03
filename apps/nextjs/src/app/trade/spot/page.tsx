@@ -16,7 +16,6 @@ import { useCurrencyFormatter } from "@shotgun/hooks"
 import BuySellFormMobile from "./_components/BuySellMobileForm"
 import BuySellWidget from "./_components/BuySellWidget"
 import SpotTradeHeader from "./_components/SpotTradeHeader"
-import { SpotTradingViewChart } from "./_components/SpotTradingViewChart"
 import Tables from "./_components/Tables"
 import TokenInformation from "./_components/TokenInformation"
 import TradesPanel from "./_components/TradesPanel"
@@ -33,6 +32,7 @@ import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 
 import Loading from "~/app/loading"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
+import TVChart from "./TVChart"
 import useSpotTradingStore from "./useSpotTradingStore"
 import { DEFAULT_TOKEN_ADDRESS } from "./utils"
 import useWebsocketClient, { WebSocketClientProvider } from "./WebsocketClient"
@@ -173,7 +173,7 @@ function SpotTradingPageInner() {
                     </Tooltip>
                   </div>
 
-                  {tokenInfo ? <SpotTradingViewChart tokenInfo={tokenInfo} /> : <Loading />}
+                  {tokenInfo ? <TVChart tokenInfo={tokenInfo} /> : <Loading />}
                 </div>
 
                 <div
@@ -246,7 +246,7 @@ function SpotTradingPageInner() {
       <div className="flex h-full min-h-0 flex-1 flex-col">
         {mobileView === "Trades" ? (
           tokenInfo ? (
-            <SpotTradingViewChart tokenInfo={tokenInfo} />
+            <TVChart tokenInfo={tokenInfo} />
           ) : (
             <Loading />
           )

@@ -1,5 +1,3 @@
-import { TokenInfo } from "@shotgun/types/trending"
-
 export function parseInputValue(value: string, maxDecimals?: number): string {
   // Convert commas to dots and only allow numbers and dots
   const sanitizedValue = value.replace(/,/g, ".").replace(/[^0-9.]/g, "")
@@ -28,12 +26,4 @@ export function parseInputValue(value: string, maxDecimals?: number): string {
   }
 
   return result
-}
-
-export const computeTargetPrice = (
-  tokenInfo: TokenInfo,
-  currentMktCap: number,
-  limitMktCap: number
-): number => {
-  return (limitMktCap * tokenInfo.pool.price) / currentMktCap
 }
