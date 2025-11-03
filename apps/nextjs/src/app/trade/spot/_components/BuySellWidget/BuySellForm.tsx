@@ -132,6 +132,8 @@ const BuySellForm = ({ initialTradeType }: Props) => {
   useEffect(() => {
     if (!tokenInfo || !primaryWallet) return
 
+    let interval: NodeJS.Timeout | undefined = undefined
+
     const runSimulationWrapper = async () => {
       if (!debouncedInputValue || isDebouncing) return
 
@@ -150,7 +152,7 @@ const BuySellForm = ({ initialTradeType }: Props) => {
       }
 
       if (Number(amount) === 0) {
-        clearInterval(interval)
+        if (interval) clearInterval(interval)
         return
       }
 
@@ -172,7 +174,9 @@ const BuySellForm = ({ initialTradeType }: Props) => {
         slippage: Number(currentPreset.slippage),
         fromToken: isBuy ? solToken : targetToken,
         toToken: isBuy ? targetToken : solToken,
-        onError: () => clearInterval(interval),
+        onError: () => {
+          if (interval) clearInterval(interval)
+        },
       })
 
       if (!result) return
@@ -182,13 +186,15 @@ const BuySellForm = ({ initialTradeType }: Props) => {
 
     void runSimulationWrapper()
 
-    const interval = setInterval(() => {
+    interval = setInterval(() => {
       if (debouncedInputValue) {
         void runSimulationWrapper()
       }
-    }, 5_000)
+    }, 5000)
 
-    return () => clearInterval(interval)
+    return () => {
+      clearInterval(interval)
+    }
   }, [
     debouncedInputValue,
     primaryWallet,
