@@ -30,6 +30,7 @@ import { subscriptionClient } from "~/app/trade/spot/WebsocketClient"
 import { apiBaseUrl } from "~/constants"
 import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import { RESOLUTIONS_MAP } from "./constants"
+import useAvgLinesOnTVChart from "./useAvgLinesOnTVChart"
 import useLimitOrderPreviewOnTVChart from "./useLimitOrderPreviewOnTVChart"
 import useLimitOrdersOnTVChart from "./useLimitOrdersOnTVChart"
 import useTxMarksOnTVChart from "./useTxMarksOnTVChart"
@@ -94,9 +95,9 @@ const TVChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
   usePaginatedUserTokenTransactions(tokenInfo.metadata.address, timeframe)
 
   const cleanupTxMarks = useTxMarksOnTVChart(tvWidgetRef, isChartReady)
+  const cleanupAvgLines = useAvgLinesOnTVChart(tvWidgetRef, isChartReady)
   const cleanupLimitOrders = useLimitOrdersOnTVChart(tvWidgetRef, isChartReady)
   const cleanupLimitOrderPreview = useLimitOrderPreviewOnTVChart(tvWidgetRef, isChartReady)
-
   const { kols } = useKolsDataQuery(apiBaseUrl)
 
   useEffect(() => {
@@ -629,9 +630,10 @@ const TVChart = ({ tokenInfo }: { tokenInfo: TokenInfo }) => {
   useEffect(() => {
     return () => {
       cleanupTxMarks()
+      cleanupAvgLines()
       cleanupLimitOrders()
     }
-  }, [cleanupTxMarks, cleanupLimitOrders, cleanupLimitOrderPreview])
+  }, [cleanupTxMarks, cleanupLimitOrders, cleanupLimitOrderPreview, cleanupAvgLines])
 
   return (
     <div
