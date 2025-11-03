@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react"
 import {
-  AlertTriangle,
   AlignHorizontalDistributeCenter,
   ArrowLeft,
   ArrowRightLeft,
   ChevronDown,
+  Skull,
   Table,
 } from "lucide-react"
 import { parseAsString, parseAsStringEnum, useQueryState } from "nuqs"
@@ -132,18 +132,20 @@ function SpotTradingPageInner() {
               <Card
                 className="relative flex h-full"
                 onMouseEnter={() => setShowRuggedWarning(false)}
-                onMouseLeave={() => setShowRuggedWarning(true)}
               >
                 {realTimeTokenInfo?.risk.rugged === true && (
                   <div
                     className={cn(
-                      "absolute inset-0 z-50 flex items-center justify-center bg-black/30 backdrop:blur-2xl",
+                      "bg-background/10 absolute inset-0 z-50 flex flex-col items-center justify-center gap-2 backdrop-blur-[2px]",
                       { "-z-10 opacity-0": !showRuggedWarning }
                     )}
                   >
-                    <div className="flex items-center gap-3">
-                      <AlertTriangle className="stroke-alert size-6" />
-                      <p className="text-white">This token has been Rugged</p>
+                    <div className="bg-primary-yellow grid size-7 place-content-center items-center gap-3 rounded">
+                      <Skull className="stroke-background size-4" />
+                    </div>
+                    <div className="text-primary-yellow text-center font-medium">
+                      <p>This token has been rugged.</p>
+                      <p>Proceed with caution!</p>
                     </div>
                   </div>
                 )}
