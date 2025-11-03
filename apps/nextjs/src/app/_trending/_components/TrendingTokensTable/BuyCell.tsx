@@ -6,6 +6,7 @@ import useSendTransactions from "~/app/trade/spot/_hooks/useSendTransactions"
 
 import useValidateTradeAmount from "~/app/trade/spot/_components/useValidateTradeAmount"
 import { Button } from "~/components/ui"
+import { ButtonProps } from "~/components/ui/Button"
 
 import { OrderType } from "@shotgun/types/execution"
 import { CurveStatus } from "@shotgun/types/trending"
@@ -27,7 +28,7 @@ type Props = {
   pageKey: TPageKey
   className?: string
   compact?: boolean
-  size?: "sm" | "lg"
+  size?: ButtonProps["size"]
 }
 
 const BuyCell = React.memo(
@@ -89,17 +90,18 @@ const BuyCell = React.memo(
         onClick={onSubmit}
         disabled={isMigrating}
         className={cn(
-          "group flex w-fit items-center gap-1.5 transition-colors",
+          "group flex w-fit items-center gap-1.5 rounded-sm! transition-colors",
           compact ? "text-background!" : "",
           className
         )}
       >
         {compact ? (
-          <SolanaIcon className="fill-background size-4" />
+          <SolanaIcon className="fill-background size-3 lg:size-4" />
         ) : (
-          <Zap className="fill-background stroke-background size-3 shrink-0 transition-colors" />
+          <Zap className="fill-background stroke-background size-3 shrink-0 transition-colors lg:size-4" />
         )}
-        <p className="text-base font-medium">
+
+        <p className="text-xs font-medium lg:text-base">
           {formatAmount(amount)}
           {!compact && <span> SOL</span>}
         </p>

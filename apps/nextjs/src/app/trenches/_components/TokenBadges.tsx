@@ -30,12 +30,13 @@ export const TokenBadges = ({ data, className }: { data: TrenchData; className?:
   return (
     <div
       onClick={(e) => e.stopPropagation()}
-      className={cn("flex w-full items-center gap-1.5", className)}
+      className={cn("flex w-full items-center gap-1.5 py-0.5 lg:py-0", className)}
     >
       <Tooltip>
         <TooltipTrigger>
           <Badge
             variant="outline"
+            size="sm"
             className={cn(
               "h-5",
               data.top_10_percent > 15 ? "text-primary-red" : "text-primary-green"

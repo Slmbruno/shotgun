@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useMemo } from "react"
+import React, { useMemo } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Banana, Fuel, HandCoins, Settings2, Shield, ShieldOff, Zap } from "lucide-react"
@@ -37,14 +37,10 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
 
   const tabKeys = useMemo(() => Object.keys(tabs), [tabs])
 
-  useEffect(() => {
-    console.log("amount", amount)
-  }, [amount])
-
   return (
-    <div className="flex h-7 items-center rounded-sm border lg:h-9">
+    <div className="flex h-7 items-center rounded-xs border lg:h-9 lg:rounded-sm">
       <div className="flex items-center gap-1 pl-2.5">
-        <Zap size={12} className="stroke-foreground-tertiary fill-foreground-tertiary" />
+        <Zap size={12} className="stroke-foreground-secondary fill-foreground-secondary" />
         <Tooltip>
           <TooltipTrigger asChild>
             <Input
@@ -52,7 +48,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
               className={cn("h-7 w-12 border-none bg-transparent lg:h-8")}
               value={amount}
               placeholder="0.001"
-              inputClassname="px-0! text-end text-xs lg:text-sm"
+              inputClassname="px-0! text-end text-xs text-foreground-secondary lg:text-sm"
               onChange={(e) => setTradingAmount(parseInputValue(e.target.value), amountPresetKey)}
             />
           </TooltipTrigger>
@@ -85,7 +81,7 @@ const TradeBar = React.memo(({ settings, amountPresetKey, trenchType }: Props) =
                     "relative grid size-6 place-content-center rounded-sm text-xs whitespace-nowrap transition lg:size-8 lg:text-sm",
                     activePreset === (key as TPresetKey)
                       ? "text-primary font-semibold"
-                      : "text-foreground-tertiary hover:bg-accent"
+                      : "text-foreground-secondary hover:bg-accent"
                   )}
                 >
                   <p className="relative z-10">{key}</p>

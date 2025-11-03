@@ -12,7 +12,7 @@ export default {
       },
       spacing: {
         header: "52px",
-        "mobile-header": "56px",
+        "mobile-header": "48px",
         container: "1600px",
         sidebar: "240px",
       },

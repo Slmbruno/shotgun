@@ -312,7 +312,7 @@ const Header = () => {
   }
 
   return (
-    <div className="bg-background fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-3 py-3">
+    <div className="bg-background fixed top-0 z-20 mx-auto flex h-[var(--spacing-mobile-header)] w-full items-center justify-between border-b px-3 lg:py-3">
       <div className="flex flex-row items-center gap-2">
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger className="grid place-content-center p-1">
@@ -469,7 +469,7 @@ const Header = () => {
       </div>
 
       <div className="absolute-center text-base">
-        <WalletsDropdown perps />
+        <WalletsDropdown perps chevron={false} />
       </div>
 
       <div className="flex items-center gap-1">

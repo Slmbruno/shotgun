@@ -54,8 +54,9 @@ const WalletsDropdown = ({ trading, perps = false, size = "md", chevron = true }
           <>
             <div className="mr-2 flex items-center gap-1">
               <Wallet
-                size={size === "sm" ? 12 : 16}
-                className={cn("stroke-foreground-tertiary size-3 lg:size-4")}
+                className={cn("stroke-foreground-tertiary size-3 lg:size-4", {
+                  "size-3!": size === "sm",
+                })}
               />
               <p className="text-foreground-tertiary font-medium">{activeWallets.length}</p>
             </div>
@@ -67,7 +68,11 @@ const WalletsDropdown = ({ trading, perps = false, size = "md", chevron = true }
         ) : (
           <>
             <div className="flex items-center gap-1">
-              <Wallet size={size === "sm" ? 12 : 16} className="stroke-foreground-tertiary" />
+              <Wallet
+                className={cn("stroke-foreground-tertiary size-3 lg:size-4", {
+                  "size-3!": size === "sm",
+                })}
+              />
               <p className="text-foreground-tertiary font-medium">{activeWallets.length}</p>
             </div>
 

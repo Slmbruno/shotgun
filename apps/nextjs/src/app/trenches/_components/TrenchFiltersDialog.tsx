@@ -48,6 +48,8 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
   const [min, setMin] = useState(value.min)
   const [max, setMax] = useState(value.max)
 
+  const isDesktop = useIsDesktop()
+
   const handleMinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value
     const numValue = val === "" ? undefined : Number(val)
@@ -67,7 +69,7 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
       <p className="text-foreground-tertiary text-xs">{label}</p>
       <div className="mt-1 flex gap-2">
         <Input
-          inputSize="large"
+          inputSize={isDesktop ? "large" : "medium"}
           placeholder={minPlaceholder}
           className={cn("w-full", min !== null && "border-primary")}
           inputClassname={cn(min !== null ? "text-white" : "")}
@@ -76,7 +78,7 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
           onChange={handleMinChange}
         />
         <Input
-          inputSize="large"
+          inputSize={isDesktop ? "large" : "medium"}
           placeholder={maxPlaceholder}
           className={cn("w-full", max !== null && "border-primary")}
           inputClassname={cn(max !== null ? "text-white" : "")}
@@ -270,7 +272,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           <DialogTitle>Filters</DialogTitle>
         </DialogHeader>
 
-        <div className="flex justify-between border-b pr-4">
+        <div className="flex h-10 items-center justify-between border-b pr-4">
           <MainTab
             role="trench-filters-tab-list"
             activeTab={selectedCurveStatus}
@@ -328,7 +330,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           <Button
             variant="ghost"
             size="sm"
-            className="text-foreground-tertiary hover:text-foreground! gap-2! max-lg:hidden"
+            className="text-foreground gap-2!"
             onClick={() => setCurrentSelectedFilter(TRENCHES_FILTERS_DEFAULT)}
           >
             <RefreshCcw size={12} />
@@ -338,7 +340,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
 
         <Wrapper className="flex-1 overflow-y-auto py-3">
           <div className="flex flex-col gap-4 px-4 pb-3 lg:py-3">
-            <p className="text-foreground">Protocols</p>
+            <p className="text-foreground-secondary">Protocols</p>
             <div className="flex flex-wrap gap-3">
               {marketGroups.map((marketGroup) => {
                 const marketData = getMarketData(marketGroup.markets[0])
@@ -351,7 +353,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                         "border-primary bg-primary/10 text-primary"
                     )}
                     key={marketGroup.label}
-                    size="sm"
+                    size={isDesktop ? "sm" : "xs"}
                     onClick={() => {
                       setCurrentSelectedFilter({
                         ...currentSelectedFilter,
@@ -377,10 +379,10 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
 
           <div className="flex flex-col gap-4 p-4">
             <div className="flex gap-4">
-              <div>
+              <div className="w-full">
                 <p className="text-foreground-tertiary mb-1 text-xs">Include Keyword</p>
                 <Input
-                  inputSize="large"
+                  inputSize={isDesktop ? "large" : "medium"}
                   placeholder="Keyword 1,Keyword 2,..."
                   value={
                     Array.isArray(currentSelectedFilter.include)
@@ -407,10 +409,10 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                 />
               </div>
 
-              <div>
+              <div className="w-full">
                 <p className="text-foreground-tertiary mb-1 text-xs">Exclude Keyword</p>
                 <Input
-                  inputSize="large"
+                  inputSize={isDesktop ? "large" : "medium"}
                   placeholder="Keyword 1,Keyword 2,..."
                   value={
                     Array.isArray(currentSelectedFilter.exclude)
@@ -450,7 +452,15 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
           <Separator />
 
           <div className="mb-2 flex gap-2 px-4 py-3">
-            <Button variant="secondary" size="sm" onClick={() => setFiltersType(FilterType.AUDIT)}>
+            <Button
+              size="sm"
+              variant="filter"
+              className={cn("text-xs", {
+                "border-foreground/50 bg-foreground/10 text-foreground font-bold":
+                  filtersType === FilterType.AUDIT,
+              })}
+              onClick={() => setFiltersType(FilterType.AUDIT)}
+            >
               Audit
               {currentChangedFilters[FilterType.AUDIT] > 0 && (
                 <span className="text-primary"> ({currentChangedFilters[FilterType.AUDIT]})</span>
@@ -458,18 +468,26 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
             </Button>
 
             <Button
-              variant="secondary"
               size="sm"
+              variant="filter"
+              className={cn("text-xs", {
+                "border-foreground/50 bg-foreground/10 text-foreground font-bold":
+                  filtersType === FilterType.METRICS,
+              })}
               onClick={() => setFiltersType(FilterType.METRICS)}
             >
-              Metrics
+              $ Metrics
               {currentChangedFilters[FilterType.METRICS] > 0 && (
-                <span className="text-primary"> ({currentChangedFilters[FilterType.METRICS]})</span>
+                <span className="text-primary">({currentChangedFilters[FilterType.METRICS]})</span>
               )}
             </Button>
             <Button
-              variant="secondary"
               size="sm"
+              variant="filter"
+              className={cn("text-xs", {
+                "border-foreground/50 bg-foreground/10 text-foreground font-bold":
+                  filtersType === FilterType.SOCIALS,
+              })}
               onClick={() => setFiltersType(FilterType.SOCIALS)}
             >
               Socials
@@ -675,15 +693,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
 
         <DialogFooter className="flex justify-end">
           <Button
-            variant="ghost"
-            size="sm"
-            className="text-foreground-tertiary hover:text-foreground! gap-2! lg:hidden"
-            onClick={() => setCurrentSelectedFilter(TRENCHES_FILTERS_DEFAULT)}
-          >
-            <RefreshCcw size={12} />
-            Reset
-          </Button>
-          <Button
+            size={isDesktop ? "default" : "sm"}
             onClick={async () => {
               // Apply filters for each changed trench type
               const promises = Array.from(changedFilters).map((trenchType) =>

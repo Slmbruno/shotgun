@@ -45,7 +45,7 @@ const TokenRowContainer = React.forwardRef<HTMLDivElement, TokenRowContainerProp
             onClick={handleClick}
             onMouseUp={onMouseUp}
             className={cn(
-              "hover:bg-accent bg-card group relative flex w-full cursor-pointer flex-col gap-2 border-b px-4 pt-3 pb-3 transition-colors"
+              "hover:bg-accent bg-card group relative flex w-full cursor-pointer flex-col gap-2 border-b px-3 pt-3 pb-3 transition-colors lg:px-4"
             )}
           >
             {children}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react"
+import React, { useCallback, useEffect, useMemo, useRef } from "react"
 
 import { useCurrencyFormatter } from "@shotgun/hooks"
 import { useGetUserAccountQuery } from "@shotgun/hooks/account"
@@ -14,6 +14,7 @@ import { TPageKey } from "@shotgun/zustand/useSettingsStore"
 
 import { getMarketData } from "~/app/trade/spot/utils"
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 import Migrating from "./Migrating"
 import { SpotAvatar } from "./SpotAvatar"
 import SpotMetadata from "./SpotMetadata"
@@ -27,6 +28,8 @@ export const GRADUATED_COLORS = ["#E2AC4B", "#E1BA86", "#B27520"]
 type TokenType = TrenchData | TopMoverData
 
 const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => {
+  const isDesktop = useIsDesktop()
+
   const marketData = useMemo(() => getMarketData(data.market), [data.market])
 
   return data.curve_percent === 100 && data.curve_status === CurveStatus.GRADUATING ? (
@@ -36,6 +39,7 @@ const TokenBuy = ({ data, pageKey }: { data: TokenType; pageKey: TPageKey }) => 
       <Risk data={data} />
 
       <BuyCell
+        size={isDesktop ? "default" : "xs"}
         pageKey={pageKey}
         trenchType={data.curve_status}
         isMigrating={data.curve_status === CurveStatus.GRADUATING && data.curve_percent === 100}
@@ -73,10 +77,10 @@ const TokenRow = ({
 
   const { data: userData } = useGetUserAccountQuery(apiBaseUrl)
 
-  const containerRef = React.useRef<HTMLDivElement>(null)
-  const prevDataRef = React.useRef<TokenType | null>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const prevDataRef = useRef<TokenType | null>(null)
 
-  const txBatch = React.useCallback((orders: { side: OrderType; count: number }[]) => {
+  const txBatch = useCallback((orders: { side: OrderType; count: number }[]) => {
     const container = containerRef.current
 
     if (!container || !Array.isArray(orders)) return
@@ -166,15 +170,9 @@ const TokenRow = ({
 
       <TokenBadges data={data} className="flex 2xl:hidden" />
 
-      <div className="flex justify-between gap-2">
-        {athMarketCap > 0 && <ATHBar athPercent={athPercent} athMarketCap={athMarketCap} />}
-        <div
-          aria-hidden
-          className="ml-auto hidden w-[132px] shrink-0 lg:group-hover:block 2xl:flex"
-        />
+      {athMarketCap > 0 && <ATHBar athPercent={athPercent} athMarketCap={athMarketCap} />}
 
-        <TokenBuy data={data} pageKey={pageKey} />
-      </div>
+      <TokenBuy data={data} pageKey={pageKey} />
     </TokenRowContainer>
   )
 }

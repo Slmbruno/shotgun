@@ -205,18 +205,9 @@ export const SpotAvatar = ({
             backgroundColor: backgroundColor,
           }}
           className="absolute-center border-background rounded-full border-2"
-        >
-          {/* <Image
-              alt=""
-              src="/Shotgun.Fun_Logomark_40x40.svg"
-              className="absolute-center border-background size-[58px] shrink-0 rounded-full border"
-              style={{
-                width: size - 4,
-                height: size - 4,
-              }}
-            /> */}
-        </div>
+        />
       )}
+
       {createPortal(
         isHovered && hoverPosition && image ? (
           <div

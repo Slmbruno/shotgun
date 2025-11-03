@@ -11,7 +11,7 @@ const TrenchesPage = () => {
     <TrenchesWebSocketClientProvider>
       <div className="mx-auto flex min-w-0 flex-1 flex-col lg:gap-4 lg:p-6">
         <div className="flex items-center justify-between p-3 lg:p-0">
-          <p className="text-xl font-semibold">Trenches</p>
+          <p className="text-base font-semibold lg:text-xl">Trenches</p>
 
           <div className="flex items-center gap-4">
             <BlacklistDialog />

@@ -70,11 +70,11 @@ const Trench = ({ title, pageKey, trenchType }: Props) => {
       onHoverResume={resume}
       data={data}
       isLoading={isLoading}
-      estimateSize={(isLarge: boolean) => (isLarge ? 105 : 143)}
+      estimateSize={(isLarge: boolean) => (isLarge ? 97 : 139)}
       getKey={(t) => t.token_address}
       renderRow={(t) => <TokenRow key={t.token_address} data={t} pageKey={pageKey} />}
       renderHeaderRight={() => (
-        <div className="flex w-full justify-between lg:w-auto lg:items-center lg:gap-2">
+        <div className="flex w-auto items-center gap-2">
           <TradeBar amountPresetKey={pageKey} trenchType={trenchType} />
           <TrenchFiltersDialog trenchType={trenchType} />
         </div>
