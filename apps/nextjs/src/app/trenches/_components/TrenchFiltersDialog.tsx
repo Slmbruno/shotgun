@@ -26,7 +26,7 @@ interface MinMaxInputProps {
   value?: {
     min: number | null
     max: number | null
-  }
+  } | null
   minPlaceholder?: string
   maxPlaceholder?: string
   filterKey: keyof TrenchFilters
@@ -45,8 +45,8 @@ const MinMaxInput: React.FC<MinMaxInputProps> = ({
   filterKey,
   currentFilter,
 }) => {
-  const [min, setMin] = useState(value.min)
-  const [max, setMax] = useState(value.max)
+  const [min, setMin] = useState(value?.min ?? null)
+  const [max, setMax] = useState(value?.max ?? null)
 
   const isDesktop = useIsDesktop()
 
@@ -604,6 +604,7 @@ const TrenchFiltersDialog = ({ trenchType }: Props) => {
                   currentFilter={currentSelectedFilter}
                   onChange={setCurrentSelectedFilter}
                 />
+
                 <MinMaxInput
                   label="Global Fees Paid (SOL)"
                   value={currentSelectedFilter.globalFeesSol}
