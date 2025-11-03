@@ -26,7 +26,7 @@ const SortDrawer = () => {
         <ArrowDownUp size={16} />
       </DrawerTrigger>
 
-      <DrawerContent className="h-[75dvh]">
+      <DrawerContent>
         <DrawerHeader>
           <ArrowDownUp size={16} className="stroke-foreground-tertiary" />
           <DrawerTitle>Sort by</DrawerTitle>

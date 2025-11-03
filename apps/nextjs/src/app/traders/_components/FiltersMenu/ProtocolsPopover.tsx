@@ -43,7 +43,7 @@ const ProtocolsPopover = () => {
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="end">
+      <PopoverContent align="end" onOpenAutoFocus={(e) => e.preventDefault()}>
         {envEnabledProtocols.map((entry) => (
           <ProtocolItem key={entry} entry={entry} />
         ))}

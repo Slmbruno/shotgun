@@ -169,7 +169,7 @@ const PolarChart = ({ traderAddress, protocol }: Props) => {
   }
 
   return (
-    <div className="absolute bottom-0 left-1/2 mx-auto grid size-[300px] -translate-x-1/2 place-content-center">
+    <div className="bottom-0 left-1/2 mx-auto grid size-[300px] place-content-center lg:absolute lg:-translate-x-1/2">
       {generalStatsQuery.isLoading ? (
         <Loader contained />
       ) : (

@@ -94,10 +94,10 @@ const PerpsTraders = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between border-b p-3 lg:p-0">
-        <p className="p-2 text-base font-medium">Top Traders</p>
+      <div className="flex h-[52px] items-center justify-between border-b p-3 lg:p-0">
+        <p className="text-base font-medium">Top Traders</p>
 
-        <div className="flex gap-2">
+        <div className="flex">
           <InsightsDrawer />
 
           <FeatureEnabled featureFlag="QA_TESTING">
@@ -116,7 +116,7 @@ const PerpsTraders = () => {
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col overflow-auto">
+      <div className="flex min-h-0 flex-1 flex-col overflow-auto p-2">
         <PerpsTable query={perpsQuery} />
       </div>
     </div>

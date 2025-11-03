@@ -12,6 +12,7 @@ import { ActivityFeed } from "../../../_components"
 import RecentFillsTable from "~/app/trade/perps/_components/RecentFillsTable"
 import Loader from "~/components/Loader"
 import MainTab from "~/components/MainTab"
+import { TableWrapper } from "~/components/ui/Table"
 
 import { SortDir } from "@shotgun/types"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
@@ -99,7 +100,11 @@ const PerpTraderTabs = ({ className = "" }: { className?: string }) => {
       case "Open Trades":
         return <OpenTradesTable address={address} protocol={protocol} />
       case "Recent Fills":
-        return <RecentFillsTable data={hyperliquidData?.fills ?? []} />
+        return (
+          <TableWrapper>
+            <RecentFillsTable data={hyperliquidData?.fills ?? []} />
+          </TableWrapper>
+        )
       case "Closed Trades":
         return <ClosedTradesTable address={address} protocol={protocol} />
       case "Activity Feed":
@@ -115,10 +120,10 @@ const PerpTraderTabs = ({ className = "" }: { className?: string }) => {
 
   return (
     <div className={cn("flex min-h-0 flex-1 flex-col", className)}>
-      <div className="mb-3 hidden items-center justify-between lg:flex">
+      <div className="items-center justify-between lg:flex">
         <MainTab
           role="perps-trader-tabs"
-          className="scrollbar-hide w-full overflow-scroll lg:w-fit"
+          className="scrollbar-hide w-full overflow-scroll border-b lg:w-fit lg:overflow-hidden lg:border-b-0"
           activeTab={tab}
           onChange={(tab) => void setParams({ tab })}
           onClick={() => void setParams({ page: 0, pageSize: 20 })}
@@ -132,8 +137,7 @@ const PerpTraderTabs = ({ className = "" }: { className?: string }) => {
             }))}
         />
       </div>
-
-      {renderSelectedTab()}
+      <div className="flex min-h-0 flex-1 p-2 lg:p-0">{renderSelectedTab()}</div>
     </div>
   )
 }

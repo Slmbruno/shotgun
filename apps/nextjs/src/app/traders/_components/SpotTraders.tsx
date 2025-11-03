@@ -86,7 +86,7 @@ const SpotTradersPage = () => {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between border-b p-3 lg:p-0">
+      <div className="flex h-[52px] items-center justify-between border-b p-3 lg:p-0">
         <p className="text-base font-medium">Top Traders</p>
 
         <div className="flex">
@@ -101,7 +101,7 @@ const SpotTradersPage = () => {
               <ArrowDownUp size={16} />
             </DrawerTrigger>
 
-            <DrawerContent className="h-[75dvh]">
+            <DrawerContent>
               <DrawerHeader>
                 <ArrowDownUp size={16} className="stroke-foreground-tertiary" />
                 <DrawerTitle>Sort by</DrawerTitle>

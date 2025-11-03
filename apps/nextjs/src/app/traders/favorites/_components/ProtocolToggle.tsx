@@ -10,6 +10,7 @@ import { PERPS_PROTOCOLS } from "@shotgun/constants/protocols"
 import { PerpsProtocolKeys } from "@shotgun/types/protocols"
 
 import { apiBaseUrl } from "~/constants"
+import { useIsDesktop } from "~/context/ScreenWidthProvider"
 
 const ProtocolToggle = () => {
   const { address, protocol } = useParams<{ address: string; protocol: PerpsProtocolKeys }>()
@@ -17,6 +18,7 @@ const ProtocolToggle = () => {
   const { data: availableProtocols } = useSearchByTraderWalletProtocolQuery(apiBaseUrl, { address })
 
   const router = useRouter()
+  const isDesktop = useIsDesktop()
 
   if (!availableProtocols || availableProtocols.length === 0) return null
 
@@ -49,6 +51,7 @@ const ProtocolToggle = () => {
       activeTab={protocol}
       onChange={(protocol) => router.push(`/traders/perps/${address}/${protocol}`)}
       buttonClassName="flex-1"
+      showLabels={isDesktop}
       tabs={[
         ...availableProtocols.map((tab) => ({
           label: PERPS_PROTOCOLS[tab.protocol].name,

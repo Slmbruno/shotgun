@@ -18,6 +18,7 @@ interface Props<T> {
   activeTab: T
   onChange: (tab: T) => void
   role?: string
+  showLabels?: boolean
   size?: "sm" | "md" | "lg"
   className?: string
   buttonClassName?: string
@@ -33,6 +34,7 @@ const TabSwitch = <T extends string>({
   buttonClassName = "",
   size = "md",
   role = "switch",
+  showLabels = true,
   variant,
 }: Props<T>) => {
   return (
@@ -87,7 +89,7 @@ const TabSwitch = <T extends string>({
               />
             ) : null}
 
-            <p>{tab.label}</p>
+            {showLabels && <p>{tab.label}</p>}
           </div>
 
           {activeTab === tab.value && (

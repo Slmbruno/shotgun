@@ -15,7 +15,7 @@ const PerpTraderOverview = ({ className = "" }: { className?: string }) => {
   const { address, protocol } = useParams<{ address: string; protocol: PerpsProtocolKeys }>()
 
   return (
-    <div className={cn("mb-5 grid w-full grid-cols-1 gap-4 lg:grid-cols-3", className)}>
+    <div className={cn("grid w-full grid-cols-1 gap-3 lg:grid-cols-3", className)}>
       <PerpTraderStats address={address} protocol={protocol} />
 
       {protocol === PerpsProtocolKeys.HYPERLIQUID ? (

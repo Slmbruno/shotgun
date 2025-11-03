@@ -42,10 +42,12 @@ interface Props {
 
 const getClassName = (id: string) =>
   cn({
-    "flex-[1.5]": id === "Asset" || id === "Type" || id === "Share",
+    "flex-[2]": id === "Asset",
+    "flex-[1.5]": id === "Type" || id === "Share",
     "flex-[3]": id !== "Asset" && id !== "Type" && id !== "Share",
     ["justify-end"]: id === "actions" || id === "Fills",
   })
+
 const OpenTradesTable = ({ address, protocol }: Props) => {
   const router = useRouter()
   const isDesktop = useIsDesktop()
