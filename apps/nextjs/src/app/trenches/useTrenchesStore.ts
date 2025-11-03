@@ -217,7 +217,7 @@ export type TrenchFilters = {
   liquidityUsd: MinMaxFilter
   volumeUsd: MinMaxFilter
   marketCapUsd: MinMaxFilter
-  globalFeesSol: MinMaxFilter
+  globalFeesSol: MinMaxFilter | null
   txns: MinMaxFilter
   buys: MinMaxFilter
   sells: MinMaxFilter

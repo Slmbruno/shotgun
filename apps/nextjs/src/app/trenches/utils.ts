@@ -80,12 +80,14 @@ export function isFilterValid(
   if (filters.marketCapUsd.min !== null && item.market_cap < filters.marketCapUsd.min) return false
   if (filters.marketCapUsd.max !== null && item.market_cap > filters.marketCapUsd.max) return false
   if (
-    filters.globalFeesSol.min !== null &&
+    filters.globalFeesSol?.min !== null &&
+    filters.globalFeesSol?.min !== undefined &&
     item.global_fees.t + item.global_fees.p < filters.globalFeesSol.min
   )
     return false
   if (
-    filters.globalFeesSol.max !== null &&
+    filters.globalFeesSol?.max !== null &&
+    filters.globalFeesSol?.max !== undefined &&
     item.global_fees.t + item.global_fees.p > filters.globalFeesSol.max
   )
     return false
