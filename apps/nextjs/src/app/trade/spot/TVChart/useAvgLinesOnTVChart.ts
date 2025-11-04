@@ -10,8 +10,6 @@ import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 import useSpotTradingStore from "../useSpotTradingStore"
 import { isValidTradingViewWidget } from "./utils"
 
-const FAR_RIGHT_TIME = 0x9184e729fff // 9_999_999_999_999 (ms)
-
 const useAvgLinesOnTVChart = (
   tvWidgetRef: { current: IChartingLibraryWidget | null },
   isChartReady: boolean
@@ -79,7 +77,9 @@ const useAvgLinesOnTVChart = (
         const color = "#8ed1af"
 
         const avgCostBasisLine = tvWidgetRef.current.activeChart().createShape(
-          { price: avgCostBasis, time: FAR_RIGHT_TIME },
+          // TODO: update tv lib
+          // @ts-expect-error time is not used
+          { price: avgCostBasis },
           {
             zOrder: "top",
             disableSave: true,
@@ -107,7 +107,8 @@ const useAvgLinesOnTVChart = (
         const color = "#F4944A"
 
         const avgExitPriceLine = tvWidgetRef.current.activeChart().createShape(
-          { price: avgExitPrice, time: FAR_RIGHT_TIME },
+          // @ts-expect-error time is not used
+          { price: avgExitPrice },
           {
             zOrder: "top",
             disableSave: true,

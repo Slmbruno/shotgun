@@ -13,8 +13,6 @@ import useSettingsStore from "@shotgun/zustand/useSettingsStore"
 import useSpotTradingStore from "../useSpotTradingStore"
 import { isValidTradingViewWidget } from "./utils"
 
-const FAR_RIGHT_TIME = 0x9184e729fff // 9_999_999_999_999 (ms)
-
 function useLimitOrderPreviewOnTVChart(
   chartRef: { current: IChartingLibraryWidget | null },
   isChartReady: boolean
@@ -41,15 +39,21 @@ function useLimitOrderPreviewOnTVChart(
 
   const ensureLine = useCallback(
     (price: number): ILineDataSourceApi | null => {
+      if (!isValidTradingViewWidget(chartRef.current)) return null
+
       const existingShape = getShapeApi()
 
       if (existingShape) {
-        existingShape.setPoints([{ price, time: FAR_RIGHT_TIME }])
+        existingShape.setPoints([
+          // @ts-expect-error time is not used
+          { price },
+        ])
         return existingShape
       }
 
-      const id = chartRef.current!.activeChart().createShape(
-        { price, time: FAR_RIGHT_TIME },
+      const id = chartRef.current.activeChart().createShape(
+        // @ts-expect-error time is not used
+        { price },
         {
           disableSave: true,
           shape: "horizontal_line",
@@ -71,7 +75,7 @@ function useLimitOrderPreviewOnTVChart(
       if (!id) return null
 
       shapeIdRef.current = id
-      return chartRef.current!.activeChart().getShapeById(id)
+      return chartRef.current.activeChart().getShapeById(id)
     },
     [chartRef, getShapeApi]
   )

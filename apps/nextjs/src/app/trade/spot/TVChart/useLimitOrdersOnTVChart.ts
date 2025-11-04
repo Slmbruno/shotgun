@@ -89,10 +89,23 @@ const useLimitOrdersOnTVChart = (
             }
           )
 
+          const chart = tvWidgetRef.current.activeChart()
+          const resolution = chart.resolution()
+          const vr = chart.getVisibleRange()
+
+          // Snap to bar open for the current resolution
+          function alignToResolution(tsSec: number, res: string): number {
+            if (res === "D" || res === "1D") return Math.floor(tsSec / 86400) * 86400
+            if (res === "W" || res === "1W") return Math.floor(tsSec / (7 * 86400)) * 7 * 86400
+            const minutes = parseInt(res, 10) || 1
+            return Math.floor(tsSec / (minutes * 60)) * minutes * 60
+          }
+          const alignedSec = alignToResolution(vr.to, resolution)
+
           // TODO: check time
           const cancelButton = tvWidgetRef.current
             .activeChart()
-            .createMultipointShape([{ time: 0x9184e729fff, price: triggerMarketCap }], {
+            .createMultipointShape([{ time: alignedSec, price: triggerMarketCap }], {
               disableSave: true,
               shape: "text",
               lock: true,
