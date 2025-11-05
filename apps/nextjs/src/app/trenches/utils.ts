@@ -79,18 +79,18 @@ export function isFilterValid(
   if (filters.volumeUsd.max !== null && item.volume > filters.volumeUsd.max) return false
   if (filters.marketCapUsd.min !== null && item.market_cap < filters.marketCapUsd.min) return false
   if (filters.marketCapUsd.max !== null && item.market_cap > filters.marketCapUsd.max) return false
-  if (
-    filters.globalFeesSol?.min !== null &&
-    filters.globalFeesSol?.min !== undefined &&
-    item.global_fees.t + item.global_fees.p < filters.globalFeesSol.min
-  )
-    return false
-  if (
-    filters.globalFeesSol?.max !== null &&
-    filters.globalFeesSol?.max !== undefined &&
-    item.global_fees.t + item.global_fees.p > filters.globalFeesSol.max
-  )
-    return false
+  if (filters.globalFeesSol) {
+    if (
+      filters.globalFeesSol.min !== null &&
+      item.global_fees.t + item.global_fees.p < filters.globalFeesSol.min
+    )
+      return false
+    if (
+      filters.globalFeesSol.max !== null &&
+      item.global_fees.t + item.global_fees.p > filters.globalFeesSol.max
+    )
+      return false
+  }
   if (filters.txns.min !== null && item.txns < filters.txns.min) return false
   if (filters.txns.max !== null && item.txns > filters.txns.max) return false
   if (filters.buys.min !== null && item.buys < filters.buys.min) return false
