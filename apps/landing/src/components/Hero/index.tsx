@@ -78,6 +78,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
       <main className="relative m-auto flex w-full max-w-6xl flex-col gap-5 px-10 text-center md:gap-7 md:text-left lg:gap-8">
         {/* <h1 className="via-primary font-funnel mx-auto max-w-[90vw] bg-linear-[90deg,var(--background)_0%,var(--primary)_15%,var(--primary)_85%,var(--background)_100%] bg-clip-text text-[10vw] leading-none font-semibold whitespace-nowrap text-transparent lg:text-[10vw]"> */}
 
+
         <div className="from-primary/20 animate-border shadow-primary/10 mx-auto mb-8 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg md:mx-0">
           <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 text-xs font-medium md:text-lg">
             Built for insiders. Unlocked for you. <Sparkles className="stroke-primary size-4" />
