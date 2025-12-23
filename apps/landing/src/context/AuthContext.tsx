@@ -9,7 +9,6 @@ import React, {
   useState,
 } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useIdentityToken, useLogin, usePrivy } from "@privy-io/react-auth"
 import * as auth0 from "auth0-js"
 import { toast } from "sonner"
 
@@ -48,7 +47,7 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [authToken, setAuthToken] = useState<string | null>(null)
 
@@ -56,37 +55,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const router = useRouter()
 
-  const { identityToken } = useIdentityToken()
-  const { authenticated, getAccessToken, logout: logoutPrivy } = usePrivy()
-
-  const { login: loginPrivy } = useLogin({
-    onComplete: ({ wasAlreadyAuthenticated }) => {
-      getAccessToken()
-        .then(async (token) => {
-          const response = await fetch(
-            `${env.NEXT_PUBLIC_API_URL}/auth0/wallet?access_token=${token}&id_token=${identityToken}`,
-            {
-              method: "GET",
-            }
-          )
-          const data = (await response.json()) as { access_token: string; h: string; t: number }
-
-          const newAccessToken = data.access_token
-          setAuthToken(newAccessToken)
-          localStorage.setItem("authToken", newAccessToken)
-
-          if (!wasAlreadyAuthenticated) {
-            router.push(`${env.NEXT_PUBLIC_APP_URL}?access_token=${newAccessToken}`)
-          }
-        })
-        .catch(() => {
-          toast.error("Unexpected error during login, please try again.")
-        })
-    },
-    onError: () => {
-      toast.error("Login failed, please try again.")
-    },
-  })
+  // Mock Privy login function - no-op for UI-only mode
+  const loginPrivy = useCallback(() => {
+    console.log("Login functionality disabled in UI-only mode")
+  }, [])
 
   const webAuth = new auth0.WebAuth({
     responseType: "code",
@@ -112,10 +84,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setIsAuthenticated(false)
     localStorage.removeItem("authToken")
 
-    await logoutPrivy()
-
     router.push(env.NEXT_PUBLIC_LANDING_URL)
-  }, [logoutPrivy, router])
+  }, [router])
 
   const login = (connection?: string) => {
     const width = 500
@@ -159,7 +129,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         const logoutParam = searchParams.get("logout")
 
         if (logoutParam) {
-          await logoutPrivy()
           setAuthToken(null)
           setIsAuthenticated(false)
           localStorage.removeItem("authToken")
@@ -174,7 +143,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     void appSyncedLogout()
-  }, [searchParams, authenticated, logoutPrivy])
+  }, [searchParams])
 
   useEffect(() => {
     if (typeof window === "undefined") return

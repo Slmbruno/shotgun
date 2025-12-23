@@ -80,7 +80,7 @@ const Hero = ({ referralCode }: { referralCode?: string }) => {
 
 
         <div className="from-primary/20 animate-border shadow-primary/10 mx-auto mb-8 w-fit rounded-full bg-gradient-to-r to-transparent p-px shadow-[0_0_10px_0_rgba(var(--primary),_0.5)] backdrop-blur-lg md:mx-0">
-          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 text-xs font-medium md:text-lg">
+          <div className="text-muted-foreground flex w-fit items-center gap-2 rounded-full bg-[#171717] px-8 py-2 text-xs font-regular md:text-lg">
             Built for insiders. Unlocked for you. <Sparkles className="stroke-primary size-4" />
           </div>
         </div>

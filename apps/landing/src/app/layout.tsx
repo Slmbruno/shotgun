@@ -8,7 +8,6 @@ import { TooltipProvider } from "~/components/ui/Tooltip"
 import { SOCIAL_LINKS } from "@shotgun/constants/socials"
 
 import { AuthProvider } from "~/context/AuthContext"
-import PrivyClientProvider from "~/context/PrivyClientProvider"
 import TanstackQueryClientProvider from "../context/TanstackQueryClientProvider"
 import { ScreenWidthProvider } from "../context/useScreenWidthProvider"
 
@@ -110,15 +109,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${funnelDisplay.variable} antialiased`}
       >
-        <PrivyClientProvider>
-          <TanstackQueryClientProvider>
-            <TooltipProvider delayDuration={0}>
-              <ScreenWidthProvider>
-                <AuthProvider>{children}</AuthProvider>
-              </ScreenWidthProvider>
-            </TooltipProvider>
-          </TanstackQueryClientProvider>
-        </PrivyClientProvider>
+        <TanstackQueryClientProvider>
+          <TooltipProvider delayDuration={0}>
+            <ScreenWidthProvider>
+              <AuthProvider>{children}</AuthProvider>
+            </ScreenWidthProvider>
+          </TooltipProvider>
+        </TanstackQueryClientProvider>
       </body>
     </html>
   )

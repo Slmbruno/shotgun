@@ -15,7 +15,7 @@ const clientSchema = z.object({
   NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
   NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
   NEXT_PUBLIC_AUTH0_AUDIENCE: z.string().url(),
-  NEXT_PUBLIC_PRIVY_APP_ID: z.string(),
+  NEXT_PUBLIC_PRIVY_APP_ID: z.string().optional(),
 })
 
 const SERVER_VARS = {
