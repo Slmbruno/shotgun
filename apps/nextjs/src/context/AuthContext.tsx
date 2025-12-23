@@ -2,10 +2,8 @@
 
 import React, { createContext, ReactNode, useContext, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useIdentityToken, useLogin, usePrivy } from "@privy-io/react-auth"
 import { useQueryClient } from "@tanstack/react-query"
 import * as auth0 from "auth0-js"
-import { toast } from "sonner"
 
 import { UserProfile } from "@shotgun/types/account"
 import { useAccountStore } from "@shotgun/zustand"
@@ -61,7 +59,6 @@ interface AuthContextType {
   isLoggingOut: boolean
   login: (connection?: string) => void
   logout: () => Promise<void>
-  loginPrivy: () => void
   webAuth: auth0.WebAuth
 }
 
@@ -82,34 +79,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const { resetAccountStore } = useAccountStore((s) => s.actions)
   const router = useRouter()
 
-  const { identityToken } = useIdentityToken()
-  const { getAccessToken, logout: logoutPrivy } = usePrivy()
-
   const { setProfile, setAuthToken } = useAccountStore((s) => s.actions)
 
   const queryClient = useQueryClient()
-
-  const { login: loginPrivy } = useLogin({
-    onComplete: () => {
-      getAccessToken()
-        .then(async (token) => {
-          const response = await fetch(
-            `${env.NEXT_PUBLIC_API_URL}/auth0/wallet?access_token=${token}&id_token=${identityToken}`,
-            { method: "GET" }
-          )
-
-          const data = (await response.json()) as { access_token: string; h: string; t: number }
-
-          setAuthToken(data.access_token)
-        })
-        .catch(() => {
-          toast.error("Unexpected error during login, please try again.")
-        })
-    },
-    onError: () => {
-      toast.error("Login failed, please try again.")
-    },
-  })
 
   const webAuth = new auth0.WebAuth({
     responseType: "code",
@@ -234,8 +206,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setIsAuthenticated(false)
     setIsAuthenticating(false)
 
-    await logoutPrivy()
-
     queryClient.clear()
 
     if (env.NEXT_PUBLIC_DEV_ENV !== "true" && env.NEXT_PUBLIC_QA_TESTING !== "true") {
@@ -254,7 +224,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         webAuth,
         login,
         logout,
-        loginPrivy,
       }}
     >
       {children}

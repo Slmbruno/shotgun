@@ -28,12 +28,6 @@ const nextConfig: NextConfig = {
       use: ["@svgr/webpack"],
     })
 
-    // Add Solana dependencies to webpack externals for Privy
-    config.externals = config.externals || {}
-    config.externals["@solana/web3.js"] = "commonjs @solana/web3.js"
-    config.externals["@solana/spl-token"] = "commonjs @solana/spl-token"
-    config.externals["@solana/kit"] = "commonjs @solana/kit"
-
     return config
   },
 }

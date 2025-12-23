@@ -30,7 +30,6 @@ const clientSchema = z.object({
   NEXT_PUBLIC_QA_TESTING: z.string().optional(),
   NEXT_PUBLIC_DISABLED_PAGE: z.string().optional(),
   NEXT_PUBLIC_SOLANA_RPC_URL: z.string(),
-  NEXT_PUBLIC_PRIVY_APP_ID: z.string(),
 })
 
 const SERVER_VARS = {
@@ -62,7 +61,6 @@ const CLIENT_VARS = {
   NEXT_PUBLIC_ENABLED_PROTOCOLS: process.env.NEXT_PUBLIC_ENABLED_PROTOCOLS,
   NEXT_PUBLIC_FUN_KEY: process.env.NEXT_PUBLIC_FUN_KEY,
   NEXT_PUBLIC_SOLANA_RPC_URL: process.env.NEXT_PUBLIC_SOLANA_RPC_URL,
-  NEXT_PUBLIC_PRIVY_APP_ID: process.env.NEXT_PUBLIC_PRIVY_APP_ID,
 }
 
 // Shared environment variables

@@ -22,7 +22,6 @@ import { AblyClientProvider } from "~/context/AblyClientProvider"
 import { AblyConnectionMonitor } from "~/context/AblyConnectionMonitor"
 import { AuthProvider } from "~/context/AuthContext"
 import { CountdownTimerProvider } from "~/context/CountdownTimerContext"
-import PrivyClientProvider from "~/context/PrivyClientProvider"
 import { ScreenWidthProvider } from "~/context/ScreenWidthProvider"
 import TanstackQueryClientProvider from "~/context/TanstackQueryClientProvider"
 import ToasterProvider from "~/context/ToasterProvider"
@@ -136,38 +135,36 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           <TanstackQueryClientProvider>
             <Analytics />
-            <PrivyClientProvider>
-              <AblyClientProvider>
-                <AblyConnectionMonitor />
-                <WalletDataProvider>
-                  <SettingsInitializer>
-                    <WebsocketProviders>
-                      <HyperliquidSubscriptions />
-                      <Suspense //TODO: CHECK
-                        fallback={
-                          <div className="grid h-screen w-screen place-content-center">
-                            <Loader contained />
-                          </div>
-                        }
-                      >
-                        <ScreenWidthProvider>
-                          <CountdownTimerProvider>
-                            <TxClientProvider>
-                              <AuthProvider>
-                                <TooltipProvider delayDuration={0}>
-                                  <Layout>{children}</Layout>
-                                </TooltipProvider>
-                                <ToasterProvider />
-                              </AuthProvider>
-                            </TxClientProvider>
-                          </CountdownTimerProvider>
-                        </ScreenWidthProvider>
-                      </Suspense>
-                    </WebsocketProviders>
-                  </SettingsInitializer>
-                </WalletDataProvider>
-              </AblyClientProvider>
-            </PrivyClientProvider>
+            <AblyClientProvider>
+              <AblyConnectionMonitor />
+              <WalletDataProvider>
+                <SettingsInitializer>
+                  <WebsocketProviders>
+                    <HyperliquidSubscriptions />
+                    <Suspense //TODO: CHECK
+                      fallback={
+                        <div className="grid h-screen w-screen place-content-center">
+                          <Loader contained />
+                        </div>
+                      }
+                    >
+                      <ScreenWidthProvider>
+                        <CountdownTimerProvider>
+                          <TxClientProvider>
+                            <AuthProvider>
+                              <TooltipProvider delayDuration={0}>
+                                <Layout>{children}</Layout>
+                              </TooltipProvider>
+                              <ToasterProvider />
+                            </AuthProvider>
+                          </TxClientProvider>
+                        </CountdownTimerProvider>
+                      </ScreenWidthProvider>
+                    </Suspense>
+                  </WebsocketProviders>
+                </SettingsInitializer>
+              </WalletDataProvider>
+            </AblyClientProvider>
           </TanstackQueryClientProvider>
         </ThemeProvider>
       </body>
