@@ -34,7 +34,7 @@
     "@rn-primitives/dialog": "^1.1.0",
     "@rn-primitives/popover": "^1.1.0",
     "@rn-primitives/portal": "^1.1.0",
-    "@rn-primitives/select": "^1.1.0",
+    "@rn-primitives/select": "^1.2.0",
     "@rn-primitives/slot": "^1.1.0",
     "@rn-primitives/switch": "^1.1.0",
     "@rn-primitives/table": "^1.1.0",
