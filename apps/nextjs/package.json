@@ -88,7 +88,7 @@
     "@tanstack/eslint-plugin-query": "catalog:",
     "@tanstack/react-query-devtools": "^5.73.3",
     "@types/auth0-js": "^9.21.6",
-    "@types/lodash": "^4.17.16",
+    "@types/lodash": "^4.17.23",
     "@types/node": "^22.14.1",
     "@types/react": "catalog:react19",
     "@types/react-dom": "catalog:react19",
