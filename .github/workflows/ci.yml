@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: ["*"]
   push:
-    branches: ["main"]
+    branches: ["main", "lp/slm-revamp"]
   merge_group:
 
 concurrency:
@@ -55,3 +55,29 @@ jobs:
 
       - name: Typecheck
         run: pnpm typecheck
+
+  chromatic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Required for Chromatic to determine baseline commits
+
+      - name: Setup
+        uses: ./tooling/github/setup
+
+      - name: Copy env
+        shell: bash
+        run: cp .env.example .env
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Publish to Chromatic
+        uses: chromaui/action@v1
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          workingDir: apps/landing
+          exitOnceUploaded: true # Skip waiting for build results in CI
+          exitZeroOnChanges: true # Don't fail the build if there are visual changes
+          onlyChanged: true # Only test changed stories (faster)
