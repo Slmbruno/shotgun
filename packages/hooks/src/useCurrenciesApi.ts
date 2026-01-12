@@ -12,7 +12,14 @@ const useCurrenciesApi = () => {
   return useQuery({
     queryKey: ["getAllCurrencies"],
     queryFn: async () => {
-      const res = await fetch("https://api.pulsar.finance/v1/currency/all")
+      // Use custom currency API URL if provided, otherwise fall back to Pulsar API
+      const currencyApiUrl =
+        (typeof window !== "undefined" && (window as any).__CURRENCY_API_URL__) ||
+        (typeof process !== "undefined" && process.env?.NEXT_PUBLIC_CURRENCY_API_URL) ||
+        (typeof process !== "undefined" && process.env?.EXPO_PUBLIC_CURRENCY_API_URL) ||
+        "https://api.pulsar.finance/v1/currency/all"
+
+      const res = await fetch(currencyApiUrl)
       const currencies = (await res.json()) as APICurrencyModel
 
       const fiatCurrencies = currencies.fiat_currencies

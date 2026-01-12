@@ -41,9 +41,10 @@ This guide will help you set up and run the Shotgun project on your internal ser
 - `REQUIRE_AUTH` - Set to "true" or "false"
 
 ### Next.js App (Port 3000) - Client-side:
-- `NEXT_PUBLIC_PULSAR_BASE_URL` - Pulsar API base URL (e.g., `https://api.pulsar.example.com`)
-- `NEXT_PUBLIC_PULSAR_API_URL` - Pulsar API URL (e.g., `https://api.pulsar.example.com/v1`)
-- `NEXT_PUBLIC_PULSAR_AUTH_TOKEN` - Optional Pulsar auth token
+- `NEXT_PUBLIC_PULSAR_BASE_URL` - (Optional) Pulsar API base URL (e.g., `https://api.pulsar.example.com`)
+- `NEXT_PUBLIC_PULSAR_API_URL` - (Optional) Pulsar API URL (e.g., `https://api.pulsar.example.com/v1`)
+- `NEXT_PUBLIC_PULSAR_AUTH_TOKEN` - (Optional) Pulsar auth token
+- `NEXT_PUBLIC_CURRENCY_API_URL` - (Optional) Custom currency API URL. If not provided, defaults to Pulsar API (`https://api.pulsar.finance/v1/currency/all`)
 - `NEXT_PUBLIC_ABLY_API_KEY` - Ably API key for real-time features
 - `NEXT_PUBLIC_API_URL` - Main API URL
 - `NEXT_PUBLIC_SPOT_API_PATH` - Spot API path (e.g., `/spot`)

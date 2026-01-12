@@ -9,9 +9,10 @@ const serverSchema = z.object({
 
 // Client-side environment variables (exposed to browser)
 const clientSchema = z.object({
-  NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url(),
-  NEXT_PUBLIC_PULSAR_API_URL: z.string().url(),
+  NEXT_PUBLIC_PULSAR_BASE_URL: z.string().url().optional(),
+  NEXT_PUBLIC_PULSAR_API_URL: z.string().url().optional(),
   NEXT_PUBLIC_PULSAR_AUTH_TOKEN: z.string().optional(),
+  NEXT_PUBLIC_CURRENCY_API_URL: z.string().url().optional(),
   NEXT_PUBLIC_ABLY_API_KEY: z.string(),
   NEXT_PUBLIC_API_URL: z.string().url(),
   NEXT_PUBLIC_SPOT_API_PATH: z.string(),
@@ -43,6 +44,7 @@ const CLIENT_VARS = {
   NEXT_PUBLIC_PULSAR_BASE_URL: process.env.NEXT_PUBLIC_PULSAR_BASE_URL,
   NEXT_PUBLIC_PULSAR_API_URL: process.env.NEXT_PUBLIC_PULSAR_API_URL,
   NEXT_PUBLIC_PULSAR_AUTH_TOKEN: process.env.NEXT_PUBLIC_PULSAR_AUTH_TOKEN,
+  NEXT_PUBLIC_CURRENCY_API_URL: process.env.NEXT_PUBLIC_CURRENCY_API_URL,
   NEXT_PUBLIC_ABLY_API_KEY: process.env.NEXT_PUBLIC_ABLY_API_KEY,
   NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   NEXT_PUBLIC_SPOT_API_PATH: process.env.NEXT_PUBLIC_SPOT_API_PATH,

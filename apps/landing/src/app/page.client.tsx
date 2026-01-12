@@ -10,7 +10,6 @@ import "../components/Section3/FeatureCard"
 
 import Footer from "~/components/Footer"
 import Section1 from "~/components/Section1"
-import AISignalsSection from "~/components/AI"
 
 import { useAuth } from "~/context/AuthContext"
 
@@ -32,7 +31,6 @@ function HomePageClient({ referralCode }: { referralCode?: string }) {
       <Section1 referralCode={referralCode} />
       <Section2 />
       <Section3 referralCode={referralCode} />
-      <AISignalsSection />
 
       <section className="relative mx-auto flex w-full max-w-6xl flex-col px-4 lg:px-0 lg:py-14">
         <div className="flex flex-col gap-10">

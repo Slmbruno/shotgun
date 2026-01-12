@@ -12,8 +12,9 @@ const clientSchema = z.object({
   EXPO_PUBLIC_DEV_ENV: z.string().optional(),
   EXPO_PUBLIC_DISABLED_PAGE: z.string().optional(),
   EXPO_PUBLIC_ENABLED_PROTOCOLS: z.string(),
-  EXPO_PUBLIC_PULSAR_API_PATH: z.string().url(),
-  EXPO_PUBLIC_PULSAR_BASE_URL: z.string().url(),
+  EXPO_PUBLIC_PULSAR_API_PATH: z.string().url().optional(),
+  EXPO_PUBLIC_PULSAR_BASE_URL: z.string().url().optional(),
+  EXPO_PUBLIC_CURRENCY_API_URL: z.string().url().optional(),
 })
 
 const SERVER_VARS = {
@@ -21,7 +22,16 @@ const SERVER_VARS = {
 }
 
 // Client variables (available in the app, prefixed with EXPO_PUBLIC_)
-const CLIENT_VARS = {}
+const CLIENT_VARS = {
+  EXPO_PUBLIC_API_PATH: process.env.EXPO_PUBLIC_API_PATH,
+  EXPO_PUBLIC_SPOT_API_PATH: process.env.EXPO_PUBLIC_SPOT_API_PATH,
+  EXPO_PUBLIC_DEV_ENV: process.env.EXPO_PUBLIC_DEV_ENV,
+  EXPO_PUBLIC_DISABLED_PAGE: process.env.EXPO_PUBLIC_DISABLED_PAGE,
+  EXPO_PUBLIC_ENABLED_PROTOCOLS: process.env.EXPO_PUBLIC_ENABLED_PROTOCOLS,
+  EXPO_PUBLIC_PULSAR_API_PATH: process.env.EXPO_PUBLIC_PULSAR_API_PATH,
+  EXPO_PUBLIC_PULSAR_BASE_URL: process.env.EXPO_PUBLIC_PULSAR_BASE_URL,
+  EXPO_PUBLIC_CURRENCY_API_URL: process.env.EXPO_PUBLIC_CURRENCY_API_URL,
+}
 
 // Shared environment variables
 const sharedSchema = z.object({

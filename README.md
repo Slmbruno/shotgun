@@ -9,7 +9,7 @@ Run **Shotgun** with the following steps:
 1. Clone the repo.
 
    ```
-   git clone https://github.com/PulsarDefi/shotgun.git
+   git clone <your-repository-url>
    ```
 
 2. Install `pnpm` globally.

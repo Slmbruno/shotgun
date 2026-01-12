@@ -15,7 +15,7 @@ Run **Traders Frontend** with the following steps:
 1. Clone the repo.
 
 ```bash
-git clone https://github.com/PulsarDefi/traders-fe.git
+git clone <your-repository-url>
 ```
 
 2. Create a `.env.local` file in the root directory using `.env.template` as a guide
@@ -38,6 +38,9 @@ pnpm dev
 ## Environment Variables
 
 - `NEXT_PUBLIC_API_URL` - URL for Traders api
-- `NEXT_PUBLIC_PULSAR_API_PATH` - URL for Pulsar api
+- `NEXT_PUBLIC_PULSAR_API_PATH` - (Optional) URL for Pulsar api
+- `NEXT_PUBLIC_PULSAR_BASE_URL` - (Optional) Pulsar API base URL
+- `NEXT_PUBLIC_PULSAR_API_URL` - (Optional) Pulsar API URL
+- `NEXT_PUBLIC_CURRENCY_API_URL` - (Optional) Custom currency API URL (defaults to Pulsar API if not set)
 - `NEXT_PUBLIC_ENABLED_PROTOCOLS` - Enabled Protocols list
-- `NEXT_PUBLIC_NEXT_PUBLIC_DISABLED_PAGE` - Disabled pages list
+- `NEXT_PUBLIC_DISABLED_PAGE` - Disabled pages list
